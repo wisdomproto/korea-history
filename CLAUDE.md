@@ -614,6 +614,13 @@ AdSense "가치 낮은 콘텐츠" 6번째 반려 (재심사 2026-06-26). 6/9 noi
 - 패턴 안전: 한능검 `/exam/78/1`(segment 3="1")·`/notes/s1-01` 미매칭, 수동 `/civil-notes/**` 미매칭.
 - **재신청 타이밍**: robots 재읽기(~24h) + 양산 표면 재크롤(수일) 후 GSC "페이지 색인"의 크롤/발견-미색인 수치 감소 확인 뒤 재신청. 배포 직후 즉시 재신청 금지. 상세 memory `adsense-low-value-diagnosis`.
 
+### AdSense 7차 반려 후속 — sitemap 양산 랜딩 제거 + 홈 트리 접기 (2026-07-12)
+AdSense 7번째 반려("가치가 별로 없는 콘텐츠", 상태 "주의 필요"). 6/27 `/*/*/exam` 전체 봇 차단이 **2주 전부터 origin/main에 라이브**였음에도 또 반려. **진단**: robots는 기출 *문제* 표면만 막았고, **`sitemap.ts`가 547 ExamType 랜딩을 전부 sitemap에 제출**하고 있었음 — 그중 **453개가 순수 auto noindex 랜딩**. 즉 우리가 직접 Googlebot/AdSense에 thin 페이지 목록을 먹이던 것. 핵심 재확인: **noindex는 색인만 막지 크롤·품질평가를 안 막는다** → 크롤 표면 축소만 유효. 지난 6번의 페이지 noindex는 크롤 표면을 못 줄여서 판정을 못 바꿨음(6/27 robots가 유일하게 표면을 줄였으나 문제 페이지만).
+- **처방 ① sitemap 필터** (`web/app/sitemap.ts`): `examTypePages`를 `isExamTypeIndexable`로 필터 — `id==="korean-history" || isContainer || (subject.label이 getNoteForSubjectLabel 매칭)`. `[examSlug]/page.tsx`의 `indexable` 판정과 동일. **547 → 94 유지, 453 auto noindex 랜딩 제외** (실측). 바로 아래 `subjectPages`는 이미 동일 필터였는데 `examTypePages`만 누락됐던 **불일치 버그**. SEO 손실 0(어차피 noindex라 랭킹된 적 없음) + GSC "제출됨 but noindex" 경고도 소거.
+- **처방 ② 홈 트리 접기** (`web/components/OtherExamsTree.tsx`): 초기 `expanded`를 빈 Set으로 → 홈 SSR HTML에서 auto 시험/과목 랜딩 링크 노출 제거(봇 내부링크 경로 차단). 사용자는 카테고리 클릭 시 client 펼침. 헤더 `ExamSelector`는 `{open && …}`로 이미 완전 client-gated(SSR 링크 0) — 변경 불필요(확인함).
+- **검증**: `tsc --noEmit` EXIT 0 · 453/547 데이터 실측(root `data/exam-types` + `subjects` 기준).
+- **재신청 타이밍**: main 배포 → Google sitemap 재fetch + 크롤 프론티어에서 453 drop(수일) → GSC "페이지 색인"의 "크롤됨/발견됨 - 미색인" 수치 감소 확인 **후** 재신청. 배포 직후 즉시 재신청 금지(6/27 교훈). 수익은 병행: 쿠팡 파트너스(라이브, 승인 불필요) + 토스 멤버십. 상세 memory `adsense-low-value-diagnosis`.
+
 ### 쿠팡 파트너스 수익화 — 상품 링크 큐레이션 (2026-06-27)
 AdSense 반려 누적 대응으로 쿠팡파트너스 제휴(CPS) 병행 시작. 계정 채널 ID `AF4431481`.
 - **방식 결정**: "상품 링크" iframe 위젯 (제휴코드가 `coupa.ng/{code}` src 에 포함 → **env 불필요, 배포 즉시 라이브·수수료 적립**). 다이나믹 배너(자동 상품)보다 **맥락 일치·전환율 우위** — 수험생 트래픽엔 쇼핑 의도가 낮아 페이지 주제별 큐레이션이 핵심.

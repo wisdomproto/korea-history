@@ -18,10 +18,10 @@ export default function OtherExamsTree({
   subjects: Subject[];
   childrenByParentId?: Record<string, ExamType[]>;
 }) {
-  // 처음에는 첫 카테고리만 펼침
-  const [expanded, setExpanded] = useState<Set<string>>(
-    () => new Set(groups[0] ? [groups[0].category.id] : []),
-  );
+  // 초기엔 전부 접힘 — 홈 SSR HTML에 auto 시험 랜딩/과목 링크를 노출하지 않아
+  // AdSense·검색 봇이 양산(noindex) 표면으로 걸어 들어가는 내부링크 경로를 차단.
+  // 사용자는 카테고리를 클릭하면 client에서 펼쳐 그대로 탐색 가능.
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
 
   const subjectsById = new Map(subjects.map((s) => [s.id, s]));
 

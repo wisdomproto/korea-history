@@ -91,15 +91,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  // Multi-exam hub pages — main landing per exam type
+  // Multi-exam hub pages — main landing per exam type.
+  // 색인 가능한 것만 sitemap에 포함: 한능검 + 컨테이너(직렬 부모) + 수동 본문 과목(국어·영어
+  // 공통과목 포함) 보유 시험. 순수 auto 자격증 leaf 랜딩은 [examSlug]/page.tsx에서 noindex 처리
+  // 됐으므로 sitemap에서도 제외 — [examSlug]/page.tsx의 indexable 판정과 동일. noindex URL을
+  // sitemap에 넣으면 GSC "제출됨 but noindex" 경고 + AdSense에 thin 양산 표면 크롤을 유도(저가치 반려).
   const allExamTypes = getAllExamTypes();
-  const examTypePages: MetadataRoute.Sitemap = allExamTypes.map((e) => ({
-    url: `${BASE_URL}${e.routes.main}`,
-    lastModified: now,
-    changeFrequency: "weekly" as const,
-    // 컨테이너(부모): 직렬 카드만 노출 — priority 약간 낮게
-    priority: e.featured ? 0.9 : e.isContainer ? 0.5 : 0.6,
-  }));
+  const isExamTypeIndexable = (e: (typeof allExamTypes)[number]): boolean => {
+    if (e.id === "korean-history" || e.isContainer) return true;
+    const refs = [...e.subjects.required, ...(e.subjects.selectable ?? [])];
+    return refs.some((r) => {
+      const subj = getSubjectById(r.subjectId);
+      return Boolean(subj && getNoteForSubjectLabel(subj.label));
+    });
+  };
+  const examTypePages: MetadataRoute.Sitemap = allExamTypes
+    .filter(isExamTypeIndexable)
+    .map((e) => ({
+      url: `${BASE_URL}${e.routes.main}`,
+      lastModified: now,
+      changeFrequency: "weekly" as const,
+      // 컨테이너(부모): 직렬 카드만 노출 — priority 약간 낮게
+      priority: e.featured ? 0.9 : e.isContainer ? 0.5 : 0.6,
+    }));
 
   // (examSlug, subjectSlug) 조합 페이지 — 수동 단권화 노트(23과목)가 있는 과목만.
   // 자동 가이드 과목은 thin이라 noindex 처리했으므로 sitemap에서도 제외
