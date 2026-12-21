@@ -7,6 +7,7 @@ import { KOREA_BANDS, PERIOD_RANGES, rulerAt } from "@/lib/history-periods";
 import { useRouter, useSearchParams } from "next/navigation";
 import { LAST_ATLAS, atlasPoints, nearestPoint, noteEvents, noteHref, noteTarget, resolveAtlas, withExamReturn, type AtlasUnit } from "@/lib/atlas-navigation";
 import AtlasMap from "./AtlasMap";
+import {battles,CampaignTime,CampaignDetail} from "./Campaign";
 import EventNavigator from "./EventNavigator";
 import LessonHeader from "../LessonHeader";
 import type { View } from "../LessonTabs";
@@ -49,6 +50,16 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   const details = (isKings && capitalStory.find(step => step.id === event?.id)?.text) || event?.summary || passage;
   const noteUrl = withExamReturn(noteHref(unit.id, event, year), params);
   const current = event?.year === year ? event : undefined;
+  const start=battles.findIndex(b=>b.anchor===current?.id);
+  const requested=Number(params.get("battle"))-1;
+  const index=battles[requested]&&battles[requested].anchor===current?.id?requested:start;
+  const battle=params.get("battle")==="off"?undefined:battles[index];
+  const phase=battle?.tactic&&["1","2"].includes(params.get("phase")??"")?Number(params.get("phase")):0;
+  function move(n:number){
+    const b=battles[n];
+    update({note:"s3-08",event:b.anchor,year:b.anchor==="pyongyang-recovery"?1593:b.year,
+      period:"조선 전기",battle:n+1,phase:null,source:null});
+  }
   const reference = current && references[current.id];
   function switchView(view:View) {
     if (view === "map") return;
@@ -114,7 +125,7 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   function selectUnit(n: AtlasUnit, child?: HistoryEvent, filter?: string, focus?: number) {
     const target = noteTarget(n.id, child?.id);
     update({ note: n.id, event: target.event?.id ?? null, year: focus ?? target.year,
-      period: filter === "전체" ? "전체" : target.period, source: null });
+      period: filter === "전체" ? "전체" : target.period, source: null,battle:params.get("battle")==="off"?"off":null,phase:null });
   }
   function selectEvent(item: HistoryEvent, focus?: number) {
     const parent = item.notes.includes(unit.id) ? unit : units.find(n => n.id === item.notes[0]);
@@ -158,6 +169,8 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       {returnTo && <Link className={styles.back} href={returnTo}>← 풀던 문제로</Link>}
     </LessonHeader>
     <div className={styles.workspace}>
+      {battle?<CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={()=>update({battle:"off",phase:null})}/>:<>
+      {(unit.id==="s3-08"||start>=0)&&<button className={styles.returnEvent} onClick={()=>move(Math.max(0,start))}>임진왜란 전황 탐색 · 13개 시점 →</button>}
       <div id="historical-timeline" className={styles.timelineSection} data-expanded={byYear}>
         <EventNavigator events={events} current={current} year={year} onSelect={selectEvent} compact={byYear}
           tools={<div className={styles.timelineTools}>
@@ -185,10 +198,11 @@ export default function HistoryAtlas({units, returnTo}: Props) {
             onTopic={chooseResult} onYear={chooseYear} onPoint={p => selectUnit(p.unit, p.event, period)}/>
         </div>
       </div>
+      </>}
       <div className={styles.workbench}>
-        <AtlasMap year={year} event={current} events={events}
+        <AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
           unitTitle={unit.title} onSelect={selectEvent} kingLesson={isKings}/>
-        <aside className={styles.detail} aria-label="사건 설명">
+        {battle?<CampaignDetail battle={battle} phase={phase} setPhase={n=>update({phase:n})}/>:<aside className={styles.detail} aria-label="사건 설명">
           <div className={styles.detailTop}><div className={styles.yearLabel}>
             <span>{event && year === event.year ? "사건 시기" : "지도 기준 연도"}</span><strong>{event && year === event.year ? eventDate(event) : formatHistoryYear(year)}</strong>
           </div><div className={styles.eraContext}><span>{korea.join(" · ")||unit.period}</span>{ruler&&<b>{ruler.name} 재위</b>}</div></div>
@@ -208,7 +222,7 @@ export default function HistoryAtlas({units, returnTo}: Props) {
               {reference && <a className={styles.reference} href={reference[1]} target="_blank" rel="noreferrer">{reference[0]} ↗</a>}
               {isKings && event && <KingMap current={event} select={selectEvent}/>}
           </div>
-        </aside>
+        </aside>}
       </div>
     </div>
     <p className={styles.source}>삼국·발해·고려·조선 경계는 현대 고도와 하천을 참고한 추정도입니다. 갈색 점선은 산맥, 파란 선은 강의 대략적인 위치입니다. 유적 표식을 누르면 설명과 관련 사료를 볼 수 있습니다. <a href="https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-rivers-lake-centerlines/" target="_blank" rel="noreferrer">Natural Earth</a> · <a href="https://github.com/aourednik/historical-basemaps" target="_blank" rel="noreferrer">Historical Basemaps</a> · <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noreferrer">Mapzen Terrain Tiles</a> · <a href="https://contents.history.go.kr/front/ta/view.do?levelId=ta_m71_0040_0010_0030_0020" target="_blank" rel="noreferrer">국사편찬위원회</a></p>

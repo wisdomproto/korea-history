@@ -1,5 +1,6 @@
 import sharp from '../web/node_modules/sharp/lib/index.js';
 import path from 'node:path';
+import {writeFile,mkdir} from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const assets = fileURLToPath(new URL('../web/public/history-map/', import.meta.url));
@@ -82,5 +83,8 @@ for (let y = 42; y < height - 34; y += 45) {
 const waveArt = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><g fill="none" stroke="#c6e1df" stroke-width="1.6" stroke-linecap="round">${waves.join('')}</g></svg>`);
 await sharp(pixels, { raw: { width, height, channels: 3 } }).composite([{ input: waveArt }]).webp({ quality: 92 }).toFile(path.join(assets, 'east-asia-strategy.webp'));
 const hillArt = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">${hills.join('')}</svg>`);
+await mkdir(path.join(assets,"hd"),{recursive:true});
+await writeFile(path.join(assets,"hd/hills.svg"),hillArt);
+await writeFile(path.join(assets,"hd/waves.svg"),waveArt);
 await sharp(coast, { raw: { width, height, channels: 4 } }).composite([{ input: hillArt }]).png().toFile(path.join(assets, 'east-asia-strategy-coast.png'));
 

@@ -6,6 +6,7 @@ import { useRef } from "react";
 import { IMJIN_EVENTS, imjinEvent, type ImjinEvent } from "@/lib/imjin";
 import type { ImjinQuestion } from "@/lib/imjin-data";
 import LessonPractice from "./LessonPractice";
+import WarLink from "./WarLink";
 import { clearQuiz, navigate } from "./lesson-navigation";
 import styles from "./lesson.module.css";
 
@@ -29,6 +30,7 @@ export default function ImjinLesson({ practice }: { practice: ImjinQuestion[] })
         ← 풀던 문제로
       </Link>}
     </div>
+    <WarLink/>
     <nav className={styles.timeline} aria-label="임진왜란 연대표">
       {IMJIN_EVENTS.map(item => <button key={item.id} aria-pressed={current === item} onClick={() => select(item)}>
         <time>{item.year}년</time><span aria-hidden="true" />{item.title}

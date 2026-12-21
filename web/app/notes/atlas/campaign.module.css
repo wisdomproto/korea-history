@@ -1,0 +1,35 @@
+.time,.detail{background:#fffdf6;color:#203c36;border:1px solid #d7d7c7;border-radius:14px;padding:12px 17px}
+.time{margin-bottom:10px}
+.row,.ticks,.tactic div{display:flex;align-items:center;gap:7px}
+.row strong{margin-right:auto;font-family:var(--gc-font-serif);font-size:19px}
+.row+.row{margin-top:8px}
+.row span{font-size:12px;white-space:nowrap}
+.time select,.row button,.tactic button{border:1px solid #cbd5cb;border-radius:8px;background:#f9faf4;font-size:13px;padding:6px 10px;cursor:pointer;color:#154f44;font-weight:700}
+.time select{min-width:0;flex:1;background:white;font-size:15px}
+.row button:disabled{opacity:.35}
+.time input{accent-color:#16695a;width:100%;margin:6px 0 0;cursor:ew-resize;height:22px}
+.ticks{justify-content:space-between;gap:0}
+.ticks button{background:none;font-size:12px;cursor:pointer;padding:3px 0;color:#66634d;white-space:nowrap}
+.ticks button[aria-current]{color:#085844;font-weight:900;text-decoration:underline;text-underline-offset:4px}
+.detail{padding:20px;display:flex;flex-direction:column;gap:12px}
+.detail small{display:block;font-size:12px;color:#785125;line-height:1.6}
+.detail h2{font:800 23px/1.35 var(--gc-font-serif)}
+.detail p{font-size:15px;line-height:1.8;word-break:keep-all}
+.detail a{margin-top:auto;color:#156558;font-weight:700;font-size:14px}
+.tactic{background:#11323d;color:#f6e5c2;border-radius:10px;overflow:hidden;padding-bottom:10px;text-align:center}
+.tactic div{justify-content:center;margin:7px 0}
+.tactic button{padding:5px 9px;font-size:12px;background:none;color:white;border-color:#54727b}
+.tactic button[aria-pressed=true]{background:#ffd58e;color:#123638}
+.tactic small{color:#cbdfdc;font-size:11px}
+.ship{transition:transform 1.2s ease,opacity 1.2s}
+.mobilePhase{display:none}
+@media(max-width:760px){
+ .mobilePhase{display:flex;gap:3px}
+ .mobilePhase button{font-size:11px;flex:1;word-break:keep-all;line-height:1.35;border-radius:5px;padding:5px;background:#ebe9dd}
+ .mobilePhase button[aria-pressed=true]{background:#17574c;color:white}
+}
+.route{stroke-dasharray:1;animation:advance 1.6s ease-out}
+@keyframes advance{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@media(max-width:760px){.ticks{display:none}.time{padding:8px}.row strong{font-size:16px}.row button,.time select{font-size:12px;padding:7px}.detail{padding:14px}}
+@media(prefers-reduced-motion:reduce){.ship{transition:none}.route{animation:none}}
+.detail .explain{font-size:14px;color:#fffcf1;text-align:left;padding:8px 14px;line-height:1.65}

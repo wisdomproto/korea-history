@@ -15,3 +15,9 @@
 - 역사 흐름 및 사건: [국사편찬위원회 우리역사넷](https://contents.history.go.kr/mobile/ta/view.do?levelId=ta_h71_0040) 등. 사건이 일어난 연도와 경계 데이터 기준연도는 화면에 각각 표시합니다. 고대 국경과 영향권의 경우 추정 범위이며 현대의 정확한 측량선으로 해석할 수 없습니다. 잘못된 시대 표기가 있는 일부 경계 스냅샷들은 제외했습니다.
 
 The small locator for sites outside the main map uses [Natural Earth 1:110m land](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/), public domain. The [land polygons](https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_110m_land.geojson) are projected to longitude/latitude at 0.1° precision in locator-land.svg.
+
+### 확대 지도
+
+- [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)의 Terrarium 고도 자료를 사용합니다. 동아시아는 줌 9, 한반도 중남부는 줌 10 자료를 참고합니다. 해안선은 고도 0m를 기준으로 추출해 단순화한 현대 지형이며 역사적 간척과 물길 변화를 재현하지 않습니다.
+- 저장소 루트에서 `python scripts/build-atlas-hd.py`로 지형 타일과 해안선을 생성합니다. `node scripts/build-strategy-map.mjs`로 산과 파도 기호를 생성합니다.
+- 웹 디렉터리에서 `node --import tsx scripts/export-imjin-atlas.tsx`를 실행하면 1592년 조선 팔도와 지도 기호를 90초 해설 화면에 반영합니다.

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>한양을 잃고도 어떻게 버텼을까? · 임진왜란 7년 전쟁 | 기출노트</title>
+<meta property="og:title" content="한양을 잃고도 어떻게 버텼을까?">
+<meta property="og:description" content="90초로 보는 임진왜란 7년 전쟁 · 부산진에서 노량까지 전투 15장면을 지도로 따라가 보세요.">
+<meta property="og:image" content="https://gcnote.co.kr/imjin/war-cover.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="부산진에서 노량까지, 90초 동안 움직이는 지도로 보는 임진왜란의 전황과 해전 전술.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f9efdb;background:#07181f;font:14px system-ui,sans-serif}main{height:100dvh;display:flex;flex-direction:column}section{flex:1;min-height:0;position:relative}canvas{display:block;width:100%;height:100%}footer{padding:6px 3% max(12px,env(safe-area-inset-bottom));background:#0d2329;border-top:1px solid #baa57955}
+nav{display:flex;align-items:center;gap:7px;max-width:1100px;margin:auto}button,select,a{font:inherit;color:inherit;background:#18343a;border:1px solid #426066;border-radius:9px;cursor:pointer;padding:9px;text-decoration:none;white-space:nowrap}select{min-width:0;flex:1}button:hover,a:hover{border-color:#ffce81}button:focus-visible,a:focus-visible{outline:2px solid #ffce81}#play{background:#ffcf82;color:#182f32;font-weight:800;min-width:65px}input{width:100%;margin:4px 0 10px;accent-color:#ffcf82}#time{font-variant-numeric:tabular-nums;font-size:12px}#end{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);background:#ffd688;color:#122e35;font-weight:bold}dialog{background:#0f2931;color:inherit;border:1px solid #68868d;max-width:min(90vw,460px);border-radius:16px;line-height:1.65}dialog::backdrop{background:#000a}dialog a{padding:0;border:none;text-decoration:underline;background:none}dialog button{float:right}#caption{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:650px){nav{gap:4px;font-size:12px}button,select,a{padding:8px 6px}#time{display:none}#play{min-width:53px}footer{padding-inline:8px}}
+@media(max-width:650px){
+ nav{display:grid;grid-template-columns:auto minmax(0,1fr) repeat(4,auto)}
+ #prev{grid-row:1;grid-column:1}
+ select{grid-row:1;grid-column:2/6;width:100%}
+ #next{grid-row:1;grid-column:6}
+ #voice{grid-column:1}
+ #play{min-width:0}
+ nav>*{text-align:center}
+}
+</style></head>
+<body><main>
+<section><canvas aria-label="임진왜란 전황 지도"></canvas><div id="caption" aria-live="polite"></div><a hidden id="end" href="/notes/s3-08?view=practice">임진왜란 기출 풀기 →</a></section>
+<audio src="./narration.m4a" preload="metadata"></audio>
+<footer><input type="range" min="0" max="90" step="0.1" value="0" aria-label="재생 위치"><nav>
+<button id="voice" aria-pressed="false" style="color:#ffcf82" title="현재 장면 처음부터 내레이션 듣기">내레이션 켜기</button>
+<button id="play">재생</button><button id="prev" aria-label="이전 장면">◀</button><select aria-label="전투 선택"></select><button id="next" aria-label="다음 장면">▶</button>
+<span id="time"></span><button id="speed" aria-label="속도 변경">1×</button><button id="info">해설</button><button id="full" aria-label="전체 화면">⛶</button><a id="back" href="/notes/atlas?note=s3-08&event=imjin&year=1592">지도</a>
+</nav></footer></main>
+<dialog><button id="close">닫기</button><h2></h2><p id="more"></p><a id="note">요약노트에서 이어보기 →</a><button id="share">링크 공유</button><hr style="clear:both;margin-top:26px">
+<p>날짜는 음력입니다. 화살표는 주요 이동 방향이며, 전술도의 배치와 척수는 이해를 돕기 위한 개략 표현입니다. 바탕 지형은 현대 자료입니다.</p>
+지형 · Mapzen Terrain Tiles<br>한국민족문화대백과사전 · <a href="https://encykorea.aks.ac.kr/Article/E0047674" target="_blank" rel="noreferrer">임진왜란</a> · <a href="https://encykorea.aks.ac.kr/Article/E0054918" target="_blank" rel="noreferrer">진주전투</a> · <a href="https://encykorea.aks.ac.kr/Article/E0018250" target="_blank" rel="noreferrer">명량대첩</a> · <a href="https://encykorea.aks.ac.kr/Article/E0012716" target="_blank" rel="noreferrer">노량해전</a></dialog>
+<script type="module" src="./war.js"></script></body></html>
