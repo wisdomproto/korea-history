@@ -22,7 +22,7 @@ export default function SideRails() {
 
   const Rail = ({ book, side }: { book: CoupangBook; side: "left" | "right" }) => (
     <aside
-      className={`hidden 2xl:block fixed top-1/2 z-30 -translate-y-1/2 ${
+      className={`hidden ${pathname === "/notes/atlas" ? "min-[1800px]:block" : "2xl:block"} fixed top-1/2 z-30 -translate-y-1/2 ${
         side === "left" ? "left-4" : "right-4"
       }`}
       aria-label="추천 상품 광고"

@@ -3,6 +3,42 @@
 type Point=[number,number];
 type Ring={points:Point[]; minX:number;minY:number;maxX:number;maxY:number};
 
+export const COAST_URL = "/history-map/hd/coast-v1.bin";
+
+// Unsigned varints for ring lengths, zigzag deltas in hundredths of a map unit.
+function unpack(bytes:Uint8Array):Ring[]{
+  let i=0;
+  function read(){
+    let n=0;
+    for(let shift=0;shift<=21 && i<bytes.length;shift+=7){
+      const b=bytes[i++];
+      n|=(b&127)<<shift;
+      if(b<128)return n;
+    }
+    throw Error("Invalid coastline");
+  }
+  function delta(){
+    const n=read();
+    return (n>>>1)^-(n&1);
+  }
+  const rings:Ring[]=[];
+  while(i<bytes.length){
+    const count=read();
+    if(count<3||count*2>bytes.length-i)throw Error("Invalid ring");
+    let x=0,y=0,minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+    const points:Point[]=[];
+    for(let j=0;j<count;j++){
+      x+=delta(); y+=delta();
+      points.push([x/100,y/100]);
+      minX=Math.min(minX,x); minY=Math.min(minY,y);
+      maxX=Math.max(maxX,x); maxY=Math.max(maxY,y);
+    }
+    rings.push({points,minX:minX/100,minY:minY/100,maxX:maxX/100,maxY:maxY/100});
+  }
+  if(!rings.length)throw Error("Empty coastline");
+  return rings;
+}
+
 function parse(d:string):Ring[]{
   const rings:Ring[]=[];
   for(const path of d.split("M")){
@@ -39,8 +75,8 @@ function cut(points:Point[],axis:0|1,limit:number,lower:boolean){
   return result;
 }
 
-export function coastWindows(source:string){
-  const rings=parse(source);
+export function coastWindows(source:string|Uint8Array){
+  const rings=typeof source==="string"?parse(source):unpack(source);
   const cache=new Map<string,string>();
   return (x:number,y:number,w:number,h:number)=>{
     const left=Math.floor((x-8)/100)*100,top=Math.floor((y-8)/100)*100;

@@ -1,3 +1,4 @@
+import { COAST_URL } from "@/lib/atlas-coast";
 import type { Metadata } from "next";
 import { getAtlasUnits } from "@/lib/atlas-units";
 import HistoryAtlas from "./HistoryAtlas";
@@ -18,5 +19,8 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
     returnTo = params.fromStudy === "1" ? "/study/session?resume=1"
       : `/exam/${params.returnExam}/${params.returnQuestion}?atlas=${encodeURIComponent(params.event ?? "")}`;
   }
-  return <HistoryAtlas units={getAtlasUnits()} returnTo={returnTo} />;
+  return <>
+    <link rel="preload" href={COAST_URL} as="fetch" crossOrigin="anonymous" />
+    <HistoryAtlas units={getAtlasUnits()} returnTo={returnTo} />
+  </>;
 }

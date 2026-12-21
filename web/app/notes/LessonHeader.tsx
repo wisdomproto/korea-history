@@ -62,23 +62,19 @@ export default function LessonHeader({id, view, change, children}: Props) {
 
   return <header ref={bar} className={styles.header}>
     <div className={styles.chapter}>
-      <h1>
-        <span className={styles.era}>{note.eraLabel}</span>
-        <svg className={styles.divider} viewBox="0 0 20 20" fill="none" stroke="currentColor"
-          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-          <path d="m7 4 6 6-6 6"/>
-        </svg>
-        <span>{note.title.replace(/\uFE0F/g,"").trim()}</span>
-      </h1>
-      <nav className={styles.switcher} aria-label="단원 이동">
-        {neighbor(-1)}
-        <button type="button" className={styles.choose} onClick={toggle}
+        <button type="button" className={styles.choose} onClick={toggle} aria-label="단원 목차"
           aria-expanded={open} aria-controls={open ? "notes-list" : undefined}>
           <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
             <path d="M3 5h.5M3 10h.5M3 15h.5M7 5h10M7 10h10M7 15h10"/>
           </svg>
-          단원 변경
+          목차
         </button>
+      <h1>
+        <span className={styles.era}>{note.eraLabel}</span>
+        <span>{note.title.replace(/\uFE0F/g,"").trim()}</span>
+      </h1>
+      <nav className={styles.switcher} aria-label="단원 이동">
+        {neighbor(-1)}
         {neighbor(1)}
       </nav>
     </div>

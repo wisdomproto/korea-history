@@ -3,7 +3,7 @@ import Header from "@/components/Header";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Footer from "@/components/Footer";
 import SideRails from "@/components/SideRails";
-import { getAllExamTypes, getAllSubjects } from "@/lib/exam-types";
+import { examMenu } from "@/lib/exam-menu";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -174,7 +174,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <div className="flex min-h-screen flex-col">
-          <Header examTypes={getAllExamTypes()} subjects={getAllSubjects()} />
+          <Header {...examMenu()} />
           <AnnouncementBar />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
             {children}

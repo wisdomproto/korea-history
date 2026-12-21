@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import type { ExamType, Subject } from "@/lib/exam-types";
+import type { MenuExam as ExamType, MenuSubject as Subject } from "@/lib/exam-menu";
 import { hasCivilNoteFor } from "@/lib/civil-notes-client";
 
 interface Props {

@@ -35,7 +35,8 @@ interface Props {
   mountains:boolean; rivers:boolean; sites:boolean; onPick:(items:MapSite[])=>void;
 }
 export function Geography({places,view,unit,blocked,mountains,rivers,sites,onPick}:Props){
-  const level=view.width>1100?0:view.width>700?1:2;
+  const level=unit>1.8?0:unit>1?1:2;
+  const compact=view.width/unit<500 && unit>1;
   const occupied=blocked.slice();
   function reserve(x:number,y:number,w:number,h:number){
     if(x-w<view.x || x+w>view.x+view.width || y-h<view.y || y+h>view.y+view.height ||
@@ -54,12 +55,12 @@ export function Geography({places,view,unit,blocked,mountains,rivers,sites,onPic
     const [site]=items;
     const title=items.length>4?items[0].name+" 외 "+(items.length-1)+"곳":items.map(s=>s.name).join(" · ");
     const label=site.name;
-    const radius=(label.length*5.6+4)*unit;
+    const radius=(label.length*6.5+5)*unit;
     const position=[[0,0],[23,0],[-23,0],[0,24],[0,-24],[23,20],[-23,20],[26,-22],[-26,-22]]
       .find(([dx,dy])=>reserve(x+dx*unit,y+dy*unit,12*unit,12*unit));
     if(!position)return null;
     const [dx,dy]=position, px=x+dx*unit, py=y+dy*unit;
-    const side=level>0 && items.length===1 && [1,-1].find(sign=>reserve(px+sign*(14*unit+radius),py,radius,8*unit));
+    const side=!compact && level>0 && items.length===1 && [1,-1].find(sign=>reserve(px+sign*(14*unit+radius),py,radius,8*unit));
     const activate=()=>onPick(items);
     return <g key={site.ref} data-interactive="true" role="button" aria-label={title+" 사료 보기"} tabIndex={0}
       onClick={activate} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();activate()}}}
@@ -70,13 +71,13 @@ export function Geography({places,view,unit,blocked,mountains,rivers,sites,onPic
       <circle r="10" fill={items.length>1?"#344f56":colors[site.kind]} stroke="#fff5d9" strokeWidth="1.6"/>
       {items.length>1?<text textAnchor="middle" y="4" fill="white" fontWeight="900" fontSize="12">{items.length}</text>:
         <path d={symbols[site.kind]} fill="none" stroke="#fff8e6" strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round"/>}
-      {side&&<text x={side*13} y="4" textAnchor={side>0?"start":"end"} fontSize="11" fontWeight="800" paintOrder="stroke" stroke="#fff4da" strokeWidth="3" fill="#31291d">{label}</text>}
+      {side&&<text x={side*13} y="4" textAnchor={side>0?"start":"end"} fontSize="13" fontWeight="800" paintOrder="stroke" stroke="#fff4da" strokeWidth="3" fill="#31291d">{label}</text>}
     </g>;
   });
   const visible=lines.filter(l=>l.range?mountains:rivers);
   const names=visible.map(({name,points,range,level:min})=>{
-    if(level<min)return null;
-    const size=level===0?10:level===1?11:12;
+    if(level<min || (compact && min>0))return null;
+    const size=level===0?12:13;
     const w=unit*(size*name.length/2+3);
     // Try points near the middle first, then follow the line as the map pans.
     const choices=points.filter(([x,y])=>x>view.x&&x<view.x+view.width&&y>view.y&&y<view.y+view.height);
@@ -84,10 +85,10 @@ export function Geography({places,view,unit,blocked,mountains,rivers,sites,onPic
      for(let i=0;i<choices.length;i++){
       const [x,y]=choices[Math.floor(choices.length/2)+(i%2?-(i+1)/2:i/2)];
         const cy=y+offset*unit;
-        if(reserve(x,cy,w,unit*8))return <g key={name}>
+        if(reserve(x,cy,w,unit*10))return <g key={name}>
           {Math.abs(offset)>12&&<line x1={x} y1={y} x2={x} y2={cy} stroke={range?"#794a21":"#24769d"} strokeWidth={unit} />}
           <text x={x} y={cy} dominantBaseline="central" textAnchor="middle"
-          fill={range?"#70401a":"#094e7a"} stroke={range?"#fff1cf":"#e5f8ff"} strokeWidth={unit*3}
+          fill={range?"#70401a":"#094e7a"} stroke={range?"#fff1cf":"#e5f8ff"} strokeWidth={unit*3.5}
           paintOrder="stroke" fontSize={size*unit} fontWeight="800">{name}</text></g>;
       }
     }

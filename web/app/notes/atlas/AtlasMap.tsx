@@ -11,7 +11,7 @@ import styles from "./atlas.module.css";
 import { StrategyCity, StrategyToken } from "./StrategyMapSymbols";
 import {CampaignLayer,battleView,type Battle} from "./Campaign";
 import { AtlasBase } from "./AtlasBase";
-import { coastWindows } from "@/lib/atlas-coast";
+import { coastWindows, COAST_URL } from "@/lib/atlas-coast";
 import { MAP_WIDTH as W, MAP_HEIGHT as H, mapProject } from "@/lib/history-map";
 import { capitalStory } from "@/lib/king-study";
 import { eventById } from "@/lib/atlas-navigation";
@@ -77,9 +77,9 @@ function Movement({origin, target, scale}: {origin:HistoryPlace; target:HistoryP
 }
 interface Props {phase?:number;battle?:Battle;year:number;event?:HistoryEvent;events:HistoryEvent[];unitTitle:string;onSelect:(event:HistoryEvent)=>void;kingLesson?:boolean;lesson?:boolean}
 export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onSelect,kingLesson}:Props){
-  const [view,setView]=useState<View>(EAST_ASIA); const [snapshots,setSnapshots]=useState<Snapshot[]>([]); const [loadingBoundaries,setLoadingBoundaries]=useState(true); const [pinned,setPinned]=useState(false); const [borders,setBorders]=useState(true); const [cities,setCities]=useState(true); const [territory,setTerritory]=useState<string|null>(null); const [mapExpanded,setMapExpanded]=useState(false); const [mapMode,setMapMode]=useState<"terrain"|"flat">("terrain");
+  const [view,setView]=useState<View>(EAST_ASIA); const [snapshots,setSnapshots]=useState<Snapshot[]>([]); const [loadingBoundaries,setLoadingBoundaries]=useState(true); const [pinned,setPinned]=useState(false); const [borders,setBorders]=useState(true); const [cities,setCities]=useState(true); const [territory,setTerritory]=useState<string|null>(null); const [mapExpanded,setMapExpanded]=useState(false); const [mapMode,setMapMode]=useState<"terrain"|"flat">("flat");
   const svg=useRef<SVGSVGElement>(null);const drag=useRef<{x:number;y:number;view:View}|null>(null);
-  useEffect(()=>{let cancelled=false;fetch("/history-map/historical-boundaries.json").then(r=>{if(!r.ok)throw Error();return r.json();}).then((data:{snapshots:Snapshot[]})=>{if(!cancelled)setSnapshots(data.snapshots);}).catch(()=>{}).finally(()=>{if(!cancelled)setLoadingBoundaries(false);});try{const saved=localStorage.getItem("gcnote.history-map-style");if(saved==="terrain"||saved==="flat")setMapMode(saved);}catch{}return()=>{cancelled=true;};},[]);
+  useEffect(()=>{let cancelled=false;fetch("/history-map/historical-boundaries.json").then(r=>{if(!r.ok)throw Error();return r.json();}).then((data:{snapshots:Snapshot[]})=>{if(!cancelled)setSnapshots(data.snapshots);}).catch(()=>{}).finally(()=>{if(!cancelled)setLoadingBoundaries(false);});return()=>{cancelled=true;};},[]);
   const [normalLayers,setLayers]=useState({mountains:true,rivers:true,sites:true});
   const [warLayers,setWarLayers]=useState({mountains:false,rivers:false,sites:false});
   const layers=battle?warLayers:normalLayers;
@@ -88,12 +88,16 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
   const [catalog,setCatalog]=useState(false);
   const [picked,setPicked]=useState<MapSite[]>([]);
   const [size,setSize]=useState([640,420]);
-  const [coast,setCoast]=useState("");
-  const coastFor=useMemo(()=>coast?coastWindows(coast):null,[coast]);
+  const [coastFor,setCoastFor]=useState<ReturnType<typeof coastWindows>|null>(null);
+  const [failed,setFailed]=useState(false);
   useEffect(()=>{
     const abort=new AbortController();
-    fetch("/history-map/hd/coast.txt",{signal:abort.signal})
-      .then(r=>r.ok?r.text():"").then(d=>{if(d.startsWith("M"))setCoast(d)}).catch(()=>{});
+    fetch(COAST_URL,{signal:abort.signal})
+      .then(async r=>{
+        if(!r.ok)throw Error();
+        const clip=coastWindows(new Uint8Array(await r.arrayBuffer()));
+        if(!abort.signal.aborted)setCoastFor(()=>clip);
+      }).catch(()=>{if(!abort.signal.aborted)setFailed(true)});
     return ()=>abort.abort();
   },[]);
   useEffect(()=>{
@@ -139,11 +143,16 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
   }, [year, event?.id, visibleSite, pinned, origin, kingLesson,battle,size]);
   const [warMode,setWarMode]=useState<"flat"|"terrain">("flat");
   const flat = (battle?warMode:mapMode) === "flat";
-  const scale=view.width/W;
+  const unit=1/(view.width<W?Math.max:Math.min)(Math.max(size[0],1)/view.width,Math.max(size[1],1)/view.height);
+  const frame={x:view.x+(view.width-size[0]*unit)/2,y:view.y+(view.height-size[1]*unit)/2,width:size[0]*unit,height:size[1]*unit};
+  // Label and pin sizes stay legible in CSS pixels even on narrow screens.
+  const scale=unit*(size[0]<500?.61:.72);
   const st=(n:number)=>n*scale;
   function zoom(factor:number,point?:[number,number]){setView(old=>{const width=Math.max(100,Math.min(W,old.width*factor)),height=width*old.height/old.width;const cx=point?.[0]??old.x+old.width/2,cy=point?.[1]??old.y+old.height/2;return bounded({x:cx-(cx-old.x)*width/old.width,y:cy-(cy-old.y)*height/old.height,width,height:Math.min(H,height)});});}
   useEffect(()=>{const el=svg.current;if(!el)return;const handler=(e:WheelEvent)=>{e.preventDefault();const matrix=el.getScreenCTM();if(!matrix)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(matrix.inverse());zoom(e.deltaY<0?.82:1.22,[p.x,p.y]);};el.addEventListener("wheel",handler,{passive:false});return()=>el.removeEventListener("wheel",handler);},[mapExpanded]);
   useEffect(()=>{if(!mapExpanded)return;const handler=(e:KeyboardEvent)=>{if(e.key==="Escape")setMapExpanded(false);};window.addEventListener("keydown",handler);return()=>window.removeEventListener("keydown",handler);},[mapExpanded]);
+  const siteFont=unit*(size[0]<500?16:18);
+  const siteWidth=(visibleSite?.label.length??0)*siteFont+18*unit;
   const nearby = (a:HistoryPlace,b:HistoryPlace,d:number) => {
     const [ax,ay] = mapProject(a), [bx,by] = mapProject(b);
     return Math.hypot(ax-bx,ay-by) < st(d);
@@ -152,43 +161,61 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
     const [x,y] = label;
     if (visibleSite) {
       const [sx,sy] = mapProject(visibleSite);
-      if (Math.abs(x-sx)<st(90) && Math.abs(y-sy)<st(62)) {
-        return [x,sy+st(60)];
+      if (Math.abs(x-sx)<siteWidth/2+32*unit && Math.abs(y-sy)<52*unit) {
+        return [x,sy+(origin?-54:52)*unit];
       }
     }
     return label;
   };
-  const context = contextualCities(year).filter(p=>!battle?.labels.some(l=>l.name===p.label)&&!(p.label==="금관가야" && year>=532 || p.label==="상경 용천부" && year<756 || p.label==="청해진" && year<828)).filter(p => onMap(p) && !(diagram && showBorders && diagram.features.some(b=>{const [x,y]=labelPosition(b.label),[cx,cy]=mapProject(p);return Math.abs(x-cx-st(28))<st(64)&&Math.abs(y-cy+st(9))<st(27)})) && (!visibleSite || !nearby(p,visibleSite,55)) && (!origin || !nearby(p,origin,65)));
+  // Reserve names in screen space before adding cities, pins and terrain.
+  const regionLabels: {name:string;x:number;y:number;font:number;half:number}[]=[];
+  if(showBorders)for(const b of snapshot?.features??[]){
+    const [x,y]=labelPosition(b.label);
+    const font=unit*(diagram ? (year>=936 ? 17 : 21) : b.name.length>10?13:19);
+    const half=(b.name.length*.55+.15)*font;
+    if(x-half<frame.x||x+half>frame.x+frame.width||y-font<frame.y||y>frame.y+frame.height-unit*43)continue;
+    if(x+half>frame.x+frame.width-56*unit&&y<frame.y+180*unit)continue;
+    if(regionLabels.some(l=>Math.abs(x-l.x)<half+l.half&&Math.abs(y-l.y)<font*1.25))continue;
+    regionLabels.push({name:b.name,x,y,font,half});
+  }
+  const context = contextualCities(year).filter(p=>!battle?.labels.some(l=>l.name===p.label)&&!(p.label==="금관가야" && year>=532 || p.label==="상경 용천부" && year<756 || p.label==="청해진" && year<828)).filter(p => onMap(p) && !regionLabels.some(({x,y,half})=>{const [cx,cy]=mapProject(p);return Math.abs(x-cx-st(28))<half+st(50)&&Math.abs(y-cy)<st(38)}) && (!visibleSite || !nearby(p,visibleSite,55)) && (!origin || !nearby(p,origin,65)));
+  const citiesShown:HistoryPlace[]=[];
+  if(cities)for(const p of context){
+    const [x,y]=mapProject(p);
+    const right=x+unit*(15+p.label.length*15);
+    if(x<frame.x+unit*10||right>frame.x+frame.width||y<frame.y+unit*21||y>frame.y+frame.height-45*unit)continue;
+    if(right>frame.x+frame.width-55*unit&&y<frame.y+180*unit)continue;
+    if(citiesShown.some(c=>nearby(c,p,68)))continue;
+    citiesShown.push(p);
+  }
   const markers: HistoryEvent[] = [];
   for (const item of events.filter(e => e.place && e.id !== event?.id && Math.abs(e.year-year) <= 70)
     .sort((a,b) => Math.abs(a.year-year)-Math.abs(b.year-year))) {
     const place = item.place!;
     if (!onMap(place) || (visibleSite && nearby(visibleSite,place,55)) || (origin && nearby(origin,place,65))) continue;
-    if (!markers.some(m => nearby(m.place!,place,34))) markers.push(item);
+    const [mx,my]=mapProject(place);
+    if (regionLabels.some(l=>Math.abs(l.x-mx)<l.half+12*unit&&Math.abs(l.y-my)<l.font+10*unit))continue;
+    if (citiesShown.some(c=>nearby(c,place,48)))continue;
+    if (!markers.some(m => nearby(m.place!,place,44))) markers.push(item);
   }
-  const unit=1/(view.width<W?Math.max:Math.min)(Math.max(size[0],1)/view.width,Math.max(size[1],1)/view.height);
-  const frame={x:view.x+(view.width-size[0]*unit)/2,y:view.y+(view.height-size[1]*unit)/2,width:size[0]*unit,height:size[1]*unit};
   const blocked:[number,number,number,number][]=[
-    [frame.x+136*unit,frame.y+34*unit,138*unit,40*unit],
+    [frame.x+frame.width-28*unit,frame.y+frame.height-55*unit,32*unit,56*unit],
     [frame.x+frame.width-30*unit,frame.y+92*unit,30*unit,95*unit],
     [frame.x+frame.width/2,frame.y+frame.height-20*unit,frame.width/2,23*unit]
   ];
-  if(showBorders)for(const b of snapshot?.features??[]){
-    const [x,y]=labelPosition(b.label);
-    blocked.push([x,y-st(11),st(15*b.name.length),st(17)]);
-  }
-  if(cities)for(const p of context){
+  for(const {x,y,half,font} of regionLabels)blocked.push([x,y-font*.4,half,font*.7]);
+  for(const p of citiesShown){
     const [x,y]=mapProject(p);
-    blocked.push([x+st(24),y-st(9),st(40),st(20)]);
+    blocked.push([x+st(12+10*p.label.length),y-st(9),st(28+10*p.label.length),st(20)]);
   }
   for(const p of [visibleSite,origin,...markers.map(m=>m.place),...(war?WAR_POINTS.map(p=>p[0]):[])]){
     if(!p)continue;
     const [x,y]=mapProject(p);
     blocked.push([x,y,st(19),st(19)]);
-    if(p===visibleSite||p===origin||war)blocked.push([x,y+st(origin&&p===visibleSite?55:-38),st(15*p.label.length),st(18)]);
+    if(p===visibleSite||p===origin||war)blocked.push([x,y+st(origin&&p===visibleSite?55:-45),siteWidth/2+3*unit,17*unit]);
   }
   const allSites=useMemo(()=>landmarksAt(year),[year]);
-  function changeMode(mode:"terrain"|"flat"){if(battle){setWarMode(mode);return;}setMapMode(mode);try{localStorage.setItem("gcnote.history-map-style",mode);}catch{}}
+  function changeMode(mode:"terrain"|"flat"){if(battle){setWarMode(mode);return;}setMapMode(mode);}
   const visibleSites=useMemo(()=>allSites.filter(s=>(!category||s.kind===category)&&(!matchedOnly||s.evidence)),[allSites,category,matchedOnly]);
   function closeSites(){setPicked([]);setCatalog(false)}
   function focusSite(item:MapSite){
@@ -202,8 +229,8 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
       </h2>
       <div className={styles.mapHeaderActions}>
         <div className={styles.mapMode}>
-          <button onClick={()=>changeMode("terrain")} aria-pressed={!flat}>실제 지형</button>
           <button onClick={()=>changeMode("flat")} aria-pressed={flat}>2D 플랫</button>
+          <button onClick={()=>changeMode("terrain")} aria-pressed={!flat}>실제 지형</button>
         </div>
         <button onClick={()=>setPinned(p=>!p)} aria-pressed={pinned} title="사건을 바꿔도 현재 지도 위치와 배율을 유지합니다">{pinned?"고정 해제":"지도 고정"}</button>
         <button onClick={()=>setMapExpanded(p=>!p)} aria-label={mapExpanded?"큰 지도 닫기":"지도 크게 보기"}>{mapExpanded?"닫기":"⛶"}</button>
@@ -211,7 +238,7 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
     </div>
     <div className={`${styles.mapWrap} ${flat ? styles.strategyMapWrap : ""}`}>
       <svg aria-hidden="true" className={styles.baseLayer} preserveAspectRatio={view.width<W?"xMidYMid slice":"xMidYMid meet"} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}>
-        <AtlasBase flat={flat} scale={scale} frame={frame} coast={coastFor?.(frame.x,frame.y,frame.width,frame.height)} snapshot={snapshot} showBorders={showBorders} territory={territory}/>
+        <AtlasBase failed={failed} flat={flat} scale={view.width/W} frame={frame} coast={coastFor?.(frame.x,frame.y,frame.width,frame.height)} snapshot={snapshot} showBorders={showBorders} territory={territory}/>
       </svg>
       <svg ref={svg} className={styles.map} data-north-south={year>=698 && year<926} preserveAspectRatio={view.width < W ? "xMidYMid slice" : "xMidYMid meet"} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} aria-label="동아시아 역사 지도, 마우스 휠 확대와 드래그 이동" tabIndex={0}
         onPointerDown={e=>{if((e.target as Element).closest("[data-interactive]"))return;drag.current={x:e.clientX,y:e.clientY,view};e.currentTarget.setPointerCapture(e.pointerId);}}
@@ -220,26 +247,29 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
         onKeyDown={e=>{if(e.key==="+"||e.key==="=")zoom(.72);if(e.key==="-")zoom(1.4);}}>
         <defs>{event?.routes?.map((r,i)=><marker key={i} id={`atlas-arrow-${i}`} markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 2.5L0 5Z" fill={r.color}/></marker>)}</defs>
         <Geography places={visibleSites} view={frame} unit={unit} blocked={blocked} {...layers} onPick={setPicked}/>
-        {showBorders&&snapshot?.features.map(b=>{const[x,y]=labelPosition(b.label);return <g key={b.name} data-interactive="true" role="button" tabIndex={0} aria-label={`${b.name} 영역 강조`} onClick={()=>setTerritory(t=>t===b.name?null:b.name)} onKeyDown={e=>{if(e.key==="Enter"){setTerritory(t=>t===b.name?null:b.name);}}}><text x={x} y={y} textAnchor="middle" className={styles.countryLabel} fontSize={st(diagram ? (year>=936 ? 28 : year>=698 && year<926 ? 45 : 32) : b.name.length>10?23:47)} stroke={flat?"#f0dfad":"#26392c"} strokeWidth={st(flat?5:7)} paintOrder="stroke" fill={flat?(territory===b.name?"#674920":"#343d2e"):(territory===b.name?"#fff1a8":"#fff4d7")}>{b.name}</text></g>;})}
-        {SEA_NAMES.map(p=>{const[x,y]=mapProject(p);return <text key={p.label} x={x} y={y} textAnchor="middle" className={styles.seaLabel} fontSize={st(flat?26:22)} fill={flat?"#c2e0dc":"#d6eeed"} opacity=".88">{p.label}</text>;})}
-        {cities&&context.filter(p=>!war||!["한양","평양","의주","부산"].includes(p.label)).map(p=>{const[x,y]=mapProject(p);return <g key={p.label} pointerEvents="none">{flat?<StrategyCity x={x} y={y} size={st(1.05)} capital={["한양","개경","국내성","금성","상경 용천부","서울"].includes(p.label)}/>:<circle cx={x} cy={y} r={st(5.8)} fill="#202d24" stroke="#f4e6c3" strokeWidth={st(2)}/>}<text x={x+st(flat?18:12)} y={y-st(9)} fontSize={st(21)} fill="#26362f" stroke="#f4e7c5" strokeWidth={st(4)} paintOrder="stroke" fontWeight="700">{p.label}</text></g>;})}
+        {regionLabels.map(b=>{const {x,y}=b;return <g key={b.name} data-interactive="true" role="button" tabIndex={0} aria-label={`${b.name} 영역 강조`} onClick={()=>setTerritory(t=>t===b.name?null:b.name)} onKeyDown={e=>{if(e.key==="Enter"){setTerritory(t=>t===b.name?null:b.name);}}}><text x={x} y={y} textAnchor="middle" className={styles.countryLabel} fontSize={b.font} stroke={flat?"#fff6d9":"#26392c"} strokeWidth={st(flat?5:7)} paintOrder="stroke" fill={flat?(territory===b.name?"#674920":"#343d2e"):(territory===b.name?"#fff1a8":"#fff4d7")}>{b.name}</text></g>;})}
+        {SEA_NAMES.map(p=>{const[x,y]=mapProject(p);if(y>frame.y+frame.height-50*unit||x<frame.x+32*unit||x>frame.x+frame.width-52*unit)return null;return <text key={p.label} x={x} y={y} textAnchor="middle" className={styles.seaLabel} fontSize={unit*14} fill={flat?"#c2e0dc":"#d6eeed"} opacity=".88">{p.label}</text>;})}
+        {citiesShown.filter(p=>!war||!["한양","평양","의주","부산"].includes(p.label)).map(p=>{const[x,y]=mapProject(p);return <g key={p.label} pointerEvents="none">{flat?<StrategyCity x={x} y={y} size={st(1.05)} capital={["한양","개경","국내성","금성","상경 용천부","서울"].includes(p.label)}/>:<circle cx={x} cy={y} r={st(5.8)} fill="#202d24" stroke="#f4e6c3" strokeWidth={st(2)}/>}<text x={x+st(flat?18:12)} y={y-st(9)} fontSize={unit*(size[0]<500?13:15)} fill="#26362f" stroke="#f4e7c5" strokeWidth={st(4)} paintOrder="stroke" fontWeight="700">{p.label}</text></g>;})}
         {battle?<CampaignLayer key={battle.title} battle={battle} phase={phase} unit={unit} frame={frame}/>:<>
         {event?.routes?.map((r,i)=>{const points=r.points.map(p=>mapProject(p).join(",")).join(" ");return <g key={r.label}><polyline points={points} stroke="#332b28" strokeOpacity=".5" strokeWidth={st(flat?15:11)} fill="none" strokeLinecap="round" strokeLinejoin="round"/><polyline points={points} stroke={r.color} strokeWidth={st(flat?9:7)} strokeDasharray={`${st(flat?24:18)} ${st(9)}`} className={styles.routeFlow} fill="none" markerEnd={`url(#atlas-arrow-${i})`} strokeLinecap="round" strokeLinejoin="round"/>{r.points.map((p,j)=>{if(j===0||j===r.points.length-1){const[x,y]=mapProject(p);return <circle key={j} cx={x} cy={y} r={st(6)} fill={r.color} stroke="#f8e8ce" strokeWidth={st(2)}/>;}return null;})}</g>;})}
         {war&&WAR_POINTS.map(([p,color,type],i)=>{const[x,y]=mapProject(p);const anchor=i===2||i===4||i===5?"end":"start";return <g key={p.label} pointerEvents="none"><circle cx={x} cy={y} r={st(17)} fill={color} opacity=".38"/>{flat?<StrategyToken x={x} y={y} size={st(.83)} color={color} kind={type as "진격"|"의병"|"조정"|"분조"}/>:<path d={`M${x-st(9)} ${y}L${x} ${y-st(10)}L${x+st(9)} ${y}L${x} ${y+st(10)}Z`} fill={color} stroke="#213b36" strokeWidth={st(3)}/>}<text x={x+(anchor==="end"?-st(17):st(17))} y={y-st(13)} textAnchor={anchor} fontSize={st(19)} fontWeight="900" fill="#fff5d8" stroke="#26332e" strokeWidth={st(5)} paintOrder="stroke">{p.label}</text><title>{type}</title></g>;})}
         {markers.map(e=>{const[x,y]=mapProject(e.place!);if(x<0||y<0||x>W||y>H)return null;return <g key={e.id} data-interactive="true" role="button" tabIndex={0} aria-label={`${eventDate(e)} ${e.title}`} onClick={()=>onSelect(e)} onKeyDown={ev=>{if(ev.key==="Enter")onSelect(e);}}><circle cx={x} cy={y} r={st(20)} fill="transparent"/>{flat?<StrategyToken x={x} y={y} size={st(.65)} color={TOPIC_COLORS[e.topic]} kind={e.topic}/>:<circle cx={x} cy={y} r={st(7)} fill={TOPIC_COLORS[e.topic]} stroke="#263c34" strokeWidth={st(2.5)}/>}<title>{eventDate(e) + " · " + e.title}</title></g>;})}
         {origin && visibleSite && <Movement origin={origin} target={visibleSite} scale={scale}/>}
-        {event?.place&&(()=>{const[x,y]=mapProject(event.place);if(x<0||y<0||x>W||y>H)return null;return <g pointerEvents="none"><circle cx={x} cy={y} r={st(28)} fill="#f5c56f" opacity=".3" className={styles.mapPulse}/>{flat?<StrategyToken x={x} y={y} size={st(1.2)} color="#f5cb71" kind={["hansan","myeongnyang","noryang"].includes(event.id)?"해전":event.topic} active/>:<><circle cx={x} cy={y} r={st(15)} fill="#f5cb71" stroke="#24382e" strokeWidth={st(4)}/><circle cx={x} cy={y} r={st(5)} fill="#7a582e"/></>}<text x={x} y={y+st(origin ? 68 : -35)} textAnchor="middle" fontSize={st(kingLesson || year>=698 && year<926 ? 34 : 23)} fontWeight="900" fill="#fff1ce" stroke="#2d382c" strokeWidth={st(6)} paintOrder="stroke">{event.place.label}</text></g>;})()}
+        {event?.place&&(()=>{const[x,y]=mapProject(event.place);if(x<0||y<0||x>W||y>H)return null;const labelY=y+(origin?39:-30)*unit;return <g pointerEvents="none"><circle cx={x} cy={y} r={st(28)} fill="#f5c56f" opacity=".3" className={styles.mapPulse}/>{flat?<StrategyToken x={x} y={y} size={st(1.2)} color="#f5cb71" kind={["hansan","myeongnyang","noryang"].includes(event.id)?"해전":event.topic} active/>:<><circle cx={x} cy={y} r={st(15)} fill="#f5cb71" stroke="#24382e" strokeWidth={st(4)}/><circle cx={x} cy={y} r={st(5)} fill="#7a582e"/></>}
+          <rect x={x-siteWidth/2} y={labelY-14*unit} width={siteWidth} height={28*unit} rx={7*unit} fill="#173d36" stroke="#ffda83" strokeWidth={1.6*unit}/>
+          <text x={x} y={labelY} textAnchor="middle" dominantBaseline="central" fontSize={siteFont} fontWeight="900" fill="#ffedb8">{event.place.label}</text></g>;})()}
         </>}
       </svg>
       {site && !visibleSite && <Locator place={site}/>}
       {event && !site && <div className={styles.location}>시대 지도<small>특정 장소 미지정</small></div>}
-      <div hidden={!!battle} className={styles.mapStamp}><span className={styles.liveDot}/>{!borders?"경계 숨김":diagram?.caption ?? (loadingBoundaries?"경계 자료 읽는 중":snapshot?formatHistoryYear(snapshot.year)+" 경계 자료":"경계 자료 미수록")}<small>{diagram ? "지형 기반 추정 경계" : "시기별 참고 지도"}</small></div>
       <div className={styles.mapTools}><button onClick={()=>zoom(.72)} aria-label="지도 확대">＋</button><button onClick={()=>zoom(1.4)} aria-label="지도 축소">−</button><button onClick={()=>setView(FULL)} aria-label="동아시아 전체 지도">⌂</button><button onClick={()=>battle?setView(bounded(battleView(battle,size[0],size[1]))):visibleSite&&setView(centered(visibleSite))} disabled={!visibleSite} aria-label="선택 장소 확대">◎</button></div>
       <div className={styles.compass}><span>N</span><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2L20 16L16 30L12 16Z" fill="#f5e7bf" stroke="#433a27"/><path d="M2 16L16 12L30 16L16 20Z" fill="#b2b99b" stroke="#433a27"/><path d="M16 2L16 16L12 16Z" fill="#b9a072"/></svg></div>
       <div className={styles.mapLayers}><button aria-pressed={showBorders} onClick={()=>setBorders(b=>!b)}>경계</button><button aria-pressed={cities} onClick={()=>setCities(c=>!c)}>도시</button>{(["mountains","rivers","sites"] as const).map((key,i)=><button key={key} aria-pressed={layers[key]} onClick={()=>toggleLayer(key)}>{["산맥","강","유적"][i]}</button>)}</div>
       <div className={styles.mapAttribution}>Mapzen{layers.rivers && " · Natural Earth"}{!diagram && snapshot && " · Historical Basemaps"}</div>
     </div>
-    <div className={styles.legend}>{layers.sites&&allSites.length>0&&<button className={styles.siteList} onClick={()=>setCatalog(true)} aria-haspopup="dialog">{category??"유적"} {visibleSites.length}곳 · 필터 ▾</button>}{layers.sites&&(category||matchedOnly)&&<button onClick={()=>{setCategory(null);setMatchedOnly(false)}}>필터 해제 ×</button>}{snapshot&&showBorders?snapshot.features.map(b=><button key={b.name} aria-pressed={territory===b.name} onClick={()=>setTerritory(t=>t===b.name?null:b.name)}><i style={{background:b.color}}/>{b.name}</button>):<span>{!borders?"경계 표시를 다시 켤 수 있습니다.":loadingBoundaries?"경계 자료를 불러오는 중입니다.":"이 연도의 검증된 경계 자료가 없습니다."}</span>}{origin&&<span>화살표는 이동 방향을 나타냅니다.</span>}{war&&<><span><i style={{background:"#eb7857"}}/>일본군 진격</span><span><i style={{background:"#91e6b7"}}/>의병 활동</span><span><i style={{background:"#ffe0a1"}}/>조정 피란</span></>}</div>
+    <div className={styles.legend}>
+      <div hidden={!!battle} className={styles.boundaryCaption}>{!borders?"경계 숨김":diagram?.caption ?? (loadingBoundaries?"경계 자료 읽는 중":snapshot?formatHistoryYear(snapshot.year)+" 경계 자료":"경계 자료 미수록")}<small>{diagram ? "지형 기반 추정 경계" : "시기별 참고 지도"}</small></div>
+      {layers.sites&&allSites.length>0&&<button className={styles.siteList} onClick={()=>setCatalog(true)} aria-haspopup="dialog">{category??"유적"} {visibleSites.length}곳 · 필터 ▾</button>}{layers.sites&&(category||matchedOnly)&&<button onClick={()=>{setCategory(null);setMatchedOnly(false)}}>필터 해제 ×</button>}{snapshot&&showBorders?snapshot.features.map(b=><button key={b.name} aria-pressed={territory===b.name} onClick={()=>setTerritory(t=>t===b.name?null:b.name)}><i style={{background:b.color}}/>{b.name}</button>):<span>{!borders?"경계 표시를 다시 켤 수 있습니다.":loadingBoundaries?"경계 자료를 불러오는 중입니다.":"이 연도의 검증된 경계 자료가 없습니다."}</span>}{origin&&<span>화살표는 이동 방향을 나타냅니다.</span>}{war&&<><span><i style={{background:"#eb7857"}}/>일본군 진격</span><span><i style={{background:"#91e6b7"}}/>의병 활동</span><span><i style={{background:"#ffe0a1"}}/>조정 피란</span></>}</div>
     {(catalog||!!picked.length) && <SiteDialog items={catalog?allSites:picked} year={year} close={closeSites} focus={focusSite} category={category} changeCategory={setCategory} matchedOnly={matchedOnly} setMatchedOnly={setMatchedOnly} catalog={catalog}/> }
   </section>;
   return mapExpanded ? createPortal(panel, document.body) : panel;

@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import assert from "node:assert/strict";
 import {coastWindows} from "../lib/atlas-coast";
@@ -19,4 +20,12 @@ test("a crossing coastline remains visible without any vertex inside the viewpor
   assert.match(path,/500,270/);
   assert.match(path,/200,270/);
   assert.doesNotMatch(path,/NaN|Infinity/);
+});
+
+test("packed shore preserves every original coordinate",()=>{
+  const original=coastWindows(readFileSync("public/history-map/hd/coast.txt","utf8"));
+  const packed=coastWindows(readFileSync("public/history-map/hd/coast-v1.bin"));
+  for(let x=0;x<1600;x+=200) {
+    assert.equal(packed(x,0,200,1800),original(x,0,200,1800));
+  }
 });

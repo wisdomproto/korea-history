@@ -5,6 +5,7 @@ type Props = {
   flat:boolean; scale:number; snapshot?:Snapshot|null;
   showBorders:boolean; territory?:string|null;
   coast?:string;
+  failed?:boolean;
   frame?:{x:number;y:number;width:number;height:number};
 };
 
@@ -13,19 +14,19 @@ const tiles=Array.from({length:72},(_,i)=>{
   return {x:col*200,y:row*200,src:`/history-map/hd/${col}-${row}.webp`};
 });
 
-export function AtlasBase({flat,scale,snapshot,showBorders,territory,coast,frame}:Props){
+export function AtlasBase({flat,scale,snapshot,showBorders,territory,coast,failed,frame}:Props){
   const st=(n:number)=>n*scale;
   return <>
-        <defs><mask id="atlas-land-mask"><image href="/history-map/east-asia-land-mask.png" width={W} height={H}/></mask><pattern id="atlas-strategy-paper" width="31" height="29" patternUnits="userSpaceOnUse"><path d="M2 9l5 -2M19 22l4 -2M24 5l2 1" stroke="#554725" strokeWidth="1" opacity=".17"/><circle cx="14" cy="13" r="1" fill="#fff5d0" opacity=".45"/></pattern><filter id="atlas-label-shadow"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#112927" floodOpacity=".9"/></filter></defs>
+        <defs>{!coast&&<mask id="atlas-land-mask"><image href="/history-map/east-asia-land-mask.png" width={W} height={H}/></mask>}<pattern id="atlas-strategy-paper" width="31" height="29" patternUnits="userSpaceOnUse"><path d="M2 9l5 -2M19 22l4 -2M24 5l2 1" stroke="#554725" strokeWidth="1" opacity=".17"/><circle cx="14" cy="13" r="1" fill="#fff5d0" opacity=".45"/></pattern><filter id="atlas-label-shadow"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" floodColor="#112927" floodOpacity=".9"/></filter></defs>
         {coast&&<defs>
           <path id="shore" d={coast} fillRule="evenodd" clipRule="evenodd" strokeLinejoin="round"/>
           <clipPath id="land"><use href="#shore" clipRule="evenodd"/></clipPath>
         </defs>}
-        {flat&&coast?<g>
+        {flat&&!failed?<g>
           <rect width={W} height={H} fill="#2c5e76"/>
           <image href="/history-map/hd/water.webp" width={W} height={H}/>
           <image href="/history-map/hd/waves.svg" width={W} height={H}/>
-          <use href="#shore" fill="#e7dab0" fillRule="evenodd" stroke="#e0ce91" strokeWidth={st(6)}/>
+          {coast?<use href="#shore" fill="#e7dab0" fillRule="evenodd" stroke="#e0ce91" strokeWidth={st(6)}/>:<rect width={W} height={H} mask="url(#atlas-land-mask)" fill="#e7dab0"/>}
         </g>:<image href={!flat?"/history-map/east-asia-relief.webp":"/history-map/east-asia-strategy.webp"} width={W} height={H}/>}
         {!flat&&frame&&scale<.65&&tiles.map(({x,y,src})=>
           x<frame.x+frame.width&&y<frame.y+frame.height&&x+200>frame.x&&y+200>frame.y?
@@ -38,6 +39,6 @@ export function AtlasBase({flat,scale,snapshot,showBorders,territory,coast,frame
         {flat&&(coast?<g pointerEvents="none">
           <use href="#shore" fill="none" stroke="#283f37" strokeWidth={st(3.8)} strokeLinejoin="round"/>
           <image href="/history-map/hd/hills.svg" width={W} height={H} clipPath="url(#land)"/>
-        </g>:<image href="/history-map/east-asia-strategy-coast.png" width={W} height={H} pointerEvents="none"/>)}
+        </g>:failed&&<image href="/history-map/east-asia-strategy-coast.png" width={W} height={H} pointerEvents="none"/>)}
   </>;
 }

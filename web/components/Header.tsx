@@ -8,7 +8,7 @@ import { useState, useEffect } from "react";
 import ExamSelector from "@/components/ExamSelector";
 import PWAInstallButton from "@/components/PWAInstallButton";
 import { getExamSlugFromPath, getSubjectSlugFromPath } from "@/lib/exam-context";
-import type { ExamType, Subject } from "@/lib/exam-types";
+import type { MenuExam as ExamType, MenuSubject as Subject } from "@/lib/exam-menu";
 
 /**
  * Learning nav items (기출문제 / 요약노트 / 오답노트 / 내 기록).
@@ -125,6 +125,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
           {/* Logo */}
           <Link
             href="/"
+            prefetch={false}
             className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap no-underline"
           >
             <span
