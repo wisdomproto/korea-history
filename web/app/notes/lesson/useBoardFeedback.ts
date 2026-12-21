@@ -7,7 +7,7 @@ export function useBoardFeedback(quiz:boolean){
     if(quiz)new Image().src="/board-spark.webp";
   },[quiz]);
 
-  function feedback(target:SVGElement,opening:boolean){
+  function feedback(target:Element,opening:boolean){
     if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
       const {x,y,width,height}=target.getBoundingClientRect();
       const fx=document.createElement("span");

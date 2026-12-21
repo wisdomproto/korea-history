@@ -5,6 +5,8 @@ import {useBoardFeedback} from "./useBoardFeedback";
 import {SoundSwitch} from "@/components/StudyGame";
 import {plans,kingCards,type Layout} from "@/lib/board-plans";
 import type {Card} from "@/lib/lesson-links";
+import {boardPages,type Page} from "./board-pages";
+import BoardDetail from "./BoardDetail";
 import css from "./sarim.module.css";
 
 const sarimSteps = [
@@ -20,9 +22,18 @@ const sarimSteps = [
 ] as const;
 const sarimAnswers = ["사장","삼사","조의제문","폐비 윤씨","조광조","현량과","위훈 삭제","윤원형","서원","향약","이조 전랑","김효원","심의겸","기축옥사","정철","남인","북인","노론","소론"];
 type Group={title:string;seq:boolean;first:number;length:number};
-type Props={id:string;cards?:Card[];map:(event:string)=>void;practice:(event:string)=>void;count:(event:string)=>number};
+type Props={summary:{html:string;title:string};id:string;cards?:Card[];map:(event:string)=>void;practice:(event:string)=>void;count:(event:string)=>number};
 
-export default function StudyBoard({id,cards=[],map,practice,count}:Props){
+export default function StudyBoard({summary,id,cards=[],map,practice,count}:Props){
+  const [pages,setPages]=useState<Page[]>([]);
+  const [sheet,setSheet]=useState(0);
+  useEffect(()=>{
+    const parsed=boardPages(summary.html,summary.title,(id==="s1-04"?kingCards:cards).map(c=>c.answer));
+    setPages(parsed);
+    const fromUrl=Number(new URLSearchParams(location.search).get("sheet"));
+    if(Number.isInteger(fromUrl)&&fromUrl>0&&fromUrl<=parsed.length){setSheet(fromUrl);setIndex(parsed[fromUrl-1].rows.length-1);}
+  },[id,summary.html,summary.title]);
+  const page=pages[sheet-1];
   const plan=plans[id];
   const source=id==="s1-04"?kingCards:cards;
   const ordered:Card[]=[];
@@ -31,8 +42,9 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
     for(const term of terms)ordered.push(source.find(card=>card.answer===term)!);
     return {title,seq,first,length:terms.length};
   });
-  const steps=plan?ordered.map(card=>[card.answer,card.clue,card.event!] as const):sarimSteps;
-  const answers=plan?ordered.map(c=>c.answer):sarimAnswers;
+  const overviewSteps=plan?ordered.map(card=>[card.answer,card.clue,card.event!] as const):sarimSteps;
+  const steps=page?page.rows.map((_,j)=>[String(j+1),page.title,""] as const):overviewSteps;
+  const answers=page?page.answers:plan?ordered.map(c=>c.answer):sarimAnswers;
   const last=steps.length-1;
   const [index,setIndex]=useState(last);
   const [playing,play]=useState(false);
@@ -41,7 +53,7 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
   const {feedback}=useBoardFeedback(quiz);
   const [shown,reveal]=useState<number[]>([]);
   const [year,heading,event]=steps[index];
-  const total=quiz?0:count(event);
+  const total=quiz||page?0:count(event);
 
   const [expanded,expand]=useState(false);
   const [narrow,setNarrow]=useState(false);
@@ -59,7 +71,30 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
     window.addEventListener("keydown",escape);
     return ()=>{document.body.style.overflow=overflow;window.removeEventListener("keydown",escape)};
   },[expanded]);
+  const paper=useRef<HTMLDivElement>(null);
+  function turn(n:number){
+    if(n<0||n>pages.length)return;
+    setSheet(n);
+    setIndex(n?pages[n-1].rows.length-1:overviewSteps.length-1);
+    reveal([]);play(false);
+    if(!pages[n-1]?.answers.length&&n)quizMode(false);
+    const url=new URL(location.href);
+    if(n)url.searchParams.set("sheet",String(n));
+    else url.searchParams.delete("sheet");
+    window.history.replaceState(null,"",url);
+    paper.current?.scrollTo(0,0);
+    if(!expanded&&board.current){
+      const top=board.current.getBoundingClientRect().top;
+      const offset=parseFloat(getComputedStyle(board.current).getPropertyValue("--lesson-content-top"))||180;
+      if(top<offset-10)window.scrollBy(0,top-offset);
+    }
+  }
+  function mark(i:number,target:Element){
+    feedback(target,!shown.includes(i));
+    reveal(old=>old.includes(i)?old.filter(v=>v!==i):[...old,i]);
+  }
   function jump(n:number,run=false){
+    if(page&&n===0)paper.current?.scrollTo(0,0);
     setIndex(n);
     play(run&&n<last);
   }
@@ -68,6 +103,12 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
     const id=setTimeout(()=>jump(index+1,true),seconds*1000);
     return ()=>clearTimeout(id);
   },[index,playing,seconds]);
+  useEffect(()=>{
+    if(!page||!playing)return;
+    const step=paper.current?.querySelector('[data-step="'+(index+1)+'"]');
+    if(step&&step.getBoundingClientRect().bottom>innerHeight-30)
+      step.scrollIntoView({block:"center",behavior:"instant"});
+  },[index,page,playing]);
   function toggle(){
     play(false);setIndex(last);reveal([]);quizMode(!quiz);
   }
@@ -88,7 +129,7 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
   }
   function word(i:number,x:number,y:number,w:number,color=red,size=21){
     const open=shown.includes(i);
-    const click=(target:SVGElement)=>{feedback(target,!open);reveal(old=>old.includes(i)?old.filter(v=>v!==i):[...old,i]);};
+    const click=(target:SVGElement)=>mark(i,target);
     const h=narrow?28:30;
     if(!quiz)return <g>
       <path pathLength="1" d={`M${x-w*.44} ${y+size*.27}l${w*.88} -2`} stroke="#ffda62" opacity=".58" strokeWidth={size*.44}/>
@@ -191,7 +232,7 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
     });
   }
 
-  const diagram=<svg viewBox={narrow?"0 0 400 "+(groups?ordered.length*57+groups.length*39+8:572):"0 0 1040 516"} className={css.paper}
+  const diagram=page?<BoardDetail key={sheet} page={page} index={index} quiz={quiz} shown={shown} toggle={mark}/>:<svg viewBox={narrow?"0 0 400 "+(groups?ordered.length*57+groups.length*39+8:572):"0 0 1040 516"} className={css.paper}
     aria-label={groups?groups.map(g=>g.title).join(" · "):"사림과 붕당의 전개"} role="group">
     <defs>{[ink,blue,red,green,ochre].map(c=><marker key={c} id={"pen-"+c.slice(1)} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
       <path d="M1 1L6.5 4L1 7" stroke={c} strokeWidth="1.5" strokeLinecap="round" fill="none"/>
@@ -344,8 +385,17 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
     </>;
   }
   const panel=<section ref={board} className={expanded?css.board+" "+css.expanded:css.board} aria-label="단원 판서">
-    <div className={css.bar} >
-      {!quiz?<div className={css.transport}>
+    <div className={css.bar}>
+      <div className={css.deck}>
+        <button aria-label="이전 장" disabled={!sheet} onClick={()=>turn(sheet-1)}>‹</button>
+        <select aria-label="판서 목차" value={sheet} onChange={e=>turn(Number(e.target.value))}>
+          <option value={0}>1. 한눈에 보는 전체 흐름</option>
+          {pages.map((p,i)=><option key={i} value={i+1}>{i+2}. {p.title}</option>)}
+        </select>
+        <span>{sheet+1} / {pages.length+1}장</span>
+        <button aria-label="다음 장" disabled={sheet>=pages.length} onClick={()=>turn(sheet+1)}>›</button>
+      </div>
+      {!quiz&&!last?<strong>{page?.rows[0].flat().some(p=>p.image)?"사진을 눌러 확대":"한 장 보기"}</strong>:!quiz?<div className={css.transport}>
         <button className={css.main} onClick={()=>playing?play(false):jump(index===last?0:index,true)}>
           {playing?"Ⅱ 일시정지":index===last?"▶ 판서 재생":"▶ 이어보기"}
         </button>
@@ -361,14 +411,15 @@ export default function StudyBoard({id,cards=[],map,practice,count}:Props){
         <button onClick={()=>reveal(answers.map((_,i)=>i))}>정답 전체 보기</button>
         <SoundSwitch/>
       </div>}
-      <button className={css.study} aria-pressed={quiz} onClick={toggle}>{quiz?"판서로 돌아가기":"빈칸 암기"}</button>
+      {!!answers.length&&<button className={css.study} aria-pressed={quiz} onClick={toggle}>{quiz?"판서로 돌아가기":"빈칸 암기"}</button>}
       <button aria-label={expanded?"판서 축소":"판서 확대"} onClick={()=>expand(!expanded)}>{expanded?"닫기":"⛶"}</button>
-      {!quiz&&<div className={css.track} style={{gridTemplateColumns:"repeat("+steps.length+",minmax(0,1fr))"}}>
+      {!page&&!quiz&&<div className={css.track} style={{gridTemplateColumns:"repeat("+steps.length+",minmax(0,1fr))"}}>
         {steps.map(([label,title],i)=><button key={i} title={label+" · "+title} aria-current={i===index?"step":undefined} data-done={i<=index} onClick={()=>jump(i)}>{plan&&narrow?i+1:label}</button>)}
       </div>}
     </div>
-    <div className={css.sheet}>{diagram}</div>
-    {!quiz&&<div className={css.links}>
+    <div ref={paper} className={css.sheet} data-detail={!!page}>{diagram}</div>
+    {page&&<div className={css.links}><button onClick={()=>turn(0)}>전체 흐름</button>{!quiz&&index<last&&<button onClick={()=>jump(last)}>전체 보기</button>}<span/>{sheet<pages.length&&<button onClick={()=>turn(sheet+1)}>다음 장으로 →</button>}</div>}
+    {!page&&!quiz&&<div className={css.links}>
       <span aria-live="polite">{year} · {heading}</span>{index<last&&<button onClick={()=>jump(last)}>전체 보기</button>}<button onClick={()=>map(event)}>지도 보기</button>
       {!!total&&<button onClick={()=>practice(event)}>기출 {total}문항</button>}</div>}
   </section>;

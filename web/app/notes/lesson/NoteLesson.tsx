@@ -76,7 +76,7 @@ export default function NoteLesson({id,data,passages,summary,more,imjin}:Props) 
       <RecallBoard key={id} id={id} data={data} selected={card} focus={c=>move("memory",onCard(c),true)}
         practice={practice} map={map} summary={c=>move("summary",onCard(c))}/>
     </div>
-    {view==="board" && <StudyBoard key={id} id={id} cards={cards} map={map} practice={event=>move("practice",{event})} count={event=>count({event})}/>}
+    {view==="board" && <StudyBoard summary={summary} key={id} id={id} cards={cards} map={map} practice={event=>move("practice",{event})} count={event=>count({event})}/>}
     {special && imjin}
     {view==="sources" && <SourceGallery mode="lesson" note={id} event={selected?.id} group={card?.answer} title={active}/>}
     {view==="practice" && <>
