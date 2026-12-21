@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import AnswerStats, { StatisticsConsent, shareAnswer } from "./AnswerStats";
 import { Question } from "@/lib/types";
 import AdSlot from "@/components/AdSlot";
 import { CoupangProductRow } from "@/components/CoupangAd";
@@ -69,6 +70,7 @@ export default function QuestionCard({
   const [atlasReturn, setAtlasReturn] = useState<string | null>(null);
   const pathname = usePathname();
   const studySession = pathname === "/study/session";
+  const statsId = question.statsKey ?? (getExamSlugFromPath(pathname) === "한능검" ? question.id : null);
   const evidence = !embedded && getExamSlugFromPath(pathname) === "한능검"
     ? evidenceHref(question.id, studySession) : undefined;
 
@@ -139,6 +141,7 @@ export default function QuestionCard({
 
   const handleReveal = () => {
     if (selected === null || revealed) return;
+    if (statsId) shareAnswer(statsId,selected);
     if (embedded) writeAttempt(question.id, {choice: selected, submitted: true});
     setRevealed(true);
     const isCorrect = selected === question.correctAnswer;
@@ -252,7 +255,7 @@ export default function QuestionCard({
 
       {/* Choices */}
       <div className="space-y-3 mb-5">
-        {question.choices.map((choice, i) => {
+        {question.choices.slice(0,question.choiceCount).map((choice, i) => {
           const choiceNum = i + 1;
           const isChoiceCorrect = choiceNum === question.correctAnswer;
           const isSelected = selected === choiceNum;
@@ -316,6 +319,7 @@ export default function QuestionCard({
       </div>
 
       {/* Confirm button */}
+      {statsId && !revealed && <StatisticsConsent/>}
       {!revealed && (
         <button
           onClick={handleReveal}
@@ -356,6 +360,7 @@ export default function QuestionCard({
             </div>
           )}
 
+          {statsId && <AnswerStats key={statsId} id={statsId} selected={selected} correct={question.correctAnswer}/>}
           {question.explanation && (
             <div className="explanation-box">
               <div className="flex items-center gap-2 mb-3">

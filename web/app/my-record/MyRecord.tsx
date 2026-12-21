@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
+import { StatisticsConsent } from "@/components/AnswerStats";
 import { getExamHistory, getGradeColor, resetExamHistory, type ExamRecord } from "@/lib/exam-history";
 import { getWrongAnswers, saveWrongAnswers, type WrongAnswer } from "@/lib/wrong-answers";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
@@ -98,6 +99,7 @@ export default function MyRecord() {
         )}
       </div>
 
+      <StatisticsConsent settings/>
       {/* No data */}
       {history.length === 0 && unresolvedCount === 0 && (
         <div className="py-16 text-center">

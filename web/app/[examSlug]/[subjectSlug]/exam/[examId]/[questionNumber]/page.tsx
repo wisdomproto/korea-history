@@ -88,6 +88,8 @@ export default async function CbtQuestionPage({ params }: PageProps) {
     question_count: examData.question_count,
   });
   const question = adaptCbtQuestion(cbtQ, adaptedExam.id);
+  question.statsKey = `cbt:${stem}:${examId}:${cbtQ.number}`;
+  question.choiceCount = cbtQ.choices.length;
 
   // 9급 단권화 단원 자동 매칭 — 사전 인덱스 우선, 없으면 동적 매칭 fallback
   let relatedNotes = getRelatedTopicsForQuestionFromIndex(

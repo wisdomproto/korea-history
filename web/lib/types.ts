@@ -26,6 +26,8 @@ export interface Exam {
 }
 
 export interface Question {
+  statsKey?: string;
+  choiceCount?: number;
   id: number;
   examId: number;
   questionNumber: number;

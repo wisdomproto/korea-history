@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import PassageViewer from "@/components/PassageViewer";
+import AnswerStats, { StatisticsConsent, shareAnswer } from "@/components/AnswerStats";
 import { useAnswerTracking } from "@/components/QuestionWithTracking";
 import { getMarkedQuestionIds, toggleMarkedQuestion } from "@/lib/marked-questions";
 import { IMJIN_GUIDES } from "@/lib/imjin";
@@ -48,6 +49,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
   }
   function grade() {
     if (!answer.choice || answer.submitted) return;
+    shareAnswer(q.id,answer.choice);
     save({ ...answer, submitted: true });
     try { track(answer.choice, correct); }
     catch { setNotice("학습 기록을 저장하지 못했습니다. 이 창에서 해설을 확인하세요."); }
@@ -102,6 +104,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
         {!correct && <p>{guide.choices[answer.choice - 1]}</p>}
         <p>{guide.reason}</p>
       </div>}
+      {answer.submitted?<AnswerStats key={q.id} id={q.id} correct={q.correctAnswer} selected={answer.choice}/>:<StatisticsConsent/>}
       {notice && <p role="alert">{notice}</p>}
     </div>
     <div className={styles.quizActions}>
