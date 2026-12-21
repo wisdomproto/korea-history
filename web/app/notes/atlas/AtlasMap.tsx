@@ -11,6 +11,7 @@ import styles from "./atlas.module.css";
 import { StrategyCity, StrategyToken } from "./StrategyMapSymbols";
 import {CampaignLayer,battleView,type Battle} from "./Campaign";
 import { AtlasBase } from "./AtlasBase";
+import { coastWindows } from "@/lib/atlas-coast";
 import { MAP_WIDTH as W, MAP_HEIGHT as H, mapProject } from "@/lib/history-map";
 import { capitalStory } from "@/lib/king-study";
 import { eventById } from "@/lib/atlas-navigation";
@@ -88,6 +89,7 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
   const [picked,setPicked]=useState<MapSite[]>([]);
   const [size,setSize]=useState([640,420]);
   const [coast,setCoast]=useState("");
+  const coastFor=useMemo(()=>coast?coastWindows(coast):null,[coast]);
   useEffect(()=>{
     const abort=new AbortController();
     fetch("/history-map/hd/coast.txt",{signal:abort.signal})
@@ -208,13 +210,15 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
       </div>
     </div>
     <div className={`${styles.mapWrap} ${flat ? styles.strategyMapWrap : ""}`}>
+      <svg aria-hidden="true" className={styles.baseLayer} preserveAspectRatio={view.width<W?"xMidYMid slice":"xMidYMid meet"} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`}>
+        <AtlasBase flat={flat} scale={scale} frame={frame} coast={coastFor?.(frame.x,frame.y,frame.width,frame.height)} snapshot={snapshot} showBorders={showBorders} territory={territory}/>
+      </svg>
       <svg ref={svg} className={styles.map} data-north-south={year>=698 && year<926} preserveAspectRatio={view.width < W ? "xMidYMid slice" : "xMidYMid meet"} viewBox={`${view.x} ${view.y} ${view.width} ${view.height}`} aria-label="동아시아 역사 지도, 마우스 휠 확대와 드래그 이동" tabIndex={0}
         onPointerDown={e=>{if((e.target as Element).closest("[data-interactive]"))return;drag.current={x:e.clientX,y:e.clientY,view};e.currentTarget.setPointerCapture(e.pointerId);}}
         onPointerMove={e=>{const d=drag.current;if(!d||!svg.current)return;const r=svg.current.getBoundingClientRect();const s=(d.view.width<W?Math.max:Math.min)(r.width/d.view.width,r.height/d.view.height);setView(bounded({...d.view,x:d.view.x-(e.clientX-d.x)/s,y:d.view.y-(e.clientY-d.y)/s}));}}
         onPointerUp={()=>drag.current=null} onPointerCancel={()=>drag.current=null} onDoubleClick={e=>{const m=svg.current?.getScreenCTM();if(m){const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse());zoom(.57,[p.x,p.y]);}}}
         onKeyDown={e=>{if(e.key==="+"||e.key==="=")zoom(.72);if(e.key==="-")zoom(1.4);}}>
         <defs>{event?.routes?.map((r,i)=><marker key={i} id={`atlas-arrow-${i}`} markerWidth="5" markerHeight="5" refX="4.3" refY="2.5" orient="auto" markerUnits="strokeWidth"><path d="M0 0L5 2.5L0 5Z" fill={r.color}/></marker>)}</defs>
-        <AtlasBase flat={flat} scale={scale} frame={frame} coast={coast} snapshot={snapshot} showBorders={showBorders} territory={territory}/>
         <Geography places={visibleSites} view={frame} unit={unit} blocked={blocked} {...layers} onPick={setPicked}/>
         {showBorders&&snapshot?.features.map(b=>{const[x,y]=labelPosition(b.label);return <g key={b.name} data-interactive="true" role="button" tabIndex={0} aria-label={`${b.name} 영역 강조`} onClick={()=>setTerritory(t=>t===b.name?null:b.name)} onKeyDown={e=>{if(e.key==="Enter"){setTerritory(t=>t===b.name?null:b.name);}}}><text x={x} y={y} textAnchor="middle" className={styles.countryLabel} fontSize={st(diagram ? (year>=936 ? 28 : year>=698 && year<926 ? 45 : 32) : b.name.length>10?23:47)} stroke={flat?"#f0dfad":"#26392c"} strokeWidth={st(flat?5:7)} paintOrder="stroke" fill={flat?(territory===b.name?"#674920":"#343d2e"):(territory===b.name?"#fff1a8":"#fff4d7")}>{b.name}</text></g>;})}
         {SEA_NAMES.map(p=>{const[x,y]=mapProject(p);return <text key={p.label} x={x} y={y} textAnchor="middle" className={styles.seaLabel} fontSize={st(flat?26:22)} fill={flat?"#c2e0dc":"#d6eeed"} opacity=".88">{p.label}</text>;})}

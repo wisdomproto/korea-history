@@ -23,7 +23,7 @@ export function AtlasBase({flat,scale,snapshot,showBorders,territory,coast,frame
         </defs>}
         {flat&&coast?<g>
           <rect width={W} height={H} fill="#2c5e76"/>
-          {[140,88,48,24].map(w=><use key={w} href="#shore" fill="none" stroke="#8bd5d2" strokeWidth={w} opacity=".075"/>)}
+          <image href="/history-map/hd/water.webp" width={W} height={H}/>
           <image href="/history-map/hd/waves.svg" width={W} height={H}/>
           <use href="#shore" fill="#e7dab0" fillRule="evenodd" stroke="#e0ce91" strokeWidth={st(6)}/>
         </g>:<image href={!flat?"/history-map/east-asia-relief.webp":"/history-map/east-asia-strategy.webp"} width={W} height={H}/>}

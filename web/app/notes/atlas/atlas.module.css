@@ -81,7 +81,8 @@
 .nearby{border-top:1px solid #e1e1d3;margin-top:16px;padding-top:14px}.nearby h3{font-size:12px;font-weight:900;color:#465f4d;margin-bottom:7px}.nearby button{display:grid;grid-template-columns:78px 1fr 10px;align-items:start;gap:6px;text-align:left;width:100%;padding:8px 4px;border-bottom:1px solid #eeeee4;color:#405548;font-size:12px;font-weight:700}.nearby button:hover{background:#f1f5e8}.nearby time{font-size:11px;color:#72917a;font-weight:800}.nearby b{color:#70937a}.contextStrip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:15px;font-size:10px;color:#87917d}.contextStrip button{font-weight:700;padding:5px 8px;background:#f3edda;border:1px solid #e0dcc8;border-radius:5px;color:#84704b;}
 /* Strategy illustration: the map frame and instruments echo a campaign board. */
 .strategyMapWrap{background:#294f64;box-shadow:inset 0 0 0 2px #b89c62;}
-.strategyMapWrap .map{background:#294f64;}
+.baseLayer{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;will-change:transform}
+.mapWrap .map{position:relative;background:transparent}
 .workbench .map[data-north-south=true]{min-height:clamp(380px,46vw,550px)}
 .strategyMapWrap .mapStamp{background:#263b3beF;border:1px solid #bca875;border-radius:3px;box-shadow:0 2px 0 #142e2e,0 5px 12px #142b35a0;}
 .strategyMapWrap .mapTools button{border-radius:4px;border:1px solid #b29a66;background:linear-gradient(145deg,#f6e8c0,#d7be86);box-shadow:0 2px 0 #3a4138,0 4px 8px #142d3a70;}
