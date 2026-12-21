@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import ShareButtons from "@/components/ShareButtons";
 import PassageViewer from "@/components/PassageViewer";
 import styles from "./note-tools.module.css";
 
@@ -11,6 +12,13 @@ interface NoteContentProps {
 }
 
 export default function NoteContent({ html, title, context }: NoteContentProps) {
+  const [fontSize,setFontSize] = useState(17);
+  useEffect(() => {
+    try {
+      const saved = Number(localStorage.getItem("gcnote.summary.font"));
+      if ([15,17,19].includes(saved)) setFontSize(saved);
+    } catch { /* Storage may be disabled. */ }
+  }, []);
   const contentRef = useRef<HTMLDivElement>(null);
   const [selectedImage, setSelectedImage] = useState<{src:string;label:string}|null>(null);
 
@@ -54,19 +62,28 @@ export default function NoteContent({ html, title, context }: NoteContentProps) 
             전체 닫기
           </button>
         </div>}
-        <button className={styles.print} onClick={() => { expandAll(); window.print(); }} aria-label="인쇄 / PDF 저장" title="인쇄 / PDF 저장">
-          <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" fill="none" strokeWidth="1.75" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM16 11.5h2"/>
-          </svg>
-          <span>인쇄 / PDF 저장</span>
-        </button>
+        <div className={styles.share}>
+          <label className={styles.size} title="본문 글자 크기">
+            <span aria-hidden="true">가</span>
+            <select aria-label="본문 글자 크기" value={fontSize} onChange={e=>{
+              setFontSize(Number(e.target.value));
+              try {localStorage.setItem("gcnote.summary.font", e.target.value)} catch {}
+            }}>
+              <option value="15">작게 (15px)</option>
+              <option value="17">기본 (17px)</option>
+              <option value="19">크게 (19px)</option>
+            </select>
+          </label>
+          <ShareButtons compact title={title} description={title+" 핵심 암기 · 역사 지도 · 기출 훈련"} buttonText="요약노트 보기"/>
+        </div>
       </div>
 
       {/* Note HTML content */}
       <div
         ref={contentRef}
         data-note-body=""
-        className="note-content prose prose-base sm:prose-sm max-w-none prose-p:leading-relaxed prose-li:leading-relaxed prose-td:text-sm prose-th:text-sm"
+        style={{fontSize}}
+        className={styles.reading+" note-content prose max-w-none"}
         onClick={e=>{if(e.target instanceof HTMLImageElement){e.preventDefault();setSelectedImage({src:e.target.currentSrc||e.target.src,label:e.target.alt||"요약노트 사료 이미지"});}}}
         onKeyDown={e=>{if(e.target instanceof HTMLImageElement&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setSelectedImage({src:e.target.currentSrc||e.target.src,label:e.target.alt||"요약노트 사료 이미지"});}}}
         dangerouslySetInnerHTML={body}
