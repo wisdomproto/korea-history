@@ -41,7 +41,13 @@ function TrackVisit({id, onChange}:{id:string; onChange:(v:Visit[])=>void}) {
 
 export default function NotesLayout(props: Props) {
   const pathname = usePathname();
-  if (pathname === "/notes/atlas") return <AtlasReader {...props}/>;
+  if (pathname === "/notes/atlas") {
+    return (
+      <Suspense fallback={<p role="status">역사 지도를 불러오는 중입니다…</p>}>
+        <AtlasReader {...props}/>
+      </Suspense>
+    );
+  }
   const active = props.notes.find(n=>pathname==="/notes/"+n.id);
   return active ? <Reader {...props} active={active}/> : props.children;
 }
