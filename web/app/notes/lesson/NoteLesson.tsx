@@ -13,6 +13,7 @@ import LessonHeader, { readingTop, scrollToLesson } from "../LessonHeader";
 import LessonSummary, { type SummaryData } from "../LessonSummary";
 import { useLessonMap } from "../useLessonMap";
 import SourceGallery from "../sources/SourceGallery";
+import StudyBoard from "./StudyBoard";
 import RecallBoard from "./RecallBoard";
 import styles from "../kings/kings.module.css";
 import css from "./lesson.module.css";
@@ -75,6 +76,7 @@ export default function NoteLesson({id,data,passages,summary,more,imjin}:Props) 
       <RecallBoard key={id} id={id} data={data} selected={card} focus={c=>move("memory",onCard(c),true)}
         practice={practice} map={map} summary={c=>move("summary",onCard(c))}/>
     </div>
+    {view==="board" && <StudyBoard key={id} id={id} cards={cards} map={map} practice={event=>move("practice",{event})} count={event=>count({event})}/>}
     {special && imjin}
     {view==="sources" && <SourceGallery mode="lesson" note={id} event={selected?.id} group={card?.answer} title={active}/>}
     {view==="practice" && <>

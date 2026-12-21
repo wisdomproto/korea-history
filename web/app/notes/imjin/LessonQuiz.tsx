@@ -8,6 +8,9 @@ import { getMarkedQuestionIds, toggleMarkedQuestion } from "@/lib/marked-questio
 import { IMJIN_GUIDES } from "@/lib/imjin";
 import type { ImjinQuestion } from "@/lib/imjin-data";
 import { useLessonDialog } from "./useLessonDialog";
+import {playNextSound,playSelectSound,playCorrectSound,playWrongSound,playRetrySound,playMarkSound} from "@/lib/sounds";
+import {recordResult} from "@/lib/quiz-streak";
+import {Combo,SoundSwitch,Verdict} from "@/components/StudyGame";
 import styles from "./lesson.module.css";
 
 import { readAttempt, writeAttempt, type Attempt } from "@/lib/study-attempt";
@@ -29,6 +32,8 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
   const pos = group.indexOf(q.id);
   const { dialog, mounted } = useLessonDialog();
   const feedback = useRef<HTMLDivElement>(null);
+  const [graded,setGraded]=useState<number>();
+  const [run,setRun]=useState<number|null>(null);
   const [answer, setAnswer] = useState<Attempt>({ choice: 0, submitted: false });
   const [marked, setMarked] = useState(false);
   const [showText, setShowText] = useState(false);
@@ -39,6 +44,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
   const correct = answer.choice === q.correctAnswer;
 
   useEffect(() => {
+    setGraded(undefined);
     setAnswer(readAttempt(q.id));
     setMarked(getMarkedQuestionIds().includes(q.id));
   }, [q.id]);
@@ -49,6 +55,10 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
   }
   function grade() {
     if (!answer.choice || answer.submitted) return;
+    setGraded(q.id);
+    const count=recordResult(String(q.id),correct);
+    setRun(count);
+    if(correct)playCorrectSound(!!count&&count%3===0);else playWrongSound();
     shareAnswer(q.id,answer.choice);
     save({ ...answer, submitted: true });
     try { track(answer.choice, correct); }
@@ -56,6 +66,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
     requestAnimationFrame(() => feedback.current?.scrollIntoView({ block: "nearest" }));
   }
   function mark() {
+    playMarkSound();
     try { setMarked(toggleMarkedQuestion(q.id)); }
     catch { setNotice("헷갈림 표시를 저장할 수 없습니다."); }
   }
@@ -68,6 +79,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
       <button className={styles.small} onClick={onClose} aria-label="문제 닫기">닫기 <span aria-hidden="true">×</span></button>
     </div>
     <div className={styles.quizScroll}>
+      <div className="flex justify-between items-center px-4 py-1"><Combo/><SoundSwitch/></div>
       <h3>{q.content}</h3>
       <div className={styles.quizColumns}>
         <div className={styles.passage}>
@@ -92,15 +104,15 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
             const right = answer.submitted && i + 1 === q.correctAnswer;
             return <button key={i} disabled={answer.submitted} aria-pressed={selected}
               className={right ? styles.right : selected && answer.submitted ? styles.wrong : ""}
-              onClick={() => save({ choice: i + 1, submitted: false })}>
+              onClick={()=>{playSelectSound();save({ choice: i + 1, submitted: false })}}>
               <b>{i + 1}</b><span>{choice}</span>
               {right ? <small>정답</small> : answer.submitted && selected && <small>내 답</small>}
             </button>;
           })}
         </div>
       </div>
-      {answer.submitted && <div ref={feedback} className={styles.feedback} role="status">
-        <strong>{correct ? "맞았습니다" : "내 답 " + answer.choice + "번"} · 정답 {q.correctAnswer}번</strong>
+      {answer.submitted && <div ref={feedback} className={styles.feedback}>
+        <Verdict right={correct} answer={q.correctAnswer} choice={answer.choice} points={q.points} animate={graded===q.id} run={graded===q.id?run:null}/>
         {!correct && <p>{guide.choices[answer.choice - 1]}</p>}
         <p>{guide.reason}</p>
       </div>}
@@ -110,14 +122,14 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
     <div className={styles.quizActions}>
       <button className={styles.flag} aria-pressed={marked} onClick={mark}>{marked ? "★ 헷갈려 표시됨" : "☆ 헷갈려"}</button>
       {answer.submitted ? <>
-        <button className={styles.retry} onClick={() => save({ choice: 0, submitted: false })}>다시 풀기</button>
+        <button className={styles.retry} onClick={()=>{playRetrySound();save({ choice: 0, submitted: false })}}>다시 풀기</button>
         <button className={styles.primary} onClick={onEvidence}>근거 문단 보기 →</button>
       </> : <button className={styles.primary} disabled={!answer.choice} onClick={grade}>채점하기</button>}
     </div>
     {group.length > 1 && <div className={styles.quizNav}>
-      <button className={styles.small} disabled={pos <= 0} onClick={() => onQuestion(group[pos - 1])}>‹ 이전 문제</button>
+      <button className={styles.small} disabled={pos <= 0} onClick={()=>{playNextSound();onQuestion(group[pos - 1])}}>‹ 이전 문제</button>
       <span>{pos + 1} / {group.length}</span>
-      <button className={styles.small} disabled={pos >= group.length - 1} onClick={() => onQuestion(group[pos + 1])}>다음 문제 ›</button>
+      <button className={styles.small} disabled={pos >= group.length - 1} onClick={()=>{playNextSound();onQuestion(group[pos + 1])}}>다음 문제 ›</button>
     </div>}
     {mounted && expanded && <PassageViewer src={failed || showText ? undefined : q.imageUrl} passage={q.passage || guide.source}
       label={label + " 문제 자료"} dialogOnly onClose={onFold}/>}

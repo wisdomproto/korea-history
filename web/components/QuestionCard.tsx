@@ -8,7 +8,10 @@ import AdSlot from "@/components/AdSlot";
 import { CoupangProductRow } from "@/components/CoupangAd";
 import { getCoupangProducts } from "@/lib/coupang-products";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
-import { playSelectSound, playCorrectSound, playWrongSound } from "@/lib/sounds";
+import game from "./study-game.module.css";
+import {recordResult} from "@/lib/quiz-streak";
+import {Combo,GameIcon,SoundSwitch,Verdict} from "./StudyGame";
+import { playRetrySound, playMarkSound, playSelectSound, playCorrectSound, playWrongSound } from "@/lib/sounds";
 import PassageViewer from "@/components/PassageViewer";
 import { getMarkedQuestionIds, toggleMarkedQuestion } from "@/lib/marked-questions";
 import { historyRelevance } from "@/lib/history-relevance";
@@ -62,9 +65,8 @@ export default function QuestionCard({
 }: QuestionCardProps) {
   const [selected, setSelected] = useState<number | null>(initialAnswer ?? null);
   const [revealed, setRevealed] = useState(initialAnswer !== undefined);
-  const [showConfetti, setShowConfetti] = useState(false);
-  const [showFlash, setShowFlash] = useState<"correct" | "wrong" | null>(null);
-  const [showScorePopup, setShowScorePopup] = useState(false);
+  const [graded,setGraded]=useState(false);
+  const [run,setRun]=useState<number|null>(null);
   const [marked, setMarked] = useState(false);
   const feedbackRef = useRef<HTMLDivElement>(null);
   const [atlasReturn, setAtlasReturn] = useState<string | null>(null);
@@ -104,6 +106,7 @@ export default function QuestionCard({
     `&returnExam=${examNumber}&returnQuestion=${question.questionNumber}`;
 
   useEffect(() => {
+    setGraded(false);
     setMarked(getMarkedQuestionIds().includes(question.id));
     if (embedded) {
       const answer = readAttempt(question.id);
@@ -145,94 +148,35 @@ export default function QuestionCard({
     if (embedded) writeAttempt(question.id, {choice: selected, submitted: true});
     setRevealed(true);
     const isCorrect = selected === question.correctAnswer;
-    if (isCorrect) {
-      setShowConfetti(true);
-      setShowScorePopup(true);
-      setShowFlash("correct");
-      playCorrectSound();
-    } else {
-      setShowFlash("wrong");
-      playWrongSound();
-    }
+    setGraded(true);
+    const count=recordResult(String(question.statsKey??question.id),isCorrect);
+    setRun(count);
+    if(isCorrect)playCorrectSound(!!count&&count%3===0);else playWrongSound();
     onAnswerSubmit?.(selected, isCorrect);
   };
 
   useEffect(() => {
-    if (revealed && feedbackRef.current) {
-      setTimeout(() => {
-        feedbackRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      }, 200);
+    if (graded && revealed && feedbackRef.current) {
+      const timer=setTimeout(() => {
+        feedbackRef.current?.firstElementChild?.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches?"instant":"smooth", block: "center" });
+      }, 75);
+      return ()=>clearTimeout(timer);
     }
-  }, [revealed]);
-
-  useEffect(() => {
-    if (showConfetti) {
-      const timer = setTimeout(() => setShowConfetti(false), 2000);
-      return () => clearTimeout(timer);
-    }
-  }, [showConfetti]);
-
-  useEffect(() => {
-    if (showFlash) {
-      const timer = setTimeout(() => setShowFlash(null), 500);
-      return () => clearTimeout(timer);
-    }
-  }, [showFlash]);
-
-  useEffect(() => {
-    if (showScorePopup) {
-      const timer = setTimeout(() => setShowScorePopup(false), 1200);
-      return () => clearTimeout(timer);
-    }
-  }, [showScorePopup]);
+  }, [revealed,graded]);
 
   const isCorrect = selected === question.correctAnswer;
 
   return (
-    <div className="relative">
-      {/* Screen flash overlay */}
-      {showFlash && (
-        <div className={`answer-flash ${showFlash === "correct" ? "answer-flash-correct" : "answer-flash-wrong"}`} />
-      )}
-
-      {/* Score popup */}
-      {showScorePopup && (
-        <div className="score-popup">
-          <span>+{question.points || 2}점</span>
-        </div>
-      )}
-
-      {/* Confetti effect */}
-      {showConfetti && (
-        <div className="confetti-container">
-          {Array.from({ length: 30 }).map((_, i) => (
-            <div key={i} className="confetti-piece" style={{
-              left: `${Math.random() * 100}%`,
-              animationDelay: `${Math.random() * 0.5}s`,
-              backgroundColor: ['#10B981', '#34D399', '#6EE7B7', '#FBBF24', '#F59E0B', '#818CF8', '#A78BFA'][i % 7],
-            }} />
-          ))}
-        </div>
-      )}
-
-      {/* Sparkle burst on correct */}
-      {showConfetti && (
-        <div className="sparkle-container">
-          {Array.from({ length: 8 }).map((_, i) => (
-            <div key={i} className="sparkle" style={{
-              '--angle': `${i * 45}deg`,
-            } as React.CSSProperties} />
-          ))}
-        </div>
-      )}
-
-      {/* Question content */}
+    <div className={game.round}>
+      {(examNumber===undefined||question.archiveSource)&&<div className={game.hud}><Combo/><SoundSwitch/></div>}
       {examNumber !== undefined && !question.archiveSource && (
-        <div className="mb-2 flex items-center justify-between gap-3">
-          <button type="button" aria-pressed={marked} onClick={()=>setMarked(toggleMarkedQuestion(question.id))} className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${marked?"border-amber-300 bg-amber-100 text-amber-800":"border-slate-200 text-slate-600 bg-white"}`}>
-            {marked ? "★ 헷갈리는 문제" : "☆ 헷갈려"}
+        <div className={game.hud}>
+          <Combo/>
+          <button type="button" aria-pressed={marked} onClick={()=>{playMarkSound();setMarked(toggleMarkedQuestion(question.id))}} className={`rounded-lg border px-3 py-1.5 text-xs font-bold ${marked?"border-amber-300 bg-amber-100 text-amber-800":"border-slate-200 text-slate-600 bg-white"}`}>
+            <span className={marked?"":"grayscale opacity-60"}><GameIcon name="star" size={21}/></span> {marked ? "표시됨" : "헷갈려"}
           </button>
-          {!embedded&&<Link href={`/board/suggestion/write?examNumber=${examNumber}&questionNumber=${question.questionNumber}`} className="text-xs font-semibold text-slate-500 underline hover:text-emerald-700">문제 오류 제보</Link>}
+          <SoundSwitch/>
+          {!embedded&&<Link href={`/board/suggestion/write?examNumber=${examNumber}&questionNumber=${question.questionNumber}`} className={game.report}>문제 오류 제보</Link>}
         </div>
       )}
       {!embedded && examNumber !== undefined && (atlasReturn || (evidence ? revealed : mapLink)) && (
@@ -246,7 +190,7 @@ export default function QuestionCard({
         <span>고급 기출 · 이 문제의 풀이 기록은 오답노트에 저장되지 않아요.</span>
         <a className="font-bold underline" href={question.archiveSource} target="_blank" rel="noopener noreferrer">출처 확인 ↗</a>
       </div>}
-      <p className="mb-5 text-[15px] font-medium leading-[28px] text-slate-800">
+      <p className="mb-4 text-[17px] font-bold leading-[28px] text-slate-800">
         {question.content}
       </p>
 
@@ -254,7 +198,7 @@ export default function QuestionCard({
       <PassageViewer src={question.imageUrl} passage={question.passage} label={`제${examNumber??""}회 ${question.questionNumber}번 문제 자료`} fullQuestion={question.fullQuestionImage} />
 
       {/* Choices */}
-      <div className="space-y-3 mb-5">
+      <div className="space-y-2 mb-4">
         {question.choices.slice(0,question.choiceCount).map((choice, i) => {
           const choiceNum = i + 1;
           const isChoiceCorrect = choiceNum === question.correctAnswer;
@@ -263,7 +207,7 @@ export default function QuestionCard({
 
           let btnClass = "choice-btn";
           let badgeClass = "choice-badge choice-badge-default";
-          let badgeContent = <span>{choiceNum}</span>;
+          const badgeContent = <span>{choiceNum}</span>;
           let textClass = "text-slate-700";
           let extraClass = "";
 
@@ -271,24 +215,21 @@ export default function QuestionCard({
             if (isChoiceCorrect) {
               btnClass = "choice-btn choice-btn-correct";
               badgeClass = "choice-badge choice-badge-correct";
-              badgeContent = <span className="text-lg">✓</span>;
               textClass = "text-emerald-700 font-bold";
               extraClass = "animate-pop";
             } else if (isSelected && !isChoiceCorrect) {
               btnClass = "choice-btn choice-btn-wrong";
               badgeClass = "choice-badge choice-badge-wrong";
-              badgeContent = <span className="text-lg">✕</span>;
-              textClass = "text-red-400";
+              textClass = "text-red-800";
               extraClass = "animate-shake";
             } else {
               btnClass = "choice-btn choice-btn-dimmed";
               badgeClass = "choice-badge choice-badge-default";
-              textClass = "text-slate-400";
+              textClass = "text-slate-600";
             }
           } else if (isSelected) {
             btnClass = "choice-btn choice-btn-selected";
             badgeClass = "choice-badge choice-badge-selected";
-            badgeContent = <span className="text-lg">✓</span>;
             textClass = "text-emerald-700 font-semibold";
           }
 
@@ -297,7 +238,7 @@ export default function QuestionCard({
               key={i}
               onClick={() => handleSelect(choiceNum)}
               disabled={revealed}
-              className={`${btnClass} ${extraClass}`}
+              aria-pressed={isSelected} className={`${btnClass} ${graded?extraClass:""}`}
             >
               <div className={badgeClass}>{badgeContent}</div>
               <div className="flex-1 min-w-0">
@@ -313,6 +254,8 @@ export default function QuestionCard({
                   {choice}
                 </span>
               </div>
+              {revealed&&(isChoiceCorrect||isSelected)&&<GameIcon name={isChoiceCorrect?"correct":"wrong"} size={32}/>}
+              {!revealed&&isSelected&&<GameIcon name="brush" size={30}/>}
             </button>
           );
         })}
@@ -328,11 +271,11 @@ export default function QuestionCard({
         >
           {selected !== null ? (
             <>
-              <span className="confirm-btn-icon">👀</span>
+              <GameIcon name="scroll" size={32}/>
               <span>정답 확인</span>
             </>
           ) : (
-            <span>보기를 선택하세요</span>
+            <><GameIcon name="tiger" size={34}/><span>보기를 선택하세요</span></>
           )}
         </button>
       )}
@@ -340,36 +283,15 @@ export default function QuestionCard({
       {/* Feedback + Explanation */}
       {revealed && (
         <div ref={feedbackRef} className="mt-4 space-y-4">
-          {isCorrect ? (
-            <div className="feedback-correct">
-              <div className="feedback-icon-correct">🎉</div>
-              <div>
-                <p className="text-base font-black text-emerald-700">정답!</p>
-                <p className="text-xs text-emerald-500 mt-0.5">잘 알고 있네요</p>
-              </div>
-            </div>
-          ) : (
-            <div className="feedback-wrong">
-              <div className="feedback-icon-wrong">😅</div>
-              <div>
-                <p className="text-base font-black text-red-600">오답</p>
-                <p className="text-xs text-red-400 mt-0.5">
-                  정답은 <span className="font-bold">{question.correctAnswer}번</span>
-                </p>
-              </div>
-            </div>
-          )}
-
+          <Verdict right={isCorrect} choice={selected??0} answer={question.correctAnswer} animate={graded} run={graded?run:null} points={question.points}/>
           {statsId && <AnswerStats key={statsId} id={statsId} selected={selected} correct={question.correctAnswer}/>}
           {question.explanation && (
             <div className="explanation-box">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-400 to-orange-400 flex items-center justify-center">
-                  <span className="text-sm">💡</span>
-                </div>
+                <GameIcon name="book" size={34}/>
                 <span className="text-sm font-black text-slate-800">해설</span>
               </div>
-              <p className="text-sm text-gray-600 leading-relaxed whitespace-pre-line">
+              <p className="text-[15px] text-slate-700 leading-7 whitespace-pre-line">
                 {question.explanation}
               </p>
             </div>
@@ -377,18 +299,19 @@ export default function QuestionCard({
 
           {embedded && <button type="button" className="rounded-xl border border-teal-200 px-4 py-2 text-sm font-bold text-teal-800"
             onClick={() => {
+              playRetrySound();setGraded(false);
               writeAttempt(question.id, {choice:0, submitted:false});
               setSelected(null);
               setRevealed(false);
               feedbackRef.current?.parentElement?.scrollIntoView({block: "start"});
-            }}>다시 풀기</button>}
+            }}><GameIcon name="retry"/> 다시 풀기</button>}
 
           {/* Related notes — hidden when parent provides a drawer/panel for the same data */}
           {!hideRelatedNotes && relatedNotes && relatedNotes.length > 0 && (
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 px-1">
                 <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shrink-0">
-                  <span className="text-xs text-white">📒</span>
+                  <GameIcon name="scroll"/>
                 </div>
                 <span className="text-sm font-bold text-slate-700">관련 요약노트</span>
               </div>

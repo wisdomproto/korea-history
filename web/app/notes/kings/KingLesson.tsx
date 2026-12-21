@@ -15,6 +15,7 @@ import {revealPassage} from "../NoteTimeline";
 import KingPractice, {type KingQuestion, type Scope} from "./KingPractice";
 import styles from "./kings.module.css";
 
+import StudyBoard from "../lesson/StudyBoard";
 import {lessonView, type View} from "../LessonTabs";
 const events = noteEvents(KINGS_NOTE);
 
@@ -107,6 +108,7 @@ export default function KingLesson({questions, summary, more}:Props) {
       <MemoryBoard selected={activeKing} selectedEvent={selected?.id}
         focus={name=>move("memory",{king:name},true)} map={map} practice={practice}/>
     </div>
+    {view==="board" && <StudyBoard id={KINGS_NOTE} map={map} practice={event=>practice({event})} count={event=>eventLinks(event).links.length}/>}
     {view==="sources" && <SourceGallery mode="lesson" note={KINGS_NOTE} event={selected?.id} group={group} title={group ?? selected?.title}/>}
     {view==="practice" && <>
       <KingPractice questions={questions} scope={{king,event:selected?.id,topic}} setScope={scope=>move("practice",scope,true)} map={map}/>

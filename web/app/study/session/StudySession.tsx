@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import {playNextSound} from "@/lib/sounds";
 import QuestionCard, { type RelatedNoteLink } from "@/components/QuestionCard";
 import type { Question } from "@/lib/types";
 import { handleAnswerResult } from "@/lib/wrong-answers";
@@ -69,6 +70,7 @@ export default function StudySession() {
 
   const goTo = (idx: number) => {
     if (idx >= 0 && idx < questions.length) {
+      playNextSound();
       setCurrent(idx);
       window.scrollTo({ top: 0, behavior: "smooth" });
     }

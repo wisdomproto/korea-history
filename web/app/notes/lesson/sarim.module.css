@@ -1,0 +1,73 @@
+@font-face{font-family:Gaegu;src:url('/fonts/gaegu/gaegu-korean-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Gaegu;src:url('/fonts/gaegu/gaegu-latin-700-normal.woff2') format('woff2');font-weight:700;font-display:swap;unicode-range:U+0000-00FF}
+.board {--red:#ad3d32;--blue:#176089;--green:#126454;min-width:0;color:#213247}
+.bar,.links {display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fffcf5;padding:12px 16px;border:1px solid #ded9ca;border-radius:14px;font-size:14px;font-weight:700}
+.bar button,.bar select,.links button {cursor:pointer;min-height:36px;min-width:34px;border-radius:8px;background:#fff;border:1px solid #d4d7cb;padding:4px 10px;color:var(--green);font-weight:750}
+.bar button:hover,.links button:hover {background:#e4eee7;color:#194f43}
+.bar button:disabled {cursor:default;opacity:.4}
+.transport {display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
+.transport span {min-width:35px;text-align:center}
+.transport button[aria-label$="판서"] {font:700 24px/1 sans-serif}
+.bar .main,.bar .study[aria-pressed=true] {background:#17594c;color:white;border-color:#17594c;min-width:110px}
+.bar .study {margin-left:auto;background:#fcf2d7;color:#885216;border-color:#e7cc91}
+.track {width:100%;display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.track button {border:0;border-top:4px solid #e0dfd7;border-radius:2px;background:none;color:#76776d;font-size:13px;min-height:26px;padding:4px 0 0}
+.track [data-done=true] {border-color:#49917c;color:#236454}
+.track [aria-current] {border-color:#d78724;color:#a65312}
+
+.board {container-type:inline-size}
+.bar {position:relative;top:auto;z-index:1;margin:0;border-radius:14px 14px 0 0;border-bottom:0;padding:9px 14px;gap:6px}
+.track button {min-height:24px}
+.sheet {display:flex;justify-content:center;background:radial-gradient(#bda87940 .7px,transparent .9px) 0 0/19px 19px,#fffef9;border:1px solid #dad7c7;border-radius:0 0 12px 12px;overflow:hidden}
+.paper {display:block;width:100%;max-height:max(345px,calc(100dvh - var(--lesson-content-top,190px) - 138px));font-family:Gaegu,sans-serif;font-weight:700;letter-spacing:-.035em;user-select:none}
+.guides path {stroke:#969b92;stroke-dasharray:4 5;stroke-width:1.2;fill:none}
+.blank {cursor:pointer;outline:none}
+.blank:hover rect,.blank:focus-visible rect {stroke-width:2.5;stroke:#154f44;fill:#ffe89e}
+.links {background:none;border:0;padding:7px 3px;gap:7px;color:#45554e}
+.links span {flex:1}
+.expanded {position:fixed;inset:0;z-index:1000;background:#f5f1e8;padding:8px;display:flex;flex-direction:column;overflow:auto}
+.expanded .sheet {flex:1;min-height:180px}
+.expanded .paper {height:100%;max-height:none}
+@media(prefers-reduced-motion:no-preference){
+  .step path[pathLength] {stroke-dasharray:1;animation:draw .8s ease-out both}
+  .step text,.step ellipse {animation:appear .5s ease-out both}
+}
+@keyframes draw {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes appear {from{opacity:0;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+@container (max-width:689px) {
+  .bar,.links {font-size:12px;padding:6px 4px;gap:4px}
+  .transport {gap:3px}
+  .bar button,.bar select,.links button {min-width:25px;min-height:32px;padding:2px 4px}
+  .bar .main,.bar .study[aria-pressed=true] {min-width:0}
+  .bar .track button {font-size:11px;min-width:0;padding:3px 0;min-height:23px;white-space:nowrap;letter-spacing:-.08em}
+  .track {gap:2px}
+  .paper {max-height:max(372px,calc(100dvh - var(--lesson-content-top,210px) - 114px))}
+  .links {font-size:11px}
+}
+@container (max-width:351px) {
+  .bar select {width:48px;font-size:10px;padding:0}
+  .transport,.bar button {font-size:10px}
+  .transport span {min-width:25px}
+  .bar .track button {font-size:10px}
+}
+
+.expanded .sheet .paper {max-height:none}
+@media(max-height:510px){.expanded .track,.expanded .links {display:none}}
+
+.spark {
+  position:fixed;z-index:2000;pointer-events:none;width:140px;aspect-ratio:1;
+  transform:translate(-50%,-50%);opacity:0;
+  background:url(/board-spark.webp) no-repeat 0 0 / 300% 200%;
+  animation:burst 360ms steps(1,end);
+}
+@keyframes burst {
+  0% {background-position:0 0;opacity:1}
+  16.67% {background-position:50% 0}
+  33.33% {background-position:100% 0}
+  50% {background-position:0 100%}
+  66.67% {background-position:50% 100%}
+  83.33%,100% {background-position:100% 100%;opacity:1}
+}
+.transport {flex-wrap:wrap}
+
+.track button {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
