@@ -3,12 +3,15 @@ import { Metadata } from "next";
 import { getAllExams } from "@/lib/data";
 import BreadCrumb from "@/components/BreadCrumb";
 
-export const metadata: Metadata = {
-  title: "한능검 기출문제 전체 회차 (40~77회)",
-  description:
-    "한능검 기출문제 전체 회차 목록. 40~77회 최신순, 정답 해설 포함, 무료 풀기.",
-  alternates: { canonical: "/exam" },
-};
+export function generateMetadata(): Metadata {
+  const exams = getAllExams();
+  const range = `${exams.at(-1)?.exam.examNumber}~${exams[0]?.exam.examNumber}회`;
+  return {
+    title: `한능검 기출문제 전체 회차 (${range})`,
+    description: `한능검 기출문제 전체 회차 목록. ${range} 최신순, 정답 확인, 무료 풀기.`,
+    alternates: { canonical: "/exam" },
+  };
+}
 
 export default function ExamListPage() {
   const exams = getAllExams();
@@ -36,9 +39,9 @@ export default function ExamListPage() {
           기준입니다.
         </p>
         <p>
-          아래에는 제40회(2018년)부터 최신 제77회(2026년)까지 총 {exams.length}개 회차의 기출문제가 순서대로 정리되어 있습니다.
-          각 회차를 선택하면 50문항을 1번부터 풀 수 있고, 모든 문항에는 정답 해설·영상 해설·시대 배경·관련 기출 링크가
-          포함되어 있어 단순 풀이가 아닌 <strong>개념 연결형 학습</strong>이 가능합니다. 최근 회차부터 풀어보면서 출제 경향을
+          아래에는 제{exams.at(-1)?.exam.examNumber}회부터 최신 제{exams[0]?.exam.examNumber}회까지 총 {exams.length}개 회차의 기출문제가 순서대로 정리되어 있습니다.
+          각 회차를 선택하면 50문항을 1번부터 풀고 정답을 확인할 수 있습니다. 제공되는 관련 해설과 요약노트를 통해
+          <strong>개념 연결형 학습</strong>이 가능합니다. 최근 회차부터 풀어보면서 출제 경향을
           파악한 뒤, 자주 틀리는 시대나 유형은{" "}
           <Link href="/study/custom" className="text-indigo-600 font-semibold hover:underline">맞춤형 학습</Link>으로 집중 보강하는
           흐름을 권장합니다.

@@ -215,6 +215,14 @@ function Hero() {
             >
               요약노트 둘러보기
             </Link>
+            <Link
+              href="/comics/hansando"
+              className="inline-flex items-center gap-2 rounded-full border px-5 py-3 font-bold no-underline"
+              style={{ color: T.ink, borderColor: T.hairline }}
+            >
+              한산도 대첩 만화
+              <Icon name="arrow" size={15} color={T.ink} />
+            </Link>
           </div>
 
           <div
@@ -544,7 +552,7 @@ function StatsBand({
 }) {
   const stats = [
     { n: `${totalQuestions.toLocaleString()}+`, l: "기출문항", sub: "심화 전 회차" },
-    { n: `${examCount}`,  l: "회차",     sub: "제40 – 제77회" },
+    { n: `${examCount}`,  l: "회차",     sub: "최신 등록 시험까지" },
     { n: `${noteCount}`,  l: "요약노트", sub: "7개 시대 분류" },
     { n: "₩0",            l: "평생 무료", sub: "결제·회원가입 없음" },
   ];
@@ -614,7 +622,7 @@ function FeatureGrid() {
     {
       n: "01",
       t: "모든 기출, 검색까지",
-      d: "제40회–제77회 1,900+ 문항. 시대·주제·키워드로 즉시 필터.",
+      d: "최신 등록 기출문항까지 시대·주제·키워드로 즉시 필터.",
       icon: "book" as const,
       tone: T.amber,
     },
@@ -1852,7 +1860,7 @@ function SeoProse({
         <p style={{ marginBottom: 18 }}>
           <b style={{ color: T.ink }}>기출노트</b>는 국사편찬위원회가 주관하는
           한국사능력검정시험(한능검) 준비를 돕기 위해 만들어진 무료 학습 서비스입니다.
-          제40회부터 제77회까지 총 {examCount}회차의 기출문제{" "}
+          총 {examCount}회차의 기출문제{" "}
           {totalQuestions.toLocaleString()}문항을 회차별·시대별·키워드별로 풀어볼 수
           있고, 모든 문항에는 정답 해설과 최태성 강사의 영상 해설, 시대 배경 자료가 함께
           제공됩니다.

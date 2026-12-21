@@ -1,10 +1,12 @@
 import fs from "fs";
 import path from "path";
+import { withMissingChoices } from "./exam-choice-sources";
 import { ExamFile, Exam, Question, Era } from "./types";
 
 /**
  * Data is read from .data-cache/ (populated by scripts/fetch-data.ts prebuild).
- * Falls back to ../data/questions/ for local dev without R2.
+ * Falls back to ../data/questions/ for local dev without R2 and includes
+ * newer bundled exams that have not reached the R2 manifest yet.
  */
 const CACHE_DIR = path.join(process.cwd(), ".data-cache");
 const LOCAL_DIR = path.join(process.cwd(), "..", "data", "questions");
@@ -27,22 +29,47 @@ function readJson<T>(filePath: string): T {
 }
 
 function getExamNumbers(): number[] {
+  const localNumbers = fs.existsSync(LOCAL_DIR)
+    ? fs.readdirSync(LOCAL_DIR)
+        .filter((f) => /^exam-\d+\.json$/.test(f))
+        .map((f) => Number(f.slice(5, -5)))
+    : [];
   if (USE_CACHE) {
     const manifest = readJson<{ exams: { examNumber: number }[] }>(
       path.join(CACHE_DIR, "manifest.json")
     );
-    return manifest.exams.map((e) => e.examNumber);
+    const cachedNumbers = manifest.exams.map((e) => e.examNumber);
+    const latestCached = Math.max(...cachedNumbers);
+    return [...cachedNumbers, ...localNumbers.filter((n) => n > latestCached)];
   }
-  // Local fallback: scan files
-  return fs
-    .readdirSync(DATA_DIR)
-    .filter((f) => /^exam-\d+\.json$/.test(f))
-    .map((f) => parseInt(f.replace("exam-", "").replace(".json", ""), 10));
+  return localNumbers;
+}
+
+function examFilePath(examNumber: number): string {
+  const fileName = `exam-${examNumber}.json`;
+  const cachedPath = path.join(DATA_DIR, fileName);
+  return fs.existsSync(cachedPath) ? cachedPath : path.join(LOCAL_DIR, fileName);
 }
 
 function readExamFile(examNumber: number): ExamFile {
-  const filePath = path.join(DATA_DIR, `exam-${examNumber}.json`);
-  return readJson<ExamFile>(filePath);
+  const filePath = examFilePath(examNumber);
+  const data = readJson<ExamFile>(filePath);
+  const localPath = path.join(LOCAL_DIR, `exam-${examNumber}.json`);
+  const local = filePath !== localPath && fs.existsSync(localPath) ? readJson<ExamFile>(localPath) : undefined;
+  const bundled = new Map(local?.questions.map(q => [q.id, q]));
+  return { ...data, questions: data.questions.map(q => {
+    const source = bundled.get(q.id);
+    if (source?.officialCorrection) return withMissingChoices(source);
+    // An older R2 copy may still have just an answer key. Preserve edited
+    // explanations, and never pair an explanation with a different answer.
+    if (source?.explanation && source.correctAnswer === q.correctAnswer &&
+        !source.explanation.startsWith("공식 정답표") &&
+        (!q.explanation?.trim() || q.explanation.startsWith("공식 정답표"))) {
+      return withMissingChoices({...q, explanation:source.explanation,
+        keywords:q.keywords?.length ? q.keywords : source.keywords});
+    }
+    return withMissingChoices(q);
+  }) };
 }
 
 /** Get all exam files sorted by examNumber descending (newest first). */
@@ -55,9 +82,9 @@ export function getAllExams(): ExamFile[] {
 
 /** Get a single exam by examNumber. */
 export function getExamByNumber(examNumber: number): ExamFile | null {
-  const filePath = path.join(DATA_DIR, `exam-${examNumber}.json`);
+  const filePath = examFilePath(examNumber);
   if (!fs.existsSync(filePath)) return null;
-  return readJson<ExamFile>(filePath);
+  return readExamFile(examNumber);
 }
 
 /** Get all exam numbers that have data files, sorted descending. */
@@ -157,20 +184,32 @@ export function getAllKeywords(): {
   era: string;
 }[] {
   const kwPath = path.join(DATA_DIR, "keywords.json");
-  if (!fs.existsSync(kwPath)) return [];
-  const raw = readJson<{ keywords?: Record<string, number[]> } | Record<string, number[]>>(kwPath);
+  const raw = fs.existsSync(kwPath)
+    ? readJson<{ keywords?: Record<string, number[]> } | Record<string, number[]>>(kwPath)
+    : {};
   const kwData: Record<string, number[]> = (raw as any).keywords || raw;
 
   // Build era lookup
   const allExams = getAllExams();
   const eraLookup = new Map<number, string>();
+  const correctedIds = new Set(allExams.flatMap(({ questions }) => questions.filter(q => q.officialCorrection).map(q => q.id)));
+  for (const [keyword, ids] of Object.entries(kwData)) {
+    kwData[keyword] = ids.filter(id => !correctedIds.has(id));
+  }
   for (const { exam, questions } of allExams) {
     for (const q of questions) {
       eraLookup.set(exam.examNumber * 1000 + q.questionNumber, q.era);
+      if (q.fullQuestionImage || q.officialCorrection) {
+        for (const keyword of q.keywords ?? []) {
+          const ids = kwData[keyword] ??= [];
+          if (!ids.includes(q.id)) ids.push(q.id);
+        }
+      }
     }
   }
 
   return Object.entries(kwData)
+    .filter(([, questionIds]) => questionIds.length > 0)
     .map(([keyword, questionIds]) => {
       const firstQid = questionIds[0];
       const era = eraLookup.get(firstQid) || "기타";

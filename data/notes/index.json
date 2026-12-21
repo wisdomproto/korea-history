@@ -6,7 +6,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 0,
-    "questionCount": 91
+    "questionCount": 94
   },
   {
     "id": "s1-02",
@@ -15,7 +15,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 1,
-    "questionCount": 145
+    "questionCount": 148
   },
   {
     "id": "s1-03",
@@ -24,7 +24,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 2,
-    "questionCount": 80
+    "questionCount": 81
   },
   {
     "id": "s1-04",
@@ -33,7 +33,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 3,
-    "questionCount": 378
+    "questionCount": 381
   },
   {
     "id": "s1-05",
@@ -42,7 +42,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 4,
-    "questionCount": 62
+    "questionCount": 63
   },
   {
     "id": "s1-06",
@@ -60,7 +60,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 6,
-    "questionCount": 250
+    "questionCount": 252
   },
   {
     "id": "s1-08",
@@ -69,7 +69,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 7,
-    "questionCount": 203
+    "questionCount": 207
   },
   {
     "id": "s1-09",
@@ -78,7 +78,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 8,
-    "questionCount": 106
+    "questionCount": 108
   },
   {
     "id": "s1-10",
@@ -105,7 +105,7 @@
     "eraLabel": "고대/중세 (삼국·남북국)",
     "sectionId": "s1",
     "order": 11,
-    "questionCount": 164
+    "questionCount": 166
   },
   {
     "id": "s1-13",
@@ -123,7 +123,7 @@
     "eraLabel": "고려",
     "sectionId": "s2",
     "order": 13,
-    "questionCount": 108
+    "questionCount": 110
   },
   {
     "id": "s2-02",
@@ -141,7 +141,7 @@
     "eraLabel": "고려",
     "sectionId": "s2",
     "order": 15,
-    "questionCount": 231
+    "questionCount": 235
   },
   {
     "id": "s2-04",
@@ -168,7 +168,7 @@
     "eraLabel": "고려",
     "sectionId": "s2",
     "order": 18,
-    "questionCount": 297
+    "questionCount": 301
   },
   {
     "id": "s2-07",
@@ -186,7 +186,7 @@
     "eraLabel": "고려",
     "sectionId": "s2",
     "order": 20,
-    "questionCount": 148
+    "questionCount": 150
   },
   {
     "id": "s2-09",
@@ -213,7 +213,7 @@
     "eraLabel": "고려",
     "sectionId": "s2",
     "order": 23,
-    "questionCount": 186
+    "questionCount": 189
   },
   {
     "id": "s3-01",
@@ -222,7 +222,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 24,
-    "questionCount": 105
+    "questionCount": 106
   },
   {
     "id": "s3-02",
@@ -231,7 +231,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 25,
-    "questionCount": 299
+    "questionCount": 301
   },
   {
     "id": "s3-03",
@@ -240,7 +240,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 26,
-    "questionCount": 151
+    "questionCount": 152
   },
   {
     "id": "s3-04",
@@ -249,7 +249,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 27,
-    "questionCount": 116
+    "questionCount": 117
   },
   {
     "id": "s3-05",
@@ -294,7 +294,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 32,
-    "questionCount": 150
+    "questionCount": 151
   },
   {
     "id": "s3-10",
@@ -303,7 +303,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 33,
-    "questionCount": 68
+    "questionCount": 69
   },
   {
     "id": "s3-11",
@@ -312,7 +312,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 34,
-    "questionCount": 106
+    "questionCount": 107
   },
   {
     "id": "s3-12",
@@ -321,7 +321,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 35,
-    "questionCount": 36
+    "questionCount": 37
   },
   {
     "id": "s3-13",
@@ -348,7 +348,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 38,
-    "questionCount": 155
+    "questionCount": 156
   },
   {
     "id": "s3-16",
@@ -375,7 +375,7 @@
     "eraLabel": "조선 전기",
     "sectionId": "s3",
     "order": 41,
-    "questionCount": 71
+    "questionCount": 72
   },
   {
     "id": "s3-19",
@@ -402,7 +402,7 @@
     "eraLabel": "조선 후기",
     "sectionId": "s4",
     "order": 44,
-    "questionCount": 350
+    "questionCount": 352
   },
   {
     "id": "s4-02",
@@ -411,7 +411,7 @@
     "eraLabel": "조선 후기",
     "sectionId": "s4",
     "order": 45,
-    "questionCount": 348
+    "questionCount": 350
   },
   {
     "id": "s4-03",
@@ -438,7 +438,7 @@
     "eraLabel": "조선 후기",
     "sectionId": "s4",
     "order": 48,
-    "questionCount": 161
+    "questionCount": 162
   },
   {
     "id": "s5-01",
@@ -447,7 +447,7 @@
     "eraLabel": "근대",
     "sectionId": "s5",
     "order": 49,
-    "questionCount": 365
+    "questionCount": 368
   },
   {
     "id": "s5-02",
@@ -456,7 +456,7 @@
     "eraLabel": "근대",
     "sectionId": "s5",
     "order": 50,
-    "questionCount": 219
+    "questionCount": 220
   },
   {
     "id": "s5-03",
@@ -465,7 +465,7 @@
     "eraLabel": "근대",
     "sectionId": "s5",
     "order": 51,
-    "questionCount": 180
+    "questionCount": 182
   },
   {
     "id": "s5-04",
@@ -474,7 +474,7 @@
     "eraLabel": "근대",
     "sectionId": "s5",
     "order": 52,
-    "questionCount": 432
+    "questionCount": 439
   },
   {
     "id": "s5-05",
@@ -483,7 +483,7 @@
     "eraLabel": "근대",
     "sectionId": "s5",
     "order": 53,
-    "questionCount": 337
+    "questionCount": 339
   },
   {
     "id": "s6-01",
@@ -492,7 +492,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 54,
-    "questionCount": 208
+    "questionCount": 213
   },
   {
     "id": "s6-02",
@@ -501,7 +501,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 55,
-    "questionCount": 164
+    "questionCount": 165
   },
   {
     "id": "s6-03",
@@ -528,7 +528,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 58,
-    "questionCount": 56
+    "questionCount": 57
   },
   {
     "id": "s6-06",
@@ -537,7 +537,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 59,
-    "questionCount": 48
+    "questionCount": 49
   },
   {
     "id": "s6-07",
@@ -573,7 +573,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 63,
-    "questionCount": 226
+    "questionCount": 227
   },
   {
     "id": "s6-11",
@@ -591,7 +591,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 65,
-    "questionCount": 100
+    "questionCount": 102
   },
   {
     "id": "s6-13",
@@ -618,7 +618,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 68,
-    "questionCount": 98
+    "questionCount": 99
   },
   {
     "id": "s6-16",
@@ -636,7 +636,7 @@
     "eraLabel": "일제 강점기",
     "sectionId": "s6",
     "order": 70,
-    "questionCount": 59
+    "questionCount": 60
   },
   {
     "id": "s7-01",
@@ -645,7 +645,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 71,
-    "questionCount": 45
+    "questionCount": 47
   },
   {
     "id": "s7-02",
@@ -672,7 +672,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 74,
-    "questionCount": 81
+    "questionCount": 82
   },
   {
     "id": "s7-05",
@@ -690,7 +690,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 76,
-    "questionCount": 22
+    "questionCount": 23
   },
   {
     "id": "s7-07",
@@ -717,7 +717,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 79,
-    "questionCount": 85
+    "questionCount": 87
   },
   {
     "id": "s7-10",
@@ -735,7 +735,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 81,
-    "questionCount": 60
+    "questionCount": 61
   },
   {
     "id": "s7-12",
@@ -744,7 +744,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 82,
-    "questionCount": 57
+    "questionCount": 58
   },
   {
     "id": "s7-13",
@@ -753,7 +753,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 83,
-    "questionCount": 120
+    "questionCount": 123
   },
   {
     "id": "s7-14",
@@ -762,7 +762,7 @@
     "eraLabel": "현대",
     "sectionId": "s7",
     "order": 84,
-    "questionCount": 39
+    "questionCount": 41
   },
   {
     "id": "s7-15",

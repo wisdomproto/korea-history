@@ -1,11 +1,13 @@
 import Link from "next/link";
 import { Metadata } from "next";
 import { getAllExams, getAllKeywords } from "@/lib/data";
+import ResumeStudy from "@/components/ResumeStudy";
+import MarkedStudy from "@/components/MarkedStudy";
 
 export const metadata: Metadata = {
   title: "한능검 기출문제 무료 — 1,900문항 회차별·시대별 정리 | 기출노트",
   description:
-    "한능검 기출문제 1,900+ 문항을 무료로 풀어보세요. 제40~77회 회차별 풀이, 시대별·유형별 맞춤 학습, 키워드 3,800개 정리. AI 해설 + 최태성 영상강의 + 오답노트 자동 수집. 1급(80점)·2급(70점)·3급(60점) 평생 무료 — 기출노트.",
+    "한능검 기출문제를 무료로 풀어보세요. 최신 등록 회차별 풀이, 시대별·유형별 맞춤 학습, 키워드 검색, 해설·영상강의·오답노트 자동 수집. 1급(80점)·2급(70점)·3급(60점) 평생 무료 — 기출노트.",
   keywords: [
     "한능검 기출문제", "한능검 무료", "한능검 기출",
     "한능검 시대별 정리", "한능검 단원별 기출", "한능검 회차별",
@@ -39,7 +41,7 @@ const STUDY_FAQ_SCHEMA = {
       name: "한능검 회차는 몇 회까지 있나요?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "제40회부터 제77회까지 38개 회차의 한능검 심화 기출문제가 모두 등록되어 있습니다.",
+        text: "제40회부터 최신 등록 회차까지 한능검 심화 기출문제를 제공하며, 회차별 목록에서 현재 이용할 수 있는 시험을 확인할 수 있습니다.",
       },
     },
     {
@@ -76,6 +78,8 @@ export default function StudyPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STUDY_FAQ_SCHEMA) }}
       />
       <h1 className="text-xl font-extrabold text-slate-900 mb-0.5">한능검 기출문제 학습</h1>
+      <ResumeStudy />
+      <MarkedStudy />
       <p className="text-slate-500 text-[13px] mb-5">
         {exams.length}개 회차 &middot; {totalQuestions.toLocaleString()}문항 무료
       </p>

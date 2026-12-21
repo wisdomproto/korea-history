@@ -6,6 +6,7 @@ import QuestionWithTracking from "./QuestionWithTracking";
 import NoteDrawer, { type NoteContent } from "./NoteDrawer";
 import YouTubeEmbed from "./YouTubeEmbed";
 import type { RelatedNoteLink } from "./QuestionCard";
+import { IMJIN_NOTE, evidenceHref } from "@/lib/imjin";
 
 interface YouTubeData {
   videoId: string;
@@ -140,6 +141,7 @@ export default function QuestionWithRelatedPanel({
       {hasNotes && (
         <NoteDrawer
           noteContents={noteContents!}
+          fullPageHref={note => (note.id === IMJIN_NOTE && evidenceHref(question.id)) || "/notes/" + note.id}
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
         />

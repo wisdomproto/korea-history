@@ -1061,3 +1061,20 @@
 @media (min-width: 640px) {
   .blog-prose figure.blog-body-figure { margin: 28px 0; }
 }
+@media print {
+  body:has(.note-print-area) header,
+  body:has(.note-print-area) footer,
+  body:has(.note-print-area) nav,
+  body:has(.note-print-area) .note-page > :not(.note-print-area) {
+    display: none !important;
+  }
+  body:has(.note-print-area) main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  body:has(.note-print-area) { background: white !important; }
+  .note-print-area { color: black; }
+  .note-print-area img, .note-print-area tr { break-inside: avoid; }
+  .note-print-area details { overflow: visible !important; }
+  .note-print-area { print-color-adjust: exact; }
+}

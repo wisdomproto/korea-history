@@ -7,6 +7,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+
 import { useEffect, useMemo, useState } from "react";
 import { getActiveAnnouncements } from "@/lib/announcements";
 
@@ -15,6 +18,7 @@ const DISMISS_HOURS = 24;
 const DISMISS_KEY = "announcement_dismissed_until";
 
 export default function AnnouncementBar() {
+  const pathname = usePathname();
   const items = useMemo(() => getActiveAnnouncements(), []);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -39,7 +43,7 @@ export default function AnnouncementBar() {
     return () => clearInterval(t);
   }, [items.length, paused, dismissed]);
 
-  if (dismissed || items.length === 0) return null;
+  if (dismissed || items.length === 0 || /^\/notes\/(?:atlas|s[1-7]-\d{2})$/.test(pathname)) return null;
 
   const current = items[index];
 

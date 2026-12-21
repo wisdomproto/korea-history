@@ -1,0 +1,5111 @@
+[
+  {
+    "name": "전곡리유적",
+    "kind": "선사·생활",
+    "start": -300000,
+    "lon": 127.06051,
+    "lat": 38.01518,
+    "place": "연천 전곡리 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021031214111703.JPG",
+        "title": "연천 전곡리 유적_구석기 움집 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333102680000"
+      }
+    ],
+    "aliases": [
+      "전곡리유적",
+      "전곡리"
+    ],
+    "ref": "1333102680000"
+  },
+  {
+    "name": "석장리유적",
+    "kind": "선사·생활",
+    "start": -30000,
+    "lon": 127.19001,
+    "lat": 36.44662,
+    "place": "공주 석장리 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051410081601.jpg",
+        "title": "공주 석장리 유적_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333403340000"
+      }
+    ],
+    "aliases": [
+      "석장리유적",
+      "석장리"
+    ],
+    "ref": "1333403340000"
+  },
+  {
+    "name": "수양개유적",
+    "kind": "선사·생활",
+    "start": -20000,
+    "lon": 128.33254,
+    "lat": 36.96034,
+    "place": "단양 수양개 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626288.jpg",
+        "title": "전시관 내 수양개 2지구 22호 집터 복원 모습",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333303980000"
+      }
+    ],
+    "aliases": [
+      "수양개유적",
+      "수양개"
+    ],
+    "ref": "1333303980000"
+  },
+  {
+    "name": "반구대암각화",
+    "kind": "선사·생활",
+    "start": -5000,
+    "lon": 129.17784,
+    "lat": 35.60382,
+    "place": "울주 대곡리 반구대 암각화",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612024.jpg",
+        "title": "울주 대곡리 반구대 암각화 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1112602850000"
+      }
+    ],
+    "aliases": [
+      "반구대암각화",
+      "반구대",
+      "대곡리암각화"
+    ],
+    "ref": "1112602850000"
+  },
+  {
+    "name": "동삼동패총",
+    "kind": "선사·생활",
+    "start": -5000,
+    "lon": 129.07989,
+    "lat": 35.07044,
+    "place": "부산 동삼동 패총",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625136.jpg",
+        "title": "출토유물(조가비팔찌,조가비면,뼈작살)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332102660000"
+      }
+    ],
+    "aliases": [
+      "동삼동패총",
+      "동삼동"
+    ],
+    "ref": "1332102660000"
+  },
+  {
+    "name": "연대도패총",
+    "kind": "선사·생활",
+    "start": -5000,
+    "lon": 128.40098,
+    "lat": 34.73862,
+    "place": "통영 연대도 패총",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1628354.jpg",
+        "title": "통영연대도패총",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333803350000"
+      }
+    ],
+    "aliases": [
+      "연대도패총",
+      "연대도"
+    ],
+    "ref": "1333803350000"
+  },
+  {
+    "name": "암사동유적",
+    "kind": "선사·생활",
+    "start": -4000,
+    "lon": 127.13066,
+    "lat": 37.56099,
+    "place": "서울 암사동 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021041414520600.JPG",
+        "title": "서울 암사동 유적_기념관 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102670000"
+      }
+    ],
+    "aliases": [
+      "암사동유적",
+      "암사동"
+    ],
+    "ref": "1331102670000"
+  },
+  {
+    "name": "강화고인돌",
+    "kind": "선사·생활",
+    "start": -1000,
+    "lon": 126.43666,
+    "lat": 37.77424,
+    "place": "강화 부근리 지석묘",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625236.jpg",
+        "title": "강화지석묘전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332301370000"
+      }
+    ],
+    "aliases": [
+      "강화고인돌",
+      "강화도고인돌",
+      "부근리",
+      "강화지석묘"
+    ],
+    "ref": "1332301370000"
+  },
+  {
+    "name": "고창고인돌",
+    "kind": "선사·생활",
+    "start": -1000,
+    "lon": 126.65143,
+    "lat": 35.44127,
+    "place": "고창 죽림리 지석묘군",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051010455103.jpg",
+        "title": "고창 죽림리 지석묘군_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333503910000"
+      }
+    ],
+    "aliases": [
+      "고창고인돌",
+      "죽림리",
+      "고창화순강화",
+      "고창과화순"
+    ],
+    "ref": "1333503910000"
+  },
+  {
+    "name": "화순고인돌",
+    "kind": "선사·생활",
+    "start": -1000,
+    "lon": 126.91709,
+    "lat": 34.98674,
+    "place": "화순 효산리와 대신리 지석묘군",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021050713463701.JPG",
+        "title": "화순 효산리와 대신리 지석묘군_출구 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333604100000"
+      }
+    ],
+    "aliases": [
+      "화순고인돌",
+      "효산리",
+      "고창화순강화",
+      "고창과화순"
+    ],
+    "ref": "1333604100000"
+  },
+  {
+    "name": "천전리암각화",
+    "kind": "선사·생활",
+    "start": -1000,
+    "lon": 129.17509,
+    "lat": 35.61435,
+    "place": "울주 천전리 명문과 암각화",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612015.jpg",
+        "title": "울주 천전리 명문과 암각화",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1112601470000"
+      }
+    ],
+    "aliases": [
+      "천전리암각화",
+      "천전리"
+    ],
+    "ref": "1112601470000"
+  },
+  {
+    "name": "검단리유적",
+    "kind": "선사·생활",
+    "start": -1000,
+    "lon": 129.18172,
+    "lat": 35.44844,
+    "place": "울주 검단리 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625381.jpg",
+        "title": "울주검단리유적",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332603320000"
+      }
+    ],
+    "aliases": [
+      "검단리유적",
+      "검단리"
+    ],
+    "ref": "1332603320000"
+  },
+  {
+    "name": "송국리유적",
+    "kind": "선사·생활",
+    "start": -700,
+    "lon": 127.03136,
+    "lat": 36.26074,
+    "place": "부여 송국리 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051809170802.jpg",
+        "title": "부여 송국리 유적_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333402490000"
+      }
+    ],
+    "aliases": [
+      "송국리유적",
+      "송국리"
+    ],
+    "ref": "1333402490000"
+  },
+  {
+    "name": "국내성",
+    "kind": "성곽·전적지",
+    "start": 3,
+    "lon": 126.19,
+    "lat": 41.13,
+    "place": "지안",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Corner_of_Gungnae_Fortress_%28GuoNei_Fortress%29.JPG/500px-Corner_of_Gungnae_Fortress_%28GuoNei_Fortress%29.JPG",
+        "title": "국내성",
+        "credit": "DsouzaSohan",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Corner_of_Gungnae_Fortress_(GuoNei_Fortress).JPG"
+      }
+    ],
+    "aliases": [
+      "국내성"
+    ],
+    "ref": "W국내성"
+  },
+  {
+    "name": "풍납토성",
+    "kind": "성곽·전적지",
+    "start": 100,
+    "lon": 127.11588,
+    "lat": 37.53394,
+    "place": "서울 풍납동 토성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021041517235200.JPG",
+        "title": "서울 풍납동 토성_1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331100110000"
+      }
+    ],
+    "aliases": [
+      "풍납토성",
+      "풍납동토성"
+    ],
+    "ref": "1331100110000"
+  },
+  {
+    "name": "경주월성",
+    "kind": "성곽·전적지",
+    "start": 101,
+    "lon": 129.223,
+    "lat": 35.8318,
+    "place": "경주 월성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1627532.jpg",
+        "title": "경주월성 해자",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700160000"
+      }
+    ],
+    "aliases": [
+      "경주월성",
+      "반월성",
+      "월성해자"
+    ],
+    "ref": "1333700160000"
+  },
+  {
+    "name": "북한산성",
+    "kind": "성곽·전적지",
+    "start": 132,
+    "lon": 126.97154,
+    "lat": 37.64844,
+    "place": "북한산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625499.jpg",
+        "title": "성벽",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333101620000"
+      }
+    ],
+    "aliases": [
+      "북한산성"
+    ],
+    "ref": "1333101620000"
+  },
+  {
+    "name": "환도산성",
+    "kind": "성곽·전적지",
+    "start": 198,
+    "lon": 126.162,
+    "lat": 41.154,
+    "place": "지안",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Hwando_Mountain_Fortress_2.jpg/500px-Hwando_Mountain_Fortress_2.jpg",
+        "title": "위나암성",
+        "credit": "Bart0278",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Hwando_Mountain_Fortress_2.jpg"
+      }
+    ],
+    "aliases": [
+      "환도산성",
+      "환도성"
+    ],
+    "ref": "W위나암성"
+  },
+  {
+    "name": "대성동고분군",
+    "kind": "고분·왕릉",
+    "start": 250,
+    "lon": 128.87376,
+    "lat": 35.23742,
+    "place": "김해 대성동 고분군",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1628365.jpg",
+        "title": "70호 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333803410000"
+      }
+    ],
+    "aliases": [
+      "대성동고분군",
+      "대성동"
+    ],
+    "ref": "1333803410000"
+  },
+  {
+    "name": "몽촌토성",
+    "kind": "성곽·전적지",
+    "start": 300,
+    "lon": 127.1217,
+    "lat": 37.5212,
+    "place": "서울 몽촌토성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021041608133400.JPG",
+        "title": "서울 몽촌토성_목책1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102970000"
+      }
+    ],
+    "aliases": [
+      "몽촌토성"
+    ],
+    "ref": "1331102970000"
+  },
+  {
+    "name": "지산동고분군",
+    "kind": "고분·왕릉",
+    "start": 300,
+    "lon": 128.25826,
+    "lat": 35.72163,
+    "place": "고령 지산동 고분군",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021040609460801.jpg",
+        "title": "고령 지산동 고분군_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700790000"
+      }
+    ],
+    "aliases": [
+      "지산동고분군",
+      "지산동"
+    ],
+    "ref": "1333700790000"
+  },
+  {
+    "name": "석촌동고분군",
+    "kind": "고분·왕릉",
+    "start": 300,
+    "lon": 127.10225,
+    "lat": 37.50253,
+    "place": "서울 석촌동 고분군",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021041517313001.JPG",
+        "title": "서울 석촌동 고분군_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102430000"
+      }
+    ],
+    "aliases": [
+      "석촌동고분군",
+      "석촌동"
+    ],
+    "ref": "1331102430000"
+  },
+  {
+    "name": "안악3호분",
+    "kind": "고분·왕릉",
+    "start": 357,
+    "lon": 125.507,
+    "lat": 38.444,
+    "place": "황해도·안악",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Man_-_Anak_Tomb_No._3.jpg/500px-Man_-_Anak_Tomb_No._3.jpg",
+        "title": "안악 3호분",
+        "credit": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Man_-_Anak_Tomb_No._3.jpg"
+      }
+    ],
+    "aliases": [
+      "안악3호분",
+      "안악삼호분"
+    ],
+    "ref": "W안악_3호분"
+  },
+  {
+    "name": "대릉원",
+    "kind": "고분·왕릉",
+    "start": 400,
+    "lon": 129.21578,
+    "lat": 35.83549,
+    "place": "경주 대릉원 일원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2020042413105800.JPG",
+        "title": "경주 대릉원 일원 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333705120000"
+      }
+    ],
+    "aliases": [
+      "대릉원",
+      "황남동고분"
+    ],
+    "ref": "1333705120000"
+  },
+  {
+    "name": "요동성",
+    "kind": "성곽·전적지",
+    "start": 400,
+    "lon": 123.17,
+    "lat": 41.27,
+    "place": "랴오양일대",
+    "ref": "E0034847-2",
+    "aliases": [
+      "요동성"
+    ],
+    "photos": []
+  },
+  {
+    "name": "덕흥리벽화고분",
+    "kind": "고분·왕릉",
+    "start": 408,
+    "lon": 125.45,
+    "lat": 38.9,
+    "place": "남포·덕흥리일대",
+    "ref": "E0014571",
+    "aliases": [
+      "덕흥리고분",
+      "덕흥리벽화고분"
+    ],
+    "photos": []
+  },
+  {
+    "name": "태왕릉",
+    "kind": "고분·왕릉",
+    "start": 412,
+    "lon": 126.212,
+    "lat": 41.14,
+    "place": "지안",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/20230605_Mausoleum_of_Gwanggaeto.jpg/500px-20230605_Mausoleum_of_Gwanggaeto.jpg",
+        "title": "태왕릉",
+        "credit": "Yumeto",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:20230605_Mausoleum_of_Gwanggaeto.jpg"
+      }
+    ],
+    "aliases": [
+      "태왕릉"
+    ],
+    "ref": "W태왕릉"
+  },
+  {
+    "name": "광개토왕릉비",
+    "kind": "비석",
+    "start": 414,
+    "lon": 126.215,
+    "lat": 41.145,
+    "place": "지안 · 국내성 동북쪽",
+    "photos": [],
+    "aliases": [
+      "광개토왕릉비",
+      "광개토대왕릉비",
+      "광개토대왕비",
+      "광개토왕비"
+    ],
+    "ref": "W광개토왕릉비"
+  },
+  {
+    "name": "장군총",
+    "kind": "고분·왕릉",
+    "start": 425,
+    "lon": 126.226,
+    "lat": 41.157,
+    "place": "지안",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/South_of_Tomb_of_the_General.jpg/500px-South_of_Tomb_of_the_General.jpg",
+        "title": "장군총",
+        "credit": "Prcshaw",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:South_of_Tomb_of_the_General.jpg"
+      }
+    ],
+    "aliases": [
+      "장군총"
+    ],
+    "ref": "W장군총"
+  },
+  {
+    "name": "동명왕릉",
+    "kind": "고분·왕릉",
+    "start": 427,
+    "lon": 125.92,
+    "lat": 38.9,
+    "place": "평양",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Tomb_of_King_Tongmyong.jpg/500px-Tomb_of_King_Tongmyong.jpg",
+        "title": "Tomb of King Tongmyong",
+        "credit": "Sgnpkd",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Tongmyong.jpg"
+      }
+    ],
+    "aliases": [
+      "동명왕릉"
+    ],
+    "ref": "WTomb_of_King_Tongmyong"
+  },
+  {
+    "name": "평양성",
+    "kind": "성곽·전적지",
+    "start": 427,
+    "lon": 125.746,
+    "lat": 39.027,
+    "place": "평양",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Potongmun_Pyongyang_%282%29.jpg/500px-Potongmun_Pyongyang_%282%29.jpg",
+        "title": "평양성 (고구려)",
+        "credit": "Tom",
+        "license": "CC BY-SA 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Potongmun_Pyongyang_(2).jpg"
+      }
+    ],
+    "aliases": [
+      "평양성",
+      "장안성"
+    ],
+    "ref": "W평양성_(고구려)"
+  },
+  {
+    "name": "안학궁",
+    "kind": "궁궐·관아",
+    "start": 427,
+    "lon": 125.821,
+    "lat": 39.055,
+    "place": "평양·대성산",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Anhakgung.jpg/500px-Anhakgung.jpg",
+        "title": "안학궁",
+        "credit": "wikimapia",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Anhakgung.jpg"
+      }
+    ],
+    "aliases": [
+      "안학궁"
+    ],
+    "ref": "W안학궁"
+  },
+  {
+    "name": "대성산성",
+    "kind": "성곽·전적지",
+    "start": 427,
+    "lon": 125.82,
+    "lat": 39.08,
+    "place": "평양·대성산일대",
+    "ref": "E0059958",
+    "aliases": [
+      "대성산성"
+    ],
+    "photos": []
+  },
+  {
+    "name": "무용총",
+    "kind": "고분·왕릉",
+    "start": 450,
+    "lon": 126.174,
+    "lat": 41.16,
+    "place": "지안",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Horse_back_archery_AD_4C.jpg/500px-Horse_back_archery_AD_4C.jpg",
+        "title": "무용총",
+        "credit": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Horse_back_archery_AD_4C.jpg"
+      }
+    ],
+    "aliases": [
+      "무용총",
+      "무용도"
+    ],
+    "ref": "W무용총"
+  },
+  {
+    "name": "각저총",
+    "kind": "고분·왕릉",
+    "start": 450,
+    "lon": 126.175,
+    "lat": 41.16,
+    "place": "지안",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Goguryeo-Gakjeochong-Ssireumdo-01.jpg/500px-Goguryeo-Gakjeochong-Ssireumdo-01.jpg",
+        "title": "각저총",
+        "credit": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Goguryeo-Gakjeochong-Ssireumdo-01.jpg"
+      }
+    ],
+    "aliases": [
+      "각저총"
+    ],
+    "ref": "W각저총"
+  },
+  {
+    "name": "황남대총",
+    "kind": "고분·왕릉",
+    "start": 450,
+    "lon": 129.211,
+    "lat": 35.837,
+    "place": "경주",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Daerungwon_-_Hwangnam_Daechong.JPG/500px-Daerungwon_-_Hwangnam_Daechong.JPG",
+        "title": "황남대총",
+        "credit": "J. Patrick Fischer",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Daerungwon_-_Hwangnam_Daechong.JPG"
+      }
+    ],
+    "aliases": [
+      "황남대총"
+    ],
+    "ref": "W황남대총"
+  },
+  {
+    "name": "삼년산성",
+    "kind": "성곽·전적지",
+    "start": 470,
+    "lon": 127.74232,
+    "lat": 36.48857,
+    "place": "보은 삼년산성",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Samnyeon_sanseong1.jpg/500px-Samnyeon_sanseong1.jpg",
+        "title": "보은 삼년산성",
+        "credit": "Daniel Kane",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Samnyeon_sanseong1.jpg"
+      }
+    ],
+    "aliases": [
+      "삼년산성"
+    ],
+    "ref": "1333302350000"
+  },
+  {
+    "name": "공산성",
+    "kind": "성곽·전적지",
+    "start": 475,
+    "lon": 127.12652,
+    "lat": 36.46388,
+    "place": "공주 공산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051317440702.jpg",
+        "title": "공주 공산성_입구 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333400120000"
+      }
+    ],
+    "aliases": [
+      "공산성",
+      "웅진성"
+    ],
+    "ref": "1333400120000"
+  },
+  {
+    "name": "쌍영총",
+    "kind": "고분·왕릉",
+    "start": 475,
+    "lon": 125.42,
+    "lat": 38.86,
+    "place": "남포·용강일대",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Occupant_of_the_Tomb_and_his_Wife.jpg/500px-Occupant_of_the_Tomb_and_his_Wife.jpg",
+        "title": "쌍영총",
+        "credit": "朝鮮總督府",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Occupant_of_the_Tomb_and_his_Wife.jpg"
+      }
+    ],
+    "aliases": [
+      "쌍영총"
+    ],
+    "ref": "W쌍영총"
+  },
+  {
+    "name": "금관총",
+    "kind": "고분·왕릉",
+    "start": 475,
+    "lon": 129.209,
+    "lat": 35.844,
+    "place": "경주",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Geumgwanchong_01.JPG/500px-Geumgwanchong_01.JPG",
+        "title": "금관총",
+        "credit": "Abasaa",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Geumgwanchong_01.JPG"
+      }
+    ],
+    "aliases": [
+      "금관총"
+    ],
+    "ref": "W금관총"
+  },
+  {
+    "name": "충주고구려비",
+    "kind": "비석",
+    "start": 480,
+    "lon": 127.8485,
+    "lat": 37.02809,
+    "place": "충주 고구려비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612184.jpg",
+        "title": "충주 고구려비",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113302050000"
+      }
+    ],
+    "aliases": [
+      "충주고구려비",
+      "중원고구려비"
+    ],
+    "ref": "1113302050000"
+  },
+  {
+    "name": "망이산성",
+    "kind": "성곽·전적지",
+    "start": 500,
+    "lon": 127.48925,
+    "lat": 37.05216,
+    "place": "음성 망이산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/1651223.jpg",
+        "title": "서문터전경(문안쪽에서)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333301280000"
+      }
+    ],
+    "aliases": [
+      "망이산성"
+    ],
+    "ref": "2333301280000"
+  },
+  {
+    "name": "파사석탑",
+    "kind": "사찰",
+    "start": 500,
+    "lon": 128.879,
+    "lat": 35.241,
+    "place": "김해·수로왕비릉",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/%EA%B9%80%ED%95%B4_%ED%8C%8C%EC%82%AC%EC%84%9D%ED%83%91.jpg/500px-%EA%B9%80%ED%95%B4_%ED%8C%8C%EC%82%AC%EC%84%9D%ED%83%91.jpg",
+        "title": "김해 파사석탑",
+        "credit": "문화재청 (공공누리 제1유형)",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%EA%B9%80%ED%95%B4_%ED%8C%8C%EC%82%AC%EC%84%9D%ED%83%91.jpg"
+      }
+    ],
+    "aliases": [
+      "파사석탑"
+    ],
+    "ref": "W김해_파사석탑"
+  },
+  {
+    "name": "행주산성",
+    "kind": "성곽·전적지",
+    "start": 500,
+    "lon": 126.82475,
+    "lat": 37.59994,
+    "place": "고양 행주산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021030510312904.JPG",
+        "title": "행주대첩비 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333100560000"
+      }
+    ],
+    "aliases": [
+      "행주산성",
+      "행주대첩"
+    ],
+    "ref": "1333100560000"
+  },
+  {
+    "name": "천마총",
+    "kind": "고분·왕릉",
+    "start": 500,
+    "lon": 129.209,
+    "lat": 35.839,
+    "place": "경주",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Heavenlyhorsetomb2.jpg/500px-Heavenlyhorsetomb2.jpg",
+        "title": "천마총",
+        "credit": "NW-Photos.com",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Heavenlyhorsetomb2.jpg"
+      }
+    ],
+    "aliases": [
+      "천마총",
+      "천마도"
+    ],
+    "ref": "W천마총"
+  },
+  {
+    "name": "포항냉수리신라비",
+    "kind": "비석",
+    "start": 503,
+    "lon": 129.26306,
+    "lat": 36.12987,
+    "place": "포항 냉수리 신라비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612918.jpg",
+        "title": "포항 냉수리 신라비 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113702640000"
+      }
+    ],
+    "aliases": [
+      "포항냉수리신라비",
+      "냉수리비",
+      "냉수리신라비"
+    ],
+    "ref": "1113702640000"
+  },
+  {
+    "name": "울진봉평리신라비",
+    "kind": "비석",
+    "start": 524,
+    "lon": 129.40914,
+    "lat": 37.04461,
+    "place": "울진 봉평리 신라비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612913.jpg",
+        "title": "울진 봉평리 신라비 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113702420000"
+      }
+    ],
+    "aliases": [
+      "울진봉평리신라비",
+      "봉평비",
+      "봉평리비"
+    ],
+    "ref": "1113702420000"
+  },
+  {
+    "name": "무령왕릉",
+    "kind": "고분·왕릉",
+    "start": 525,
+    "lon": 127.1135,
+    "lat": 36.46311,
+    "place": "공주 무령왕릉과 왕릉원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626457.jpg",
+        "title": "공주송산리고분군 무령왕릉",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333400130000"
+      }
+    ],
+    "aliases": [
+      "무령왕릉",
+      "송산리고분",
+      "송산리6호분"
+    ],
+    "ref": "1333400130000"
+  },
+  {
+    "name": "부소산성",
+    "kind": "성곽·전적지",
+    "start": 538,
+    "lon": 126.91262,
+    "lat": 36.29086,
+    "place": "부여 부소산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051716510102.jpg",
+        "title": "부여 부소산성_반월루에서 바라본 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333400050000"
+      }
+    ],
+    "aliases": [
+      "부소산성",
+      "사비성"
+    ],
+    "ref": "1333400050000"
+  },
+  {
+    "name": "능산리고분군",
+    "kind": "고분·왕릉",
+    "start": 538,
+    "lon": 126.9428,
+    "lat": 36.27784,
+    "place": "부여 왕릉원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051717504305.jpg",
+        "title": "부여 능산리 고분군_7호분에서 내려다 본 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333400140000"
+      }
+    ],
+    "aliases": [
+      "능산리고분군",
+      "능산리고분",
+      "부여왕릉원"
+    ],
+    "ref": "1333400140000"
+  },
+  {
+    "name": "단양적성비",
+    "kind": "비석",
+    "start": 550,
+    "lon": 128.32103,
+    "lat": 36.94443,
+    "place": "단양 신라 적성비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612179.jpg",
+        "title": "단양 신라적성비 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113301980000"
+      }
+    ],
+    "aliases": [
+      "단양적성비",
+      "적성비"
+    ],
+    "ref": "1113301980000"
+  },
+  {
+    "name": "황룡사",
+    "kind": "사찰",
+    "start": 553,
+    "lon": 129.23077,
+    "lat": 35.83573,
+    "place": "경주 황룡사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021032616123304.JPG",
+        "title": "경주 황룡사지_탑신 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700060000"
+      }
+    ],
+    "aliases": [
+      "황룡사",
+      "황룡사지",
+      "황룡사구층목탑"
+    ],
+    "ref": "1333700060000"
+  },
+  {
+    "name": "법주사",
+    "kind": "사찰",
+    "start": 553,
+    "lon": 127.8331,
+    "lat": 36.54194,
+    "place": "보은 법주사 팔상전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612162.jpg",
+        "title": "보은 법주사 팔상전",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113300550000"
+      }
+    ],
+    "aliases": [
+      "법주사",
+      "팔상전"
+    ],
+    "ref": "1113300550000"
+  },
+  {
+    "name": "북한산진흥왕순수비",
+    "kind": "비석",
+    "start": 555,
+    "lon": 126.971,
+    "lat": 37.629,
+    "place": "서울 · 북한산 비봉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1611458.jpg",
+        "title": "서울 북한산 신라 진흥왕 순수비 근접 이미지",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111100030000"
+      }
+    ],
+    "aliases": [
+      "북한산진흥왕순수비",
+      "북한산순수비",
+      "진흥왕순수비",
+      "북한산비"
+    ],
+    "ref": "1111100030000"
+  },
+  {
+    "name": "창녕진흥왕척경비",
+    "kind": "비석",
+    "start": 561,
+    "lon": 128.50265,
+    "lat": 35.54073,
+    "place": "창녕 신라 진흥왕 척경비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021031909382204.jpg",
+        "title": "창녕 신라 진흥왕 척경비_전면 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113800330000"
+      },
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021031909382202.jpg",
+        "title": "창녕 신라 진흥왕 척경비_석문 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113800330000"
+      },
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021031909382201.jpg",
+        "title": "창녕 신라 진흥왕 척경비_근경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113800330000"
+      }
+    ],
+    "aliases": [
+      "창녕진흥왕척경비",
+      "창녕신라진흥왕척경비",
+      "척경비",
+      "창녕비",
+      "창녕순수비"
+    ],
+    "ref": "1113800330000"
+  },
+  {
+    "name": "능산리사지",
+    "kind": "사찰",
+    "start": 567,
+    "lon": 126.94119,
+    "lat": 36.27724,
+    "place": "부여 능산리 사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626721.jpg",
+        "title": "부여 능산리 사지-발굴조사 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333404340000"
+      }
+    ],
+    "aliases": [
+      "능산리사지",
+      "능산리절터",
+      "백제금동대향로"
+    ],
+    "ref": "1333404340000"
+  },
+  {
+    "name": "왕흥사지",
+    "kind": "사찰",
+    "start": 577,
+    "lon": 126.90627,
+    "lat": 36.29602,
+    "place": "부여 왕흥사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626687.jpg",
+        "title": "부여 왕흥사지-기와 가마터 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333404270000"
+      }
+    ],
+    "aliases": [
+      "왕흥사지",
+      "왕흥사"
+    ],
+    "ref": "1333404270000"
+  },
+  {
+    "name": "오회분",
+    "kind": "고분·왕릉",
+    "start": 580,
+    "lon": 126.21,
+    "lat": 41.14,
+    "place": "지안일대",
+    "ref": "E0077800",
+    "aliases": [
+      "오회분"
+    ],
+    "photos": []
+  },
+  {
+    "name": "남산신성",
+    "kind": "성곽·전적지",
+    "start": 591,
+    "lon": 129.2288,
+    "lat": 35.79371,
+    "place": "경주 남산신성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021033108591600.JPG",
+        "title": "경주 남산신성_일원1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700220000"
+      }
+    ],
+    "aliases": [
+      "남산신성",
+      "남산신성비"
+    ],
+    "ref": "1333700220000"
+  },
+  {
+    "name": "정림사지",
+    "kind": "사찰",
+    "start": 600,
+    "lon": 126.91336,
+    "lat": 36.2793,
+    "place": "부여 정림사지 오층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021051411044100.jpg",
+        "title": "부여 정림사지 오층석탑_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113400090000"
+      }
+    ],
+    "aliases": [
+      "정림사지",
+      "정림사"
+    ],
+    "ref": "1113400090000"
+  },
+  {
+    "name": "양주대모산성",
+    "kind": "성곽·전적지",
+    "start": 600,
+    "lon": 127.01044,
+    "lat": 37.78695,
+    "place": "양주 대모산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626069.jpg",
+        "title": "양주 대모산성(동문지 발굴 유구 현황)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333105260000"
+      }
+    ],
+    "aliases": [
+      "양주대모산성",
+      "대모산성"
+    ],
+    "ref": "1333105260000"
+  },
+  {
+    "name": "강서대묘",
+    "kind": "고분·왕릉",
+    "start": 600,
+    "lon": 125.415,
+    "lat": 38.862,
+    "place": "남포·강서",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/%EA%B0%95%EC%84%9C%EB%8C%80%EB%AC%98_%EC%A1%B0%EC%84%A0%EA%B3%A0%EC%A0%81%EB%8F%84%EB%B3%B4.jpg/500px-%EA%B0%95%EC%84%9C%EB%8C%80%EB%AC%98_%EC%A1%B0%EC%84%A0%EA%B3%A0%EC%A0%81%EB%8F%84%EB%B3%B4.jpg",
+        "title": "강서대묘",
+        "credit": "North Korea's Governor-General's Office (朝鮮總督府)",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:%EA%B0%95%EC%84%9C%EB%8C%80%EB%AC%98_%EC%A1%B0%EC%84%A0%EA%B3%A0%EC%A0%81%EB%8F%84%EB%B3%B4.jpg"
+      }
+    ],
+    "aliases": [
+      "강서대묘"
+    ],
+    "ref": "W강서대묘"
+  },
+  {
+    "name": "첨성대",
+    "kind": "궁궐·관아",
+    "start": 632,
+    "lon": 129.21899,
+    "lat": 35.8347,
+    "place": "경주 첨성대",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021032415274702.JPG",
+        "title": "경주 첨성대_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700310000"
+      }
+    ],
+    "aliases": [
+      "첨성대"
+    ],
+    "ref": "1113700310000"
+  },
+  {
+    "name": "분황사",
+    "kind": "사찰",
+    "start": 634,
+    "lon": 129.23364,
+    "lat": 35.84056,
+    "place": "경주 분황사 모전석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021032415162301.JPG",
+        "title": "경주 분황사 모전석탑_배면 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700300000"
+      }
+    ],
+    "aliases": [
+      "분황사",
+      "분황사지",
+      "모전석탑"
+    ],
+    "ref": "1113700300000"
+  },
+  {
+    "name": "궁남지",
+    "kind": "궁궐·관아",
+    "start": 634,
+    "lon": 126.91231,
+    "lat": 36.26963,
+    "place": "부여 궁남지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051809073502.jpg",
+        "title": "부여 궁남지_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333401350000"
+      }
+    ],
+    "aliases": [
+      "궁남지"
+    ],
+    "ref": "1333401350000"
+  },
+  {
+    "name": "미륵사석탑",
+    "kind": "사찰",
+    "start": 639,
+    "lon": 127.03056,
+    "lat": 36.01242,
+    "place": "익산 미륵사지 석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021030208283100.jpg",
+        "title": "익산 미륵사지 석탑(2019년) 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113500110000"
+      }
+    ],
+    "aliases": [
+      "미륵사석탑",
+      "미륵사",
+      "미륵사지",
+      "사리봉영기"
+    ],
+    "ref": "1113500110000"
+  },
+  {
+    "name": "익산쌍릉",
+    "kind": "고분·왕릉",
+    "start": 640,
+    "lon": 127.03205,
+    "lat": 35.97946,
+    "place": "익산 쌍릉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051216162702.jpg",
+        "title": "익산 쌍릉_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333500870000"
+      }
+    ],
+    "aliases": [
+      "익산쌍릉",
+      "쌍릉"
+    ],
+    "ref": "1333500870000"
+  },
+  {
+    "name": "월정사",
+    "kind": "사찰",
+    "start": 643,
+    "lon": 128.59207,
+    "lat": 37.7316,
+    "place": "평창 월정사 팔각 구층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612071.jpg",
+        "title": "평창 월정사 팔각 구층석탑 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113200480000"
+      }
+    ],
+    "aliases": [
+      "월정사",
+      "팔각구층석탑"
+    ],
+    "ref": "1113200480000"
+  },
+  {
+    "name": "안시성",
+    "kind": "성곽·전적지",
+    "start": 645,
+    "lon": 122.73,
+    "lat": 40.86,
+    "place": "랴오닝·하이청일대(위치논쟁)",
+    "ref": "E0034847",
+    "aliases": [
+      "안시성"
+    ],
+    "photos": []
+  },
+  {
+    "name": "통도사",
+    "kind": "사찰",
+    "start": 646,
+    "lon": 129.06516,
+    "lat": 35.48804,
+    "place": "양산 통도사",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2019050316274700.JPG",
+        "title": "한국지역진흥재단",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333802890000"
+      }
+    ],
+    "aliases": [
+      "통도사"
+    ],
+    "ref": "2333802890000"
+  },
+  {
+    "name": "왕궁리유적",
+    "kind": "사찰",
+    "start": 650,
+    "lon": 127.05458,
+    "lat": 35.97313,
+    "place": "익산 왕궁리 오층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612376.jpg",
+        "title": "익산 왕궁리오층석탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113502890000"
+      }
+    ],
+    "aliases": [
+      "왕궁리유적",
+      "왕궁리"
+    ],
+    "ref": "1113502890000"
+  },
+  {
+    "name": "임존성",
+    "kind": "성곽·전적지",
+    "start": 660,
+    "lon": 126.77897,
+    "lat": 36.58873,
+    "place": "예산 임존성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2022051210352300.JPG",
+        "title": "임존성 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333400900000"
+      }
+    ],
+    "aliases": [
+      "임존성"
+    ],
+    "ref": "1333400900000"
+  },
+  {
+    "name": "무열왕릉",
+    "kind": "고분·왕릉",
+    "start": 661,
+    "lon": 129.18788,
+    "lat": 35.82515,
+    "place": "경주 무열왕릉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021033108523000.JPG",
+        "title": "경주 무열왕릉_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700200000"
+      }
+    ],
+    "aliases": [
+      "무열왕릉",
+      "태종무열왕비",
+      "무열왕비"
+    ],
+    "ref": "1333700200000"
+  },
+  {
+    "name": "낙산사",
+    "kind": "사찰",
+    "start": 671,
+    "lon": 128.62802,
+    "lat": 38.1249,
+    "place": "양양 낙산사 일원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626223.jpg",
+        "title": "양양 낙산사 일원-원통보전 담장",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333204950000"
+      }
+    ],
+    "aliases": [
+      "낙산사"
+    ],
+    "ref": "1333204950000"
+  },
+  {
+    "name": "봉정사",
+    "kind": "사찰",
+    "start": 672,
+    "lon": 128.66244,
+    "lat": 36.65344,
+    "place": "안동 봉정사 극락전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021040714010600.jpg",
+        "title": "안동 봉정사 극락전_단청 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700150000"
+      }
+    ],
+    "aliases": [
+      "봉정사"
+    ],
+    "ref": "1113700150000"
+  },
+  {
+    "name": "남한산성",
+    "kind": "성곽·전적지",
+    "start": 672,
+    "lon": 127.18862,
+    "lat": 37.47893,
+    "place": "남한산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021031010151501.JPG",
+        "title": "남한산성 가을 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333100570000"
+      }
+    ],
+    "aliases": [
+      "남한산성"
+    ],
+    "ref": "1333100570000"
+  },
+  {
+    "name": "김유신묘",
+    "kind": "고분·왕릉",
+    "start": 673,
+    "lon": 129.19147,
+    "lat": 35.84514,
+    "place": "경주 김유신묘",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021033108550100.JPG",
+        "title": "경주 김유신묘_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700210000"
+      }
+    ],
+    "aliases": [
+      "김유신묘"
+    ],
+    "ref": "1333700210000"
+  },
+  {
+    "name": "동궁과월지",
+    "kind": "궁궐·관아",
+    "start": 674,
+    "lon": 129.22649,
+    "lat": 35.83472,
+    "place": "경주 동궁과 월지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021033108341801.JPG",
+        "title": "경주 동궁과 월지_발굴건물터 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700180000"
+      }
+    ],
+    "aliases": [
+      "동궁과월지",
+      "안압지",
+      "월지궁"
+    ],
+    "ref": "1333700180000"
+  },
+  {
+    "name": "부석사",
+    "kind": "사찰",
+    "start": 676,
+    "lon": 128.68749,
+    "lat": 36.99895,
+    "place": "영주 부석사 무량수전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021040909060603.jpg",
+        "title": "영주 부석사 무량수전_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700180000"
+      }
+    ],
+    "aliases": [
+      "부석사",
+      "무량수전"
+    ],
+    "ref": "1113700180000"
+  },
+  {
+    "name": "범어사",
+    "kind": "사찰",
+    "start": 678,
+    "lon": 129.06814,
+    "lat": 35.28393,
+    "place": "부산 범어사 대웅전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1615069.jpg",
+        "title": "범어사 대웅전 전면 계단의 소맷돌",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1122104340000"
+      }
+    ],
+    "aliases": [
+      "범어사"
+    ],
+    "ref": "1122104340000"
+  },
+  {
+    "name": "문무대왕릉",
+    "kind": "고분·왕릉",
+    "start": 681,
+    "lon": 129.48439,
+    "lat": 35.73814,
+    "place": "경주 문무대왕릉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2020042913250000.JPG",
+        "title": "경주 문무대왕릉 동쪽상공(서쪽으로 조망) (고도보존육성과, 2017)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333701580000"
+      }
+    ],
+    "aliases": [
+      "문무대왕릉",
+      "문무왕릉",
+      "대왕암"
+    ],
+    "ref": "1333701580000"
+  },
+  {
+    "name": "감은사지",
+    "kind": "사찰",
+    "start": 682,
+    "lon": 129.47701,
+    "lat": 35.74814,
+    "place": "경주 감은사지 동·서 삼층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612830.jpg",
+        "title": "경주 감은사지 동ㆍ서 삼층석탑 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113701120000"
+      }
+    ],
+    "aliases": [
+      "감은사지",
+      "감은사"
+    ],
+    "ref": "1113701120000"
+  },
+  {
+    "name": "불국사",
+    "kind": "사찰",
+    "start": 751,
+    "lon": 129.33227,
+    "lat": 35.78997,
+    "place": "경주 불국사 다보탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612673.jpg",
+        "title": "경주 불국사 다보탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700200000"
+      }
+    ],
+    "aliases": [
+      "불국사",
+      "석가탑",
+      "다보탑",
+      "청운교",
+      "백운교"
+    ],
+    "ref": "1113700200000"
+  },
+  {
+    "name": "석굴암",
+    "kind": "사찰",
+    "start": 751,
+    "lon": 129.34924,
+    "lat": 35.79485,
+    "place": "경주 석굴암 석굴",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021041916331000.jpg",
+        "title": "故한석홍 기증 사진자료(석굴암)(전실 좌측에서 바라본 전경)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700240000"
+      }
+    ],
+    "aliases": [
+      "석굴암",
+      "석불사"
+    ],
+    "ref": "1113700240000"
+  },
+  {
+    "name": "화엄사",
+    "kind": "사찰",
+    "start": 754,
+    "lon": 127.49739,
+    "lat": 35.25655,
+    "place": "구례 화엄사",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2022042110014700.jpg",
+        "title": "구례 화엄사 일원 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333605050000"
+      }
+    ],
+    "aliases": [
+      "화엄사"
+    ],
+    "ref": "1333605050000"
+  },
+  {
+    "name": "상경용천부",
+    "kind": "궁궐·관아",
+    "start": 756,
+    "lon": 129.17,
+    "lat": 44.11,
+    "place": "닝안·상경성",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/%E6%B8%A4%E6%B5%B7%E5%9B%BD%E4%B8%8A%E4%BA%AC%E9%BE%99%E6%B3%89%E5%BA%9C%E5%AE%AB%E5%9F%8E%E9%81%97%E5%9D%80_2.jpg/500px-%E6%B8%A4%E6%B5%B7%E5%9B%BD%E4%B8%8A%E4%BA%AC%E9%BE%99%E6%B3%89%E5%BA%9C%E5%AE%AB%E5%9F%8E%E9%81%97%E5%9D%80_2.jpg",
+        "title": "Shangjing Longquanfu",
+        "credit": "호고호",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:%E6%B8%A4%E6%B5%B7%E5%9B%BD%E4%B8%8A%E4%BA%AC%E9%BE%99%E6%B3%89%E5%BA%9C%E5%AE%AB%E5%9F%8E%E9%81%97%E5%9D%80_2.jpg"
+      }
+    ],
+    "aliases": [
+      "상경용천부",
+      "상경성",
+      "발해석등"
+    ],
+    "ref": "WShangjing_Longquanfu"
+  },
+  {
+    "name": "고달사지",
+    "kind": "사찰",
+    "start": 764,
+    "lon": 127.65342,
+    "lat": 37.39326,
+    "place": "여주 고달사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625903.jpg",
+        "title": "여주 고달사지-여주 고달사지 발굴 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333103820000"
+      }
+    ],
+    "aliases": [
+      "고달사지",
+      "고달사"
+    ],
+    "ref": "1333103820000"
+  },
+  {
+    "name": "금산사",
+    "kind": "사찰",
+    "start": 766,
+    "lon": 127.05393,
+    "lat": 35.72311,
+    "place": "김제 금산사 미륵전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612351.jpg",
+        "title": "김제 금산사 미륵전 귀공포",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113500620000"
+      }
+    ],
+    "aliases": [
+      "금산사",
+      "금산사미륵전"
+    ],
+    "ref": "1113500620000"
+  },
+  {
+    "name": "정혜공주묘",
+    "kind": "고분·왕릉",
+    "start": 780,
+    "lon": 128.23,
+    "lat": 43.32,
+    "place": "둔화·육정산일대",
+    "ref": "E0051146",
+    "aliases": [
+      "정혜공주묘",
+      "정혜공주의무덤"
+    ],
+    "photos": []
+  },
+  {
+    "name": "정효공주묘",
+    "kind": "고분·왕릉",
+    "start": 792,
+    "lon": 129.1,
+    "lat": 42.7,
+    "place": "화룡·용두산일대",
+    "ref": "E0051192",
+    "aliases": [
+      "정효공주묘",
+      "정효공주의무덤"
+    ],
+    "photos": []
+  },
+  {
+    "name": "정혜사지",
+    "kind": "사찰",
+    "start": 800,
+    "lon": 129.15767,
+    "lat": 36.01905,
+    "place": "경주 정혜사지 십삼층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021070209164104.jpg",
+        "title": "경주 정혜사지 십삼층석탑_전경_건축_2007년(출처 : 국립문화재연구소)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113700400000"
+      }
+    ],
+    "aliases": [
+      "정혜사지",
+      "정혜사십삼층"
+    ],
+    "ref": "1113700400000"
+  },
+  {
+    "name": "해인사",
+    "kind": "사찰",
+    "start": 802,
+    "lon": 128.09872,
+    "lat": 35.8016,
+    "place": "합천 해인사 장경판전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1613044.jpg",
+        "title": "합천 해인사 장경판전",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113800520000"
+      }
+    ],
+    "aliases": [
+      "해인사",
+      "장경판전"
+    ],
+    "ref": "1113800520000"
+  },
+  {
+    "name": "청해진",
+    "kind": "성곽·전적지",
+    "start": 828,
+    "lon": 126.7369,
+    "lat": 34.35941,
+    "place": "완도 청해진 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021050409014104.JPG",
+        "title": "완도 청해진 유적_내성문 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333603080000"
+      }
+    ],
+    "aliases": [
+      "청해진"
+    ],
+    "ref": "1333603080000"
+  },
+  {
+    "name": "흥덕왕릉",
+    "kind": "고분·왕릉",
+    "start": 836,
+    "lon": 129.20752,
+    "lat": 36.01904,
+    "place": "경주 흥덕왕릉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2020052014390400.JPG",
+        "title": "경주 흥덕왕릉 전면 전경 (고도보존육성과, 2017)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700300000"
+      }
+    ],
+    "aliases": [
+      "흥덕왕릉"
+    ],
+    "ref": "1333700300000"
+  },
+  {
+    "name": "성주사지",
+    "kind": "사찰",
+    "start": 847,
+    "lon": 126.65579,
+    "lat": 36.34452,
+    "place": "보령 성주사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2023030710375300.jpg",
+        "title": "보령 성주사지",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333403070000"
+      }
+    ],
+    "aliases": [
+      "성주사지",
+      "성주사",
+      "낭혜화상"
+    ],
+    "ref": "1333403070000"
+  },
+  {
+    "name": "굴산사",
+    "kind": "사찰",
+    "start": 850,
+    "lon": 128.88788,
+    "lat": 37.70673,
+    "place": "강릉 굴산사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626163.jpg",
+        "title": "강릉 굴산사지-석불좌상",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333204480000"
+      }
+    ],
+    "aliases": [
+      "굴산사"
+    ],
+    "ref": "1333204480000"
+  },
+  {
+    "name": "연곡사",
+    "kind": "사찰",
+    "start": 850,
+    "lon": 127.58843,
+    "lat": 35.25523,
+    "place": "구례 연곡사 동 승탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612474.jpg",
+        "title": "구례 연곡사 동 승탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113600530000"
+      }
+    ],
+    "aliases": [
+      "연곡사"
+    ],
+    "ref": "1113600530000"
+  },
+  {
+    "name": "영암사지",
+    "kind": "사찰",
+    "start": 850,
+    "lon": 128.00353,
+    "lat": 35.47415,
+    "place": "합천 영암사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1628250.jpg",
+        "title": "금당지기단부조각",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333801310000"
+      }
+    ],
+    "aliases": [
+      "영암사지"
+    ],
+    "ref": "1333801310000"
+  },
+  {
+    "name": "보림사",
+    "kind": "사찰",
+    "start": 858,
+    "lon": 126.89652,
+    "lat": 34.80758,
+    "place": "장흥 보림사 철조비로자나불좌상",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021050608170302.JPG",
+        "title": "장흥 보림사 철조비로자나불좌상_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113601170000"
+      }
+    ],
+    "aliases": [
+      "보림사"
+    ],
+    "ref": "1113601170000"
+  },
+  {
+    "name": "쌍봉사",
+    "kind": "사찰",
+    "start": 868,
+    "lon": 127.05922,
+    "lat": 34.88829,
+    "place": "화순 쌍봉사 철감선사탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612518.jpg",
+        "title": "화순 쌍봉사 철감선사탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113600570000"
+      }
+    ],
+    "aliases": [
+      "쌍봉사",
+      "철감선사"
+    ],
+    "ref": "1113600570000"
+  },
+  {
+    "name": "선암사",
+    "kind": "사찰",
+    "start": 875,
+    "lon": 127.3312,
+    "lat": 34.99647,
+    "place": "순천 선암사",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2022042912500000.jpg",
+        "title": "순천 선암사 - 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333605070000"
+      }
+    ],
+    "aliases": [
+      "선암사"
+    ],
+    "ref": "1333605070000"
+  },
+  {
+    "name": "봉암사",
+    "kind": "사찰",
+    "start": 879,
+    "lon": 128.00551,
+    "lat": 36.70063,
+    "place": "문경 봉암사 지증대사탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1620334.jpg",
+        "title": "문경 봉암사 지증대사탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123701370000"
+      }
+    ],
+    "aliases": [
+      "봉암사",
+      "지증대사"
+    ],
+    "ref": "1123701370000"
+  },
+  {
+    "name": "포석정",
+    "kind": "궁궐·관아",
+    "start": 900,
+    "lon": 129.21283,
+    "lat": 35.80724,
+    "place": "경주 포석정지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1627499.jpg",
+        "title": "경주포석정지전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700010000"
+      }
+    ],
+    "aliases": [
+      "포석정"
+    ],
+    "ref": "1333700010000"
+  },
+  {
+    "name": "만월대",
+    "kind": "궁궐·관아",
+    "start": 919,
+    "lon": 126.546,
+    "lat": 37.981,
+    "place": "개성",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/%EB%A7%8C%EC%9B%94%EB%8C%80.jpg/500px-%EB%A7%8C%EC%9B%94%EB%8C%80.jpg",
+        "title": "만월대",
+        "credit": "Eternal and life",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%EB%A7%8C%EC%9B%94%EB%8C%80.jpg"
+      }
+    ],
+    "aliases": [
+      "만월대"
+    ],
+    "ref": "W만월대"
+  },
+  {
+    "name": "안동태사묘",
+    "kind": "교육·근현대",
+    "start": 930,
+    "lon": 128.73172,
+    "lat": 36.56706,
+    "place": "안동태사묘",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2021101409310402.JPG",
+        "title": "안동태사묘_경모루 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333700150000"
+      }
+    ],
+    "aliases": [
+      "안동태사묘",
+      "태사묘"
+    ],
+    "ref": "2333700150000"
+  },
+  {
+    "name": "개태사",
+    "kind": "사찰",
+    "start": 936,
+    "lon": 127.23032,
+    "lat": 36.24318,
+    "place": "개태사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2022110917025501.jpg",
+        "title": "개태사지",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333400440000"
+      }
+    ],
+    "aliases": [
+      "개태사"
+    ],
+    "ref": "2333400440000"
+  },
+  {
+    "name": "용두사지",
+    "kind": "사찰",
+    "start": 962,
+    "lon": 127.48975,
+    "lat": 36.63309,
+    "place": "청주 용두사지 철당간",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612150.jpg",
+        "title": "청주 용두사지 철당간",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113300410000"
+      }
+    ],
+    "aliases": [
+      "용두사지",
+      "용두사",
+      "철당간"
+    ],
+    "ref": "1113300410000"
+  },
+  {
+    "name": "관촉사",
+    "kind": "사찰",
+    "start": 968,
+    "lon": 127.11275,
+    "lat": 36.18823,
+    "place": "논산 관촉사 석조미륵보살입상",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2025032110005000.jpg",
+        "title": "논산 관촉사 석조미륵보살입상(사진)_미륵보살입상 (촬영년도_2024년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113403230000"
+      }
+    ],
+    "aliases": [
+      "관촉사",
+      "은진미륵",
+      "석조미륵보살입상"
+    ],
+    "ref": "1113403230000"
+  },
+  {
+    "name": "개심사지",
+    "kind": "사찰",
+    "start": 1010,
+    "lon": 128.45477,
+    "lat": 36.652,
+    "place": "예천 개심사지 오층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1620045.jpg",
+        "title": "예천 개심사지 오층석탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123700530000"
+      }
+    ],
+    "aliases": [
+      "개심사지"
+    ],
+    "ref": "1123700530000"
+  },
+  {
+    "name": "백마산성",
+    "kind": "성곽·전적지",
+    "start": 1018,
+    "lon": 124.57,
+    "lat": 40.12,
+    "place": "의주·백마산일대",
+    "ref": "E0022109",
+    "aliases": [
+      "백마산성"
+    ],
+    "photos": []
+  },
+  {
+    "name": "운주사",
+    "kind": "사찰",
+    "start": 1050,
+    "lon": 126.87992,
+    "lat": 34.92459,
+    "place": "화순 운주사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1627142.jpg",
+        "title": "화순운주사지일원",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333603120000"
+      }
+    ],
+    "aliases": [
+      "운주사"
+    ],
+    "ref": "1333603120000"
+  },
+  {
+    "name": "흥왕사",
+    "kind": "사찰",
+    "start": 1067,
+    "lon": 126.56,
+    "lat": 37.93,
+    "place": "개성일대",
+    "ref": "E0019664",
+    "aliases": [
+      "흥왕사"
+    ],
+    "photos": []
+  },
+  {
+    "name": "법천사지",
+    "kind": "사찰",
+    "start": 1085,
+    "lon": 127.76186,
+    "lat": 37.20913,
+    "place": "원주 법천사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021012809313202.JPG",
+        "title": "법천사지 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333204660000"
+      }
+    ],
+    "aliases": [
+      "법천사지",
+      "법천사",
+      "지광국사"
+    ],
+    "ref": "1333204660000"
+  },
+  {
+    "name": "국청사",
+    "kind": "사찰",
+    "start": 1097,
+    "lon": 126.53,
+    "lat": 37.99,
+    "place": "개성일대",
+    "ref": "E0043423",
+    "aliases": [
+      "국청사"
+    ],
+    "photos": []
+  },
+  {
+    "name": "송광사",
+    "kind": "사찰",
+    "start": 1190,
+    "lon": 127.27425,
+    "lat": 35.00332,
+    "place": "순천 송광사",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2022042912474400.jpg",
+        "title": "순천 송광사 - 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333605060000"
+      }
+    ],
+    "aliases": [
+      "송광사",
+      "수선결사"
+    ],
+    "ref": "1333605060000"
+  },
+  {
+    "name": "월남사지",
+    "kind": "사찰",
+    "start": 1200,
+    "lon": 126.71169,
+    "lat": 34.74254,
+    "place": "강진 월남사지 삼층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1618983.jpg",
+        "title": "강진 월남사지 삼층석탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123602980000"
+      }
+    ],
+    "aliases": [
+      "월남사지",
+      "월남사"
+    ],
+    "ref": "1123602980000"
+  },
+  {
+    "name": "강동성",
+    "kind": "성곽·전적지",
+    "start": 1219,
+    "lon": 126.08,
+    "lat": 39.14,
+    "place": "평양·강동일대",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/b/b9/%EA%B0%95%EB%8F%99%EC%84%B1.jpg",
+        "title": "강동성",
+        "credit": "Drawdream",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%EA%B0%95%EB%8F%99%EC%84%B1.jpg"
+      }
+    ],
+    "aliases": [
+      "강동성"
+    ],
+    "ref": "W강동성"
+  },
+  {
+    "name": "강진백련사",
+    "kind": "사찰",
+    "start": 1232,
+    "lon": 126.74742,
+    "lat": 34.58779,
+    "place": "강진 백련사 사적비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1619920.jpg",
+        "title": "비신 전면의 비문",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123613960000"
+      }
+    ],
+    "aliases": [
+      "강진백련사",
+      "백련사",
+      "백련결사"
+    ],
+    "ref": "1123613960000"
+  },
+  {
+    "name": "강화고려궁지",
+    "kind": "궁궐·관아",
+    "start": 1232,
+    "lon": 126.48444,
+    "lat": 37.75233,
+    "place": "강화 고려궁지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042215154702.JPG",
+        "title": "강화 고려궁지_외규장각 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332301330000"
+      }
+    ],
+    "aliases": [
+      "강화고려궁지",
+      "고려궁지"
+    ],
+    "ref": "1332301330000"
+  },
+  {
+    "name": "처인성",
+    "kind": "성곽·전적지",
+    "start": 1232,
+    "lon": 127.16853,
+    "lat": 37.14782,
+    "place": "처인성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2021041410465400.JPG",
+        "title": "처인성 주변 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333100440000"
+      }
+    ],
+    "aliases": [
+      "처인성"
+    ],
+    "ref": "2333100440000"
+  },
+  {
+    "name": "강화산성",
+    "kind": "성곽·전적지",
+    "start": 1232,
+    "lon": 126.48,
+    "lat": 37.74816,
+    "place": "강화산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042211105600.JPG",
+        "title": "강화산성_남문 안파루 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332301320000"
+      }
+    ],
+    "aliases": [
+      "강화산성"
+    ],
+    "ref": "1332301320000"
+  },
+  {
+    "name": "강화외성",
+    "kind": "성곽·전적지",
+    "start": 1233,
+    "lon": 126.52034,
+    "lat": 37.69987,
+    "place": "강화 외성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625333.jpg",
+        "title": "강화 외성",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332304520000"
+      }
+    ],
+    "aliases": [
+      "강화외성"
+    ],
+    "ref": "1332304520000"
+  },
+  {
+    "name": "죽주산성",
+    "kind": "성곽·전적지",
+    "start": 1236,
+    "lon": 127.42872,
+    "lat": 37.08972,
+    "place": "죽주산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/1646146.jpg",
+        "title": "죽주산성",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333100690000"
+      }
+    ],
+    "aliases": [
+      "죽주산성",
+      "죽주성"
+    ],
+    "ref": "2333100690000"
+  },
+  {
+    "name": "강화선원사",
+    "kind": "사찰",
+    "start": 1245,
+    "lon": 126.49162,
+    "lat": 37.72035,
+    "place": "강화 선원사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042217403002.JPG",
+        "title": "강화 선원사지_터 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332302590000"
+      }
+    ],
+    "aliases": [
+      "강화선원사",
+      "선원사지"
+    ],
+    "ref": "1332302590000"
+  },
+  {
+    "name": "삼랑성",
+    "kind": "성곽·전적지",
+    "start": 1259,
+    "lon": 126.48758,
+    "lat": 37.63126,
+    "place": "강화 삼랑성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042210364703.JPG",
+        "title": "강화 삼랑성_성곽 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332301300000"
+      }
+    ],
+    "aliases": [
+      "삼랑성",
+      "정족산성"
+    ],
+    "ref": "1332301300000"
+  },
+  {
+    "name": "진도용장성",
+    "kind": "성곽·전적지",
+    "start": 1270,
+    "lon": 126.33761,
+    "lat": 34.51631,
+    "place": "진도 용장성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1627062.jpg",
+        "title": "용장산성행궁지",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333601260000"
+      }
+    ],
+    "aliases": [
+      "진도용장성",
+      "용장산성",
+      "용장성"
+    ],
+    "ref": "1333601260000"
+  },
+  {
+    "name": "항파두리",
+    "kind": "성곽·전적지",
+    "start": 1271,
+    "lon": 126.40901,
+    "lat": 33.45228,
+    "place": "제주 항파두리 항몽 유적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2022042915122800.jpg",
+        "title": "제주 항파두리 항몽유적  전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333903960000"
+      }
+    ],
+    "aliases": [
+      "항파두리",
+      "항파두리성"
+    ],
+    "ref": "1333903960000"
+  },
+  {
+    "name": "수덕사",
+    "kind": "사찰",
+    "start": 1308,
+    "lon": 126.62267,
+    "lat": 36.66328,
+    "place": "예산 수덕사 대웅전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021052508575703.jpg",
+        "title": "예산 수덕사 대웅전_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113400490000"
+      }
+    ],
+    "aliases": [
+      "수덕사"
+    ],
+    "ref": "1113400490000"
+  },
+  {
+    "name": "경천사지십층석탑",
+    "kind": "사찰",
+    "start": 1348,
+    "lon": 126.63,
+    "lat": 37.99,
+    "place": "개성 일대 · 원래 절터 추정, 현재 국립중앙박물관 소장",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1611498.jpg",
+        "title": "탑신상부와상륜",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111100860000"
+      }
+    ],
+    "aliases": [
+      "경천사지십층석탑",
+      "경천사",
+      "경천사지"
+    ],
+    "ref": "1111100860000"
+  },
+  {
+    "name": "공민왕릉",
+    "kind": "고분·왕릉",
+    "start": 1374,
+    "lon": 126.474,
+    "lat": 37.982,
+    "place": "개성",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Tomb_of_King_Kongmin.jpg/500px-Tomb_of_King_Kongmin.jpg",
+        "title": "공민왕릉",
+        "credit": "Eternal and life",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_King_Kongmin.jpg"
+      }
+    ],
+    "aliases": [
+      "공민왕릉",
+      "현정릉"
+    ],
+    "ref": "W공민왕릉"
+  },
+  {
+    "name": "흥덕사지",
+    "kind": "사찰",
+    "start": 1377,
+    "lon": 127.47192,
+    "lat": 36.64439,
+    "place": "청주 흥덕사지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021053115513901.JPG",
+        "title": "청주 흥덕사지_벽돌깔은 집터 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333303150000"
+      }
+    ],
+    "aliases": [
+      "흥덕사지",
+      "흥덕사"
+    ],
+    "ref": "1333303150000"
+  },
+  {
+    "name": "진주성",
+    "kind": "성곽·전적지",
+    "start": 1379,
+    "lon": 128.08013,
+    "lat": 35.19035,
+    "place": "진주성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021031909134501.jpg",
+        "title": "진주성_남강쪽 전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333801180000"
+      }
+    ],
+    "aliases": [
+      "진주성",
+      "촉석루",
+      "의기사"
+    ],
+    "ref": "1333801180000"
+  },
+  {
+    "name": "선죽교",
+    "kind": "궁궐·관아",
+    "start": 1392,
+    "lon": 126.568,
+    "lat": 37.971,
+    "place": "개성",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/The_%22Blood_Bridge%22_at_Songdo.jpg/500px-The_%22Blood_Bridge%22_at_Songdo.jpg",
+        "title": "선죽교",
+        "credit": "Homer Hulbert",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:The_%22Blood_Bridge%22_at_Songdo.jpg"
+      }
+    ],
+    "aliases": [
+      "선죽교"
+    ],
+    "ref": "W선죽교"
+  },
+  {
+    "name": "경복궁",
+    "kind": "궁궐·관아",
+    "start": 1395,
+    "lon": 126.97686,
+    "lat": 37.57692,
+    "place": "경복궁",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1624499.jpg",
+        "title": "경복궁 비현각 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101170000"
+      }
+    ],
+    "aliases": [
+      "경복궁",
+      "근정전",
+      "경회루",
+      "건청궁",
+      "향원정",
+      "광화문",
+      "자경전",
+      "집옥재"
+    ],
+    "ref": "1331101170000"
+  },
+  {
+    "name": "종묘",
+    "kind": "궁궐·관아",
+    "start": 1395,
+    "lon": 126.99458,
+    "lat": 37.57209,
+    "place": "종묘",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021070809474700.jpg",
+        "title": "종묘_정전(겨울)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101250000"
+      }
+    ],
+    "aliases": [
+      "종묘",
+      "종묘정전"
+    ],
+    "ref": "1331101250000"
+  },
+  {
+    "name": "사직단",
+    "kind": "궁궐·관아",
+    "start": 1395,
+    "lon": 126.96767,
+    "lat": 37.57561,
+    "place": "사직단",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021041917432202.JPG",
+        "title": "사직단_ 북측 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101210000"
+      }
+    ],
+    "aliases": [
+      "사직단"
+    ],
+    "ref": "1331101210000"
+  },
+  {
+    "name": "창의문",
+    "kind": "성곽·전적지",
+    "start": 1396,
+    "lon": 126.96647,
+    "lat": 37.59261,
+    "place": "서울 창의문",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/2015120214573400.jpg",
+        "title": "창의문 정면",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1121118810000"
+      }
+    ],
+    "aliases": [
+      "창의문"
+    ],
+    "ref": "1121118810000"
+  },
+  {
+    "name": "한양도성",
+    "kind": "성곽·전적지",
+    "start": 1396,
+    "lon": 126.98478,
+    "lat": 37.57655,
+    "place": "서울 한양도성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1624439.jpg",
+        "title": "서울 한양도성",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331100100000"
+      }
+    ],
+    "aliases": [
+      "한양도성",
+      "한양성곽",
+      "서울한양도성"
+    ],
+    "ref": "1331100100000"
+  },
+  {
+    "name": "낙안읍성",
+    "kind": "성곽·전적지",
+    "start": 1397,
+    "lon": 127.33989,
+    "lat": 34.90694,
+    "place": "순천 낙안읍성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2023030710514600.jpg",
+        "title": "순천 낙안읍성",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333603020000"
+      }
+    ],
+    "aliases": [
+      "낙안읍성"
+    ],
+    "ref": "1333603020000"
+  },
+  {
+    "name": "흥인지문",
+    "kind": "성곽·전적지",
+    "start": 1398,
+    "lon": 127.00966,
+    "lat": 37.57113,
+    "place": "서울 흥인지문",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1613140.jpg",
+        "title": "서울 흥인지문 문루의 공포",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1121100010000"
+      }
+    ],
+    "aliases": [
+      "흥인지문",
+      "동대문"
+    ],
+    "ref": "1121100010000"
+  },
+  {
+    "name": "숭례문",
+    "kind": "성곽·전적지",
+    "start": 1398,
+    "lon": 126.97531,
+    "lat": 37.55998,
+    "place": "서울 숭례문",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021042017434700.JPG",
+        "title": "서울 숭례문_성곽전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111100010000"
+      }
+    ],
+    "aliases": [
+      "숭례문",
+      "남대문"
+    ],
+    "ref": "1111100010000"
+  },
+  {
+    "name": "성균관",
+    "kind": "교육·근현대",
+    "start": 1398,
+    "lon": 126.99581,
+    "lat": 37.58568,
+    "place": "서울 문묘와 성균관",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042009221300.JPG",
+        "title": "서울 문묘와 성균관_대성전 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101430000"
+      }
+    ],
+    "aliases": [
+      "성균관",
+      "명륜당"
+    ],
+    "ref": "1331101430000"
+  },
+  {
+    "name": "하회마을",
+    "kind": "선사·생활",
+    "start": 1400,
+    "lon": 128.51734,
+    "lat": 36.53933,
+    "place": "안동 하회마을",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/imp_folklore_material/1635223.jpg",
+        "title": "안동하회마을(양진당)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483701220000"
+      }
+    ],
+    "aliases": [
+      "하회마을",
+      "하회탈",
+      "하회별신굿"
+    ],
+    "ref": "1483701220000"
+  },
+  {
+    "name": "창덕궁",
+    "kind": "궁궐·관아",
+    "start": 1405,
+    "lon": 126.98991,
+    "lat": 37.57784,
+    "place": "창덕궁",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021070616362400.jpg",
+        "title": "창덕궁_전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101220000"
+      }
+    ],
+    "aliases": [
+      "창덕궁",
+      "주합루",
+      "인정전",
+      "연경당",
+      "창덕궁후원"
+    ],
+    "ref": "1331101220000"
+  },
+  {
+    "name": "부산진성",
+    "kind": "성곽·전적지",
+    "start": 1407,
+    "lon": 129.06116,
+    "lat": 35.13617,
+    "place": "부산진성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/1644941.jpg",
+        "title": "부산진성전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2332100070000"
+      }
+    ],
+    "aliases": [
+      "부산진성",
+      "부산진전투"
+    ],
+    "ref": "2332100070000"
+  },
+  {
+    "name": "무학대사비",
+    "kind": "비석",
+    "start": 1410,
+    "lon": 127.10989,
+    "lat": 37.85068,
+    "place": "무학대사비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/tangible_cult_prop/1637422.jpg",
+        "title": "무학대사비",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2113100510000"
+      }
+    ],
+    "aliases": [
+      "무학대사비"
+    ],
+    "ref": "2113100510000"
+  },
+  {
+    "name": "경기전",
+    "kind": "궁궐·관아",
+    "start": 1410,
+    "lon": 127.14997,
+    "lat": 35.81426,
+    "place": "전주 경기전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051309492600.jpg",
+        "title": "전주 경기전_입구에서 바라 본 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333503390000"
+      }
+    ],
+    "aliases": [
+      "경기전"
+    ],
+    "ref": "1333503390000"
+  },
+  {
+    "name": "무위사",
+    "kind": "사찰",
+    "start": 1430,
+    "lon": 126.68676,
+    "lat": 34.73879,
+    "place": "강진 무위사 극락보전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1612406.jpg",
+        "title": "강진 무위사 극락보전 의 겨울",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113600130000"
+      }
+    ],
+    "aliases": [
+      "무위사"
+    ],
+    "ref": "1113600130000"
+  },
+  {
+    "name": "제주관덕정",
+    "kind": "궁궐·관아",
+    "start": 1448,
+    "lon": 126.52149,
+    "lat": 33.51336,
+    "place": "제주 관덕정",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1623059.jpg",
+        "title": "제주 관덕정 (촬영:문화재청)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123903220000"
+      }
+    ],
+    "aliases": [
+      "제주관덕정",
+      "관덕정"
+    ],
+    "ref": "1123903220000"
+  },
+  {
+    "name": "양동마을",
+    "kind": "선사·생활",
+    "start": 1450,
+    "lon": 129.25389,
+    "lat": 36.0029,
+    "place": "경주 양동마을",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/imp_folklore_material/2021040516513700.jpg",
+        "title": "경주 양동마을_강학당 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1483701890000"
+      }
+    ],
+    "aliases": [
+      "양동마을"
+    ],
+    "ref": "1483701890000"
+  },
+  {
+    "name": "원각사지",
+    "kind": "사찰",
+    "start": 1465,
+    "lon": 126.98821,
+    "lat": 37.57155,
+    "place": "서울 원각사지 십층석탑",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/1611450.jpg",
+        "title": "서울 원각사지 십층석탑 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1111100020000"
+      }
+    ],
+    "aliases": [
+      "원각사지",
+      "원각사"
+    ],
+    "ref": "1111100020000"
+  },
+  {
+    "name": "여주영릉",
+    "kind": "고분·왕릉",
+    "start": 1469,
+    "lon": 127.60538,
+    "lat": 37.30429,
+    "place": "여주 영릉과 영릉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021070716303103.jpg",
+        "title": "여주 영릉과 영릉_영릉(英陵) 능침전경_미술_2005년(출처 : 국립문화재연구소)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333101950000"
+      }
+    ],
+    "aliases": [
+      "여주영릉",
+      "세종대왕릉",
+      "세종의능"
+    ],
+    "ref": "1333101950000"
+  },
+  {
+    "name": "도갑사",
+    "kind": "사찰",
+    "start": 1473,
+    "lon": 126.66211,
+    "lat": 34.75275,
+    "place": "영암 도갑사 해탈문",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021050317222901.JPG",
+        "title": "영암 도갑사 해탈문_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113600500000"
+      }
+    ],
+    "aliases": [
+      "도갑사"
+    ],
+    "ref": "1113600500000"
+  },
+  {
+    "name": "창경궁",
+    "kind": "궁궐·관아",
+    "start": 1483,
+    "lon": 126.99634,
+    "lat": 37.57881,
+    "place": "창경궁",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021070809090100.jpg",
+        "title": "창경궁_전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101230000"
+      }
+    ],
+    "aliases": [
+      "창경궁",
+      "창경원",
+      "명정전"
+    ],
+    "ref": "1331101230000"
+  },
+  {
+    "name": "해미읍성",
+    "kind": "성곽·전적지",
+    "start": 1491,
+    "lon": 126.54917,
+    "lat": 36.71316,
+    "place": "서산 해미읍성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626532.jpg",
+        "title": "해미읍성",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333401160000"
+      }
+    ],
+    "aliases": [
+      "해미읍성",
+      "해미순교성지"
+    ],
+    "ref": "1333401160000"
+  },
+  {
+    "name": "영은문",
+    "kind": "교육·근현대",
+    "start": 1537,
+    "lon": 126.95963,
+    "lat": 37.57225,
+    "place": "서울 영은문 주초",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1624458.jpg",
+        "title": "영은문주초",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331100330000"
+      }
+    ],
+    "aliases": [
+      "영은문"
+    ],
+    "ref": "1331100330000"
+  },
+  {
+    "name": "백운동서원",
+    "kind": "서원",
+    "start": 1543,
+    "lon": 128.58056,
+    "lat": 36.92531,
+    "place": "영주 소수서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021040910172700.jpg",
+        "title": "영주 소수서원_경렴정 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333700550000"
+      }
+    ],
+    "aliases": [
+      "백운동서원",
+      "소수서원"
+    ],
+    "ref": "1333700550000"
+  },
+  {
+    "name": "남계서원",
+    "kind": "서원",
+    "start": 1552,
+    "lon": 127.78351,
+    "lat": 35.54885,
+    "place": "함양 남계서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021090109552901.jpg",
+        "title": "함양 남계서원_명성당 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333804990000"
+      }
+    ],
+    "aliases": [
+      "남계서원"
+    ],
+    "ref": "1333804990000"
+  },
+  {
+    "name": "옥산서원",
+    "kind": "서원",
+    "start": 1572,
+    "lon": 129.16337,
+    "lat": 36.01177,
+    "place": "경주 옥산서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2020042911230000.JPG",
+        "title": "경주 옥산서원 경각 정면 (고도보존육성과, 2017)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333701540000"
+      }
+    ],
+    "aliases": [
+      "옥산서원"
+    ],
+    "ref": "1333701540000"
+  },
+  {
+    "name": "숭양서원",
+    "kind": "서원",
+    "start": 1573,
+    "lon": 126.58,
+    "lat": 37.976,
+    "place": "개성",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/%EA%B0%9C%EC%84%B1_%EC%88%AD%EC%96%91%EC%82%AC%EC%9B%90.jpg/500px-%EA%B0%9C%EC%84%B1_%EC%88%AD%EC%96%91%EC%82%AC%EC%9B%90.jpg",
+        "title": "개성 숭양서원",
+        "credit": "Photlas.com",
+        "license": "CC BY-SA 3.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+        "source": "https://commons.wikimedia.org/wiki/File:%EA%B0%9C%EC%84%B1_%EC%88%AD%EC%96%91%EC%82%AC%EC%9B%90.jpg"
+      }
+    ],
+    "aliases": [
+      "숭양서원"
+    ],
+    "ref": "W개성_숭양서원"
+  },
+  {
+    "name": "도산서원",
+    "kind": "서원",
+    "start": 1574,
+    "lon": 128.8403,
+    "lat": 36.72804,
+    "place": "안동 도산서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021040809080801.jpg",
+        "title": "안동 도산서원_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333701700000"
+      }
+    ],
+    "aliases": [
+      "도산서원",
+      "도산서당"
+    ],
+    "ref": "1333701700000"
+  },
+  {
+    "name": "필암서원",
+    "kind": "서원",
+    "start": 1590,
+    "lon": 126.75167,
+    "lat": 35.31066,
+    "place": "장성 필암서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2022042913042200.jpg",
+        "title": "장성 필암서원 진입부 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333602420000"
+      }
+    ],
+    "aliases": [
+      "필암서원"
+    ],
+    "ref": "1333602420000"
+  },
+  {
+    "name": "동래읍성",
+    "kind": "성곽·전적지",
+    "start": 1592,
+    "lon": 129.09224,
+    "lat": 35.20754,
+    "place": "동래읍성지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/1644929.jpg",
+        "title": "동래읍성지 북문 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2332100050000"
+      }
+    ],
+    "aliases": [
+      "동래읍성",
+      "동래성"
+    ],
+    "ref": "2332100050000"
+  },
+  {
+    "name": "탄금대",
+    "kind": "성곽·전적지",
+    "start": 1592,
+    "lon": 127.89833,
+    "lat": 36.98715,
+    "place": "충주 탄금대",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/scenic_site/1628937.jpg",
+        "title": "신립장군 순절비 및 비각",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1353300420000"
+      }
+    ],
+    "aliases": [
+      "탄금대"
+    ],
+    "ref": "1353300420000"
+  },
+  {
+    "name": "칠백의총",
+    "kind": "고분·왕릉",
+    "start": 1592,
+    "lon": 127.49155,
+    "lat": 36.12982,
+    "place": "금산 칠백의총",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2020050511181900.jpg",
+        "title": "기념관 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333401050000"
+      }
+    ],
+    "aliases": [
+      "칠백의총"
+    ],
+    "ref": "1333401050000"
+  },
+  {
+    "name": "덕수궁",
+    "kind": "궁궐·관아",
+    "start": 1593,
+    "lon": 126.97652,
+    "lat": 37.565,
+    "place": "덕수궁",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021070809303201.jpg",
+        "title": "덕수궁_전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101240000"
+      }
+    ],
+    "aliases": [
+      "덕수궁",
+      "경운궁",
+      "중명전",
+      "석조전",
+      "함녕전"
+    ],
+    "ref": "1331101240000"
+  },
+  {
+    "name": "화왕산성",
+    "kind": "성곽·전적지",
+    "start": 1597,
+    "lon": 128.5351,
+    "lat": 35.54536,
+    "place": "창녕 화왕산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1628125.jpg",
+        "title": "화왕산성",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333800640000"
+      }
+    ],
+    "aliases": [
+      "화왕산성"
+    ],
+    "ref": "1333800640000"
+  },
+  {
+    "name": "울산왜성",
+    "kind": "성곽·전적지",
+    "start": 1597,
+    "lon": 129.33926,
+    "lat": 35.55452,
+    "place": "울산왜성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/cultural_material/1659786.jpg",
+        "title": "울산왜성(학성)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=3412600070000"
+      }
+    ],
+    "aliases": [
+      "울산왜성",
+      "울산성"
+    ],
+    "ref": "3412600070000"
+  },
+  {
+    "name": "만인의총",
+    "kind": "고분·왕릉",
+    "start": 1597,
+    "lon": 127.38024,
+    "lat": 35.41315,
+    "place": "만인의총",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Amlou2518_%EB%82%A8%EC%9B%90_%EB%A7%8C%EC%9D%B8%EC%9D%98%EC%B4%9D.jpg/500px-Amlou2518_%EB%82%A8%EC%9B%90_%EB%A7%8C%EC%9D%B8%EC%9D%98%EC%B4%9D.jpg",
+        "title": "남원 만인의총",
+        "credit": "Amlou2518",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Amlou2518_%EB%82%A8%EC%9B%90_%EB%A7%8C%EC%9D%B8%EC%9D%98%EC%B4%9D.jpg"
+      }
+    ],
+    "aliases": [
+      "만인의총"
+    ],
+    "ref": "1333501020000"
+  },
+  {
+    "name": "세병관",
+    "kind": "궁궐·관아",
+    "start": 1605,
+    "lon": 128.42309,
+    "lat": 34.84775,
+    "place": "통영 세병관",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/national_treasure/2021032216344600.jpg",
+        "title": "통영 세병관_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1113803050000"
+      }
+    ],
+    "aliases": [
+      "세병관"
+    ],
+    "ref": "1113803050000"
+  },
+  {
+    "name": "도동서원",
+    "kind": "서원",
+    "start": 1605,
+    "lon": 128.37191,
+    "lat": 35.70098,
+    "place": "달성 도동서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625193.jpg",
+        "title": "환주문 및 담장전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332204880000"
+      }
+    ],
+    "aliases": [
+      "도동서원"
+    ],
+    "ref": "1332204880000"
+  },
+  {
+    "name": "병산서원",
+    "kind": "서원",
+    "start": 1614,
+    "lon": 128.5526,
+    "lat": 36.54058,
+    "place": "안동 병산서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1627869.jpg",
+        "title": "존덕사",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333702600000"
+      }
+    ],
+    "aliases": [
+      "병산서원"
+    ],
+    "ref": "1333702600000"
+  },
+  {
+    "name": "무성서원",
+    "kind": "서원",
+    "start": 1615,
+    "lon": 126.98372,
+    "lat": 35.60188,
+    "place": "정읍 무성서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051310202000.jpg",
+        "title": "정읍 무성서원_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333501660000"
+      }
+    ],
+    "aliases": [
+      "무성서원"
+    ],
+    "ref": "1333501660000"
+  },
+  {
+    "name": "경희궁",
+    "kind": "궁궐·관아",
+    "start": 1623,
+    "lon": 126.96882,
+    "lat": 37.57078,
+    "place": "경희궁지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042015131503.JPG",
+        "title": "경희궁지_숭정전 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102710000"
+      }
+    ],
+    "aliases": [
+      "경희궁",
+      "경덕궁"
+    ],
+    "ref": "1331102710000"
+  },
+  {
+    "name": "돈암서원",
+    "kind": "서원",
+    "start": 1634,
+    "lon": 127.1806,
+    "lat": 36.20906,
+    "place": "논산 돈암서원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626632.jpg",
+        "title": "논산돈암서원",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333403830000"
+      }
+    ],
+    "aliases": [
+      "돈암서원"
+    ],
+    "ref": "1333403830000"
+  },
+  {
+    "name": "삼전도비",
+    "kind": "비석",
+    "start": 1639,
+    "lon": 127.10164,
+    "lat": 37.51052,
+    "place": "서울 삼전도비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1624460.jpg",
+        "title": "삼전도비 전경",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101010000"
+      }
+    ],
+    "aliases": [
+      "삼전도비",
+      "대청황제공덕비"
+    ],
+    "ref": "1331101010000"
+  },
+  {
+    "name": "초지진",
+    "kind": "성곽·전적지",
+    "start": 1656,
+    "lon": 126.53253,
+    "lat": 37.63275,
+    "place": "강화 초지진",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042216444700.JPG",
+        "title": "강화 초지진_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332302250000"
+      }
+    ],
+    "aliases": [
+      "초지진"
+    ],
+    "ref": "1332302250000"
+  },
+  {
+    "name": "광성보",
+    "kind": "성곽·전적지",
+    "start": 1658,
+    "lon": 126.53009,
+    "lat": 37.66498,
+    "place": "강화 광성보",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042217193801.JPG",
+        "title": "강화 광성보_광성포대 전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332302270000"
+      }
+    ],
+    "aliases": [
+      "광성보"
+    ],
+    "ref": "1332302270000"
+  },
+  {
+    "name": "문수산성",
+    "kind": "성곽·전적지",
+    "start": 1694,
+    "lon": 126.52936,
+    "lat": 37.73109,
+    "place": "김포 문수산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625472.jpg",
+        "title": "문수산성",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333101390000"
+      }
+    ],
+    "aliases": [
+      "문수산성"
+    ],
+    "ref": "1333101390000"
+  },
+  {
+    "name": "만동묘",
+    "kind": "교육·근현대",
+    "start": 1704,
+    "lon": 127.8111,
+    "lat": 36.66869,
+    "place": "괴산 만동묘정비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2017081611344608.jpg",
+        "title": "시도기념물 괴산 만동묘정비_정면",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333300250000"
+      }
+    ],
+    "aliases": [
+      "만동묘"
+    ],
+    "ref": "2333300250000"
+  },
+  {
+    "name": "백두산정계비",
+    "kind": "비석",
+    "start": 1712,
+    "lon": 128.1,
+    "lat": 41.98,
+    "place": "백두산·옛터일대",
+    "ref": "E0022058",
+    "aliases": [
+      "백두산정계비",
+      "정계비를"
+    ],
+    "photos": []
+  },
+  {
+    "name": "상당산성",
+    "kind": "성곽·전적지",
+    "start": 1716,
+    "lon": 127.54149,
+    "lat": 36.65951,
+    "place": "청주 상당산성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021053110225500.JPG",
+        "title": "청주 상당산성_공남문 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333302120000"
+      }
+    ],
+    "aliases": [
+      "상당산성"
+    ],
+    "ref": "1333302120000"
+  },
+  {
+    "name": "경주석빙고",
+    "kind": "궁궐·관아",
+    "start": 1738,
+    "lon": 129.22395,
+    "lat": 35.83314,
+    "place": "경주 석빙고",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/1620170.jpg",
+        "title": "경주석빙고 비석",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123700660000"
+      }
+    ],
+    "aliases": [
+      "경주석빙고",
+      "석빙고"
+    ],
+    "ref": "1123700660000"
+  },
+  {
+    "name": "탕평비",
+    "kind": "비석",
+    "start": 1742,
+    "lon": 126.996,
+    "lat": 37.584,
+    "place": "서울 · 성균관",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Tangpyeongbi.jpg/500px-Tangpyeongbi.jpg",
+        "title": "탕평비",
+        "credit": "Motoko C. K.",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Tangpyeongbi.jpg"
+      }
+    ],
+    "aliases": [
+      "탕평비"
+    ],
+    "ref": "W탕평비"
+  },
+  {
+    "name": "전주풍남문",
+    "kind": "궁궐·관아",
+    "start": 1768,
+    "lon": 127.14758,
+    "lat": 35.81351,
+    "place": "전주 풍남문",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/treasure/2021051217262600.jpg",
+        "title": "풍남문_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1123503080000"
+      }
+    ],
+    "aliases": [
+      "전주풍남문",
+      "풍남문"
+    ],
+    "ref": "1123503080000"
+  },
+  {
+    "name": "경모궁",
+    "kind": "궁궐·관아",
+    "start": 1776,
+    "lon": 126.99962,
+    "lat": 37.58048,
+    "place": "서울 경모궁지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042010023403.JPG",
+        "title": "서울 경모궁지_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102370000"
+      }
+    ],
+    "aliases": [
+      "경모궁"
+    ],
+    "ref": "1331102370000"
+  },
+  {
+    "name": "융릉과건릉",
+    "kind": "고분·왕릉",
+    "start": 1789,
+    "lon": 126.98909,
+    "lat": 37.20797,
+    "place": "화성 융릉과 건릉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021070816381301.jpg",
+        "title": "화성 융릉과 건릉_건릉 전경(5)_미술_2012년(출처 : 국립문화재연구소)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333102060000"
+      }
+    ],
+    "aliases": [
+      "융릉과건릉",
+      "현륭원",
+      "융릉",
+      "건릉"
+    ],
+    "ref": "1333102060000"
+  },
+  {
+    "name": "수원화성",
+    "kind": "성곽·전적지",
+    "start": 1796,
+    "lon": 127.01326,
+    "lat": 37.28179,
+    "place": "수원 화성",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021031110554403.JPG",
+        "title": "수원 화성_북동포루 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333100030000"
+      }
+    ],
+    "aliases": [
+      "수원화성",
+      "화성행궁",
+      "화성건설",
+      "화성축성",
+      "화성성역의궤",
+      "화성을건설",
+      "화성을축조"
+    ],
+    "ref": "1333100030000"
+  },
+  {
+    "name": "화령전",
+    "kind": "궁궐·관아",
+    "start": 1801,
+    "lon": 127.01336,
+    "lat": 37.28328,
+    "place": "수원 화령전",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021031114514302.JPG",
+        "title": "수원 화령전_운한각 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333101150000"
+      }
+    ],
+    "aliases": [
+      "화령전"
+    ],
+    "ref": "1333101150000"
+  },
+  {
+    "name": "남연군묘",
+    "kind": "고분·왕릉",
+    "start": 1846,
+    "lon": 126.62281,
+    "lat": 36.73323,
+    "place": "남연군묘",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Tomb_of_Prince_Namyeongun_01.jpg/500px-Tomb_of_Prince_Namyeongun_01.jpg",
+        "title": "남연군의묘",
+        "credit": "Lawinc82",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Tomb_of_Prince_Namyeongun_01.jpg"
+      }
+    ],
+    "aliases": [
+      "남연군묘",
+      "남연군의묘",
+      "남연군의무덤"
+    ],
+    "ref": "3413401870000"
+  },
+  {
+    "name": "배론성지",
+    "kind": "교육·근현대",
+    "start": 1855,
+    "lon": 128.08364,
+    "lat": 37.1619,
+    "place": "제천 배론성지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2022111414290800.jpg",
+        "title": "제천 배론성지",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333301180000"
+      }
+    ],
+    "aliases": [
+      "배론성지",
+      "배론신학교"
+    ],
+    "ref": "2333301180000"
+  },
+  {
+    "name": "운현궁",
+    "kind": "궁궐·관아",
+    "start": 1863,
+    "lon": 126.98748,
+    "lat": 37.576,
+    "place": "서울 운현궁",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042011125000.JPG",
+        "title": "서울 운현궁_노락당 전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102570000"
+      }
+    ],
+    "aliases": [
+      "운현궁"
+    ],
+    "ref": "1331102570000"
+  },
+  {
+    "name": "청주척화비",
+    "kind": "비석",
+    "start": 1871,
+    "lon": 127.49,
+    "lat": 36.64,
+    "place": "청주 · 중앙공원",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Cheongju_Anti-appeasement_Stele.jpg/500px-Cheongju_Anti-appeasement_Stele.jpg",
+        "title": "청주 척화비",
+        "credit": "Neoalpha",
+        "license": "CC0",
+        "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+        "source": "https://commons.wikimedia.org/wiki/File:Cheongju_Anti-appeasement_Stele.jpg"
+      }
+    ],
+    "aliases": [
+      "청주척화비",
+      "척화비"
+    ],
+    "ref": "W청주_척화비"
+  },
+  {
+    "name": "원산학사",
+    "kind": "교육·근현대",
+    "start": 1883,
+    "lon": 127.44,
+    "lat": 39.16,
+    "place": "원산일대",
+    "ref": "E0040700",
+    "aliases": [
+      "원산학사"
+    ],
+    "photos": []
+  },
+  {
+    "name": "배재학당",
+    "kind": "교육·근현대",
+    "start": 1885,
+    "lon": 126.97261,
+    "lat": 37.564,
+    "place": "배재학당동관",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2021102211033100.JPG",
+        "title": "배재학당동관_배면 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2331100160000"
+      }
+    ],
+    "aliases": [
+      "배재학당",
+      "배재학교"
+    ],
+    "ref": "2331100160000"
+  },
+  {
+    "name": "제중원",
+    "kind": "교육·근현대",
+    "start": 1885,
+    "lon": 126.985,
+    "lat": 37.579,
+    "place": "서울 · 재동의 첫 자리",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/1885%E5%B9%B4%E7%94%B1%E5%B9%BF%E6%83%A0%E9%99%A2%E6%94%B9%E5%BB%BA%E5%90%8E%E7%9A%84%E6%B5%8E%E4%BC%97%E9%99%A2.jpg/500px-1885%E5%B9%B4%E7%94%B1%E5%B9%BF%E6%83%A0%E9%99%A2%E6%94%B9%E5%BB%BA%E5%90%8E%E7%9A%84%E6%B5%8E%E4%BC%97%E9%99%A2.jpg",
+        "title": "제중원",
+        "credit": "Unknown authorUnknown author",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:1885%E5%B9%B4%E7%94%B1%E5%B9%BF%E6%83%A0%E9%99%A2%E6%94%B9%E5%BB%BA%E5%90%8E%E7%9A%84%E6%B5%8E%E4%BC%97%E9%99%A2.jpg"
+      }
+    ],
+    "aliases": [
+      "제중원",
+      "광혜원"
+    ],
+    "ref": "W제중원"
+  },
+  {
+    "name": "이화학당",
+    "kind": "교육·근현대",
+    "start": 1886,
+    "lon": 126.972,
+    "lat": 37.566,
+    "place": "서울·정동",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Lower_grade_girls%2C_Ewa_Haktang_school%2C_Seoul%2C_%28s.d.%29_%28Taylor_box21num44b%29.jpg/500px-Lower_grade_girls%2C_Ewa_Haktang_school%2C_Seoul%2C_%28s.d.%29_%28Taylor_box21num44b%29.jpg",
+        "title": "이화학당",
+        "credit": "Methodist Episcopal Church",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Lower_grade_girls,_Ewa_Haktang_school,_Seoul,_(s.d.)_(Taylor_box21num44b).jpg"
+      }
+    ],
+    "aliases": [
+      "이화학당"
+    ],
+    "ref": "W이화학당"
+  },
+  {
+    "name": "육영공원",
+    "kind": "교육·근현대",
+    "start": 1886,
+    "lon": 126.973,
+    "lat": 37.564,
+    "place": "서울·정동일대",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Yuckyeonggongwondeungrock_in_museum.jpg/500px-Yuckyeonggongwondeungrock_in_museum.jpg",
+        "title": "육영공원",
+        "credit": "Salamander724",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Yuckyeonggongwondeungrock_in_museum.jpg"
+      }
+    ],
+    "aliases": [
+      "육영공원"
+    ],
+    "ref": "W육영공원"
+  },
+  {
+    "name": "러시아공사관",
+    "kind": "교육·근현대",
+    "start": 1890,
+    "lon": 126.97169,
+    "lat": 37.56816,
+    "place": "서울 구 러시아공사관",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042116280200.JPG",
+        "title": "서울 구 러시아공사관_3층 전망탑 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102530000"
+      }
+    ],
+    "aliases": [
+      "러시아공사관",
+      "아관파천"
+    ],
+    "ref": "1331102530000"
+  },
+  {
+    "name": "황토현전적",
+    "kind": "성곽·전적지",
+    "start": 1894,
+    "lon": 126.8276,
+    "lat": 35.63357,
+    "place": "정읍 황토현 전적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1626883.jpg",
+        "title": "갑오동학혁명기념탑",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333502950000"
+      }
+    ],
+    "aliases": [
+      "황토현전적",
+      "황토현"
+    ],
+    "ref": "1333502950000"
+  },
+  {
+    "name": "우금치전적",
+    "kind": "성곽·전적지",
+    "start": 1894,
+    "lon": 127.11229,
+    "lat": 36.43321,
+    "place": "공주 우금치 전적",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021051410222704.jpg",
+        "title": "공주 우금치 전적_기념비 전면부 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333403870000"
+      }
+    ],
+    "aliases": [
+      "우금치전적",
+      "우금치",
+      "우금티"
+    ],
+    "ref": "1333403870000"
+  },
+  {
+    "name": "독립문",
+    "kind": "교육·근현대",
+    "start": 1897,
+    "lon": 126.95946,
+    "lat": 37.57254,
+    "place": "서울 독립문",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1624453.jpg",
+        "title": "서울 독립문/문화재청",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331100320000"
+      }
+    ],
+    "aliases": [
+      "독립문"
+    ],
+    "ref": "1331100320000"
+  },
+  {
+    "name": "탑골공원",
+    "kind": "교육·근현대",
+    "start": 1897,
+    "lon": 126.98832,
+    "lat": 37.57117,
+    "place": "서울 탑골공원",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042016410301.JPG",
+        "title": "서울 탑골공원_삼일문 전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331103540000"
+      }
+    ],
+    "aliases": [
+      "탑골공원",
+      "파고다공원"
+    ],
+    "ref": "1331103540000"
+  },
+  {
+    "name": "환구단",
+    "kind": "교육·근현대",
+    "start": 1897,
+    "lon": 126.9798,
+    "lat": 37.56497,
+    "place": "환구단",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1624581.jpg",
+        "title": "환구단",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101570000"
+      }
+    ],
+    "aliases": [
+      "환구단",
+      "원구단"
+    ],
+    "ref": "1331101570000"
+  },
+  {
+    "name": "정동교회",
+    "kind": "교육·근현대",
+    "start": 1897,
+    "lon": 126.97273,
+    "lat": 37.56539,
+    "place": "서울 정동교회",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042116542702.JPG",
+        "title": "서울 정동교회_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102560000"
+      }
+    ],
+    "aliases": [
+      "정동교회",
+      "정동제일교회"
+    ],
+    "ref": "1331102560000"
+  },
+  {
+    "name": "답동성당",
+    "kind": "교육·근현대",
+    "start": 1897,
+    "lon": 126.62991,
+    "lat": 37.47108,
+    "place": "인천 답동성당",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625273.jpg",
+        "title": "인천 답동성당",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332302870000"
+      }
+    ],
+    "aliases": [
+      "답동성당"
+    ],
+    "ref": "1332302870000"
+  },
+  {
+    "name": "명동성당",
+    "kind": "교육·근현대",
+    "start": 1898,
+    "lon": 126.98731,
+    "lat": 37.56325,
+    "place": "서울 명동성당",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042117114502.JPG",
+        "title": "서울 명동성당_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102580000"
+      }
+    ],
+    "aliases": [
+      "명동성당",
+      "명동대성당"
+    ],
+    "ref": "1331102580000"
+  },
+  {
+    "name": "하얼빈역",
+    "kind": "교육·근현대",
+    "start": 1899,
+    "lon": 126.636,
+    "lat": 45.762,
+    "place": "하얼빈",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/North_Terminal_of_Harbin_Railway_Station_01.jpg/500px-North_Terminal_of_Harbin_Railway_Station_01.jpg",
+        "title": "하얼빈역",
+        "credit": "Caliva",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:North_Terminal_of_Harbin_Railway_Station_01.jpg"
+      }
+    ],
+    "aliases": [
+      "하얼빈역",
+      "하얼빈"
+    ],
+    "ref": "W하얼빈역"
+  },
+  {
+    "name": "칭경기념비",
+    "kind": "비석",
+    "start": 1902,
+    "lon": 126.97753,
+    "lat": 37.5705,
+    "place": "서울 고종 어극 40년 칭경기념비",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042009274002.JPG",
+        "title": "서울 고종 어극 40년 칭경기념비_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331101710000"
+      }
+    ],
+    "aliases": [
+      "칭경기념비"
+    ],
+    "ref": "1331101710000"
+  },
+  {
+    "name": "계산성당",
+    "kind": "교육·근현대",
+    "start": 1902,
+    "lon": 128.58779,
+    "lat": 35.86791,
+    "place": "대구 계산동성당",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/1625156.jpg",
+        "title": "대구계산동성당",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1332202900000"
+      }
+    ],
+    "aliases": [
+      "계산성당"
+    ],
+    "ref": "1332202900000"
+  },
+  {
+    "name": "서전서숙",
+    "kind": "교육·근현대",
+    "start": 1906,
+    "lon": 129.42,
+    "lat": 42.77,
+    "place": "룽징일대",
+    "ref": "E0028159",
+    "aliases": [
+      "서전서숙"
+    ],
+    "photos": []
+  },
+  {
+    "name": "서대문형무소",
+    "kind": "교육·근현대",
+    "start": 1908,
+    "lon": 126.95594,
+    "lat": 37.57428,
+    "place": "서울 구 서대문형무소",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021041510234704.JPG",
+        "title": "서울 구 서대문형무소_전경 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331103240000"
+      }
+    ],
+    "aliases": [
+      "서대문형무소",
+      "서대문감옥"
+    ],
+    "ref": "1331103240000"
+  },
+  {
+    "name": "명동학교",
+    "kind": "교육·근현대",
+    "start": 1908,
+    "lon": 129.38,
+    "lat": 42.71,
+    "place": "룽징·명동촌일대",
+    "ref": "E0018242",
+    "aliases": [
+      "명동학교"
+    ],
+    "photos": []
+  },
+  {
+    "name": "신흥무관학교",
+    "kind": "교육·근현대",
+    "start": 1911,
+    "lon": 125.68,
+    "lat": 42.27,
+    "place": "서간도 · 류허 일대의 대표 위치",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Shinhung.jpg/500px-Shinhung.jpg",
+        "title": "신흥무관학교",
+        "credit": "Lifesavior",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Shinhung.jpg"
+      }
+    ],
+    "aliases": [
+      "신흥무관학교",
+      "신흥강습소"
+    ],
+    "ref": "W신흥무관학교"
+  },
+  {
+    "name": "윤동주생가",
+    "kind": "교육·근현대",
+    "start": 1917,
+    "lon": 129.385,
+    "lat": 42.71,
+    "place": "룽징·명동촌일대",
+    "ref": "E0042294",
+    "aliases": [
+      "윤동주생가"
+    ],
+    "photos": []
+  },
+  {
+    "name": "홍릉과유릉",
+    "kind": "고분·왕릉",
+    "start": 1919,
+    "lon": 127.20799,
+    "lat": 37.63228,
+    "place": "남양주 홍릉과 유릉",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021070908465202.jpg",
+        "title": "남양주 홍릉과 유릉_후궁묘 전경(설경)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1333102070000"
+      }
+    ],
+    "aliases": [
+      "홍릉과유릉",
+      "홍릉",
+      "유릉"
+    ],
+    "ref": "1333102070000"
+  },
+  {
+    "name": "천도교중앙대교당",
+    "kind": "교육·근현대",
+    "start": 1921,
+    "lon": 126.98578,
+    "lat": 37.57518,
+    "place": "천도교 중앙대교당",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/tangible_cult_prop/1636118.jpg",
+        "title": "천도교 중앙대교당",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2111100360000"
+      }
+    ],
+    "aliases": [
+      "천도교중앙대교당",
+      "천도교중앙대강당"
+    ],
+    "ref": "2111100360000"
+  },
+  {
+    "name": "경성제국대학",
+    "kind": "교육·근현대",
+    "start": 1924,
+    "lon": 126.999,
+    "lat": 37.58,
+    "place": "서울·동숭동",
+    "photos": [
+      {
+        "url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/46_ltk20.jpg",
+        "title": "경성제국대학",
+        "credit": "경성제국대학",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:46_ltk20.jpg"
+      }
+    ],
+    "aliases": [
+      "경성제국대학",
+      "경성제대"
+    ],
+    "ref": "W경성제국대학"
+  },
+  {
+    "name": "경성역",
+    "kind": "교육·근현대",
+    "start": 1925,
+    "lon": 126.97156,
+    "lat": 37.55585,
+    "place": "구 서울역사",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/history_site/2021042117291700.JPG",
+        "title": "구 서울역사_전경1 (촬영년도 : 2015년)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=1331102840000"
+      }
+    ],
+    "aliases": [
+      "경성역",
+      "서울역"
+    ],
+    "ref": "1331102840000"
+  },
+  {
+    "name": "조선총독부청사",
+    "kind": "교육·근현대",
+    "start": 1926,
+    "lon": 126.977,
+    "lat": 37.577,
+    "place": "서울·경복궁일대",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Japanese_General_Government_Building.jpg/500px-Japanese_General_Government_Building.jpg",
+        "title": "Government-General of Chōsen Building",
+        "credit": "門田房太郞",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Japanese_General_Government_Building.jpg"
+      }
+    ],
+    "aliases": [
+      "조선총독부청사",
+      "총독부건물",
+      "중앙청건물"
+    ],
+    "ref": "WGovernment-General_of_Chōsen_Building"
+  },
+  {
+    "name": "상하이임시정부청사",
+    "kind": "교육·근현대",
+    "start": 1926,
+    "lon": 121.475,
+    "lat": 31.217,
+    "place": "상하이·마당루",
+    "ref": "SH1926",
+    "aliases": [
+      "상하이임시정부",
+      "상해임시정부",
+      "임시정부청사",
+      "대한민국임시정부"
+    ],
+    "photos": []
+  },
+  {
+    "name": "광주학생운동발상지",
+    "kind": "교육·근현대",
+    "start": 1929,
+    "lon": 126.90992,
+    "lat": 35.15262,
+    "place": "광주학생운동발상지",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/2020073108422800.jpg",
+        "title": "광주학생운동발상지(광주제일고등학교)",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2332400260000"
+      }
+    ],
+    "aliases": [
+      "광주학생운동발상지",
+      "광주학생항일운동",
+      "광주학생독립운동"
+    ],
+    "ref": "2332400260000"
+  },
+  {
+    "name": "구나주역",
+    "kind": "교육·근현대",
+    "start": 1929,
+    "lon": 126.72624,
+    "lat": 35.02807,
+    "place": "광주학생독립운동진원지나주역사",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/monument/1654338.jpg",
+        "title": "광주학생독립운동진원지나주역사",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2333601830000"
+      }
+    ],
+    "aliases": [
+      "구나주역",
+      "나주역"
+    ],
+    "ref": "2333601830000"
+  },
+  {
+    "name": "옛전남도청",
+    "kind": "교육·근현대",
+    "start": 1930,
+    "lon": 126.92003,
+    "lat": 35.14706,
+    "place": "광주 전라남도청 구 본관",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/register/1667853.jpg",
+        "title": "건물정면/문화재청",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=4412400160000"
+      }
+    ],
+    "aliases": [
+      "옛전남도청",
+      "전남도청",
+      "전라남도청"
+    ],
+    "ref": "4412400160000"
+  },
+  {
+    "name": "경교장",
+    "kind": "교육·근현대",
+    "start": 1938,
+    "lon": 126.96808,
+    "lat": 37.56823,
+    "place": "경교장",
+    "photos": [
+      {
+        "url": "https://www.khs.go.kr/unisearch/images/tangible_cult_prop/1636314.jpg",
+        "title": "경교장",
+        "credit": "국가유산청",
+        "license": "공공누리 제1유형",
+        "licenseUrl": "https://www.kogl.or.kr/info/licenseType1.do",
+        "source": "https://www.heritage.go.kr/heri/cul/culSelectDetail.do?ccbaCpno=2111101290000"
+      }
+    ],
+    "aliases": [
+      "경교장"
+    ],
+    "ref": "2111101290000"
+  },
+  {
+    "name": "판문점",
+    "kind": "교육·근현대",
+    "start": 1953,
+    "lon": 126.677,
+    "lat": 37.956,
+    "place": "파주·공동경비구역",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/070401_Panmunjeom3.jpg/500px-070401_Panmunjeom3.jpg",
+        "title": "Korean Demilitarized Zone",
+        "credit": "Driedprawns at en.wikipedia",
+        "license": "CC BY 2.5",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+        "source": "https://commons.wikimedia.org/wiki/File:070401_Panmunjeom3.jpg"
+      }
+    ],
+    "aliases": [
+      "판문점"
+    ],
+    "ref": "WKorean_Demilitarized_Zone"
+  },
+  {
+    "name": "국립서울현충원",
+    "kind": "교육·근현대",
+    "start": 1955,
+    "lon": 126.974,
+    "lat": 37.5,
+    "place": "서울·동작동",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Seoul_National_Cemetery_26th_Sanctuary.JPG/500px-Seoul_National_Cemetery_26th_Sanctuary.JPG",
+        "title": "국립서울현충원",
+        "credit": "Kys951",
+        "license": "Public domain",
+        "licenseUrl": "",
+        "source": "https://commons.wikimedia.org/wiki/File:Seoul_National_Cemetery_26th_Sanctuary.JPG"
+      }
+    ],
+    "aliases": [
+      "국립서울현충원",
+      "국립묘지",
+      "현충원"
+    ],
+    "ref": "W국립서울현충원"
+  },
+  {
+    "name": "여의도국회의사당",
+    "kind": "교육·근현대",
+    "start": 1975,
+    "lon": 126.918,
+    "lat": 37.532,
+    "place": "서울·여의도",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/National_Assembly_Building_of_the_Republic_of_Korea.png/500px-National_Assembly_Building_of_the_Republic_of_Korea.png",
+        "title": "국회의사당 (대한민국)",
+        "credit": "clumsyforeigner",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:National_Assembly_Building_of_the_Republic_of_Korea.png"
+      }
+    ],
+    "aliases": [
+      "여의도국회의사당",
+      "국회의사당"
+    ],
+    "ref": "W국회의사당_(대한민국)"
+  },
+  {
+    "name": "국립5·18민주묘지",
+    "kind": "교육·근현대",
+    "start": 1997,
+    "lon": 126.94,
+    "lat": 35.235,
+    "place": "광주",
+    "photos": [
+      {
+        "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/20250628_May_18th_National_Cemetery_of_Gwangju_Jjw_002.png/500px-20250628_May_18th_National_Cemetery_of_Gwangju_Jjw_002.png",
+        "title": "국립5·18민주묘지",
+        "credit": "Jjw",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:20250628_May_18th_National_Cemetery_of_Gwangju_Jjw_002.png"
+      }
+    ],
+    "aliases": [
+      "국립518민주묘지",
+      "518민주묘지",
+      "518기념탑"
+    ],
+    "ref": "W국립5·18민주묘지"
+  }
+]

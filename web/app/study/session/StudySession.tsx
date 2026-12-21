@@ -5,6 +5,9 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import QuestionCard, { type RelatedNoteLink } from "@/components/QuestionCard";
 import type { Question } from "@/lib/types";
+import { handleAnswerResult } from "@/lib/wrong-answers";
+import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
+import { readStudyProgress, STUDY_PROGRESS_KEY, type StudySessionData } from "@/lib/study-progress";
 
 interface StudyQuestion extends Question {
   examNumber: number;
@@ -12,29 +15,29 @@ interface StudyQuestion extends Question {
   relatedNotes?: RelatedNoteLink[];
 }
 
-interface SessionData {
-  ids: number[];
-  title: string;
-  totalAvailable?: number;
-}
-
 export default function StudySession() {
   const router = useRouter();
+  const examSlug = useCurrentExamSlug();
+  const subjectSlug = useCurrentSubjectSlug();
   const [questions, setQuestions] = useState<StudyQuestion[]>([]);
   const [current, setCurrent] = useState(0);
   const [loading, setLoading] = useState(true);
   const [title, setTitle] = useState("학습");
-  const [answered, setAnswered] = useState<Set<number>>(new Set());
+  const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [sessionData, setSessionData] = useState<StudySessionData | null>(null);
 
   useEffect(() => {
-    const raw = sessionStorage.getItem("studySession");
+    const saved = new URLSearchParams(window.location.search).get("resume") === "1" ? readStudyProgress() : null;
+    const raw = saved ? JSON.stringify(saved.session) : sessionStorage.getItem("studySession");
     if (!raw) {
       router.replace("/study");
       return;
     }
 
-    const session: SessionData = JSON.parse(raw);
+    const session: StudySessionData = JSON.parse(raw);
     setTitle(session.title);
+    setSessionData(session);
+    setAnswers(saved?.answers || {});
 
     fetch("/api/study/questions", {
       method: "POST",
@@ -42,13 +45,26 @@ export default function StudySession() {
       body: JSON.stringify({ ids: session.ids }),
     })
       .then((r) => r.json())
-      .then((data) => setQuestions(data.questions || []))
+      .then((data) => {
+        const items: StudyQuestion[] = data.questions || [];
+        setQuestions(items);
+        const previousIndex = items.findIndex(q => q.id === saved?.currentQuestionId);
+        setCurrent(Math.max(0, previousIndex));
+      })
       .catch(() => router.replace("/study"))
       .finally(() => setLoading(false));
   }, [router]);
 
-  const handleAnswer = () => {
-    setAnswered((prev) => new Set(prev).add(current));
+  useEffect(() => {
+    if (loading || !sessionData || !questions.length) return;
+    localStorage.setItem(STUDY_PROGRESS_KEY, JSON.stringify({session:sessionData,currentQuestionId:questions[current]?.id,answers}));
+  }, [loading,sessionData,questions,current,answers]);
+
+  const handleAnswer = (selectedAnswer: number, isCorrect: boolean) => {
+    const q = questions[current];
+    handleAnswerResult(q.id, q.examId, q.examNumber, q.questionNumber, selectedAnswer,
+      q.correctAnswer, isCorrect, q.content, q.era, q.category, q.points, examSlug, subjectSlug);
+    setAnswers(prev => ({...prev, [q.id]:selectedAnswer}));
   };
 
   const goTo = (idx: number) => {
@@ -79,7 +95,7 @@ export default function StudySession() {
   }
 
   const q = questions[current];
-  const progress = answered.size;
+  const progress = questions.filter(q => answers[q.id] !== undefined).length;
   const total = questions.length;
 
   return (
@@ -119,14 +135,14 @@ export default function StudySession() {
 
       {/* Question navigator dots */}
       <div className="flex flex-wrap gap-1.5 mb-4">
-        {questions.map((_, i) => (
+        {questions.map((item, i) => (
           <button
             key={i}
             onClick={() => goTo(i)}
             className={`w-7 h-7 rounded-lg text-[11px] font-bold transition-all ${
               i === current
                 ? "bg-indigo-500 text-white shadow-sm"
-                : answered.has(i)
+                : answers[item.id] !== undefined
                 ? "bg-emerald-100 text-emerald-600"
                 : "bg-slate-100 text-slate-400 hover:bg-slate-200"
             }`}
@@ -139,7 +155,7 @@ export default function StudySession() {
       {/* Question info */}
       <div className="flex items-baseline gap-2 mb-2">
         <span className="text-xl font-black text-indigo-500">
-          {q.questionNumber}.
+          제{q.examNumber}회 · {q.questionNumber}번
         </span>
         <span className="text-sm font-medium text-slate-400">
           [{q.points}점]
@@ -150,6 +166,8 @@ export default function StudySession() {
       <QuestionCard
         key={`${current}-${q.id}`}
         question={q}
+        examNumber={q.examNumber}
+        initialAnswer={answers[q.id]}
         onAnswerSubmit={handleAnswer}
         youtube={q.youtube}
         relatedNotes={q.relatedNotes}
@@ -173,7 +191,7 @@ export default function StudySession() {
           </button>
         ) : (
           <button
-            onClick={() => router.back()}
+            onClick={() => { if (progress === total) localStorage.removeItem(STUDY_PROGRESS_KEY); router.back(); }}
             className="flex-1 btn-primary !rounded-xl !py-3 text-sm"
           >
             완료

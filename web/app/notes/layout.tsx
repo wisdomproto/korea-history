@@ -1,9 +1,14 @@
-import { getNotesIndex, getNotesGroupedBySection } from "@/lib/notes";
+import { getNotesGroupedBySection } from "@/lib/notes";
+import { getTopics } from "@/lib/note-lesson";
+import { noteEvents } from "@/lib/atlas-navigation";
 import NotesLayout from "./NotesLayout";
+import { getStudyNotesIndex } from "@/lib/imjin-data";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
-  const notes = getNotesIndex();
-  const grouped = getNotesGroupedBySection();
+  const notes = getStudyNotesIndex().map(n=>({...n,
+    search: [...noteEvents(n.id).map(e=>e.title),...getTopics(n.id).flatMap(t=>t.cards.map(c=>c.answer))].join(" "),
+  }));
+  const grouped = getNotesGroupedBySection(notes);
 
   return (
     /* Break out of parent max-w-3xl by using negative margins + full viewport width */

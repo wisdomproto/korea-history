@@ -2,6 +2,7 @@
 
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import ResumeStudy from "@/components/ResumeStudy";
 
 const ERA_COLORS: Record<string, { bg: string; border: string; badge: string }> = {
   "선사·고조선": { bg: "bg-amber-50", border: "border-amber-200", badge: "bg-amber-100 text-amber-700" },
@@ -42,6 +43,7 @@ export default function CustomSelector({
 }: Props) {
   const router = useRouter();
   const [tab, setTab] = useState<Tab>("era");
+  const [limit, setLimit] = useState(20);
   // checked[era][category] = boolean
   const [checked, setChecked] = useState<Record<string, Record<string, boolean>>>(() => {
     const init: Record<string, Record<string, boolean>> = {};
@@ -126,7 +128,7 @@ export default function CustomSelector({
     // Shuffle
     const shuffled = [...selectedIds].sort(() => Math.random() - 0.5);
     // Limit to 100 for performance
-    const limited = shuffled.slice(0, 100);
+    const limited = shuffled.slice(0, limit);
     sessionStorage.setItem("studySession", JSON.stringify({
       ids: limited,
       title: "맞춤형 학습",
@@ -255,6 +257,7 @@ export default function CustomSelector({
 
   return (
     <div>
+      <ResumeStudy />
       {/* Tabs */}
       <div className="flex gap-1.5 rounded-2xl bg-slate-100/80 p-1.5 mb-4">
         <button
@@ -291,6 +294,7 @@ export default function CustomSelector({
 
       {/* Sticky bottom bar */}
       <div className="sticky bottom-0 mt-4 -mx-4 px-4 pb-4 pt-3 bg-gradient-to-t from-white via-white to-transparent">
+        {selectedCount > 0 && <div className="mb-2 flex flex-wrap items-center gap-2"><span className="text-xs font-bold text-slate-500">문제 수</span>{[5,10,20,50,100,200].map(n=><button key={n} onClick={()=>setLimit(n)} aria-pressed={limit===n} className={`rounded-lg px-3 py-2 text-xs font-bold ${limit===n?"bg-emerald-700 text-white":"bg-slate-100 text-slate-600"}`}>{n}</button>)}</div>}
         <button
           onClick={handleStart}
           disabled={selectedCount === 0}
@@ -301,7 +305,7 @@ export default function CustomSelector({
           }`}
         >
           {selectedCount > 0
-            ? `선택한 ${selectedCount > 100 ? "100" : selectedCount}문제 풀기${selectedCount > 100 ? ` (${selectedCount}문제 중 랜덤)` : ""}`
+            ? `선택한 ${Math.min(selectedCount,limit)}문제 풀기${selectedCount > limit ? ` (${selectedCount}문제 중 랜덤)` : ""}`
             : "문제를 선택하세요"}
         </button>
       </div>

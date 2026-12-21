@@ -1,6 +1,7 @@
 import { Metadata } from "next";
-import { getNotesIndex, getNotesGroupedBySection } from "@/lib/notes";
+import { getNotesGroupedBySection, getNoteById } from "@/lib/notes";
 import NotesHome from "./NotesHome";
+import { getStudyNotesIndex } from "@/lib/imjin-data";
 
 export const metadata: Metadata = {
   title: "한능검 요약노트 — 시대별 87편 무료 | 한국사 요약",
@@ -24,8 +25,9 @@ export const metadata: Metadata = {
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://gcnote.co.kr";
 
 export default function NotesPage() {
-  const notes = getNotesIndex();
-  const grouped = getNotesGroupedBySection();
+  const index = getStudyNotesIndex();
+  const notes = index.map(note => ({...note, keywords: getNoteById(note.id)?.relatedKeywords ?? []}));
+  const grouped = getNotesGroupedBySection(index);
 
   // ItemList JSON-LD — 87 notes as a structured collection (rich result eligibility)
   const itemListJsonLd = {
@@ -75,7 +77,8 @@ export default function NotesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
-      <section className="mb-6 rounded-2xl border border-emerald-100 bg-white p-5 card-shadow text-[13px] leading-[1.75] text-slate-600 space-y-2.5">
+      <NotesHome notes={notes} grouped={grouped} />
+      <section className="mt-6 rounded-2xl border border-emerald-100 bg-white p-5 card-shadow text-[13px] leading-[1.75] text-slate-600 space-y-2.5">
         <p>
           <strong>한능검 요약노트</strong>는 <strong>기출노트</strong>가 만든 <strong>한국사능력검정시험 무료 학습 자료</strong>입니다.
           출제 범위를 <strong>7개 대단원 {notes.length}개 시대별 주제</strong>로 나누어 핵심 개념을 정리한 시험 대비 자료로,
@@ -95,7 +98,6 @@ export default function NotesPage() {
           핵심 키워드로 바로 찾을 수도 있습니다. 한국사 요약노트로 한능검 1급·2급·3급 모두 무료 대비.
         </p>
       </section>
-      <NotesHome notes={notes} grouped={grouped} />
     </>
   );
 }

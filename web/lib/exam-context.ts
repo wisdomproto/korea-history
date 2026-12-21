@@ -18,6 +18,7 @@ const DEFAULT_SUBJECT_SLUG = "한국사";
 const LEGACY_OR_SITE_SEGMENTS = new Set([
   "exam",
   "notes",
+  "comics",
   "study",
   "wrong-answers",
   "my-record",

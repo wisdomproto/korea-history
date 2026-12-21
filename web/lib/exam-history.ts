@@ -65,6 +65,24 @@ export function getExamHistory(
   }
 }
 
+export function resetExamHistory(
+  examSlug: string = DEFAULT_EXAM_SLUG,
+  subjectSlug: string = DEFAULT_SUBJECT_SLUG,
+): void {
+  if (typeof window === "undefined") return;
+  migrate();
+  localStorage.removeItem(compoundKey(examSlug, subjectSlug));
+
+  if (examSlug === DEFAULT_EXAM_SLUG && subjectSlug === DEFAULT_SUBJECT_SLUG) {
+    localStorage.removeItem("gcnote-marked-han-questions-v1");
+    localStorage.removeItem("gcnote-study-progress-v1");
+    sessionStorage.removeItem("studySession");
+    for (const key of Object.keys(localStorage)) {
+      if (/^answered-\d+$/.test(key)) localStorage.removeItem(key);
+    }
+  }
+}
+
 export function saveExamRecord(
   record: Omit<ExamRecord, "date" | "grade">,
   examSlug: string = DEFAULT_EXAM_SLUG,

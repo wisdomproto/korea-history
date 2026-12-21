@@ -11,6 +11,7 @@ interface Props {
   noteTitle: string;
   relatedNotes: RelatedNote[];
   relatedQuestionCount: number;
+  broad?: boolean;
 }
 
 /**
@@ -32,7 +33,7 @@ export function NoteIntro({ sectionId, noteTitle }: { sectionId: string; noteTit
   );
 }
 
-export function NoteOutro({ sectionId, relatedNotes, relatedQuestionCount }: Props) {
+export function NoteOutro({ sectionId, relatedNotes, relatedQuestionCount, broad }: Props) {
   const ctx = NOTE_SECTION_CONTEXT[sectionId];
   if (!ctx) return null;
   return (
@@ -49,7 +50,13 @@ export function NoteOutro({ sectionId, relatedNotes, relatedQuestionCount }: Pro
           이 단원의 시험 출제 경향
         </h2>
         <p>{ctx.examFrequency}</p>
-        {relatedQuestionCount > 0 && (
+        {broad && relatedQuestionCount > 0 && (
+          <p className="mt-2 text-slate-500">
+            ‘단원 키워드로 더 풀기’에서 <strong>{relatedQuestionCount}문제</strong>를 연습할 수 있습니다.
+            선택지에만 관련 인물이나 지명이 나오는 문제도 포함합니다.
+          </p>
+        )}
+        {!broad && relatedQuestionCount > 0 && (
           <p className="mt-2 text-slate-500">
             이 노트와 직접 연계된 기출은 <strong>{relatedQuestionCount}문제</strong>이며, 노트 하단의
             &lsquo;관련 기출 풀기&rsquo; 버튼으로 바로 학습 세션을 시작할 수 있습니다.

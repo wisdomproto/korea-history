@@ -1,0 +1,20 @@
+.tools,.folds,.folds button,.print {display:flex;align-items:center}
+.tools {gap:12px;margin:0 0 10px;flex-wrap:wrap}
+.folds {margin-right:auto}
+.tools>div:first-child:not(.folds) + .folds {margin-right:6px}
+@media(max-width:760px) {
+  .tools>div:first-child:not(.folds) {flex-basis:100%}
+  .tools>div:first-child:not(.folds) + .folds {margin-right:auto}
+}
+.folds button,.print {gap:5px;font-size:13px;line-height:1.4;font-weight:650;color:#555c52;min-height:36px;white-space:nowrap}
+.folds button+button::before {content:"";width:1px;height:13px;margin:0 8px 0 13px;background:#cfc9ba}
+.folds button:hover,.print:hover {color:#185649;text-decoration:underline}
+.tools svg {flex:none}
+@media(max-width:580px) {
+  .tools {gap:6px;margin-bottom:7px}
+  .folds button {font-size:12px;gap:2px}
+  .folds button+button::before {margin:0 5px 0 8px}
+  .print {justify-content:center;width:34px}
+  .print span {display:none}
+}
+@media print {.tools {display:none}}

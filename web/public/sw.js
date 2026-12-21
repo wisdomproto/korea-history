@@ -24,7 +24,8 @@ self.addEventListener("fetch", (e) => {
   e.respondWith(
     caches.open(CACHE).then(async (cache) => {
       const cached = await cache.match(req);
-      if (cached) return cached;
+      const needsFreshContent = url.pathname.startsWith("/exam-questions/") || url.pathname.startsWith("/history-map/");
+      if (cached && !needsFreshContent) return cached;
       try {
         const res = await fetch(req);
         if (res.ok) cache.put(req, res.clone());

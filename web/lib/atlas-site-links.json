@@ -1,0 +1,9581 @@
+{
+  "1333102680000": {
+    "notes": [
+      "s1-01"
+    ],
+    "questions": [
+      {
+        "id": 76001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333403340000": {
+    "notes": [
+      "s1-01"
+    ],
+    "questions": [
+      {
+        "id": 79001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333303980000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 71045,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1112602850000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 68048,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1332102660000": {
+    "notes": [
+      "s1-01"
+    ],
+    "questions": [
+      {
+        "id": 58001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333803350000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 81001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331102670000": {
+    "notes": [
+      "s1-01"
+    ],
+    "questions": [
+      {
+        "id": 74001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1332301370000": {
+    "notes": [
+      "s1-01",
+      "s7-16"
+    ],
+    "questions": []
+  },
+  "1333503910000": {
+    "notes": [
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 68001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333604100000": {
+    "notes": [
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 80001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1332603320000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 67001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333402490000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 75001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 73001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 45001,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W국내성": {
+    "notes": [
+      "s1-02"
+    ],
+    "questions": [
+      {
+        "id": 77008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72003,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68008,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57047,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56003,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 40004,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1331100110000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 60022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333700160000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 59007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333101620000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 73024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W위나암성": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 81005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75002,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73002,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65005,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60004,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44006,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333803410000": {
+    "notes": [
+      "s1-05",
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 79004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 40003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333700790000": {
+    "notes": [
+      "s1-04",
+      "s1-05",
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 81006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 45003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331102430000": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 72004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51004,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W안악_3호분": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 72005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 64003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0034847-2": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 64007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0014571": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 56006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ],
+    "figure": {
+      "id": 56006,
+      "title": "덕흥리 고분 벽화 · 북두칠성",
+      "box": "146 153 182 105",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773505347321_z3h5ru.png"
+    }
+  },
+  "W태왕릉": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": []
+  },
+  "W광개토왕릉비": {
+    "notes": [
+      "s1-04"
+    ],
+    "questions": [
+      {
+        "id": 55003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W장군총": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 74003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W평양성_(고구려)": {
+    "notes": [
+      "s1-07",
+      "s1-09",
+      "s2-01",
+      "s3-08"
+    ],
+    "questions": [
+      {
+        "id": 80005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 79003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75007,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73005,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 69004,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68020,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65023,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64007,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61019,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59005,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57005,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55023,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54006,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54023,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50005,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46028,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 45024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42008,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 17022,
+        "choices": [],
+        "direct": true,
+        "scan": false
+      }
+    ]
+  },
+  "W안학궁": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 43032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0059958": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 43032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ],
+    "figure": {
+      "id": 43032,
+      "title": "평양 답사 지도 · 오른쪽 위 대성산성",
+      "box": "26 211 362 198",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773555517494_iuupx9.png"
+    }
+  },
+  "W무용총": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 68014,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W각저총": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 44005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W황남대총": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 75003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333400120000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 69029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68004,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55028,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42030,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41029,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W쌍영총": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 78005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W금관총": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 75003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113302050000": {
+    "notes": [
+      "s1-04"
+    ],
+    "questions": []
+  },
+  "2333301280000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 57012,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W김해_파사석탑": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 42004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333100560000": {
+    "notes": [
+      "s3-08"
+    ],
+    "questions": [
+      {
+        "id": 79022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78022,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58022,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55023,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54023,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53022,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W천마총": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 77004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48009,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1113702420000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 54004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333400130000": {
+    "notes": [
+      "s1-04",
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 80003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71045,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66047,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333400050000": {
+    "notes": [
+      "s1-07",
+      "s2-01"
+    ],
+    "questions": [
+      {
+        "id": 75009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59003,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56004,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333400140000": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 75009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56004,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333700060000": {
+    "notes": [
+      "s1-04",
+      "s1-10",
+      "s2-06"
+    ],
+    "questions": [
+      {
+        "id": 81004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74003,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73007,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71004,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70006,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69011,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68006,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67006,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66015,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62006,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61005,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60050,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59007,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58010,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55009,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53016,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51003,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49005,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47004,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46015,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44010,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43004,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42009,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41009,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40009,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1113300550000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 70022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65017,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64016,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59015,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57015,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45025,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44015,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41020,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1111100030000": {
+    "notes": [
+      "s1-04"
+    ],
+    "questions": [
+      {
+        "id": 71025,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70026,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66030,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65027,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64027,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63027,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60024,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59027,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57025,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51022,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50020,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49026,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47026,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42027,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333404340000": {
+    "notes": [
+      "s1-10"
+    ],
+    "questions": [
+      {
+        "id": 72004,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54009,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41006,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "E0077800": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 55003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ],
+    "figure": {
+      "id": 55003,
+      "title": "지안 고구려 유적 답사 지도 · (다) 오회분 5호묘",
+      "box": "44 144 334 198",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773544042492_geo8c2.png"
+    }
+  },
+  "1113400090000": {
+    "notes": [
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 75009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62006,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56004,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333105260000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 73010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W강서대묘": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 70005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43003,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113700310000": {
+    "notes": [
+      "s1-04"
+    ],
+    "questions": [
+      {
+        "id": 60050,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52003,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1113700300000": {
+    "notes": [
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 72010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59015,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333401350000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 41006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113500110000": {
+    "notes": [
+      "s1-04",
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 81009,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80010,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 78004,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 77005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72009,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69004,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67003,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65003,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64006,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63011,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62006,
+        "choices": [
+          1,
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60009,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57005,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55004,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54009,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53004,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50007,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46004,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45006,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42008,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1113200480000": {
+    "notes": [
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 64016,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "E0034847": {
+    "notes": [
+      "s2-01"
+    ],
+    "questions": [
+      {
+        "id": 80009,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68005,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48005,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2333802890000": {
+    "notes": [
+      "s1-10"
+    ],
+    "questions": [
+      {
+        "id": 62012,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46014,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113502890000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 75009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72004,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68004,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333400900000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 80005,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 76046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75010,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70010,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55004,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53005,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52010,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41007,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333204950000": {
+    "notes": [
+      "s1-10"
+    ],
+    "questions": [
+      {
+        "id": 76007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113700150000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 71018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 64050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 57015,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52014,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333100570000": {
+    "notes": [
+      "s3-09",
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 77022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 73024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71022,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70021,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 57021,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43025,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333700210000": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": []
+  },
+  "1333700180000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 59007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113700180000": {
+    "notes": [
+      "s1-10",
+      "s1-13"
+    ],
+    "questions": [
+      {
+        "id": 76007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74013,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70022,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65017,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64016,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52014,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47009,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 40009,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1122104340000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 78050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50012,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333701580000": {
+    "notes": [
+      "s1-07"
+    ],
+    "questions": [
+      {
+        "id": 74006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113701120000": {
+    "notes": [
+      "s1-07",
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 74006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62006,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113700200000": {
+    "notes": [
+      "s1-07",
+      "s1-12",
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 81008,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80004,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68017,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67008,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58010,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52003,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46007,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1113700240000": {
+    "notes": [
+      "s1-07",
+      "s1-13",
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 75017,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333605050000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 80016,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70006,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66016,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65017,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60007,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57015,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56007,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55008,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54014,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52014,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51006,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45025,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43016,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "WShangjing_Longquanfu": {
+    "notes": [
+      "s1-09",
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 77050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 73008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63008,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113500620000": {
+    "notes": [
+      "s1-08"
+    ],
+    "questions": [
+      {
+        "id": 81009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63011,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49010,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45010,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45025,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "E0051146": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 72007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68048,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ],
+    "figure": {
+      "id": 72007,
+      "title": "정혜 공주 무덤 구조도와 묘지석",
+      "box": "73 17 285 116",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773477308140_sjalqc.png"
+    }
+  },
+  "E0051192": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 73008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ],
+    "figure": {
+      "id": 58008,
+      "title": "정효 공주 묘지석",
+      "box": "19 94 61 98",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773503883417_juc8ep.png"
+    }
+  },
+  "1113800520000": {
+    "notes": [
+      "s2-06",
+      "s2-11",
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 70022,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66047,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 57006,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46014,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333603080000": {
+    "notes": [
+      "s1-07"
+    ],
+    "questions": [
+      {
+        "id": 80007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 79010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78012,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 77010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76005,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 75016,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71014,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 69012,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66006,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65009,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63006,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62009,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61011,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58014,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57010,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56009,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55012,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53007,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52010,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51010,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49010,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48016,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47010,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45017,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44008,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43012,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42012,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41010,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40010,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333700300000": {
+    "notes": [
+      "s1-11"
+    ],
+    "questions": [
+      {
+        "id": 78008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333403070000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 73007,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333204480000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 66047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113600530000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 72034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113601170000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 80009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113600570000": {
+    "notes": [
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 72010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 45008,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333605070000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 70022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1123701370000": {
+    "notes": [
+      "s7-07"
+    ],
+    "questions": [
+      {
+        "id": 43047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333700010000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 75010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58009,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W만월대": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 81049,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 77040,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 57047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42019,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2333700150000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 73011,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2333400440000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 69010,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49012,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1113300410000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 77014,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46017,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113403230000": {
+    "notes": [
+      "s1-13"
+    ],
+    "questions": [
+      {
+        "id": 75018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 64016,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56004,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44015,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1123700530000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 81018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0022109": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 61024,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60025,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54023,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "E0019664": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 71013,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ],
+    "figure": {
+      "id": 53016,
+      "title": "흥왕사 터 출토 · 대각국사 의천 묘지명 탁본",
+      "box": "40 84 135 192",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773546279584_4mk1ll.png"
+    }
+  },
+  "1333204660000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 64016,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "E0043423": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 77037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76018,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65013,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41015,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ],
+    "figure": {
+      "id": 65013,
+      "title": "관련 인물 · 국청사를 중심으로 천태종을 개창한 의천",
+      "box": "66 80 116 155",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773570535130_oei7h1.png"
+    }
+  },
+  "1333605060000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 74016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54014,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46014,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1123602980000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 66016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W강동성": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 42016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1123613960000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 80016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78017,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 77017,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74016,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70012,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56007,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53016,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47009,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46014,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41015,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2333100440000": {
+    "notes": [
+      "s2-06"
+    ],
+    "questions": [
+      {
+        "id": 79022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 77018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70015,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64011,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63048,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62014,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59014,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57014,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54012,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51015,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48013,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 45011,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42016,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40011,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1332301320000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 73024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2333100690000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 78013,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66013,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1332301300000": {
+    "notes": [
+      "s5-01"
+    ],
+    "questions": [
+      {
+        "id": 77029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70028,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 69029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60031,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55030,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50027,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46031,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333601260000": {
+    "notes": [
+      "s2-06"
+    ],
+    "questions": [
+      {
+        "id": 78016,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 75012,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68015,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65018,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64014,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60015,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58021,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45017,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333903960000": {
+    "notes": [
+      "s2-06"
+    ],
+    "questions": [
+      {
+        "id": 73015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66047,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1113400490000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 76046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65017,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52014,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49012,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1111100860000": {
+    "notes": [
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 68029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W공민왕릉": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 42019,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333303150000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 79011,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 73019,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71018,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69011,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60046,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59025,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51017,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49012,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333801180000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 77022,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66022,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61024,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55023,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47022,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45035,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 40033,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W선죽교": {
+    "notes": [
+      "s3-01"
+    ],
+    "questions": []
+  },
+  "1331101170000": {
+    "notes": [
+      "s3-01",
+      "s3-02",
+      "s3-15",
+      "s5-05"
+    ],
+    "questions": [
+      {
+        "id": 81019,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 81030,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80024,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 80047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 79030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78037,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 76029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75044,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74019,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73031,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71027,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71038,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67044,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66027,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65024,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65047,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63038,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60019,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51033,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44041,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42036,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40017,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331101250000": {
+    "notes": [
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 81021,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 80002,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75025,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74019,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71030,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53012,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42012,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 40034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331101210000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331100100000": {
+    "notes": [
+      "s3-01",
+      "s3-06"
+    ],
+    "questions": [
+      {
+        "id": 75025,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 73024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1121100010000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 70037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1111100010000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 74027,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47041,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331101430000": {
+    "notes": [
+      "s2-11",
+      "s3-04",
+      "s3-13",
+      "s3-15",
+      "s4-01"
+    ],
+    "questions": [
+      {
+        "id": 81011,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 79018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 77035,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 76015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75013,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73013,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68027,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67027,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67031,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66007,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65035,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62018,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62050,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 60023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59011,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58011,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54020,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53029,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51008,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47020,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 46012,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44026,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 40036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1483701220000": {
+    "notes": [
+      "s4-05"
+    ],
+    "questions": [
+      {
+        "id": 71018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331101220000": {
+    "notes": [
+      "s3-15",
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 80024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74019,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 64018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62022,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2332100070000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 45024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "2113100510000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 69002,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333503390000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 74019,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65045,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60026,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1123903220000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 59042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1483701890000": {
+    "notes": [
+      "s7-16"
+    ],
+    "questions": []
+  },
+  "1111100020000": {
+    "notes": [
+      "s1-12",
+      "s3-02"
+    ],
+    "questions": [
+      {
+        "id": 79037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 77044,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 76034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74034,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73039,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72017,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71044,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70039,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63021,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59025,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56016,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53017,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49012,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43044,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40039,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1331101230000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 70031,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68027,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56020,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333401160000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 58026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331100330000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 78041,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74037,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54030,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53036,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333700550000": {
+    "notes": [
+      "s3-07",
+      "s3-13",
+      "s3-14",
+      "s3-15"
+    ],
+    "questions": [
+      {
+        "id": 81019,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 78021,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 77015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74023,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73020,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70019,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69021,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68018,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64027,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61014,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52016,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333701540000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 71021,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W개성_숭양서원": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 76015,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42019,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333701700000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 74023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 64050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2332100050000": {
+    "notes": [
+      "s3-08"
+    ],
+    "questions": [
+      {
+        "id": 78050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75023,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67024,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55023,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 17022,
+        "choices": [],
+        "direct": true,
+        "scan": false
+      }
+    ]
+  },
+  "1353300420000": {
+    "notes": [
+      "s3-08"
+    ],
+    "questions": [
+      {
+        "id": 72024,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70018,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69025,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67024,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62025,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59048,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51023,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48025,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41023,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333401050000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 66022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331101240000": {
+    "notes": [
+      "s7-04"
+    ],
+    "questions": [
+      {
+        "id": 80033,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 79037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 77033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60041,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52021,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51038,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48038,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47048,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333800640000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 72050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "3412600070000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 68020,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67024,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333501020000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 71045,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333702600000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 77021,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333501660000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 65045,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1331102710000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333403830000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 44019,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331101010000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 67015,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43025,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1332302250000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 51029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1332302270000": {
+    "notes": [
+      "s5-01"
+    ],
+    "questions": [
+      {
+        "id": 80028,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72031,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71028,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67029,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66047,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56011,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53031,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48031,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46031,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333101390000": {
+    "notes": [
+      "s5-01"
+    ],
+    "questions": [
+      {
+        "id": 76029,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61031,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "2333300250000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 77015,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69025,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67027,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58028,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48025,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0022058": {
+    "notes": [
+      "s5-04"
+    ],
+    "questions": [
+      {
+        "id": 81023,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80027,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 79023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 76025,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73022,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72028,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70024,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66025,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65024,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58023,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57024,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53026,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52023,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49015,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47030,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43031,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42024,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333302120000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 46017,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W탕평비": {
+    "notes": [
+      "s4-01"
+    ],
+    "questions": [
+      {
+        "id": 81026,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80021,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 78024,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 77024,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 75024,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74022,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72020,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70017,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69026,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67027,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65019,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62022,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57022,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56020,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54021,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53029,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52019,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49024,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47019,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46026,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45028,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44023,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43027,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41019,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1123503080000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 65045,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331102370000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 64005,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333102060000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 81023,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67027,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42019,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1333100030000": {
+    "notes": [
+      "s4-01",
+      "s7-16"
+    ],
+    "questions": [
+      {
+        "id": 77026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74019,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 73024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58021,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56024,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55022,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50018,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47024,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45028,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43024,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "3413401870000": {
+    "notes": [
+      "s5-01"
+    ],
+    "questions": [
+      {
+        "id": 77029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 76046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75027,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73027,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 70028,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65029,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64028,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61031,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58026,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56030,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55028,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53028,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52031,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51035,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50041,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48025,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47029,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45016,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42019,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41031,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "2333301180000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 74025,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331102570000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W청주_척화비": {
+    "notes": [
+      "s5-01",
+      "s5-02"
+    ],
+    "questions": [
+      {
+        "id": 81028,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80017,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 79029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 74031,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73035,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71028,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69030,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 67029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61031,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57042,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56030,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54030,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53031,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52029,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51032,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50029,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0040700": {
+    "notes": [
+      "s5-03"
+    ],
+    "questions": [
+      {
+        "id": 78030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 64033,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49039,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "2331100160000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 81014,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68036,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67039,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66032,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65035,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61042,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59039,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55044,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54038,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53032,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52040,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48027,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44029,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42041,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41043,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W제중원": {
+    "notes": [
+      "s5-03",
+      "s5-05"
+    ],
+    "questions": [
+      {
+        "id": 76034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71042,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58030,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50032,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46024,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40033,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W이화학당": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 78030,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 76040,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65035,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62035,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52041,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45038,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40033,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W육영공원": {
+    "notes": [
+      "s5-03"
+    ],
+    "questions": [
+      {
+        "id": 79034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75035,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72035,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71038,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65035,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64033,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59037,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57041,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56029,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55034,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54034,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49036,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47036,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45037,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43044,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1331102530000": {
+    "notes": [
+      "s5-03",
+      "s5-04"
+    ],
+    "questions": [
+      {
+        "id": 81031,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 75030,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63034,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62027,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59038,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57027,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51038,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50034,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48018,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44035,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 40032,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333502950000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 78032,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58029,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56032,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50033,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43036,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1333403870000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 73031,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65047,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64029,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 62032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 58029,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56032,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53037,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51033,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49033,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47034,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42032,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41033,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1331100320000": {
+    "notes": [
+      "s5-04"
+    ],
+    "questions": [
+      {
+        "id": 79037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78041,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74037,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 69032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66033,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65040,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 61035,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54030,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53036,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51041,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50037,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41033,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1331103540000": {
+    "notes": [
+      "s1-12"
+    ],
+    "questions": [
+      {
+        "id": 74036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48038,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331101570000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 60032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49032,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "1331102580000": {
+    "notes": [
+      "s7-10"
+    ],
+    "questions": [
+      {
+        "id": 76035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75031,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71037,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63035,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59034,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56037,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49033,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48039,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46038,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W하얼빈역": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 80037,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 75033,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71037,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59034,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53039,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50035,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49038,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48039,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46038,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45045,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 42036,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1332202900000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 81050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0028159": {
+    "notes": [
+      "s6-02"
+    ],
+    "questions": [
+      {
+        "id": 81029,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80040,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71036,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67041,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65037,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61044,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54040,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 53039,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52043,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51037,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49039,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46035,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44042,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41034,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40037,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ],
+    "figure": {
+      "id": 61044,
+      "title": "서전서숙 기념비",
+      "box": "163 310 98 91",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773502682454_83tukl.png"
+    }
+  },
+  "1331103240000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 40036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "E0018242": {
+    "notes": [
+      "s6-02",
+      "s6-10"
+    ],
+    "questions": [
+      {
+        "id": 71036,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61044,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48040,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ],
+    "figure": {
+      "id": 61044,
+      "title": "명동학교 전경",
+      "box": "18 310 140 91",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773502682454_83tukl.png"
+    }
+  },
+  "W신흥무관학교": {
+    "notes": [
+      "s6-02"
+    ],
+    "questions": [
+      {
+        "id": 80040,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 76038,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74038,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70034,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68040,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66050,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 65037,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59035,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58033,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 56044,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55040,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 54035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 51037,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49041,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46035,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45039,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 44042,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 43041,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42046,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40037,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "E0042294": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 61044,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ],
+    "figure": {
+      "id": 61044,
+      "title": "용정촌 윤동주 생가",
+      "box": "267 310 136 91",
+      "src": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773502682454_83tukl.png"
+    }
+  },
+  "1333102070000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 64014,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W경성제국대학": {
+    "notes": [
+      "s6-01",
+      "s6-05"
+    ],
+    "questions": [
+      {
+        "id": 81039,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 80035,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 79037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78038,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 75035,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 74034,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73039,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72041,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71040,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70040,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 69038,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68034,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 67038,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66037,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63038,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 61037,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59041,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 57041,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55039,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52042,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 48034,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 47043,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42044,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 26043,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "1331102840000": {
+    "notes": [
+      "s6-14"
+    ],
+    "questions": [
+      {
+        "id": 77049,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 71037,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 63039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53044,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "WGovernment-General_of_Chōsen_Building": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 80047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 69050,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68027,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66027,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54048,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 48018,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 41021,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "SH1926": {
+    "notes": [
+      "s6-04",
+      "s6-10",
+      "s6-11",
+      "s6-12",
+      "s7-01",
+      "s7-03",
+      "s7-04"
+    ],
+    "questions": [
+      {
+        "id": 80043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 78035,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 77042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 77046,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 72036,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 71043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70041,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 69033,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68035,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 68047,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 66030,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66041,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64041,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 64050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63031,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 63040,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 59036,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59040,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58035,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 57046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 55041,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 55045,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53045,
+        "choices": [],
+        "direct": true,
+        "scan": false
+      },
+      {
+        "id": 52043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 52045,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50038,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50044,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50045,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 49040,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 49041,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47041,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 46050,
+        "choices": [],
+        "direct": true,
+        "scan": false
+      },
+      {
+        "id": 45036,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45040,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45041,
+        "choices": [
+          2
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 45045,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44040,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 44042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 43040,
+        "choices": [],
+        "direct": true,
+        "scan": false
+      },
+      {
+        "id": 42038,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 42046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41036,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 41039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "2332400260000": {
+    "notes": [
+      "s6-06",
+      "s6-07",
+      "s6-08",
+      "s6-09"
+    ],
+    "questions": [
+      {
+        "id": 81037,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 77038,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 72042,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 64037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 62037,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58049,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 57037,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 56043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 54044,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 53036,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 52038,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 51045,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 50036,
+        "choices": [
+          5
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 40041,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "2333601830000": {
+    "notes": [
+      "s6-06",
+      "s6-07"
+    ],
+    "questions": [
+      {
+        "id": 79039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "4412400160000": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 69049,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 68044,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "WKorean_Demilitarized_Zone": {
+    "notes": [
+      "s7-13"
+    ],
+    "questions": [
+      {
+        "id": 74049,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 73050,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 70043,
+        "choices": [
+          1
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 66049,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 65046,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 59050,
+        "choices": [
+          3
+        ],
+        "direct": false,
+        "scan": false
+      },
+      {
+        "id": 58042,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50047,
+        "choices": [
+          4
+        ],
+        "direct": false,
+        "scan": false
+      }
+    ]
+  },
+  "W국립서울현충원": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 60022,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 47044,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W국회의사당_(대한민국)": {
+    "notes": [],
+    "questions": [
+      {
+        "id": 75046,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 60043,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      },
+      {
+        "id": 50039,
+        "choices": [],
+        "direct": false,
+        "scan": true
+      }
+    ]
+  },
+  "W국립5·18민주묘지": {
+    "notes": [
+      "s7-11"
+    ],
+    "questions": []
+  }
+}

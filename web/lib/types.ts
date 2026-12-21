@@ -32,6 +32,10 @@ export interface Question {
   content: string;
   passage?: string;
   imageUrl?: string;
+  fullQuestionImage?: boolean;
+  officialCorrection?: boolean;
+  /** Linked 고급 item outside the complete exams available for review. */
+  archiveSource?: string;
   choices: [string, string, string, string, string];
   choiceImages?: (string | null)[];
   correctAnswer: number; // 1-5

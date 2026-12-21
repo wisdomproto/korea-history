@@ -23,16 +23,17 @@ interface Props {
   hideRelatedNotes?: boolean;
   /** Hide the in-card YouTube embed (parent renders it elsewhere, e.g. page bottom) */
   hideYouTubeInCard?: boolean;
+  embedded?: boolean;
 }
 
 /**
  * Wraps QuestionCard and auto-saves wrong answers to localStorage.
  * Also marks the question as answered for the nav dot coloring.
  */
-export default function QuestionWithTracking({ question, exam, youtube, relatedNotes, onAnswered, hideRelatedNotes, hideYouTubeInCard }: Props) {
+export function useAnswerTracking(question: Question, exam: Exam, onAnswered?: () => void) {
   const examSlug = useCurrentExamSlug();
   const subjectSlug = useCurrentSubjectSlug();
-  const handleSubmit = (selectedAnswer: number, isCorrect: boolean) => {
+  return (selectedAnswer: number, isCorrect: boolean) => {
     // Save wrong answer / auto-resolve (per-(exam,subject) scoped)
     handleAnswerResult(
       question.id,
@@ -59,6 +60,12 @@ export default function QuestionWithTracking({ question, exam, youtube, relatedN
     // Notify parent (e.g. side panel)
     onAnswered?.();
   };
+}
 
-  return <QuestionCard question={question} onAnswerSubmit={handleSubmit} youtube={youtube} relatedNotes={relatedNotes} hideRelatedNotes={hideRelatedNotes} hideYouTubeInCard={hideYouTubeInCard} />;
+export default function QuestionWithTracking({ question, exam, youtube, relatedNotes, onAnswered, hideRelatedNotes, hideYouTubeInCard, embedded }: Props) {
+  const handleSubmit = useAnswerTracking(question, exam, onAnswered);
+  // Older single questions have no /exam/[number] route. Preserve the
+  // embedded attempt without adding a broken link to the wrong-answer list.
+  if (question.archiveSource) return <QuestionCard question={question} examNumber={exam.examNumber} embedded hideRelatedNotes hideYouTubeInCard onAnswerSubmit={onAnswered} />;
+  return <QuestionCard question={question} examNumber={exam.examNumber} onAnswerSubmit={handleSubmit} onRestore={onAnswered} youtube={youtube} relatedNotes={relatedNotes} hideRelatedNotes={hideRelatedNotes} hideYouTubeInCard={hideYouTubeInCard} embedded={embedded} />;
 }

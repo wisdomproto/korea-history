@@ -105,11 +105,11 @@
     {
       "content": "다음 설명에 해당하는 문화유산으로 옳은 것은?",
       "choices": [
-        "백제금동대향로",
-        "신라 금관총 금관",
-        "고려 청자",
-        "통일신라 석탑",
-        "고구려 벽화"
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "correctAnswer": 1,
       "points": 2,
@@ -130,7 +130,8 @@
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773552888170_zn71g6.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773552895748_r5c2kn.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773552902774_wehfuq.png"
-      ]
+      ],
+      "officialCorrection": true
     },
     {
       "content": "(가) 국가에 대한 설명으로 옳은 것은?",
@@ -350,11 +351,11 @@
     {
       "content": "(가)에 해당하는 문화유산으로 옳은 것은?",
       "choices": [
-        "논산 관촉사 석조미륵보살입상",
-        "해남 대흥사 철조여래좌상",
-        "평창 월정사 팔각구층석탑",
-        "안동 이천동 석불입상",
-        "고려 청자 사자형 뚜껑 향로"
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "correctAnswer": 1,
       "points": 1,
@@ -373,7 +374,8 @@
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773552938517_08716l.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773552948962_mwry97.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773552956905_ab8hff.png"
-      ]
+      ],
+      "officialCorrection": true
     },
     {
       "content": "교사의 질문에 대한 학생의 답변으로 옳은 것은?",
@@ -654,11 +656,11 @@
     {
       "content": "(가)의 작품으로 옳은 것은?",
       "choices": [
-        "정선, 인왕제색도",
-        "김홍도, 씨름",
-        "강세황, 영통동구도",
-        "신윤복, 단오풍정",
-        "김정희, 세한도"
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "correctAnswer": 2,
       "points": 1,
@@ -669,8 +671,10 @@
       "examId": 41,
       "questionNumber": 27,
       "keywords": [
-        "김정희",
-        "김홍도"
+        "정선",
+        "인왕제색도",
+        "김홍도",
+        "세한도"
       ],
       "explanation": "(가): 정선\n-> 키워드: 겸재, 금강전도, 경교명승첩\n1. 김홍도, 을묘년화첩 중 <총석정>\n2. 정선, <인왕제색도>\n3. 강세황, <영통동구도>(음영법 사용)\n4. 김정희, <세한도>\n5. 안견, <몽유도원도>",
       "imageUrl": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773553071050_grn0a7.png",
@@ -680,7 +684,8 @@
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773553099910_8dww9y.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773553108576_m6uncq.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773553117273_0mbprd.png"
-      ]
+      ],
+      "officialCorrection": true
     },
     {
       "content": "밑줄 그은 '시기'에 있었던 사실로 옳지 않은 것은?",

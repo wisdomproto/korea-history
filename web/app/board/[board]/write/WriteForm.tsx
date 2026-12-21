@@ -7,15 +7,17 @@ import BreadCrumb from "@/components/BreadCrumb";
 interface Props {
   board: string;
   label: string;
+  initialTitle?: string;
+  initialContent?: string;
 }
 
-export default function WriteForm({ board, label }: Props) {
+export default function WriteForm({ board, label, initialTitle = "", initialContent = "" }: Props) {
   const router = useRouter();
   const isNotice = board === "notice";
 
   const [nickname, setNickname] = useState(isNotice ? "관리자" : "");
-  const [title, setTitle] = useState("");
-  const [content, setContent] = useState("");
+  const [title, setTitle] = useState(initialTitle);
+  const [content, setContent] = useState(initialContent);
   const [password, setPassword] = useState("");
   const [adminPassword, setAdminPassword] = useState(() => {
     if (typeof window !== "undefined" && isNotice) {

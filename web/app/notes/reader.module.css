@@ -1,0 +1,50 @@
+.page {min-width:0}
+/* Keep the top of the destination below the site header on chapter changes. */
+.page > div {scroll-margin-top:calc(69px + 1.25rem)}
+.spread {
+  display:grid; grid-template-columns:260px minmax(0,1fr); gap:26px;
+  width:min(1278px,100vw - 56px); position:relative; left:50%; transform:translateX(-50%);
+}
+.aside {position:sticky;top:84px;align-self:start;height:calc(100dvh - 104px)}
+.atlasReader {width:min(1440px,100vw - 32px);position:relative;left:50%;transform:translateX(-50%);}
+@media(max-width:760px){.atlasReader{width:calc(100vw - 20px)}}
+.dialog {margin:0 auto 0 0;padding:0;border:none;background:none;width:min(330px,92vw);max-width:none;height:100dvh;max-height:none}
+.dialog::backdrop {background:#1e281e66}
+:global(html):has(.dialog[open]) {overflow:hidden}
+.panel {
+  height:100%;background:#fffdf7;color:#302f25;display:flex;flex-direction:column;
+  letter-spacing:-.025em;box-shadow:0 4px 18px #574d3412;overflow:hidden;
+}
+.aside .panel {border:1px solid #d8d1bf;border-radius:16px}
+.panel button,.toggle {cursor:pointer}
+.head,.head button,.search,.list button,.recent a,.list a {display:flex;align-items:center}
+.head {justify-content:space-between;margin:16px 16px 12px 19px}
+.head h2 {font-size:19px;font-weight:850;font-family:var(--gc-font-serif)}
+.head small,.list small {font:600 12px var(--gc-font-sans);color:#827967;margin-left:3px}
+.head button {font-size:13px;font-weight:700;gap:3px;padding:6px;color:#26584a}
+.search {border-radius:9px;border:1px solid #d8d3c5;background:white;margin:0 14px 13px;gap:7px;padding:10px;color:#787362}
+.search input {outline:none;min-width:0;flex:1;font-size:14px;color:#262920}
+.search:focus-within {outline:2px solid #296656}
+.list {overflow-y:auto;position:relative;padding:0 10px 10px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#d0cabe transparent;flex:1}
+.list section+section {border-top:1px solid #eee8db;margin-top:4px}
+.list button {width:100%;font-size:14px;text-align:left;padding:12px 8px 10px;gap:6px;font-weight:780}
+.list button:disabled {cursor:default}
+.list button b {margin-left:auto;color:#44685b;font-size:16px}
+.list a,.recent a {align-items:baseline;gap:9px;font-size:14px;padding:9px;line-height:1.45;border-radius:8px;color:#504c41;word-break:keep-all;overflow-wrap:anywhere}
+.list a small,.recent a small {min-width:16px;margin:0;font-weight:600;font-size:12px}
+.list a:hover,.recent a:hover,.head button:hover {background:#eceee4}
+.list a[aria-current] {color:white;background:#21584b;font-weight:720}
+.list a[aria-current] small {color:#c0e4d9}
+.list p {font-size:14px;text-align:center;margin:24px 0}
+.recent {background:#f3f4eb;padding:10px 11px;border-block:1px solid #e1e3d7}
+.recent h3 {color:#6c7462;font-size:12px;font-weight:700;margin:0 9px 4px}
+.recent a {color:#21584b;font-weight:650;padding-block:4px}
+.recent a span {text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.index {font-size:13px;text-align:center;padding:14px;color:#205649;font-weight:750;border-top:1px solid #e5dfd2}
+@media(max-width:760px) {
+  .search input {font-size:16px}
+}
+@media print {
+  .aside,.dialog {display:none!important}
+  .spread {display:block;position:static;transform:none;width:100%}
+}

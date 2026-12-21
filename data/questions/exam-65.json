@@ -578,11 +578,11 @@
     {
       "content": "(가)에 해당하는 작품으로 옳은 것은?",
       "choices": [
-        "Kim Hong-do, Pungsokdo",
-        "Jeong Seon, Inwangjesaekdo",
-        "An Gyeon, Mongyudowondo",
-        "Sin Yun-bok, Minyeo-do",
-        "Yi Am, Gyeon-do"
+        "",
+        "",
+        "",
+        "",
+        ""
       ],
       "correctAnswer": 1,
       "points": 1,
@@ -604,7 +604,8 @@
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773571026890_i15ifg.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773571036140_86u0lb.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773571041099_ybb6y7.png"
-      ]
+      ],
+      "officialCorrection": true
     },
     {
       "content": "밑줄 그은 '이 전쟁' 중에 있었던 사실로 옳은 것은?",

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { IMJIN_PATH } from "@/lib/imjin-links";
+import StudyLink from "./StudyLink";
 import { useState, useEffect } from "react";
 import ExamSelector from "@/components/ExamSelector";
 import PWAInstallButton from "@/components/PWAInstallButton";
@@ -59,6 +61,15 @@ interface HeaderProps {
 
 export default function Header({ examTypes, subjects }: HeaderProps) {
   const pathname = usePathname();
+  function openNotes(e: { preventDefault: () => void }) {
+    setMobileOpen(false);
+    if (pathname !== IMJIN_PATH) return;
+    e.preventDefault();
+    const url = new URL(window.location.href);
+    url.searchParams.delete("view");
+    if (url.href !== window.location.href) window.history.pushState(null, "", url);
+    window.scrollTo(0, 0);
+  }
   const [mobileOpen, setMobileOpen] = useState(false);
   const examSlug = getExamSlugFromPath(pathname);
   // Selector always visible. Default = 한능검 if no exam context (hub or site-wide pages).
@@ -110,7 +121,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
           borderBottom: `1px solid ${hair}`,
         }}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center gap-2 sm:gap-6 md:gap-8 px-4 sm:px-6 md:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center gap-1.5 sm:gap-4 xl:gap-8 px-2.5 sm:px-5 xl:px-8">
           {/* Logo */}
           <Link
             href="/"
@@ -119,7 +130,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
             <span
               className="font-serif-kr"
               style={{
-                fontSize: 26,
+                fontSize: "clamp(19px, 6vw, 26px)",
                 fontWeight: 900,
                 color: ink,
                 letterSpacing: "-0.04em",
@@ -137,10 +148,10 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
             subjects={subjects}
           />
 
-          {/* Cross-sell CTA — 9급 공무원 시험 컨테이너 직진. 모든 viewport 노출 (sticky header 안 항상 보임). */}
+          {/* On smaller screens this link is in the menu. */}
           <Link
             href="/9급-국가직"
-            className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full font-sans-kr no-underline transition-all shrink-0 hover:scale-[1.03] text-[12px] sm:text-[14px]"
+            className="hidden sm:inline-flex items-center gap-1.5 rounded-full font-sans-kr no-underline transition-all shrink-0 hover:scale-[1.03] text-[14px]"
             style={{
               border: `1.5px solid ${amber}`,
               color: amber,
@@ -158,19 +169,20 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
             }}
             aria-label="9급 공무원 시험 페이지로 이동"
           >
-            <span className="hidden sm:inline">←&nbsp;9급 공무원 시험</span>
-            <span className="sm:hidden">9급 공무원</span>
+            <span className="lg:hidden xl:inline">←&nbsp;9급 공무원 시험</span>
+            <span className="hidden lg:inline xl:hidden">9급 공무원</span>
           </Link>
 
           {/* Desktop Nav (학습 메뉴) — 다과목 시험 페이지에선 숨김 */}
           {navItems && (
-            <nav className="hidden md:flex items-center gap-7 shrink-0">
+            <nav className="hidden lg:flex items-center gap-4 xl:gap-7 shrink-0">
               {navItems.map(({ href, label, match }) => {
                 const active = isActive(match);
                 return (
-                  <Link
+                  <StudyLink
                     key={href}
                     href={href}
+                    onNavigate={href === "/notes" ? openNotes : undefined}
                     className="font-sans-kr no-underline transition-colors"
                     style={{
                       color: active ? ink : subtle,
@@ -184,7 +196,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
                     }}
                   >
                     {label}
-                  </Link>
+                  </StudyLink>
                 );
               })}
             </nav>
@@ -195,7 +207,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
           {/* 게시판 — 항상 우측 별도 노출 */}
           <Link
             href="/board"
-            className="hidden md:flex font-sans-kr items-center gap-1 shrink-0 no-underline transition-colors"
+            className="hidden lg:flex font-sans-kr items-center gap-1 shrink-0 no-underline transition-colors"
             style={{
               color: pathname.startsWith("/board") ? ink : subtle,
               fontSize: 15,
@@ -218,7 +230,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
           {/* Mobile menu button */}
           <button
             onClick={() => setMobileOpen((v) => !v)}
-            className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg transition-colors"
+            className="lg:hidden flex shrink-0 items-center justify-center w-9 h-9 rounded-lg transition-colors"
             style={{ color: ink }}
             aria-label="메뉴"
           >
@@ -237,7 +249,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
 
       {/* Mobile Menu Overlay */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 md:hidden">
+        <div className="fixed inset-0 z-40 lg:hidden">
           <div
             className="absolute inset-0"
             style={{ background: "rgba(20, 15, 10, 0.35)", backdropFilter: "blur(4px)" }}
@@ -256,9 +268,10 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
               {(navItems ?? []).map(({ href, label, match }) => {
                 const active = isActive(match);
                 return (
-                  <Link
+                  <StudyLink
                     key={href}
                     href={href}
+                    onNavigate={href === "/notes" ? openNotes : undefined}
                     className="flex items-center no-underline transition-colors"
                     style={{
                       padding: "14px 4px",
@@ -276,7 +289,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
                         style={{ background: amber }}
                       />
                     )}
-                  </Link>
+                  </StudyLink>
                 );
               })}
               <Link

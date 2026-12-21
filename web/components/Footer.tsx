@@ -1,4 +1,6 @@
 import Link from "next/link";
+import StudyLink from "./StudyLink";
+import { getAllExamNumbers } from "@/lib/data";
 
 const FOOTER_COLS: { t: string; items: { label: string; href: string }[] }[] = [
   {
@@ -14,11 +16,6 @@ const FOOTER_COLS: { t: string; items: { label: string; href: string }[] }[] = [
   {
     t: "회차별 (1번부터)",
     items: [
-      { label: "제77회 1번",  href: "/exam/77/1" },
-      { label: "제76회 1번",  href: "/exam/76/1" },
-      { label: "제75회 1번",  href: "/exam/75/1" },
-      { label: "제74회 1번",  href: "/exam/74/1" },
-      { label: "제73회 1번",  href: "/exam/73/1" },
       { label: "전체 회차",   href: "/exam" },
     ],
   },
@@ -32,6 +29,7 @@ const FOOTER_COLS: { t: string; items: { label: string; href: string }[] }[] = [
       { label: "대한제국",       href: "/notes/s5-04" },
       { label: "경국대전",       href: "/notes/s3-04" },
       { label: "전체 노트",      href: "/notes" },
+      { label: "연대표 · 역사 지도", href: "/notes/atlas" },
     ],
   },
   {
@@ -47,6 +45,8 @@ const FOOTER_COLS: { t: string; items: { label: string; href: string }[] }[] = [
 ];
 
 export default function Footer() {
+  const examNumbers = getAllExamNumbers();
+  const columns = FOOTER_COLS.map((col, index) => index === 1 ? {...col, items:[...examNumbers.slice(0,5).map(n=>({label:`제${n}회 1번`,href:`/exam/${n}/1`})),...col.items]} : col);
   return (
     <footer
       style={{
@@ -81,7 +81,7 @@ export default function Footer() {
             </div>
             <div style={{ lineHeight: 1.7 }}>
               <b style={{ color: "var(--gc-ink)" }}>기출노트</b>는 한국사능력검정시험(한능검)
-              무료 학습 플랫폼입니다. 제40회부터 제77회까지 1,900+ 기출문제와
+              무료 학습 플랫폼입니다. 제{examNumbers.at(-1)}회부터 제{examNumbers[0]}회까지의 기출문제와
               시대별 요약노트 87편, 깊이 있는 학습 가이드 22편을 평생 무료로 제공합니다.
               1인 개발자가 직접 운영합니다 ·{" "}
               <a
@@ -93,7 +93,7 @@ export default function Footer() {
             </div>
           </div>
           <div className="flex gap-10 md:gap-16 flex-1 md:justify-end flex-wrap">
-            {FOOTER_COLS.map((col) => (
+            {columns.map((col) => (
               <div key={col.t}>
                 <div
                   style={{
@@ -105,17 +105,19 @@ export default function Footer() {
                 >
                   {col.t}
                 </div>
-                {col.items.map((i) => (
+                {col.items.map((i) => {
+                  const ItemLink = i.href === "/notes/atlas" || (i.href === "/notes" && i.label === "요약노트") ? StudyLink : Link;
+                  return (
                   <div key={i.label} style={{ marginBottom: 6 }}>
-                    <Link
+                    <ItemLink
                       href={i.href}
                       className="no-underline transition-colors hover:text-[color:var(--gc-ink)]"
                       style={{ color: "var(--gc-subtle)" }}
                     >
                       {i.label}
-                    </Link>
+                    </ItemLink>
                   </div>
-                ))}
+                );})}
               </div>
             ))}
           </div>

@@ -157,7 +157,7 @@ export default function PWAInstallButton({ variant = "desktop" }: Props) {
           onClick={onClick}
           className="md:hidden flex font-sans-kr items-center shrink-0 transition-all"
           style={{
-            padding: "4px 10px 4px 4px",
+            padding: "5px",
             fontSize: 13,
             fontWeight: 700,
             color: "#FFFFFF",
@@ -202,7 +202,7 @@ export default function PWAInstallButton({ variant = "desktop" }: Props) {
             </svg>
           </span>
           {/* 가운데 텍스트 */}
-          <span style={{ paddingRight: 4 }}>홈 화면에 추가</span>
+          <span className="hidden min-[520px]:inline" style={{ paddingRight: 4 }}>홈 화면에 추가</span>
         </button>
         <PWAInstallModal
           env={env}

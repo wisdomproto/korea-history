@@ -1,5 +1,7 @@
 import fs from "fs";
 import path from "path";
+import { visualQuestions } from "./note-questions";
+import { evidenceIds } from "./lesson-evidence";
 
 const NOTES_DIR = path.join(process.cwd(), "..", "data", "notes");
 
@@ -22,6 +24,8 @@ export interface Note {
   content: string;
   relatedKeywords: string[];
   relatedQuestionIds: number[];
+  // Imported IDs still define the scope of the automatic keyword matcher.
+  indexedQuestionIds?: number[];
   order: number;
 }
 
@@ -38,7 +42,10 @@ export function getNotesIndex(): NoteIndex[] {
 export function getNoteById(id: string): Note | null {
   const filePath = path.join(NOTES_DIR, `${id}.json`);
   if (!fs.existsSync(filePath)) return null;
-  return JSON.parse(fs.readFileSync(filePath, "utf-8")) as Note;
+  const note = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Note;
+  note.indexedQuestionIds = [...new Set([...(visualQuestions[id] ?? []), ...note.relatedQuestionIds])];
+  note.relatedQuestionIds = [...new Set([...note.indexedQuestionIds, ...evidenceIds(id)])];
+  return note;
 }
 
 /** Get all note IDs (for generateStaticParams). */
@@ -47,8 +54,7 @@ export function getAllNoteIds(): string[] {
 }
 
 /** Group notes index by sectionId. */
-export function getNotesGroupedBySection(): Record<string, NoteIndex[]> {
-  const index = getNotesIndex();
+export function getNotesGroupedBySection(index = getNotesIndex()): Record<string, NoteIndex[]> {
   const grouped: Record<string, NoteIndex[]> = {};
   for (const note of index) {
     if (!grouped[note.sectionId]) grouped[note.sectionId] = [];
@@ -71,6 +77,10 @@ function getQuestionNoteMap(): Record<number, string[]> {
       if (!map[qid]) map[qid] = [];
       map[qid].push(meta.id);
     }
+  }
+  // Direct picture matches take precedence over mentions in distractors.
+  for (const [id, ids] of Object.entries(map)) {
+    ids.sort((a,b) => Number(visualQuestions[b]?.includes(+id) ?? false) - Number(visualQuestions[a]?.includes(+id) ?? false));
   }
   _questionNoteMap = map;
   return map;

@@ -462,7 +462,7 @@
         "",
         "",
         "",
-        "다보탑 이미지"
+        ""
       ],
       "correctAnswer": 3,
       "points": 1,
@@ -477,7 +477,7 @@
         "미륵사지 석탑",
         "정림사지 오층 석탑",
         "불국사 삼층 석탑",
-        "다보탑"
+        "월정사 팔각 구층 석탑"
       ],
       "explanation": "본문: 고려 경천사지 10층석탑\n1: 신라 석가탑\n2: 백제 부여정림사지 5층석탑\n3: 고려 월정사 8각9층석탑\n4: 통일신라 구례 화엄사 4사자3층석탑\n5: 백제 미륵사지 석탑",
       "imageUrl": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773477509407_v5o8m2.png",
@@ -487,7 +487,8 @@
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773477527367_5s7hv2.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773477533715_ivzpu2.png",
         "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/images/img_1773477553626_5u9c2d.png"
-      ]
+      ],
+      "officialCorrection": true
     },
     {
       "content": "밑줄 그은 ‘임금’에 대한 설명으로 옳은 것은?",

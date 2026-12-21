@@ -1,0 +1,33 @@
+.pin{cursor:pointer;outline:none}
+.pin:hover circle:last-of-type,.pin:focus-visible circle:last-of-type{stroke:#ffca53;stroke-width:3px}
+.dialog{margin:auto;padding:0;width:min(480px,92vw);max-height:82dvh;border:0;border-radius:17px;color:#26382e;background:#fffcf4;overscroll-behavior:contain;box-shadow:0 16px 56px #122c2940}
+.dialog::backdrop{background:#10282890}
+.dialog header{position:sticky;top:0;display:flex;align-items:center;justify-content:space-between;background:#1e5046;color:white;padding:12px 18px;font-size:14px;z-index:1}
+.dialog button{background:transparent;color:inherit;border:1px solid #ffffff75;border-radius:7px;padding:6px 10px;cursor:pointer}
+.dialog article{padding:21px;border-bottom:1px solid #dbd4c2}
+.dialog h3{font-family:var(--gc-font-serif);font-size:24px;margin:5px 0}
+.dialog small,.dialog b{font-size:13px;font-weight:800}
+.dialog b{color:#a45221}
+.dialog p{font-size:15px;line-height:1.7;margin:10px 0 14px}
+.dialog a{color:#235e54;font-size:13px;text-decoration:underline}
+.dialog figure{margin:12px 0}
+.examFigure{display:block;max-width:360px;overflow:hidden;margin:0 auto 8px}
+.dialog img{width:100%;max-height:38dvh;object-fit:contain;background:#ede9df;border-radius:10px}
+.dialog figcaption,.dialog figcaption a{font-size:12px;color:#645f50}
+.catalog{padding:16px 18px}
+.dialog nav,.links{display:flex;gap:6px;flex-wrap:wrap}
+.dialog nav button,.links a,.links span{display:inline-flex;align-items:center;gap:5px;border-radius:8px;border:1px solid #d8d8c8;background:#fff;font-size:13px;color:#274d45;padding:7px 9px;font-weight:700;text-decoration:none}
+.dialog nav button[aria-pressed=true]{background:#19554a;color:white;border-color:#19554a}
+.dialog nav button i{width:9px;height:9px;border-radius:50%;box-shadow:0 0 0 1px #fff9}
+.catalog input[type=search]{width:100%;margin:14px 0 10px;padding:11px 12px;border-radius:8px;background:#fff;border:1px solid #a9bcb4;font:inherit}
+.count,.dialog button.row{display:flex;align-items:center;gap:10px}
+.count{justify-content:space-between;padding:5px 1px 12px;font-size:13px}
+.count label{display:flex;align-items:center;gap:6px}
+.dialog button.row{width:100%;border:0;border-top:1px solid #e5e0cf;padding:14px 2px;border-radius:0;text-align:left}
+.dialog button.row:hover,.links a:hover{background:#ecf1e6}
+.row small{min-width:74px;font-size:12px}
+.row span{margin-left:auto;white-space:nowrap;color:#806337;font-size:13px}
+.photos{margin-top:16px}
+.links h4{width:100%;margin:16px 0 5px;font-size:14px}
+.dialog figure a img{display:block;min-height:80px}
+@media(max-width:480px){.dialog header{padding:10px}.catalog{padding:12px}.row strong{font-size:14px}}

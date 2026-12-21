@@ -2,8 +2,8 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { getExamHistory, getGradeColor, type ExamRecord } from "@/lib/exam-history";
-import { getWrongAnswers, type WrongAnswer } from "@/lib/wrong-answers";
+import { getExamHistory, getGradeColor, resetExamHistory, type ExamRecord } from "@/lib/exam-history";
+import { getWrongAnswers, saveWrongAnswers, type WrongAnswer } from "@/lib/wrong-answers";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
 import { CoupangProductRow } from "@/components/CoupangAd";
 import { getCoupangProducts } from "@/lib/coupang-products";
@@ -82,12 +82,14 @@ export default function MyRecord() {
           </svg>
           <h1 className="text-2xl font-extrabold text-gray-900">내 학습 기록</h1>
         </div>
-        {history.length > 0 && (
+        {(history.length > 0 || wrongAnswers.length > 0) && (
           <button
             onClick={() => {
-              if (!confirm("모든 풀이 기록을 초기화하시겠습니까?")) return;
-              localStorage.removeItem("exam-history");
+              if (!confirm("현재 시험·과목의 풀이 기록과 오답 기록을 초기화하시겠습니까?")) return;
+              resetExamHistory(examSlug, subjectSlug);
+              saveWrongAnswers([], examSlug, subjectSlug);
               setHistory([]);
+              setWrongAnswers([]);
             }}
             className="text-xs font-medium text-gray-400 hover:text-red-500 transition-colors"
           >

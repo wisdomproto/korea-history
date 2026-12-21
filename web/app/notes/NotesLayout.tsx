@@ -1,16 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { usePathname } from "next/navigation";
-import NotesSidebar from "./NotesSidebar";
-
-interface NoteItem {
-  id: string;
-  title: string;
-  eraLabel: string;
-  sectionId: string;
-  questionCount: number;
-}
+import { createContext, Suspense, useContext, useEffect, useRef, useState } from "react";
+import { usePathname, useSearchParams } from "next/navigation";
+import { eventById } from "@/lib/atlas-navigation";
+import NotesSidebar, { type NoteItem } from "./NotesSidebar";
+import styles from "./reader.module.css";
 
 interface Props {
   notes: NoteItem[];
@@ -18,51 +12,101 @@ interface Props {
   children: React.ReactNode;
 }
 
-export default function NotesLayout({ notes, grouped, children }: Props) {
+const Contents = createContext({notes:[] as NoteItem[], open:false, toggle:()=>{}});
+export const useContents = () => useContext(Contents);
+const pinnedKey = "gcnote.reader.pinned";
+const recentKey = "gcnote.reader.recent";
+const wide = "(min-width: 1200px)";
+type Visit = { id: string; search: string };
+
+// Keep a per-tab reading history. Modal parameters and other temporary layers
+// should never reopen a quiz when switching notes.
+function TrackVisit({id, onChange}:{id:string; onChange:(v:Visit[])=>void}) {
+  const params = useSearchParams();
+  useEffect(()=>{
+    const clean = new URLSearchParams();
+    for (const key of ["view","event","topic","king","card","filter","atlasSource","atlasTab","atlasYear"]) {
+      const value = params.get(key);
+      if (value) clean.set(key,value);
+    }
+    try {
+      const history:Visit[] = JSON.parse(sessionStorage.getItem(recentKey) || "[]");
+      const list = [{id, search:clean.size ? "?" + clean : ""}, ...history.filter(v=>v.id!==id)].slice(0,12);
+      sessionStorage.setItem(recentKey,JSON.stringify(list));
+      onChange(list);
+    } catch { /* Reading works with storage disabled. */ }
+  },[id,params,onChange]);
+  return null;
+}
+
+export default function NotesLayout(props: Props) {
   const pathname = usePathname();
-  const isDetailPage = pathname !== "/notes" && pathname.startsWith("/notes/");
-  const [sidebarOpen, setSidebarOpen] = useState(false);
+  if (pathname === "/notes/atlas") return <AtlasReader {...props}/>;
+  const active = props.notes.find(n=>pathname==="/notes/"+n.id);
+  return active ? <Reader {...props} active={active}/> : props.children;
+}
 
-  // On the list page, just render children (no sidebar needed)
-  if (!isDetailPage) {
-    return <>{children}</>;
+function AtlasReader(props: Props) {
+  const params = useSearchParams();
+  const id = params.get("note") ?? eventById(params.get("event"))?.notes[0];
+  const active = props.notes.find(n=>n.id===id) ?? props.notes[0];
+  return <Reader {...props} active={active} atlas/>;
+}
+
+function Reader({ notes, grouped, children, active, atlas }: Props & { active:NoteItem; atlas?:boolean }) {
+  const pathname = usePathname();
+  const [pinned,setPinned] = useState(false);
+  const [overlay,setOverlay] = useState(false);
+  const [recent,setRecent] = useState<Visit[]>([]);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const positions = useRef(new Map<string, { search:string; y:number }>());
+  const goingTo = useRef<string | null>(null);
+  const [desktop,setDesktop] = useState(false);
+  useEffect(()=>{
+    const query = window.matchMedia(wide);
+    const sync = ()=>{ setDesktop(query.matches); setOverlay(false); };
+    sync();
+    query.addEventListener("change",sync);
+    try { setPinned(localStorage.getItem(pinnedKey)==="1"); } catch {}
+    return ()=>query.removeEventListener("change",sync);
+  },[]);
+  useEffect(()=>{
+    setOverlay(false);
+    const id=goingTo.current;
+    if(!id || pathname!=="/notes/"+id) return;
+    goingTo.current=null;
+    const saved=positions.current.get(id);
+    const y=saved?.search===window.location.search ? saved.y : 0;
+    const frame=window.requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));
+    return ()=>window.cancelAnimationFrame(frame);
+  },[pathname,active.id]);
+  useEffect(()=>{
+    const el = dialog.current;
+    if (!el || !overlay || desktop) return;
+    el.showModal();
+    return ()=>el.close();
+  },[overlay,desktop]);
+  const open = desktop ? pinned : overlay;
+  function toggle() {
+    if (!desktop) return setOverlay(!overlay);
+    setPinned(!pinned);
+    try { localStorage.setItem(pinnedKey,pinned?"0":"1"); } catch {}
   }
-
-  // On detail pages, show sidebar
-  return (
-    <div className="md:flex md:gap-5 md:-mx-4 md:px-4">
-      {/* Desktop sidebar */}
-      <aside className="hidden md:block md:w-64 md:shrink-0">
-        <div className="sticky top-16">
-          <NotesSidebar notes={notes} grouped={grouped} />
-        </div>
-      </aside>
-
-      {/* Mobile toggle */}
-      <div className="md:hidden mb-3">
-        <button
-          onClick={() => setSidebarOpen(!sidebarOpen)}
-          className="flex items-center gap-2 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
-        >
-          <svg className="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-          </svg>
-          다른 노트 보기
-          <svg className={`w-4 h-4 text-slate-400 ml-auto transition-transform ${sidebarOpen ? "rotate-180" : ""}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        {sidebarOpen && (
-          <div className="mt-2 rounded-xl border border-slate-200 bg-white p-3 card-shadow animate-fade-in">
-            <NotesSidebar notes={notes} grouped={grouped} />
-          </div>
-        )}
-      </div>
-
-      {/* Main content */}
-      <div className="md:flex-1 md:min-w-0">
-        {children}
-      </div>
+  const destinations = new Map(recent.map(v=>[v.id, v.search]));
+  const panel = open && <NotesSidebar notes={notes} grouped={grouped} active={active} recent={destinations} atlas={atlas}
+    close={toggle} navigate={id=>{
+      setOverlay(false);
+      if(atlas || !id || id===active.id) return;
+      positions.current.set(active.id,{search:recent.find(v=>v.id===active.id)?.search??"",y:window.scrollY});
+      goingTo.current=id;
+    }} pinned={desktop}/>;
+  return <Contents.Provider value={{notes,open,toggle}}>
+    <Suspense fallback={null}><TrackVisit id={active.id} onChange={setRecent}/></Suspense>
+    <div className={[desktop && pinned ? styles.spread : "",atlas ? styles.atlasReader : ""].join(" ")}>
+      {desktop ? pinned && <aside className={styles.aside}>{panel}</aside> :
+        <dialog aria-label="노트 목록" ref={dialog} className={styles.dialog} onCancel={()=>setOverlay(false)}
+          onClick={e=>{if (e.target===e.currentTarget) setOverlay(false);}}>{panel}</dialog>}
+      <div className={styles.page}>{children}</div>
     </div>
-  );
+  </Contents.Provider>;
 }
