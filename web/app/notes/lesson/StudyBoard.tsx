@@ -232,7 +232,7 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
     });
   }
 
-  const diagram=page?<BoardDetail key={sheet} page={page} index={index} quiz={quiz} shown={shown} toggle={mark}/>:<svg viewBox={narrow?"0 0 400 "+(groups?ordered.length*57+groups.length*39+8:572):"0 0 1040 516"} className={css.paper}
+  const diagram=page?<BoardDetail id={id} sheet={sheet} key={sheet} page={page} index={index} quiz={quiz} shown={shown} toggle={mark}/>:<svg viewBox={narrow?"0 0 400 "+(groups?ordered.length*57+groups.length*39+8:572):"0 0 1040 516"} className={css.paper}
     aria-label={groups?groups.map(g=>g.title).join(" · "):"사림과 붕당의 전개"} role="group">
     <defs>{[ink,blue,red,green,ochre].map(c=><marker key={c} id={"pen-"+c.slice(1)} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
       <path d="M1 1L6.5 4L1 7" stroke={c} strokeWidth="1.5" strokeLinecap="round" fill="none"/>

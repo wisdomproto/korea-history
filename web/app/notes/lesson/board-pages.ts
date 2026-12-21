@@ -1,6 +1,6 @@
 // Build the detailed sheets from exactly the same HTML as 전체 요약.
 // A template keeps off-screen images inert until their sheet is rendered.
-export type Piece={text:string;key?:boolean;highlight?:boolean;image?:string;href?:string;blank?:number};
+export type Piece={group?:boolean;text:string;key?:boolean;highlight?:boolean;image?:string;href?:string;blank?:number};
 type Row=Piece[][];
 export type Page={title:string;rows:Row[];columns:string[];answers:string[]};
 const plain=(pieces:Piece[])=>pieces.map(p=>p.text).join("").trim();
@@ -128,7 +128,9 @@ export function boardPages(html:string,title:string,terms:string[]=[]){
         if(child.previousElementSibling?.matches("h2,h3,h4")&&pages[first])pages[first].title=parentTitle+" › "+pages[first].title;
         heading=parentTitle;
       }else if(child.matches("li,p")&&!child.querySelector("ul,table,details")){
-        add([Array.from(child.childNodes).flatMap(pieces)]);
+        const cell=Array.from(child.childNodes).flatMap(pieces);
+        if(cell.length&&child.matches("p")&&child.nextElementSibling?.matches("ul")&&plain(cell).length<=18)cell[0].group=true;
+        add([cell]);
       }else visit(child);
     }
     flush();
