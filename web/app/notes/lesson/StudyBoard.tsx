@@ -7,6 +7,8 @@ import {plans,kingCards,type Layout} from "@/lib/board-plans";
 import type {Card} from "@/lib/lesson-links";
 import {boardPages,type Page} from "./board-pages";
 import BoardDetail from "./BoardDetail";
+import BoardScene,{Finds} from "./BoardScene";
+import {timelines} from "./board-scenes";
 import css from "./sarim.module.css";
 
 const sarimSteps = [
@@ -56,16 +58,18 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
   const total=quiz||page?0:count(event);
 
   const [expanded,expand]=useState(false);
-  const [narrow,setNarrow]=useState(false);
+  const [small,setSmall]=useState(false);
+  const [reading,setReading]=useState(false);
+  const narrow=small&&(reading||quiz);
   const board=useRef<HTMLElement>(null);
   useEffect(()=>{
-    const observer=new ResizeObserver(([entry])=>setNarrow(entry.contentRect.width<690));
+    const observer=new ResizeObserver(([entry])=>setSmall(entry.contentRect.width<760));
     if(board.current)observer.observe(board.current);
     return ()=>observer.disconnect();
   },[expanded]);
   useEffect(()=>{
     if(!expanded)return;
-    const escape=(e:KeyboardEvent)=>{if(e.key==="Escape")expand(false)};
+    const escape=(e:KeyboardEvent)=>{if(e.key==="Escape"&&!document.querySelector("dialog[open]"))expand(false)};
     const overflow=document.body.style.overflow;
     document.body.style.overflow="hidden";
     window.addEventListener("keydown",escape);
@@ -104,11 +108,11 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
     return ()=>clearTimeout(id);
   },[index,playing,seconds]);
   useEffect(()=>{
-    if(!page||!playing)return;
+    if(!playing||(!page&&!narrow))return;
     const step=paper.current?.querySelector('[data-step="'+(index+1)+'"]');
     if(step&&step.getBoundingClientRect().bottom>innerHeight-30)
       step.scrollIntoView({block:"center",behavior:"instant"});
-  },[index,page,playing]);
+  },[index,page,playing,narrow]);
   function toggle(){
     play(false);setIndex(last);reveal([]);quizMode(!quiz);
   }
@@ -150,22 +154,112 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
   function overview(layout:Layout,groups:Group[]){
     const colors=[blue,red,green];
     const units=(text:string)=>[...text].reduce((sum,c)=>sum+(/\s/.test(c)?.32:/[a-zA-Z0-9·]/.test(c)?.55:1),0);
+    const termWidth=(i:number,width:number)=>Math.min(width-4,Math.max(72,units(answers[i])*(narrow?20:27)+14));
     function entry(i:number,x:number,y:number,width:number,color:string){
       const term=answers[i], clue=steps[i][1];
       const size=Math.min(narrow?20:27,(width-14)/units(term));
       const font=narrow?17:21;
       const lines=[""];
       const available=narrow?207:width;
-      for(const chunk of clue.split(" ")){
+      for(const chunk of clue.split(/\s+(?![·→])/)){
         const last=lines.length-1;
         const next=(lines[last]+" "+chunk).trim();
         if(lines[last]&&units(next)*font>available)lines.push(chunk);
         else lines[last]=next;
       }
       return <>
-        {word(i,x,y,Math.min(width-4,Math.max(72,units(term)*size+14)),color,size)}
+        {word(i,x,y,termWidth(i,width),color,size)}
         {lines.map((text,j)=><g key={j}>{label(narrow?288:x,narrow?y+(j-(lines.length-1)/2)*17:y+33+j*21,text,ink,font)}</g>)}
       </>;
+    }
+    const dates=timelines[id];
+    if(!narrow&&dates){
+      const order=id==="s3-08"?[0,3,1,2,4,5]:dates.map((_,i)=>i);
+      const gap=720/(order.length-1);
+      return <>
+        {line("M34 253Q400 251 1008 253",ink,true,2.6)}
+        {order.map((i,j)=>{
+          const x=160+gap*j,below=id==="s3-08"?i>=3:j%2===1;
+          const color=i<groups[1].first?blue:red;
+          const tx=id==="s3-08"?160+360*(i%3):x;
+          const width=Math.min(314,gap*2-12);
+          return <g key={i}>{part(i,<>
+            <circle cx={x} cy={253} r="8" stroke="#fffdf7" strokeWidth="3" fill={color}/>
+            {label(x,below?227:278,dates[i],ochre,21)}
+            {line(below?`M${x} 265V301H${tx}V336`:`M${x} 241V207H${tx}V172`,color)}
+            {entry(i,tx,below?369:55,width,color)}
+          </>)}</g>;
+        })}
+      </>;
+    }
+    if(!narrow&&id==="s1-01")return <>
+      {[0,1,2,3].map(i=><g key={i} transform={`translate(${130+i*260} 0)`}>
+        {part(i,<>{!quiz&&<Finds index={i}/>}
+          {entry(i,0,quiz?68:150,228,blue)}
+          {i>0&&line(quiz?"M-159 68h58":"M-159 150h58",blue)}
+        </>)}
+      </g>)}
+      {groups.slice(1).map(({title,first},g)=><g key={title} transform={`translate(${g*510+15} 0)`}>
+        {part(first,<>{ring(250,305,title,colors[g+1],168)}
+          {line("M250 328v24H126v21",colors[g+1])}</>)}
+        {part(first+1,line("M250 352H374v21",colors[g+1]))}
+        {[0,1].map(j=><g key={j}>{part(first+j,entry(first+j,126+j*248,402,225,colors[g+1]))}</g>)}
+      </g>)}
+    </>;
+    if(!narrow&&id==="s6-11")return <>
+      {[0,1,2].map(i=><g key={i}>{part(i,<>{entry(i,166+350*i,65,298,blue)}
+        {i>0&&line(`M${310+350*(i-1)} 65h60`,blue)}</>)}</g>)}
+      {part(3,<>{line("M866 180V214H262V283",red)}{label(343,251,"화북 이동",red)}</>)}
+      {part(4,<>{line("M866 214H778V283",green)}{label(690,251,"충칭 잔류",green)}</>)}
+      {[3,4].map(i=><g key={i}>{part(i,entry(i,i===3?262:778,327,390,i===3?red:green))}</g>)}
+    </>;
+    if(!narrow&&id==="s3-17")return <>
+      {label(520,39,"자의대비의 상복을 얼마나 입을까?",ink,29)}
+      {["효종 사망","인선왕후 사망"].map((title,g)=><g key={title} transform={`translate(${g*508+18} 0)`}>
+        {part(g*2,<>{ring(247,105,title,colors[g],210)}
+          {line("M247 128v28",colors[g])}
+          {entry(g*2,247,182,430,colors[g])}
+          {!quiz&&<>{label(117,294,g?"서인 · 9개월":"서인 · 1년",blue,23)}
+            {label(377,294,g?"남인 · 1년":"남인 · 3년",red,23)}</>}
+        </>)}
+        {part(g*2+1,<>{line(`M${g?377:117} 319v18H247v24`,colors[g])}
+          {entry(g*2+1,247,391,420,colors[g])}</>)}
+      </g>)}
+    </>;
+    if(!narrow&&id==="s3-16")return <>
+      {ring(520,40,"사림",ink,110)}
+      {groups.map(({first,title},g)=>{
+        const x=260+520*g,color=colors[g];
+        return <g key={title}>
+          {part(first,<>{line(`M520 62V78H${x}V115`,color)}
+            {ring(x,140,title.replace(/에서$/,""),color,115)}
+            {label(x,194,g?"송시열과 윤증의 대립":"정철 처벌을 둘러싼 갈등",color,23)}
+          </>)}
+          {[0,1].map(j=><g key={j}>{part(first+j,<>
+            {line(`M${x} 219V250h${j?122:-122}v48`,color)}
+            {entry(first+j,x+(j?122:-122),330,206,color)}
+          </>)}</g>)}
+        </g>;
+      })}
+    </>;
+    if(!narrow&&["s1-04","s1-06","s2-11","s7-16"].includes(id)){
+      return groups.map(({title,seq,first,length},g)=>{
+        const x=176+344*g,color=colors[g];
+        return <g key={title}>
+          {part(first,<>{ring(x,40,title,color,Math.max(142,title.length*26+24))}
+            {g>0&&<path d={`M${x-172} 20v468`} stroke="#9caa9f" strokeDasharray="4 6"/>}
+          </>)}
+          {id==="s2-11"&&g===2&&!quiz&&part(last,<>{line(`M${x-135} 342h270`,"#bac5be",false,1)}
+            {label(x,386,"요세",green,27)}{label(x,419,"강진 · 백련 결사",ink)}</>)}
+          {Array.from({length},(_,j)=>{
+            const y=106+j*140;
+            return <g key={j}>{part(first+j,<>
+              {j>0&&(seq?line(`M${x} ${y-52}v27`,color):line(`M${x-135} ${y-44}h270`,"#bac5be",false,1))}
+              {entry(first+j,x,y,296,color)}
+            </>)}</g>;
+          })}
+        </g>;
+      });
     }
     return groups.map(({title,seq,first,length},g)=>{
       const color=colors[g];
@@ -199,13 +293,15 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
         }
         if(layout==="tree"){
           const x=4+col*(g+.5),left=x-col/2+30,h=400/length,y=92+h*(j+.5)-22;
+          const tip=x+20-termWidth(i,col-104)/2-8;
           return <>
             {!j&&<>
               {ring(x,38,title,color,Math.max(160,title.length*24+22))}
               {line("M"+x+" 59v13H"+left+"V"+y,color,false)}
             </>}
-            {j>0&&line("M"+left+" "+(y-h)+"v"+h,color,seq)}
-            {line("M"+left+" "+y+"h25",color)}
+            {j>0&&line(`M${left} ${y-h}V${y}`,color,false)}
+            {j>0&&seq&&line(`M${left} ${y-h*.65}v${h*.15}`,color)}
+            {line(`M${left} ${y}H${tip}`,color)}
             {entry(i,x+20,y,col-104,color)}
           </>;
         }
@@ -215,13 +311,23 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
         const x=start+span*((reverse?length-j-1:j)+.5);
         const y=h+row/2-(path?11:23);
         const edge=x+(reverse?1:-1)*span/2;
+        // Turn from the last term of the previous row into this one, even
+        // when the two rows contain different numbers of terms.
+        function turnPath(){
+          const prevSpan=(1020-start)/groups[g-1].length;
+          const sign=reverse?1:-1;
+          const rail=edge-sign*6;
+          const from=edge-sign*(prevSpan/2-termWidth(i-1,prevSpan-42)/2-5);
+          const to=x+sign*(termWidth(i,span-42)/2+8);
+          return `M${from} ${y-row} H${rail-sign*10} q${sign*10} 0 ${sign*10} 10 V${y-10} q0 10 ${-sign*10} 10 H${to}`;
+        }
         return <>
           {!j&&<>
             {g>0&&!path&&<g className={css.guides}><path d={"M12 "+h+"h1016"}/></g>}
             {path?<>{label(520,h+22,title,color,24)}
               {line("M390 "+(h+36)+"q130 3 260 -2",color,false,1.5)}</>
               :<>{label(91,y+18,title,color,Math.min(22,146/units(title)))}{line("M166 "+(y-19)+"h12v75h-12",color,false,2.5)}</>}
-            {path&&g>0&&line("M"+edge+" "+(y-row)+"q"+(reverse?21:-21)+" "+row/2+" 0 "+(row-2),color)}
+            {path&&g>0&&line(turnPath(),color)}
           </>}
           {j>0&&seq&&line("M"+(edge+(reverse?14:-14))+" "+y+"h"+(reverse?-28:28),color,true,2.5)}
           {j>0&&!seq&&label(edge,y,"✦",ochre,15)}
@@ -232,12 +338,19 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
     });
   }
 
-  const diagram=page?<BoardDetail id={id} sheet={sheet} key={sheet} page={page} index={index} quiz={quiz} shown={shown} toggle={mark}/>:<svg viewBox={narrow?"0 0 400 "+(groups?ordered.length*57+groups.length*39+8:572):"0 0 1040 516"} className={css.paper}
+  const full=!quiz;
+  const mobileHeight=groups?ordered.length*57+groups.length*39+8:572;
+  const diagram=page?<BoardDetail id={id} sheet={sheet} key={sheet} page={page} index={index} quiz={quiz} shown={shown} toggle={mark}/>:<svg
+    viewBox={narrow?"0 0 400 "+(mobileHeight+(full?694:0)):full?"0 0 1380 644":"0 0 1040 516"}
+    className={css.paper} data-reading={narrow}
     aria-label={groups?groups.map(g=>g.title).join(" · "):"사림과 붕당의 전개"} role="group">
-    <defs>{[ink,blue,red,green,ochre].map(c=><marker key={c} id={"pen-"+c.slice(1)} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+    <defs>{[ink,blue,red,green,ochre].map(c=><marker key={c} id={"pen-"+c.slice(1)} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" overflow="visible">
       <path d="M1 1L6.5 4L1 7" stroke={c} strokeWidth="1.5" strokeLinecap="round" fill="none"/>
     </marker>)}</defs>
-    {groups?overview(plan[0],groups):narrow?MobileSheet():WideSheet()}
+    {full&&<g transform={narrow?`translate(0 ${mobileHeight})`:undefined}><BoardScene id={id} compact={narrow}/></g>}
+    <g transform={full&&!narrow?"translate(0 125)":undefined}>
+      {groups?overview(plan[0],groups):narrow?MobileSheet():WideSheet()}
+    </g>
   </svg>;
 
   function WideSheet(){
@@ -364,7 +477,7 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
       </>)}
       {part(5,<>
         {label(91,355,"②  1575",ink,22)}{word(10,188,355,97,ink,20)}{label(295,355,"임명 갈등",ink,19)}
-        {line("M188 370v9H99v12",blue)}{line("M188 378H300v13",red)}
+        {line("M188 370v9H58v10",blue)}{line("M188 379H257v10",red)}
         {ring(58,411,"동인",blue)}{word(11,138,411,72,blue,20)}
         {ring(257,411,"서인",red)}{word(12,338,411,72,red,20)}
       </>)}
@@ -417,9 +530,11 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
         {steps.map(([label,title],i)=><button key={i} title={label+" · "+title} aria-current={i===index?"step":undefined} data-done={i<=index} onClick={()=>jump(i)}>{plan&&narrow?i+1:label}</button>)}
       </div>}
     </div>
-    <div ref={paper} className={css.sheet} data-detail={!!page}>{diagram}</div>
+    <div ref={paper} className={css.sheet} data-detail={!!page} data-reading={narrow&&!page}
+      data-pan={expanded&&small&&!narrow&&!page}>{diagram}</div>
     {page&&<div className={css.links}><button onClick={()=>turn(0)}>전체 흐름</button>{!quiz&&index<last&&<button onClick={()=>jump(last)}>전체 보기</button>}<span/>{sheet<pages.length&&<button onClick={()=>turn(sheet+1)}>다음 장으로 →</button>}</div>}
     {!page&&!quiz&&<div className={css.links}>
+      {small&&<button onClick={()=>{setReading(!reading);paper.current?.scrollTo(0,0)}}>{reading?"한 장 보기":"크게 읽기"}</button>}
       <span aria-live="polite">{year} · {heading}</span>{index<last&&<button onClick={()=>jump(last)}>전체 보기</button>}<button onClick={()=>map(event)}>지도 보기</button>
       {!!total&&<button onClick={()=>practice(event)}>기출 {total}문항</button>}</div>}
   </section>;

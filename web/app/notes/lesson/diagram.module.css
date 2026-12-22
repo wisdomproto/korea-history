@@ -18,7 +18,8 @@
 .chain>span:last-child{color:var(--sea)}
 .chain:has(>span:nth-of-type(3))>span{min-width:min(4em,100%)}
 .routes {display:flex;justify-content:space-evenly;flex-wrap:wrap;gap:16px 24px;padding:4px 0 20px;margin-bottom:18px;border-bottom:1.5px dashed #77928e}
-.route{--pen:var(--blue);display:flex;font-size:1.05em;gap:8px}
+.route{--pen:var(--blue);display:flex;flex-wrap:nowrap;font-size:1.05em;gap:8px}
+.route>span{min-width:0;text-wrap:balance;overflow-wrap:anywhere}
 .route:nth-child(2){--pen:var(--red)}
 .route:nth-child(3){--pen:var(--sea)}
 .route:has(>span:nth-of-type(3)){width:100%}
@@ -61,7 +62,7 @@
 .effect:first-child:before{top:50%}
 .effect:last-child:before{bottom:50%}
 .effects:before{content:"";position:absolute;top:50%;left:-.55em;width:.75em;border-top:2px solid var(--pen)}
-.effect:only-child:after{width:.68em;height:.68em;top:calc(50% - .28em);transform:rotate(45deg);border-right:2px solid var(--pen)}
+.effect:only-child:after{left:-.85em;width:.48em;height:.48em;top:50%;transform:translateY(-50%) rotate(45deg);border-right:2px solid var(--pen)}
 .outcome{width:27%;color:var(--sea)}
 .date{flex:0 0 14%;text-align:right;color:var(--ochre);padding-right:14px;white-space:pre-line}
 .event{flex:1;display:flex;align-items:center;gap:1.3em;min-width:0;position:relative;padding-left:27px}
@@ -112,6 +113,7 @@
 @keyframes trace{from{stroke-dashoffset:78}}
 
 @container(max-width:800px){
+ .route:not(:has(>span:nth-of-type(3))){display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);width:100%}
  .paper{font-size:19px;line-height:1.32;padding:16px 4%}
  .paper h3{font-size:1.18em}
  .pairs[data-many=true]{display:block}

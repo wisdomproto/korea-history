@@ -5,6 +5,26 @@ import {getAllNoteIds,getNoteById} from "../lib/notes";
 import {getTopics} from "../lib/note-lesson";
 import {noteEvents} from "../lib/atlas-navigation";
 import {recordResult,streak} from "../lib/quiz-streak";
+import {scenes,timelines} from "../app/notes/lesson/board-scenes";
+import {heritageSources} from "../lib/heritage-photos";
+import {atlasPlace} from "../lib/atlas-places";
+import {existsSync} from "node:fs";
+
+test("Every overview has a curated scene, valid map anchors and credited local images",()=>{
+  assert.deepEqual(Object.keys(scenes).sort(),getAllNoteIds().sort());
+  for(const [id,[title,,caption,slug,places=[]]] of Object.entries(scenes)){
+    assert.ok(title&&caption,id);
+    assert.ok(places.length<=4,id);
+    for(const [key] of places){
+      const point=atlasPlace(key);
+      assert.ok(Number.isFinite(point.lat)&&Number.isFinite(point.lon),id);
+    }
+    if(timelines[id])assert.equal(timelines[id].length,plans[id][1].flatMap(g=>g[2]).length,id);
+    if(!slug)continue;
+    const source=heritageSources(new Map([[id,{id,title}]])).find(p=>p.key==="heritage-"+slug);
+    assert.ok(source?.photo?.license&&source.photo.credit&&existsSync("public"+source.src),id);
+  }
+});
 
 test("Board groups cover each recall term once and keep their local event targets",()=>{
   const ids=getAllNoteIds().filter(id=>id!=="s3-07"); // bespoke Sarim sheet
