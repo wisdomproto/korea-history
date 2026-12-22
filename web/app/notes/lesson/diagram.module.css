@@ -26,6 +26,10 @@
 .route:has(>span:nth-of-type(3))>span{flex:0 1 auto}
 .origin{text-align:center;margin:auto;max-width:95%;font-size:1.02em}
 .origin .term {margin-right:.5em}
+.byline {margin:9px 0;color:var(--pen)}
+.features {text-align:left;font-size:.94em;line-height:1.35;list-style:disc;padding-left:1em}
+.features li+li {margin-top:.3em}
+.features li::marker {color:var(--pen)}
 .tree{display:flex;justify-content:center;margin:30px 0 8px;align-items:stretch}
 .arm {position:relative;flex:1;min-width:0;text-align:center;--pen:var(--blue);padding:12px 2% 0}
 .arm[data-on=false]{visibility:hidden}

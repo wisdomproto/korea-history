@@ -2,7 +2,7 @@
 // A template keeps off-screen images inert until their sheet is rendered.
 export type Piece={group?:boolean;text:string;key?:boolean;highlight?:boolean;image?:string;href?:string;blank?:number};
 type Row=Piece[][];
-export type Page={title:string;rows:Row[];columns:string[];answers:string[]};
+export type Page={title:string;rows:Row[];columns:string[];answers:string[];parallel?:boolean};
 const plain=(pieces:Piece[])=>pieces.map(p=>p.text).join("").trim();
 const clean=(node:Node)=>node.textContent?.trim()??"";
 
@@ -54,7 +54,7 @@ export function boardPages(html:string,title:string,terms:string[]=[]){
   ])).filter(word=>word.length>=2&&word.length<=18).sort((a,b)=>b.length-a.length);
   const labels=new Set(["연결해서 기억하기","핵심 흐름","시험 핵심 키워드"]);
   let heading=title,columns:string[]=[],batch:Row[]=[],weight=0;
-  function finish(){
+  function finish(parallel=false){
     if(!batch.length)return;
     const answers:string[]=[];
     for(const row of batch){
@@ -83,7 +83,7 @@ export function boardPages(html:string,title:string,terms:string[]=[]){
         answers.push(token.text);
       }
     }
-    pages.push({title:heading,rows:batch,columns,answers});
+    pages.push({title:heading,rows:batch,columns,answers,parallel});
     batch=[];weight=0;
   }
   function add(row:Row){
@@ -107,10 +107,24 @@ export function boardPages(html:string,title:string,terms:string[]=[]){
       if(child.matches("summary,h2,h3,h4")){
         finish();heading=clean(child)||title;
       }else if(child instanceof HTMLTableElement){
-        finish();
         const parentTitle=heading;
+        const rows=tableRows(child);
+        // Keep a short introduction and two comparable subjects on one sheet.
+        // Count the longer column once, since the two columns sit side by side.
+        if(!child.caption&&batch.length===1&&batch[0].length===1&&weight<=2&&
+          rows.length===3&&rows[0].header&&rows[0].row.length===3&&
+          rows.slice(1).every(({row,header})=>!header&&row.length===3&&
+            row.every(cell=>plain(cell)&&!cell.some(p=>p.image))&&
+            plain(row[0]).length<=15&&plain(row[1]).length<=24&&plain(row[2]).length<=180)){
+          columns=rows[0].row.map(plain);
+          batch.push(rows[1].row,rows[2].row);
+          finish(true);
+          columns=[];
+          continue;
+        }
+        finish();
         if(child.caption)heading=clean(child.caption);
-        for(const {row,header} of tableRows(child)){
+        for(const {row,header} of rows){
           if(header){finish();columns=row.map(plain)}
           else add(row);
         }

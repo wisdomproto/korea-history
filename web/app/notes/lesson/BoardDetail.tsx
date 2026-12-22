@@ -105,6 +105,20 @@ export default function BoardDetail({id,sheet,page,index,quiz,shown,toggle}:Prop
   }
 
   function layout(){
+    if(page.parallel)return <>
+      <div className={d.origin} data-step="1">{ink(rows[0][0])}</div>
+      <div className={d.tree}>
+        {rows.slice(1).map(([name,author,features],i)=>
+          <div key={i} className={d.arm} data-on={index>i}>
+            {index>i&&<>
+              <div className={d.oval} data-step={i+2}>{ink(name)}</div>
+              <div className={d.byline}>{ink(author)}</div>
+              <ul className={d.features}>{divide(features,/\n/).map((item,k)=>
+                <li key={k}>{ink(item)}</li>)}</ul>
+            </>}
+          </div>)}
+      </div>
+    </>;
     switch(plan.kind){
     case "image":return visible.map((row,j)=><div key={j} data-step={j+1}>{row.flat().map(token)}</div>);
     case "story":return story();
@@ -190,7 +204,7 @@ export default function BoardDetail({id,sheet,page,index,quiz,shown,toggle}:Prop
   }
   return <div className={css.detail+" "+d.paper} data-layout={plan.kind}>
     <h3>{title}</h3>
-    {columns.length>0&&plan.kind!=="compare"&&<div className={d.guide}>{columns.map((heading,i)=><span key={i}>{heading}</span>)}</div>}
+    {!page.parallel&&columns.length>0&&plan.kind!=="compare"&&<div className={d.guide}>{columns.map((heading,i)=><span key={i}>{heading}</span>)}</div>}
     {layout()}
     {image?.image&&<PassageViewer src={image.image} label={image.text||"요약노트 사료"} dialogOnly onClose={()=>setImage(undefined)}/>}
   </div>;
