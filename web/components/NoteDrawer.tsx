@@ -70,7 +70,7 @@ export default function NoteDrawer({
         onClick={(e) => e.stopPropagation()}
       >
         {/* civil topic embedded CSS (cream/amber design system) */}
-        {extraCSS && <style dangerouslySetInnerHTML={{ __html: extraCSS }} />}
+        {extraCSS && <style dangerouslySetInnerHTML={{ __html: `@scope (.civil-drawer-body) { ${extraCSS} }` }} />}
         {/* Header */}
         <div className="px-6 py-4 border-b border-amber-100 bg-gradient-to-br from-amber-50 to-orange-50 shrink-0 flex items-center gap-3">
           <span className="text-xl">📝</span>
@@ -124,7 +124,7 @@ export default function NoteDrawer({
               </header>
               <div className="px-6 pb-6">
                 <div
-                  className={extraCSS ? undefined : "note-content"}
+                  className={extraCSS ? "civil-drawer-body overflow-x-auto" : "note-content"}
                   dangerouslySetInnerHTML={{ __html: expandAllDetails(note.content) }}
                 />
                 <Link

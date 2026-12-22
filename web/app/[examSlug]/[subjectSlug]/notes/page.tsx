@@ -78,6 +78,7 @@ export default async function PerSubjectNotes({ params }: PageProps) {
     const noteStyle = topicsFull[0]?.style ?? "";
     return (
       <CivilNoteCombined
+        theme={exam.category === "civil" ? "civil" : "cert"}
         examLabel={exam.shortLabel}
         examMain={exam.routes.main}
         subjectLabel={subject.label}
@@ -123,6 +124,7 @@ export default async function PerSubjectNotes({ params }: PageProps) {
     );
     return (
       <CivilNotesHome
+        theme={exam.category === "civil" ? "civil" : "cert"}
         examLabel={exam.shortLabel}
         examMain={exam.routes.main}
         subjectLabel={subject.label}

@@ -12,6 +12,7 @@ interface Topic {
 }
 
 interface Props {
+  theme: "civil" | "cert";
   examLabel: string;
   examMain: string;
   subjectLabel: string;
@@ -45,6 +46,7 @@ const GROUP_COLORS = [
  * 단권화 노트 인덱스 — generic NotesShell로 통합 (한능검과 동일 컴포넌트).
  */
 export default function CivilNotesHome({
+  theme,
   examLabel,
   examMain,
   subjectLabel,
@@ -89,9 +91,9 @@ export default function CivilNotesHome({
   }
 
   const shellMeta: NotesShellMeta = {
-    eyebrow: `${mode === "manual" ? "Auto Summary Note" : "Auto Study Guide"} · ${examLabel}`,
+    eyebrow: examLabel,
     titleLead: subjectLabel,
-    titleAccent: "요약노트",
+    titleAccent: "학습 가이드",
     subtitle: `${meta.subtitle} · ${meta.totalTopics}단원${meta.chars ? ` · 약 ${Math.round(meta.chars / 100) * 100}자` : ""}${meta.totalQ ? ` · ${meta.totalQ}문제 매칭` : ""}`,
     searchPlaceholder: `${meta.totalTopics}단원 검색...`,
     quickActions: [
@@ -110,5 +112,5 @@ export default function CivilNotesHome({
     { label: `${subjectLabel} 요약노트` },
   ];
 
-  return <NotesShell meta={shellMeta} groups={groups} breadcrumb={breadcrumb} />;
+  return <NotesShell theme={theme} meta={shellMeta} groups={groups} breadcrumb={breadcrumb} />;
 }

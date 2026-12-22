@@ -4,17 +4,22 @@ import { getAllExamNumbers } from "@/lib/data";
 
 const FOOTER_COLS: { t: string; items: { label: string; href: string }[] }[] = [
   {
-    t: "학습",
+    t: "시험별 학습",
     items: [
-      { label: "기출문제",  href: "/exam" },
-      { label: "요약노트",  href: "/notes" },
+      { label: "한능검", href: "/한능검" },
+      { label: "9급 국가직", href: "/9급-국가직" },
+      { label: "자격증", href: "/certificates" },
+      { label: "9급 일반행정", href: "/9급-국가직-일반행정" },
+      { label: "공무원 요약노트", href: "/civil-notes" },
+      { label: "한능검 기출문제",  href: "/exam" },
+      { label: "한능검 요약노트",  href: "/notes" },
       { label: "블로그",    href: "/blog" },
       { label: "오답노트",  href: "/wrong-answers" },
       { label: "내 기록",   href: "/my-record" },
     ],
   },
   {
-    t: "회차별 (1번부터)",
+    t: "한능검 회차별 기출",
     items: [
       { label: "전체 회차",   href: "/exam" },
     ],
@@ -80,9 +85,8 @@ export default function Footer() {
               </span>
             </div>
             <div style={{ lineHeight: 1.7 }}>
-              <b style={{ color: "var(--gc-ink)" }}>기출노트</b>는 한국사능력검정시험(한능검)
-              무료 학습 플랫폼입니다. 제{examNumbers.at(-1)}회부터 제{examNumbers[0]}회까지의 기출문제와
-              시대별 요약노트 87편, 깊이 있는 학습 가이드 22편을 평생 무료로 제공합니다.
+              <b style={{ color: "var(--gc-ink)" }}>기출노트</b>는 한능검과 공무원, 자격증 시험을 위한 학습 플랫폼입니다.
+              시험별 기출문제를 풀고 요약노트와 오답노트로 복습하세요.{" "}
               1인 개발자가 직접 운영합니다 ·{" "}
               <a
                 href="/about"

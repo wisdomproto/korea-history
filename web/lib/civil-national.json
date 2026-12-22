@@ -1,0 +1,2275 @@
+{
+  "cz20250405": {
+    "subject": "행정학개론",
+    "booklet": "나",
+    "questions": [
+      {
+        "topic": "정부실패",
+        "text": "1. 정부실패(government failure)의 원인 중 다음 설명에 해당하는 것은?\n비공식적 목표가 공식적 조직 목표를 대체하는 현상으로서, 관료 \n자신이 개인적 이익이나 소속기관의 이익을 사회적 목표보다 \n우선 고려함으로써 사회 전체의 목표와 조직 내부 목표 간 \n괴리가 발생하는 것이다.\n①파생적 외부효과\n②X－비효율성\n③권력의 편재\n④내부성",
+        "options": [
+          "파생적 외부효과",
+          "X－비효율성",
+          "권력의 편재",
+          "내부성"
+        ],
+        "answer": 4,
+        "reasons": [
+          "정책이 뜻밖에 외부에 미친 부작용을 말한다.",
+          "경쟁 압력이 약해 투입 대비 산출이 적은 경우다.",
+          "특정 집단에 결정 권한이 집중되는 현상이다.",
+          "관료의 사익이나 부서 이익이 공적 목표를 밀어낸 것이 단서다."
+        ]
+      },
+      {
+        "topic": "신행정론",
+        "text": "2. 신행정론에 대한 설명으로 옳지 않은 것은?\n①미국의 시민권 운동, 빈곤문제 등에 대응하여 행정이 사회의 \n실질적 문제를 해결하지 못하고 있다는 비판에서 대두되었다.\n②논리실증주의와 행태주의를 계승하였다.\n③행정능률 지상주의에서 탈피하여 적실성, 사회적 형평성 등 가치를 \n중요시한다.\n④정치와 행정의 긴밀한 관계를 주장한 점에서 정치ㆍ행정 일원론적 \n관점에 가깝다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "사회 갈등에 대응하지 못한 행정학에 대한 반성에서 나왔다.",
+          "가치중립과 경험 검증만으로는 불평등을 다루기 어렵다고 행태주의를 비판했다.",
+          "능률 외에도 현실 문제와의 관련성 및 형평을 중시했다.",
+          "가치 선택에 행정이 참여하므로 정치와의 연계를 강조한다."
+        ]
+      },
+      {
+        "topic": "정책의제설정",
+        "text": "3. 정책의제설정 모형에 대한 설명으로 옳지 않은 것은?\n①외부주도모형에서는 사회문제가 공중의제를 거쳐 공식의제로 \n전환된다.\n②동원모형에서는 정부가 먼저 공식의제를 채택한 후 공중의제화를 \n시도한다.\n③내부접근모형에서는 정부 내부자나 그들과 밀접한 관계에 있는 \n집단에 의해 의제가 설정된다.\n④공고화모형에서는 대중의 지지가 낮은 정책문제에 대하여 시민\n사회가 주도적으로 해결을 시도한다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "시민이 제기한 요구가 여론을 거쳐 정부 의제로 들어간다.",
+          "정부가 먼저 채택하고 대중의 지지를 모은다.",
+          "정부와 가까운 집단이 공개 논의 없이 접근할 수 있다.",
+          "공고화는 지지가 이미 높은 사안을 정부가 주도해 굳히는 유형이다."
+        ]
+      },
+      {
+        "topic": "경쟁적규제정책",
+        "text": "4. 리플리(Ripley)와 프랭클린(Franklin)이 제시한 경쟁적 규제정책에 \n해당하는 것은?\n①특정 기업에게 특정 노선의 항공 운항권 부여\n②공공요금 책정\n③최저임금제도 및 근로시간 제한\n④환경 문제를 개선하기 위한 규제",
+        "options": [
+          "특정 기업에게 특정 노선의 항공 운항권 부여",
+          "공공요금 책정",
+          "최저임금제도 및 근로시간 제한",
+          "환경 문제를 개선하기 위한 규제"
+        ],
+        "answer": 1,
+        "reasons": [
+          "한정된 운항 자격을 경쟁자 중 일부에게 배분하는 규제다.",
+          "요금 수준을 통제해 소비자를 보호한다.",
+          "노동자의 최저 근로 조건을 보호하는 규제다.",
+          "오염 피해를 줄여 대중의 안전을 보호한다."
+        ]
+      },
+      {
+        "topic": "정책평가",
+        "text": "5. 정책평가 유형에 대한 설명으로 옳지 않은 것은?\n①총괄평가는 정책 집행이 완료된 후 정책의 효과성과 효율성을 \n종합적으로 판단하는 평가이다.\n②형성평가는 일종의 예비평가로 공식 영향평가의 실행 가능성과 \n유용성을 검토하기 위하여 실시된다. \n③과정평가는 정책이 의도한 대로 집행되고 있는지, 정책 집행과정의 \n문제점을 파악하고 개선하는 데 초점을 맞춘 평가이다.\n④집행 모니터링은 프로그램 투입 또는 활동을 측정하고 이를 \n사전에 결정되거나 기대하였던 기준값과 비교하여, 프로그램이 \n설계에 명시된 대로 수행되고 있는지를 판단한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "사업이 끝난 뒤 성과와 비용을 종합해 판단한다.",
+          "공식 평가가 가능한지 미리 따지는 것은 평가성 사정이다. 형성평가는 진행 중 개선을 돕는다.",
+          "집행의 어느 단계에서 차질이 났는지 찾는다.",
+          "계획한 투입과 활동이 실제로 이뤄졌는지 비교한다."
+        ]
+      },
+      {
+        "topic": "정책변동",
+        "text": "6. 호그우드(Hogwood)와 피터스(Peters)가 제시한 다음의 정책변동 \n유형에 해당하는 것은?\n동일한 정책문제와 관련되는 영역에서 기존 정책목표는 유지\n되지만, 이전의 프로그램과 조직이 새로운 것으로 대체되는 것을 \n의미한다. 세부적으로는 정책통합, 정책분할 등이 있다.\n①정책승계(policy succession)\n②정책쇄신(policy innovation)\n③정책유지(policy maintenance)\n④정책종결(policy termination)",
+        "options": [
+          "정책승계(policy succession)",
+          "정책쇄신(policy innovation)",
+          "정책유지(policy maintenance)",
+          "정책종결(policy termination)"
+        ],
+        "answer": 1,
+        "reasons": [
+          "목표를 이어 가면서 조직이나 수단을 통합·분할해 바꾼다.",
+          "새 영역에 종전에 없던 정책을 도입한다.",
+          "기존 틀과 수단을 대부분 유지하며 조정한다.",
+          "기존 대책을 대신할 프로그램 없이 끝낸다."
+        ]
+      },
+      {
+        "topic": "기금",
+        "text": "7. 기금에 대한 설명으로 옳지 않은 것은?\n①국회는 정부가 제출한 기금운용계획안의 주요항목 지출금액을 \n증액하는 경우에도 미리 정부의 동의를 얻어야 한다.\n②기금의 종류 중 사업성 기금에는 공무원연금기금, 기술보증기금, \n무역보험기금 등이 있다. \n③기획재정부장관은 회계연도마다 전체 기금 중 3분의 1 이상의 \n기금에 대해 대통령령으로 정하는 바에 따라 그 운용실태를 조사 \n및 평가하여야 한다.\n④기금관리주체는 안정성, 유동성, 수익성, 공공성을 고려하여 투명하고 \n효율적으로 운용하여야 한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "국회가 주요항목 지출을 늘리려면 정부의 사전 동의가 필요하다.",
+          "공무원연금은 사회보험성, 기술보증·무역보험은 금융성 기금이다.",
+          "시험 당시 매년 전체 기금의 3분의 1 이상을 평가했다.",
+          "기금은 수익 외에 지급 능력과 공공 목적도 고려한다."
+        ]
+      },
+      {
+        "topic": "성과주의예산",
+        "text": "8. 성과주의 예산제도에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ. 행정의 재량 범위를 축소시켜 입법부의 통제가 상대적으로 \n용이하다.\nㄴ. 각 사업마다 가능한 한 업무 측정단위를 선정하여 업무를 \n계량화한다.\nㄷ. 사례로는 미국 테네시계곡개발청(TVA) 사업의 예산제도가 \n있다.\nㄹ. 이 제도는 1970년대 미국 연방정부 예산에 도입되었다.\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄷ, ㄹ",
+        "options": [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄹ",
+          "ㄴ, ㄷ",
+          "ㄷ, ㄹ"
+        ],
+        "answer": 3,
+        "reasons": [
+          "업무 측정은 맞지만 항목별 통제를 줄여 행정 재량이 커진다.",
+          "세부 통제 강화도, 1970년대 최초 도입도 맞지 않는다.",
+          "업무량과 단위원가를 기준으로 편성하며 TVA가 초기 사례다.",
+          "TVA는 맞지만 미국 연방정부 도입은 1950년대였다."
+        ]
+      },
+      {
+        "topic": "지방자치이론",
+        "text": "9. 지방자치 이론에 대한 설명으로 옳지 않은 것은?\n①피터슨(Peterson)의 도시한계론은 엘리트론과 다원론의 정치적 \n자율주의 관점과 달리 시장경제의 구조적 요인을 강조하였다.\n②티부(Tiebout)는 주민들의 자유로운 이동을 통해 지방정부가 \n제공하는 공공서비스를 선택함으로써 효율적인 자원배분이 \n가능하다고 보았다.\n③로즈(Rhodes)의 권력의존모형은 정부 간 관계에서 지방의 중앙에 \n대한 의존을 강조하여 상호 의존적 관계를 부정하였다.\n④엘코크(Elcock)의 정부 간 관계 모형 중 대리인 모형은 중앙정부가 \n지방정부를 권력적으로 통제한다고 본다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "도시 정책을 제약하는 자본 이동과 경쟁을 강조했다.",
+          "선호하는 조세와 서비스 조합을 찾아 이사하는 발로 하는 투표다.",
+          "중앙도 지방의 집행 자원과 정보가 필요하다. 로즈는 쌍방 의존을 설명한다.",
+          "대리인 모형은 지방을 중앙의 지시를 집행하는 주체로 본다."
+        ]
+      },
+      {
+        "topic": "주민참여",
+        "text": "10. 주민참여제도에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ. 주민감사청구는 사무처리가 있었던 날이나 끝난 날부터 \n3년이 지나면 제기할 수 없다.\nㄴ. 주민은 비례대표 지방의회의원을 포함한 모든 지방의회의원을 \n소환할 수 있다.\nㄷ. 지방자치단체의 사무 중 예산 편성ㆍ의결 및 집행에 관한 \n사항을 주민투표에 부칠 수 있다.\nㄹ. 주민참여예산기구의 구성ㆍ운영에 관한 사항은 해당 지방\n자치단체의 조례로 정한다.\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄷ, ㄹ",
+        "options": [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄹ",
+          "ㄴ, ㄷ",
+          "ㄷ, ㄹ"
+        ],
+        "answer": 2,
+        "reasons": [
+          "비례대표 지방의원은 주민소환 대상에서 빠진다.",
+          "감사청구의 3년 제한과 참여예산기구의 조례 근거가 모두 맞다.",
+          "비례대표 소환과 예산 관련 주민투표가 모두 허용되지 않는다.",
+          "참여예산기구와 달리 예산 편성·의결·집행 자체는 주민투표에서 제외된다."
+        ]
+      },
+      {
+        "topic": "정부조직",
+        "text": "11. 우리나라 정부조직에 대한 설명으로 옳지 않은 것은?\n①중앙행정기관의 설치와 직무 범위는 법률로 정한다.\n②식품 및 의약품의 안전에 관한 사무를 관장하기 위하여 보건복지부 \n소속으로 식품의약품안전처를 둔다.\n③국무총리가 특별히 위임하는 사무를 수행하기 위하여 부총리 \n2명을 둔다.\n④특허청은 중앙책임운영기관의 유형에 해당한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "중앙행정기관을 만들고 소관을 정하는 데 법률 근거가 필요하다.",
+          "식품의약품안전처는 국무총리 소속이다. 보건복지부 소속으로 둔 부분이 틀렸다.",
+          "2025년 4월 당시 부총리는 두 명이었다.",
+          "당시 특허청은 중앙책임운영기관으로 운영됐다."
+        ]
+      },
+      {
+        "topic": "관료제비판",
+        "text": "12. 관료제 비판 중 다음 설명에 해당하는 것은?\n각 계층에서 유능한 자가 승진하고 나면 결국 무능한 자만 \n남게 되어 관료제의 대다수 계층이 무능력자로 채워진다.\n①번문욕례(red tape)\n②파킨슨 법칙(Parkinson’s law)\n③피터의 원리(Peter’s principle)\n④훈련된 무능(trained incapacity)",
+        "options": [
+          "번문욕례(red tape)",
+          "파킨슨 법칙(Parkinson’s law)",
+          "피터의 원리(Peter’s principle)",
+          "훈련된 무능(trained incapacity)"
+        ],
+        "answer": 3,
+        "reasons": [
+          "목적보다 절차와 서류를 앞세우는 폐단이다.",
+          "업무량과 별개로 관료 조직이 팽창하는 경향이다.",
+          "현재 직무에서 잘하면 승진하다가 감당하기 어려운 지위에 머문다.",
+          "익숙한 훈련과 관행 때문에 새 상황에 적응하지 못한다."
+        ]
+      },
+      {
+        "topic": "조직유형",
+        "text": "13. 블라우(Blau)와 스콧(Scott)의 조직유형에 대한 설명으로 옳지 않은 \n것은?\n①‘호혜적 조직(mutual-benefit associations)’은 고객이 주요 \n수익자가 되는 조직이다.\n②‘사업조직(business concerns)’은 조직의 소유자나 관리자가 \n주요 수익자가 된다.\n③‘서비스조직(service organizations)’의 대표적인 예는 법률상담소, \n학교, 사회사업기관 등이다.\n④‘공익조직(commonweal organizations)’의 대표적인 예는 일반\n행정기관, 경찰서, 소방서 등이다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "호혜적 조직의 이익은 조합원 등 구성원에게 돌아간다. 고객 중심은 서비스조직이다.",
+          "사업의 성과가 소유자 및 경영자에게 귀속된다.",
+          "학생이나 상담 의뢰인 등 직접 이용자가 혜택을 받는다.",
+          "경찰과 소방은 불특정 다수의 안전을 지킨다."
+        ]
+      },
+      {
+        "topic": "인사이동",
+        "text": "14. 공무원의 인사이동 방식에 대한 설명으로 옳지 않은 것은?\n①‘승진’은 상위 직급에 적합한 인재를 하위 직급으로부터 선별해 내는 \n내부임용을 말한다.\n②‘겸임’은 한 사람의 공무원에게 둘 이상의 직위를 부여하는 것을 \n말한다.\n③‘강임’은 같은 직렬 내에서 하위 직급에 임명하거나 하위 직급이 \n없어 다른 직렬의 하위 직급으로 임명하는 것을 말한다.\n④‘전직’은 같은 직급 내에서의 보직 변경 또는 고위공무원단 직위 \n간의 보직 변경을 말한다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "내부 인력을 더 높은 직급에 임용한다.",
+          "동시에 두 직위 이상의 직무를 맡긴다.",
+          "아래 직급으로 옮기며 같은 직렬에 하위 직급이 없는 경우도 포괄한다.",
+          "같은 직급 안의 보직 변경을 전보라고 한다. 전직은 직렬을 바꾼다."
+        ]
+      },
+      {
+        "topic": "보수",
+        "text": "15. 공무원의 보수에 대한 설명으로 옳지 않은 것은?\n①직능급은 직무수행능력을 기준으로 기본급을 결정하는 보수체계이다.\n②연공급은 사람을 중심으로 하는 속인적 기본급이다.\n③실적급은 근무실적을 기준으로 기본급을 결정하는 보수체계이다.\n④계급제에서의 보수는 직무급이 특징이다.",
+        "options": [
+          "직능급은 직무수행능력을 기준으로 기본급을 결정하는 보수체계이다.",
+          "연공급은 사람을 중심으로 하는 속인적 기본급이다.",
+          "실적급은 근무실적을 기준으로 기본급을 결정하는 보수체계이다.",
+          "계급제에서의 보수는 직무급이 특징이다."
+        ],
+        "answer": 4,
+        "reasons": [
+          "직무를 해낼 능력의 수준으로 보수를 정한다.",
+          "재직 기간 등 사람에게 붙는 속성을 반영한다.",
+          "실제로 달성한 성과를 보수에 반영한다.",
+          "직무의 상대 가치를 따지는 직무급은 직위분류제와 잘 맞는다. 계급제는 신분과 경력을 중시한다."
+        ]
+      },
+      {
+        "topic": "근무성적평정",
+        "text": "16. 근무성적평정 시 나타날 수 있는 오류에 대한 설명으로 옳지 않은 \n것은?\n①‘후광효과(halo effect)’는 어떤 요소에 대한 평정이 다른 요소에 \n대한 평정에 연쇄적으로 영향을 미치는 현상이다.\n②‘근접효과(recency effect)’는 최초의 근무성적에 대한 평정자의 \n인식이 전체 기간의 평정에 영향을 미치는 현상이다.\n③‘관대화 경향(tendency of leniency)’은 실제 수준보다 더 높게 \n평정하여 발생하는 현상이다.\n④‘집중화 경향(central tendency)’은 평정 결과가 중간 등급을 \n중심으로 집중되는 현상이다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "한 특성의 인상이 다른 평가 항목에 번진다.",
+          "최근 실적의 영향이 근접효과다. 첫 실적이 지배하는 것은 초두효과다.",
+          "실적보다 좋은 점수를 후하게 주는 경향이다.",
+          "극단적 평점을 피하면 중간에 점수가 몰린다."
+        ]
+      },
+      {
+        "topic": "공공기관",
+        "text": "17. 우리나라 공공기관 및 지방공기업에 대한 설명으로 옳지 않은 것은?\n①\n지방공기업법에 근거하여 지방공기업 경영평가가 시행되고 있다.\n②지방직영기업은 지방자치단체가 직접 운영하는 지방공기업으로 \n하수도, 주택사업, 토지개발사업 등의 사업을 수행한다.\n③\n공공기관의 운영에 관한 법률에 근거하여 공공기관운영위원회를 \n설치하며, 행정안전부장관이 위원장이 된다.\n④준정부기관에는 기금관리형과 위탁집행형이 있다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "지방공기업법에 경영평가의 근거가 있다.",
+          "별도 법인을 두지 않고 지자체가 직접 경영한다.",
+          "시험 당시 공공기관운영위원장은 기획재정부장관이었다. 지방공기업 담당 부처와 구별한다.",
+          "기금 관리 여부에 따라 기금관리형과 위탁집행형으로 구분한다."
+        ]
+      },
+      {
+        "topic": "공직윤리",
+        "text": "18. 다음 설명에 해당하는 개념은?\n공직자는 옳은 일을 하기 위해 비도덕적인 행위를 하는 상황에 \n놓이기도 한다. 왈처(Walzer)가 제시한 이 개념은 공직을 \n통해 대표성을 지닌 개인이 국가나 공동체의 대의를 위해, \n개인의 가치관이나 윤리관에서는 수용할 수 없는 결정을 내려야 \n하는 문제 상황을 의미한다.\n①더러운 손의 딜레마(the problem of dirty hands)\n②선택의 역설(the paradox of choice)\n③집단행동의 딜레마(collective action problems)\n④편견의 동원(mobilization of bias)",
+        "options": [
+          "더러운 손의 딜레마(the problem of dirty hands)",
+          "선택의 역설(the paradox of choice)",
+          "집단행동의 딜레마(collective action problems)",
+          "편견의 동원(mobilization of bias)"
+        ],
+        "answer": 1,
+        "reasons": [
+          "공동체를 지키려는 공적 책임과 개인의 도덕적 금기가 충돌한다.",
+          "선택지가 많아 오히려 결정을 어렵게 하는 현상이다.",
+          "공동 이익을 위해 필요한 개인의 기여가 부족한 상황이다.",
+          "특정 집단에 유리하도록 의제의 범위를 제한하는 현상이다."
+        ]
+      },
+      {
+        "topic": "지방재정",
+        "text": "19.\n지방재정법상 지방재정진단제도의 내용에 해당하는 것은?\n①재정위험 수준 점검결과 재정위험 수준이 대통령령으로 정하는 \n기준을 초과하는 지방자치단체에 대하여 실시할 수 있다.\n②대규모의 재정적 부담을 수반하는 사업의 유치를 신청할 때 \n미리 지방자치단체의 재정에 미칠 영향을 평가한다.\n③지방재정을 계획성 있게 운용하기 위하여 매년 중기지방재정계획을 \n수립한다.\n④소속 공무원의 인건비를 30일 이상 지급하지 못하여 자력으로 \n재정위기상황을 극복하기 어렵다고 판단되는 경우 실시한다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "위험 지표가 기준을 넘은 단체의 재정 상태를 더 깊이 점검하는 절차다.",
+          "유치 전에 부담을 따지는 지방재정영향평가다.",
+          "여러 해의 재원과 지출을 내다보는 중기 계획이다.",
+          "인건비 장기 미지급은 긴급재정관리단체 지정과 관련된 사유다."
+        ]
+      },
+      {
+        "topic": "공직부패",
+        "text": "20. 공직부패의 유형과 사례가 바르게 연결된 것은?\n①제도화된 부패－A기관은 인ㆍ허가 관련 업무를 처리할 때 민원 \n인에게 ‘급행료’를 받는 것이 관례화 되어 있다.\n②회색 부패－금융위기가 심각함에도 불구하고 경제안정이라는 \n공익을 위해 관련 공직자 B가 문제가 없다는 거짓말을 한다.\n③거래형 부패－회계 담당 공무원 C는 공금을 횡령하여 이익을 \n편취한다.\n④조직 부패－공무원 D는 담당직무를 수행하면서 개인적으로 \n금품을 수수한다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "급행료가 관행이 됐다는 점에서 조직에 굳어진 부패다.",
+          "회색 부패는 제재 필요성에 대한 의견이 갈리는 유형이다. 공익 동기만으로 분류하지 않는다.",
+          "횡령에는 상대방과 대가를 교환하는 구조가 없다.",
+          "개인이 단독으로 돈을 받았으므로 조직적 공모나 관행의 근거가 없다."
+        ]
+      }
+    ]
+  },
+  "w920250405": {
+    "subject": "영어",
+    "booklet": "나",
+    "questions": [
+      {
+        "topic": "어휘",
+        "text": "[1 ∼5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n1.\nAll international travelers must carry acceptable ___________ \nwhen entering Canada. For example, a passport is the only \nreliable and universally accepted document when traveling abroad.\n①currency\n②identification\n③insurance\n④luggage",
+        "options": [
+          "currency",
+          "identification",
+          "insurance",
+          "luggage"
+        ],
+        "answer": 2,
+        "reasons": [
+          "currency는 화폐다. 여권은 결제 수단이 아니다.",
+          "여권이 예로 제시됐으므로 신원을 증명하는 identification이 알맞다.",
+          "insurance는 위험을 보장하는 보험이다.",
+          "luggage는 여행 짐이며 신분을 증명하지 않는다."
+        ]
+      },
+      {
+        "topic": "어휘",
+        "text": "[1 ∼5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n2.\nWe are polluting the oceans, killing the fish and thereby \n_____________ ourselves of invaluable food supply.\n①depriving\n②informing\n③accusing\n④curing",
+        "options": [
+          "depriving",
+          "informing",
+          "accusing",
+          "curing"
+        ],
+        "answer": 1,
+        "reasons": [
+          "deprive A of B는 A에게서 B를 빼앗는다는 뜻이다. 해양 오염으로 우리 식량을 잃는다.",
+          "inform A of B는 정보를 알리는 것으로 피해의 결과가 아니다.",
+          "accuse A of B라면 of 다음에 비난받는 잘못이 와야 한다.",
+          "cure A of B의 B는 없앨 질병이나 나쁜 습관이다."
+        ]
+      },
+      {
+        "topic": "문법",
+        "text": "[1 ∼5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n3.\nWhitworths, a retailer offering online grocery shopping, says it \nhas discovered that some staff members who are paid a salary \n_____________ paid enough in recent years.\n①may not have been\n②should not have\n③would not be\n④will not be",
+        "options": [
+          "may not have been",
+          "should not have",
+          "would not be",
+          "will not be"
+        ],
+        "answer": 1,
+        "reasons": [
+          "직원이 보수를 받는 쪽이므로 수동태가 필요하다. 최근 수년간의 가능성은 may not have been paid로 나타낸다.",
+          "have paid는 직원이 지급한 능동이 된다.",
+          "would not be는 최근 수년간 이미 벌어진 일이라는 시간 단서를 살리지 못한다.",
+          "will은 앞으로의 지급을 말해 in recent years와 맞지 않는다."
+        ]
+      },
+      {
+        "topic": "대화완성",
+        "text": "[1 ∼5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n4.\n①Yes, it’s an online meeting\n②Yes, be sure to reply to the email\n③No, I didn’t receive your text message\n④No, I don’t have another meeting today",
+        "options": [
+          "Yes, it’s an online meeting",
+          "Yes, be sure to reply to the email",
+          "No, I didn’t receive your text message",
+          "No, I don’t have another meeting today"
+        ],
+        "answer": 1,
+        "reasons": [
+          "시청에 가지 않아도 되고 뒤에서 URL과 접속 정보를 요청하므로 온라인 회의다.",
+          "이메일 회신 요구는 참석 장소와 이어지지 않는다.",
+          "문자를 못 받았는지는 질문에 나오지 않는다.",
+          "다른 일정 유무가 아니라 회의 방식을 확인하고 있다."
+        ]
+      },
+      {
+        "topic": "대화완성",
+        "text": "[1 ∼5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n5.\nA: Aren’t you going to have lunch?\nB: No, I’m not hungry. I’d rather read my book. I’m reading \nThe Lucky Club.\nA: The Lucky Club? What’s it about?\nB: Well, it’s about a group of Korean women who live in \nLos Angeles. The main character is a woman born in \nAmerica whose mother came from Korea.\nA: It sounds interesting. Who’s it by?\nB: _____________________________.\nA: She wrote The Heroine Generation, too, didn’t she?\nB: No, that was written by May Lee.\nA: Oh, I see.\n①I have already read it\n②Lin Lee is the author\n③It originally belongs to me\n④She is one of my relatives in Korea",
+        "options": [
+          "I have already read it",
+          "Lin Lee is the author",
+          "It originally belongs to me",
+          "She is one of my relatives in Korea"
+        ],
+        "answer": 2,
+        "reasons": [
+          "독서 여부는 이미 책을 읽는다고 밝혔다.",
+          "Who’s it by는 저자가 누구냐는 질문이다. 다음 문장도 그 작가의 다른 책을 묻는다.",
+          "by는 여기서 소유자가 아닌 저자를 표시한다.",
+          "She가 누구인지 소개하기 전에 친척 관계만 말하면 저자를 알 수 없다."
+        ]
+      },
+      {
+        "topic": "제목",
+        "text": "[6 ∼7] 다음 글을 읽고 물음에 답하시오.\nnoplasticjuly\nhttp://noplasticjuly.org\n(A)\nEach year in July people all over the world aim to exclude \ncommon plastic waste items from their daily life, opting instead \nfor reusable containers or those made from biodegradable \nmaterials. We think this is a great idea and why not make \nit a year-round effort at home and in the workplace.\nThe vision started in Western Australia in 2011 and has \nsince moved across the world to help promote the vision \nand stop the earth becoming further saturated with plastic \nmaterials which are part of our convenience lifestyle.\nLots of items are designed to be used once and disposed of. \nThey fill up bins in homes, schools, at work and on streets \nacross the world.\nYou can assist in achieving the goal of having a world \nwithout plastic waste.\nChoose what you will do\n□Avoid single-use plastic packaging\n□Target the takeaway items that could end up in the ocean\n□Go completely plastic free\nI will participate\n□for 1 day\n□for 1 week\n□for 1 month\n□from now on\n\n6. (A)에 들어갈 윗글의 제목으로 가장 적절한 것은? \n①Development of Single-Use Items\n②Join the Plastic-Free Challenge\n③How to Dispose of Plastic Items\n④Simple Ways to Save Energy",
+        "options": [
+          "Development of Single-Use Items",
+          "Join the Plastic-Free Challenge",
+          "How to Dispose of Plastic Items",
+          "Simple Ways to Save Energy"
+        ],
+        "answer": 2,
+        "reasons": [
+          "일회용품을 개발하기보다 사용하지 말자고 제안한다.",
+          "독자가 실천 항목과 기간을 직접 고르도록 해 참여를 유도한다.",
+          "버리는 절차보다 플라스틱 발생을 줄이는 활동이 중심이다.",
+          "에너지 절감 방법을 안내하는 글이 아니다."
+        ]
+      },
+      {
+        "topic": "내용일치",
+        "text": "[6 ∼7] 다음 글을 읽고 물음에 답하시오.\nnoplasticjuly\nhttp://noplasticjuly.org\n(A)\nEach year in July people all over the world aim to exclude \ncommon plastic waste items from their daily life, opting instead \nfor reusable containers or those made from biodegradable \nmaterials. We think this is a great idea and why not make \nit a year-round effort at home and in the workplace.\nThe vision started in Western Australia in 2011 and has \nsince moved across the world to help promote the vision \nand stop the earth becoming further saturated with plastic \nmaterials which are part of our convenience lifestyle.\nLots of items are designed to be used once and disposed of. \nThey fill up bins in homes, schools, at work and on streets \nacross the world.\nYou can assist in achieving the goal of having a world \nwithout plastic waste.\nChoose what you will do\n□Avoid single-use plastic packaging\n□Target the takeaway items that could end up in the ocean\n□Go completely plastic free\nI will participate\n□for 1 day\n□for 1 week\n□for 1 month\n□from now on\n\n7. 윗글에서 캠페인에 관한 내용과 일치하지 않는 것은?\n①2011년 서호주에서 시작되었다.\n②플라스틱 과다 사용을 줄이기 위해 전 세계로 확산되었다.\n③실천할 활동을 선택하여 참여할 수 있다.\n④최대 한 달까지 참여할 수 있다.",
+        "options": [
+          "2011년 서호주에서 시작되었다.",
+          "플라스틱 과다 사용을 줄이기 위해 전 세계로 확산되었다.",
+          "실천할 활동을 선택하여 참여할 수 있다.",
+          "최대 한 달까지 참여할 수 있다."
+        ],
+        "answer": 4,
+        "reasons": [
+          "출발지와 시기가 Western Australia와 2011로 명시됐다.",
+          "전 세계로 퍼져 플라스틱이 쌓이는 일을 막으려 한다.",
+          "활동 선택란에 포장재 피하기 등 여러 방안이 있다.",
+          "from now on도 고를 수 있으므로 한 달 제한은 없다."
+        ]
+      },
+      {
+        "topic": "어휘",
+        "text": "[8 ∼9] 다음 글을 읽고 물음에 답하시오.\nConsular services\nWe welcome all feedback about our consular services, whether \nyou receive them in the UK or from one of our embassies, \nhigh commissions or consulates abroad. Tell us when we get \nthings wrong so that we can assess and improve our services.\nIf you want to make a complaint about a consular service you \nhave received, we want to help you resolve it as quickly as \npossible. If you are complaining on behalf of someone else, \nwe must have written, signed consent from that person allowing \nus to share their personal information with you before we can \nreply.\nSend details of your complaint to our feedback contact form. \nWe will record and examine your complaint, and use the \ninformation you provide to help make sure that we offer the \nbest possible help and support to our customers. The relevant \nembassy, high commission or consulate will reply to you.\n\n8. 밑줄 친 assess의 의미와 가장 가까운 것은?\n①upgrade\n②prolong\n③evaluate\n④render",
+        "options": [
+          "upgrade",
+          "prolong",
+          "evaluate",
+          "render"
+        ],
+        "answer": 3,
+        "reasons": [
+          "upgrade는 개선하다로 뒤의 improve에 더 가깝다.",
+          "prolong은 기간을 늘린다는 뜻이다.",
+          "피드백을 받아 서비스를 평가하고 개선하는 순서다. assess와 evaluate가 대응한다.",
+          "render는 서비스를 제공한다는 의미로 평가와 다르다."
+        ]
+      },
+      {
+        "topic": "글의목적",
+        "text": "[8 ∼9] 다음 글을 읽고 물음에 답하시오.\nConsular services\nWe welcome all feedback about our consular services, whether \nyou receive them in the UK or from one of our embassies, \nhigh commissions or consulates abroad. Tell us when we get \nthings wrong so that we can assess and improve our services.\nIf you want to make a complaint about a consular service you \nhave received, we want to help you resolve it as quickly as \npossible. If you are complaining on behalf of someone else, \nwe must have written, signed consent from that person allowing \nus to share their personal information with you before we can \nreply.\nSend details of your complaint to our feedback contact form. \nWe will record and examine your complaint, and use the \ninformation you provide to help make sure that we offer the \nbest possible help and support to our customers. The relevant \nembassy, high commission or consulate will reply to you.\n\n9. 윗글의 목적으로 가장 적절한 것은?\n①to give directions to the consulate\n②to explain how to file complaints\n③to lay out the employment process\n④to announce the opening hours",
+        "options": [
+          "to give directions to the consulate",
+          "to explain how to file complaints",
+          "to lay out the employment process",
+          "to announce the opening hours"
+        ],
+        "answer": 2,
+        "reasons": [
+          "영사관까지의 교통편이나 위치가 없다.",
+          "불만을 접수하는 양식, 대리 신청 동의, 회신 절차를 안내한다.",
+          "직원 선발이나 채용 조건이 없다.",
+          "업무 시간이나 휴무일을 알리지 않는다."
+        ]
+      },
+      {
+        "topic": "주제",
+        "text": "10. 다음 글의 주제로 가장 적절한 것은?\nYoung people are fast learners. They are energetic, active \nand have a ‘can-do’ mentality. Given the support and right \nopportunities, they can take the lead in their own development \nas well as the development of their communities. In many \ndeveloping countries, agriculture is still the largest employer \nand young farmers play an important role in ensuring food \nsecurity for future generations. They face many challenges, \nhowever. For example, it is very difficult to own land or get \na loan if you do not have a house―which, if you are young \nand only just starting your career, is often not yet possible. \nWorking in agriculture requires substantial and long-term \ninvestments. It is also quite risky and uncertain, because it \nrelies heavily on the climate: flooding, drought and storms \ncan damage and destroy farmers’ crops and affect livestock.\n①the economic advantages of working in the agricultural sector\n②the importance of technology in modern farming practices\n③the roles of young farmers and the challenges they face\n④young people’s efforts for urban development",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "후반은 수익보다 투자 부담과 위험을 강조한다.",
+          "농업 기술의 발달은 핵심 소재가 아니다.",
+          "청년 농민의 식량 안보 기여와 토지·대출·기후 문제를 함께 담았다.",
+          "농업에 종사하는 청년의 이야기이며 도시 개발은 다루지 않는다."
+        ]
+      },
+      {
+        "topic": "글의목적",
+        "text": "11. 다음 글의 목적으로 가장 적절한 것은?\ncitycouncil@woodville.gov\nheadcouncil@woodville.gov\nApril 3, 2025\nAttention Council\nDear Members of the Woodville City Council,\nI am writing to inform you of several issues in our community \nthat need attention. A resident, John Smith, of 123 Elm Street, \nhas reported problems with the road conditions on Elm Street, \nespecially between Maple Avenue and Oak Street. There are \nmany potholes and cracks that have worsened after recent \nheavy rain, causing traffic disruptions and safety hazards. \nEven though temporary repairs have been made, the problems \ncontinue.\nThe resident is also concerned about poor lighting in Central \nPark, especially along Park Lane, because broken or missing \nstreetlights have led to minor accidents and lowered property \nvalues. He requests that the Council repair Elm Street and \nimprove the lighting in the park.\nI urge the Council to address these issues for the safety and \nwell-being of our community. Thank you for your attention to \nthese matters. I trust we will work together to resolve these \nissues effectively.\nSincerely,\nStephen James\nHead of Woodville City Council\n①to express gratitude to the Council for their efforts\n②to invite the Council to visit Central Park\n③to solicit the Council to deal with the community problems\n④to update the Council on recent repairs made in the area",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "끝인사는 감사이지만 본문은 문제 해결을 촉구한다.",
+          "공원은 조명 문제의 발생 장소이지 초대하는 장소가 아니다.",
+          "도로 파손과 조명 고장을 열거한 뒤 시의회에 개선을 요청한다.",
+          "임시 보수는 문제가 계속된다는 근거일 뿐 경과 보고가 주목적은 아니다."
+        ]
+      },
+      {
+        "topic": "어법",
+        "text": "[12 ∼13] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n12.\nThe city opened the Smart Senior Citizens’ Center, a leisure \nfacility that offers ①customized programs for the elderly. \nIt ②features virtual activities such as silver aerobics and \n③laughter therapy, monitors health metrics in collaboration \nwith public health centers, and ④including indoor gardening \nactivities.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "노인에게 맞게 구성된 프로그램이므로 과거분사로 수식한다.",
+          "단수 주어 It에 현재형 features가 맞다.",
+          "laughter라는 명사가 therapy의 종류를 한정한다.",
+          "features, monitors와 나란히 서는 서술어이므로 including을 includes로 바꾼다."
+        ]
+      },
+      {
+        "topic": "어법",
+        "text": "[12 ∼13] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n13.\nFire served humans in many ways besides ①cooking. With it \nthey could begin ②rearranging environments to suit themselves, \nclearing land to stimulate the growth of wild foods and \n③opening landscapes to encourage the proliferation of food \nanimals that could be later driven by fire to a place ④choosing \nto harvest them.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "전치사 besides의 목적어로 동명사 cooking이 적절하다.",
+          "begin은 동명사를 목적어로 취할 수 있다.",
+          "clearing과 opening이 환경을 바꾼 두 방식을 나란히 나타낸다.",
+          "장소는 사람이 고르는 대상이다. place를 수식하려면 chosen이 필요하다."
+        ]
+      },
+      {
+        "topic": "안내문",
+        "text": "14. 다음 글의 내용과 일치하지 않는 것은?\nKIDS SUMMER ART CAMP 2025\nJoin the Stan José Art Museum (SJAM) for a week of fun!\nCampers get behind-the-scenes access to exhibitions, experiment \nwith the artistic process, and show off their own work in a \nstudent exhibition.\nWHO\nFor children ages 6 - 14\nEach camper will receive individual artistic support, encouragement, \nand creative challenges unique to their learning style and skill \nlevel.\nWHAT\nJoin SJAM for a summer art camp that pairs creative exploration \nof art materials and processes led by our experienced gallery \nteachers and studio art educators. In addition, campers will \nengage in interpretive art and science lessons created by Eddie \nBrown, a STEM consultant.\nART CAMP EXHIBITION\nWe invite families and caregivers to attend a weekly exhibition \nreception of campers’ artwork to celebrate the artistic achievements \nof each participant.\nWHEN\nAll camps run 9 am - 3 pm, Monday - Friday.\nMonday, June 9 - Friday, July 25 (no camp the week of June 30)\n①Campers will have opportunities to display their work in a student \nexhibition.\n②The camp includes individual artistic support for children ages \n6 - 14.\n③A STEM consultant developed interpretive art and science lessons.\n④The camp runs with no break between June 9 and July 25.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "학생 전시에서 자기 작품을 선보일 기회가 있다.",
+          "6~14세 참가자의 수준에 맞춘 개별 지도를 약속한다.",
+          "STEM 자문가가 예술과 과학 수업을 만들었다.",
+          "6월 30일이 포함된 주는 쉰다. no break라는 단정이 틀렸다."
+        ]
+      },
+      {
+        "topic": "내용일치",
+        "text": "15. 다음 글의 내용과 일치하는 것은?\nDepartment of Health and Human Services\nMission Statement\nThe mission of the Department of Health and Human Services \n(HHS) is to enhance the health and well-being of all individuals \nin the nation, by providing for effective health and human \nservices and by fostering sound, sustained advances in the \nsciences underlying medicine, public health, and social services.\nOrganizational Structure\nHHS accomplishes its mission through programs and initiatives \nthat cover a wide spectrum of activities. Eleven operating \ndivisions, including eight agencies in the Public Health Service \nand three human services agencies, administer HHS’s programs. \nWhile HHS is a domestic agency working to protect and \npromote the health and well-being of the American people, \nthe interconnectedness of our world requires that HHS engage \nglobally to fulfill its mission.\nCross-Agency Collaborations\nImproving health and human services outcomes cannot be \nachieved by the Department on its own; collaborations are \ncritical to achieve our goals and objectives. HHS collaborates \nclosely with other federal departments and agencies on cross-\ncutting topics.\n①HHS aims to improve the health and well-being of low-income \nfamilies only.\n②HHS’s programs are administered by the eleven operating divisions.\n③HHS does not work with foreign countries to complete its mission.\n④HHS acts independently from other federal departments and \nagencies to achieve its goals.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "all individuals라 했으므로 저소득 가정만으로 한정할 수 없다.",
+          "공중보건 8개와 인적서비스 3개를 더하면 운영 부서가 11개다.",
+          "국내 기관이어도 세계적인 협력이 필요하다고 밝혔다.",
+          "다른 연방 부처 및 기관과 긴밀히 협력한다."
+        ]
+      },
+      {
+        "topic": "문장삽입",
+        "text": "16. 주어진 문장이 들어갈 위치로 가장 적절한 것은?\nSchedule your time in a way that relegates distracting activities, \nsuch as news consumption and social-media scanning, to \nprescribed times.\nWhen you learn to drive, you are taught to maintain a level of \nsituational awareness that is wide enough to help you anticipate \nproblems but not so wide that it distracts you. The same goes \nfor your project. ( ①) You need to know what’s going on \naround you that might affect your life and work, but not what \nis irrelevant to these things. ( ②) I am not advocating a “full \nostrich” model of ignoring the outside world entirely. ( ③) \nRather, I mean to recommend ordering your information intake \nso that extraneous stuff doesn’t eat up your attention. ( ④) \nPerhaps you could decide to read the news for 30 minutes in \nthe morning and vegetate* on social media for 30 minutes at \nthe end of the day.\n* vegetate: 하는 일 없이 지내다",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "프로젝트에도 같은 원리가 적용된다는 말 뒤에는 그 원리를 설명해야 한다.",
+          "바깥 정보를 모두 무시하라는 뜻이 아니라는 해명이 먼저 필요하다.",
+          "부정과 대안이 I am not과 Rather로 바로 이어져야 한다.",
+          "정보 섭취를 조절하자는 원칙과 아침·저녁 30분씩이라는 예시 사이에 시간 지정 방법을 놓는다."
+        ]
+      },
+      {
+        "topic": "글의흐름",
+        "text": "17. 다음 글의 흐름상 어색한 문장은?\nAs OECD countries prepare for an AI revolution, underscored \nby rapid advancements in generative AI and an increased \navailability of AI-skilled workers, the landscape of employment \nis poised for significant change. ①To navigate this shift, it’s \ncritical to prioritise training and education to equip both current \nand future workers with the necessary skills, and to support \ndisplaced workers with adequate social protection. ②Additionally, \nsafeguarding workers’ rights in the face of AI integration and \nensuring inclusive labour markets become paramount. ③Social \ndialogue will also be key to success in this new era. ④Many \nexperts believe that AI will completely replace all human jobs \nwithin the next decade. Together, these actions will ensure that \nthe AI revolution benefits all, transforming potential risks into \nopportunities for growth and innovation.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "기술 변화에 대비한 재교육과 실직자 보호라는 대응책이다.",
+          "노동권과 포용적 고용을 보장하자는 추가 조치다.",
+          "사회적 대화 역시 마지막의 these actions에 포함된다.",
+          "모든 일자리가 사라진다는 전망은 나머지 문장의 정책 제안 목록에서 벗어난다."
+        ]
+      },
+      {
+        "topic": "문단배열",
+        "text": "18. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\nThe idea that society should allocate economic rewards and \npositions of responsibility according to merit is appealing for \nseveral reasons.\n(A) An economic system that rewards effort, initiative, and \ntalent is likely to be more productive than one that pays \neveryone the same, regardless of contribution, or that \nhands out desirable social positions based on favoritism.\n(B) Rewarding people strictly on their merits also has the \nvirtue of fairness; it does not discriminate on any basis \nother than achievement.\n(C) Two of these reasons are generalized versions of the case \nfor merit in hiring─efficiency and fairness.\n①(A) －(C) －(B)\n②(B) －(C) －(A)\n③(C) －(A) －(B)\n④(C) －(B) －(A)",
+        "options": [
+          "(A) －(C) －(B)",
+          "(B) －(C) －(A)",
+          "(C) －(A) －(B)",
+          "(C) －(B) －(A)"
+        ],
+        "answer": 3,
+        "reasons": [
+          "A에서 생산성을 먼저 설명하면 C가 뒤늦게 두 기준을 소개하게 된다.",
+          "B의 also는 먼저 제시된 장점이 있어야 자연스럽다.",
+          "C가 효율과 공정 두 이유를 소개하고 A가 생산성, B가 공정성을 차례로 푼다.",
+          "공정성을 덧붙이는 B의 also가 효율을 설명하는 A보다 앞설 수 없다."
+        ]
+      },
+      {
+        "topic": "빈칸추론",
+        "text": "[19 ∼20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n19.\nActive listening is an art, a skill and a discipline that takes \n__________________. To develop good listening skills, you \nneed to understand what is involved in effective communication \nand develop the techniques to sit quietly and listen. This \ninvolves ignoring your own needs and focusing on the person \nspeaking―a task made more difficult by the way the human \nbrain works. When someone talks to you, your brain immediately \nbegins processing the words, body language, tone, inflection \nand perceived meanings coming from the other person. Instead \nof hearing one noise, you hear two: the noise the other person \nis making and the noise in your own head. Unless you train \nyourself to remain vigilant, the brain usually ends up paying \nattention to the noise in your own head. That’s where active \nlistening techniques come into play. Hearing becomes listening \nonly when you pay attention to what the person is saying and \nfollow it very closely.\n①a sense of autonomy\n②a creative mindset\n③a high degree of self-control\n④an extroverted personality",
+        "options": [
+          "a sense of autonomy",
+          "a creative mindset",
+          "a high degree of self-control",
+          "an extroverted personality"
+        ],
+        "answer": 3,
+        "reasons": [
+          "스스로 선택하는 자율성이 핵심이 아니다.",
+          "새 생각을 만드는 것보다 상대의 말에 주의를 유지해야 한다.",
+          "머릿속 소음과 자신의 욕구를 억제하고 주의를 돌리는 자기 통제가 필요하다.",
+          "외향적인 성격은 경청 훈련의 조건으로 제시되지 않았다."
+        ]
+      },
+      {
+        "topic": "빈칸추론",
+        "text": "[19 ∼20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n20.\nThe holiday season is a time to give thanks, reflect on the \npast year, and spend time with family and friends. However, \nif you’re not careful, it can also be a time you overspend on \nholiday purchases. People have an innate impulse to overspend, \nexperts say. They are “wired” to be consumers. The short-term \ngratification of giving gifts to loved ones can eclipse the long-\nterm focus that’s needed to be good with money. That’s where \nmany people fall short. We can overspend because our long-\nterm goals are much more abstract, and it actually requires \nus to do extra levels of cognitive processing to delay instant \ngratification. Additionally, consumers may feel ____________\n__________________ because they don’t want to appear “cheap.” \nMany companies also promote deals during the holidays that \ncan encourage people to spend more than usual.\n①a desire to work at overseas companies\n②responsible for establishing their long-term goals\n③like limiting their spending during the holiday season\n④the social pressure to spend more than they might like",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "회사들은 할인 행사의 주체일 뿐 해외 취업과 관계없다.",
+          "장기 목표는 앞서 언급한 인지적 부담이다. 인색해 보이기 싫은 이유와 다르다.",
+          "지출을 줄인다면 더 쓰게 된다는 문단 방향과 반대다.",
+          "남에게 인색하게 보이기 싫어 원래 계획보다 더 쓰는 사회적 압력이다."
+        ]
+      }
+    ]
+  },
+  "g320250405": {
+    "subject": "국어",
+    "booklet": "나",
+    "questions": [
+      {
+        "topic": "공공언어",
+        "text": "1. <공공언어 바로 쓰기 원칙>에 따라 <공문서>의 ㉠～㉣을 수정한 \n것으로 적절하지 않은 것은?\n<공공언어 바로 쓰기 원칙>\n○생소한 외래어나 외국어는 우리말로 다듬을 것.\n○주어와 서술어의 관계를 명확하게 표현할 것.\n○문맥에 맞는 정확한 어휘를 사용할 것.\n○지나친 명사 나열을 피하고 적절한 조사와 어미를 활용하여 \n문장을 구성할 것.\n<공문서>\n□□개발연구원\n수신\n수신처 참조\n제목\n종합 성과 조사 협조 요청\n1. 귀 기관의 무궁한 발전을 기원합니다. \n2. 본원은 디지털 교육 ㉠마스터플랜 수립을 위해 종합 성과 \n조사를 실시합니다. 본 조사의 대상은 지난 3년간 □□개발\n연구원의 주요 사업을 수행한 ㉡기업을 대상으로 합니다. \n3. 별도의 전문 평가 기관에 조사를 ㉢위탁하며, 이 조사 \n결과를 바탕으로 ㉣학교 현장 교수 학습 환경 개선 정책 \n개발 및 디지털 교육 문화를 정착시키는 데에 기여하고자 \n합니다. 귀 기관의 협조를 부탁드립니다. \n①㉠: 기본 계획\n②㉡: 기업입니다\n③㉢: 수주하며\n④㉣: 학교 현장의 교수 학습 환경을 개선하는 정책을 개발하고",
+        "options": [
+          "㉠: 기본 계획",
+          "㉡: 기업입니다",
+          "㉢: 수주하며",
+          "㉣: 학교 현장의 교수 학습 환경을 개선하는 정책을 개발하고"
+        ],
+        "answer": 3,
+        "reasons": [
+          "마스터플랜의 뜻을 기본 계획이라는 쉬운 말로 옮겼다.",
+          "‘대상은 기업입니다’로 주어와 서술어를 맞추고 반복을 없앴다.",
+          "연구원은 조사를 맡기는 쪽이므로 위탁이 맞다. 수주는 일을 주문받는 쪽의 행위다.",
+          "환경을 개선하고 정책을 개발한다는 관계를 조사와 어미로 드러냈다."
+        ]
+      },
+      {
+        "topic": "개요완성",
+        "text": "2. <개요>의 빈칸에 들어갈 내용으로 적절하지 않은 것은?\n<개  요>\n○제목: 청소년 아르바이트의 실태와 노동 문제 개선 방안\nⅠ. 청소년 아르바이트의 실태\n  1. 열악한 노동 환경 및 복지 혜택 부족\n  2. 임금 체불 및 최저 임금제 위반\n  3. 사업장 내의 빈번한 폭언 및 폭행 발생\nⅡ. 청소년 아르바이트의 노동 문제 발생 원인\n  1. 청소년의 노동 환경에 대한 실효성 있는 제도 부족\n  2. 노동 관계법에 관한 청소년 고용 업주의 인식 부족\n  3. 청소년 노동자의 인권을 존중하지 않는 사회의 통념\nⅢ. 청소년 아르바이트의 노동 문제 개선 방안\n  \n①청소년의 노동 환경 개선을 위한 제도 정비\n②청소년 고용 업주에 대한 노동 관계법 교육과 지도 확대\n③청소년 노동자의 인권 보호를 위한 사회적 교육 기관 설립\n④청소년 고용 업체 규모 축소를 위한 정부의 지속적인 감독과 단속",
+        "options": [
+          "청소년의 노동 환경 개선을 위한 제도 정비",
+          "청소년 고용 업주에 대한 노동 관계법 교육과 지도 확대",
+          "청소년 노동자의 인권 보호를 위한 사회적 교육 기관 설립",
+          "청소년 고용 업체 규모 축소를 위한 정부의 지속적인 감독과 단속"
+        ],
+        "answer": 4,
+        "reasons": [
+          "제도가 부족하다는 첫 원인에 제도 정비가 대응한다.",
+          "업주의 법 인식 부족을 교육과 지도로 보완한다.",
+          "교육으로 청소년 노동자의 인권을 가볍게 보는 통념을 바꿀 수 있다.",
+          "업체 규모가 원인이라는 근거가 없어 규모 축소는 제시된 원인과 대응하지 않는다."
+        ]
+      },
+      {
+        "topic": "문맥파악",
+        "text": "3. 다음 글의 (가)와 (나)에 들어갈 말을 적절하게 나열한 것은?\n  두 개 이상의 형태소로 이루어진 단어를 복합어라 한다. \n복합어를 처음 두 개로 쪼갰을 때의 구성 요소를 직접구성요소\n라고 한다. 이 직접구성요소를 분석한 결과, 둘 중 어느 하나가 \n접사이면 파생어이고, 둘 다 어근이면 합성어이다. 즉 합성어는 \n‘어근＋어근’의 구성인데, 이는 합성어를 구성하는 두 구성 \n요소 중 어느 것도 접사가 아니라는 말이다.\n  그런데 ‘쓴웃음’과 같은 단어에는 접사 ‘－음’이 있으니까 \n(가)\n가 아니냐고 반문할 수 있다. 그러나 이는 복합어 \n구분의 기준을 온전히 이해하지 못했기 때문에 나올 수 있는 \n질문이다. 전술한 바와 같이 복합어가 파생어인지 합성어인지를 \n결정하는 기준은 처음 두 개로 쪼갰을 때 두 구성 요소의 \n성격이며, 2차, 3차로 쪼갠 결과는 복합어 구분에 관여하지 \n않는다. 즉 ‘쓴웃음’의 두 구성 요소 중의 하나인 ‘웃음’은 \n파생어이지만 이 ‘웃음’이 또 다른 단어 형성에 참여할 때는 \n(나)\n(으)로 참여하는 것이다. \n(가)\n(나)\n①합성어\n접사\n②합성어\n어근\n③파생어\n접사\n④파생어\n어근",
+        "options": [
+          "합성어 접사",
+          "합성어 어근",
+          "파생어 접사",
+          "파생어 어근"
+        ],
+        "answer": 4,
+        "reasons": [
+          "접사 때문에 생기는 의문은 파생어인지 여부다. 웃음 전체도 접사가 아니다.",
+          "웃음은 어근으로 쓰이지만 -음을 보고 제기하는 의문은 파생어 여부다.",
+          "-음은 웃음 내부의 접사다. 첫 분할의 웃음 전체를 접사로 볼 수 없다.",
+          "쓴과 웃음으로 먼저 나누면 웃음은 어근이다. 내부에 접사가 있어도 전체는 합성어다."
+        ]
+      },
+      {
+        "topic": "내용이해",
+        "text": "4. 다음 글을 이해한 내용으로 가장 적절한 것은?\n  20세기에 접어들면서 우리는 새로운 시대의 변화를 다양한 \n영역에서 확인할 수 있게 되었다. 문학 영역도 마찬가지였다. \n이전과 뚜렷이 구별되는 유형과 성격의 문학작품이 등장하였고, \n이에 따라 다양한 독자층이 새롭게 형성되었다. 20세기 초 \n우리나라의 문학 독자층은 흔히 두 가지로 구분되었다. 하나는 \n구활자본 고전소설과 일부 신소설의 독자인 ‘전통적 독자층’이고, \n다른 하나는 이 시기 새롭게 등장하여 유행하기 시작한 대중\n소설, 번안소설, 신문 연재 통속소설을 즐겨 봤던 ‘근대적 \n대중 독자층’이다. 전통적 독자층에는 노동자와 농민, 양반, \n부녀자 등이 속하고, 근대적 대중 독자층에는 도시 노동자, \n학생, 신여성 등이 속했다. \n  그런데 20세기 초 문학 독자층 중에는 전통과 근대의 두 \n범주에 귀속시키기 어려운 독자층도 존재했다. 이 시기 신문학의 \n순수문학 작품, 일본을 비롯한 외국의 순수문학 소설 등을 \n향유했던 사람들이 바로 그들이다. 문자를 익숙하게 다루고 \n외국어를 지속적으로 습득한 지식인층은 근대적 대중 독자층\n과는 다른 문학적 향유 양상을 보여 주었던 것이다. 이들은 \n‘엘리트 독자층’이라고 부를 수 있다. \n①근대적 대중 독자층에서 엘리트 독자층이 분화되어 나왔다.\n②20세기 초의 문학 독자층을 구분하는 기준은 신분과 학력이었다.\n③엘리트 독자층에 속한 사람들은 우리나라 문학작품 외에도 외국 \n소설을 읽었다.\n④근대적 대중 독자층에 속한 사람들은 전통적 독자층에 속한 \n사람들보다 경제적으로 부유했다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "두 집단의 향유 방식이 다르다는 말에서 분화 과정을 알 수는 없다.",
+          "주로 읽는 작품의 종류를 기준으로 나눴다. 신분·학력만으로 분류하지 않았다.",
+          "외국어를 익힌 지식인이 국내 신문학과 일본 등 외국의 순수문학을 읽었다.",
+          "도시 노동자와 학생이라는 정보만으로 경제적 우열을 단정할 수 없다."
+        ]
+      },
+      {
+        "topic": "문장다듬기",
+        "text": "5. 다음 글의 ㉠～㉣중 어색한 곳을 찾아 가장 적절하게 수정한 것은?\n  소리는 보통 귀로 듣는다고 생각한다. 그렇지만 앰프에서 \n강력한 저음이 흘러나오는 것을 듣고 몸이 흔들리는 것을 \n경험할 때, 우리는 소리를 몸으로 느낀다고 생각하기도 한다. \n가청 주파수 대역의 하한인 20 Hz보다 낮은 주파수의 진동이 \n발생하면 ㉠우리의 몸은 흔들리지만 귀로는 아무것도 듣지 \n못한다. 우리는 이 들리지 않는 진동을 ‘초저주파음’이라고 \n부른다. ㉡귀에 들리지 않는 진동도 소리로 간주할 수 있다는 \n생각에서이다. \n  높은 주파수의 영역에서도 귀에 들리지 않는 진동이 있다. \n㉢사람은 보통 20,000 Hz 이상의 진동이 귀에 도달하면 소리로 \n인식한다. 가청 주파수 대역의 상한을 넘겨서 더 높은 주파수의 \n진동이 발생하면 사람의 귀에 들리지 않는 것이다. 이때의 \n음파를 ‘초음파’라고 부른다.\n  사람과 동물은 가청 주파수 대역이 다르다. 그래서 동물은 \n사람에게 들리지 않는 소리를 들을 수 있다. 예컨대 우리와 \n가까이 지내는 개의 경우, 가청 주파수 대역의 하한은 사람과 \n비슷하지만 50,000 Hz의 진동까지 소리로 인식할 수 있다. \n그래서 개는 사람이 듣지 못하는 기척을 알아차리기도 한다. \n이는 개의 가청 주파수 대역이 ㉣사람의 가청 주파수 대역보다 \n넓기 때문이다. \n①㉠: 우리의 몸이 흔들리지 않을 뿐 귀로는 저음을 들을 수 있다\n②㉡: 귀에 들리지 않는 진동은 소리로 간주할 수 없다는 생각에서\n이다\n③㉢: 사람은 보통 20,000 Hz 이상의 진동이 귀에 도달하면 소리로 \n인식하지 못한다\n④㉣: 사람의 가청 주파수 대역보다 좁기 때문이다",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "가청 하한보다 낮으면 귀로 듣지 못한다는 설명과 반대다.",
+          "들리지 않아도 초저주파음이라 부른 이유를 설명할 수 없게 된다.",
+          "다음 문장에서 가청 상한을 넘으면 들리지 않는다고 했으므로 인식하지 못한다고 고친다.",
+          "개는 하한이 비슷하고 상한은 더 높으므로 가청 범위가 넓다."
+        ]
+      },
+      {
+        "topic": "문단배열",
+        "text": "6. (가) ～(라)를 맥락에 맞추어 가장 적절하게 나열한 것은?\n(가) 그 원리를 알려면 LCD와 OLED의 차이를 이해해야 한다. \nLCD는 다른 조명 장치의 도움을 받아 시각적 효과를 낸다. \n다시 말해 스스로 빛을 내지 못한다는 것이다. 따라서 \nLCD는 화면 뒤에 빛을 공급하는 백라이트가 필요하다는 \n특성을 갖는다.\n(나) 자유롭게 말았다 펼 수 있는 ‘롤러블 TV’가 개발되었다. \n평소에는 말거나 작게 접어서 간편하게 가지고 다니다가 \n필요할 때 펴서 사용하는 태블릿이나 노트북이 상용화될 \n날도 머지않았다. 기존에 우리가 생각하는 텔레비전 화면\n이나 모니터는 평평하고 딱딱한 것인데, 어떻게 접거나 \n말 수 있을까?\n(다) OLED 기술은 모양을 자유롭게 변형할 수 있는 모니터 \n개발을 가능하게 하였다. 딱딱한 유리 대신에 쉽게 휘어지는 \n특수 유리나 플라스틱을 이용함으로써 둥글게 말았다가 \n펼 수 있는 화면을 생산할 수 있게 된 것이다.\n(라) 반면 OLED는 화소 단위로 빛의 삼원색을 내는 유기 \n반도체로 구성되어 있어 스스로 빛을 낼 수 있다. OLED \n제품은 화면 뒤에 백라이트를 설치할 필요가 없기 때문에 \n얇게 만들 수도 있고 특수 유리나 플라스틱으로 제작할 \n수도 있다. \n①(나) －(가) －(다) －(라)\n②(나) －(가) －(라) －(다)\n③(다) －(가) －(라) －(나)\n④(다) －(나) －(라) －(가)",
+        "options": [
+          "(나) －(가) －(다) －(라)",
+          "(나) －(가) －(라) －(다)",
+          "(다) －(가) －(라) －(나)",
+          "(다) －(나) －(라) －(가)"
+        ],
+        "answer": 2,
+        "reasons": [
+          "다의 결론을 내기 전에 라에서 자체 발광 원리를 먼저 밝혀야 한다.",
+          "나의 질문에 가가 LCD 원리를 소개하고 라가 OLED와 대조한 뒤 다가 휘는 화면의 구현을 설명한다.",
+          "결론을 먼저 말하고 마지막에 처음 의문을 던져 흐름이 뒤집힌다.",
+          "라의 ‘반면’ 앞에는 백라이트가 필요한 LCD 설명이 와야 한다."
+        ]
+      },
+      {
+        "topic": "중심내용",
+        "text": "[7 ∼8] 다음 글을 읽고 물음에 답하시오.\n  동물이 신체의 내부 온도를 정상 범위 안에서 유지하는 \n과정을 ‘체온조절’이라고 한다. 체온조절을 위하여 동물은 신체 \n내부의 물질대사를 통해 열을 발생시키거나 외부 환경에서부터 \n열을 ㉠획득한다. 조류나 포유류는 체내의 물질대사에 의하여 \n생성된 열로 체온을 유지하기 때문에 ‘내온동물’이라고 부른다. \n대부분의 내온동물은 외부 온도가 변화해도 안정적으로 체온을 \n유지한다. 추운 환경에 노출되어도 내온동물은 충분한 열을 \n생성해서 주변보다 더 따뜻하게 체온을 유지할 수 있다.\n  이와 달리 양서류나 많은 종류의 파충류와 어류는 열을 외부\n에서부터 획득하기 때문에 ‘외온동물’이라고 부른다. 외온동물은 \n체온조절을 위한 충분한 열을 생성하지는 않지만 그늘을 찾거나 \n햇볕을 쬐는 것과 같은 행동을 통해 체온을 ㉡조절한다. \n외온동물은 열을 외부에서 얻기 때문에 체내의 물질대사를 통해 \n큰 에너지를 생성할 필요가 없어서 동일한 크기의 내온동물보다 \n먹이를 적게 섭취한다.\n  한편 체온의 안정성을 기준으로 동물을 ‘항온동물’과 ‘변온\n동물’로 ㉢구분하기도 한다. 주위 환경과 관계없이 비교적 \n일정한 체온을 유지하는 동물을 항온동물, 주위 환경에 따라서 \n체온이 변하는 동물을 변온동물이라고 부른다. 한때는 내온\n동물과 외온동물을 각각 항온동물과 변온동물이라고 부르기도 \n했다.\n  그런데 체온조절을 위해 열을 획득하는 방식과 체온의 \n안정성을 유지하는 것은 별개의 문제이다. 외온동물에 속하는 \n많은 종류의 해양 어류는 일정한 온도가 유지되는 물에서 \n㉣서식하기 때문에 체온이 크게 변하지 않는다. 반대로 어떤 \n내온동물은 체온의 변화가 급격하게 일어나기도 한다. 예컨대 \n박쥐 중에는 겨울잠을 자면서 체온을 40 °C나 떨어뜨리는 종류도 \n있다. 내온동물과 외온동물을 구분하는 방식과 항온동물과 \n변온동물을 구분하는 방식 사이에는 어떠한 상관관계도 없다.\n\n7. 윗글의 중심 내용으로 가장 적절한 것은?\n①내온동물과 외온동물의 특징을 통해 항온동물과 변온동물의 \n특징을 밝힐 수 있다.\n②체온조절을 위한 열 획득 방식과 체온의 안정성은 동물을 분류\n하는 서로 다른 기준이다.\n③동물을 내온동물과 외온동물로 구분하는 기준은 항온동물과 \n변온동물로 구분하는 기준보다 모호하다.\n④체온조절을 위한 열 획득 방식보다 체온의 안정성을 유지하는 \n방식이 동물을 분류하는 더 적합한 기준이 된다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "내온동물인 박쥐도 체온이 크게 변하므로 한 기준으로 다른 기준을 알 수 없다.",
+          "열을 어디서 얻는가와 체온이 일정한가는 다르다는 결론을 두 반례로 뒷받침한다.",
+          "두 기준의 명확성을 비교하지 않았다.",
+          "두 기준이 독립적이라는 말에서 우열은 나오지 않는다."
+        ]
+      },
+      {
+        "topic": "어휘교체",
+        "text": "[7 ∼8] 다음 글을 읽고 물음에 답하시오.\n  동물이 신체의 내부 온도를 정상 범위 안에서 유지하는 \n과정을 ‘체온조절’이라고 한다. 체온조절을 위하여 동물은 신체 \n내부의 물질대사를 통해 열을 발생시키거나 외부 환경에서부터 \n열을 ㉠획득한다. 조류나 포유류는 체내의 물질대사에 의하여 \n생성된 열로 체온을 유지하기 때문에 ‘내온동물’이라고 부른다. \n대부분의 내온동물은 외부 온도가 변화해도 안정적으로 체온을 \n유지한다. 추운 환경에 노출되어도 내온동물은 충분한 열을 \n생성해서 주변보다 더 따뜻하게 체온을 유지할 수 있다.\n  이와 달리 양서류나 많은 종류의 파충류와 어류는 열을 외부\n에서부터 획득하기 때문에 ‘외온동물’이라고 부른다. 외온동물은 \n체온조절을 위한 충분한 열을 생성하지는 않지만 그늘을 찾거나 \n햇볕을 쬐는 것과 같은 행동을 통해 체온을 ㉡조절한다. \n외온동물은 열을 외부에서 얻기 때문에 체내의 물질대사를 통해 \n큰 에너지를 생성할 필요가 없어서 동일한 크기의 내온동물보다 \n먹이를 적게 섭취한다.\n  한편 체온의 안정성을 기준으로 동물을 ‘항온동물’과 ‘변온\n동물’로 ㉢구분하기도 한다. 주위 환경과 관계없이 비교적 \n일정한 체온을 유지하는 동물을 항온동물, 주위 환경에 따라서 \n체온이 변하는 동물을 변온동물이라고 부른다. 한때는 내온\n동물과 외온동물을 각각 항온동물과 변온동물이라고 부르기도 \n했다.\n  그런데 체온조절을 위해 열을 획득하는 방식과 체온의 \n안정성을 유지하는 것은 별개의 문제이다. 외온동물에 속하는 \n많은 종류의 해양 어류는 일정한 온도가 유지되는 물에서 \n㉣서식하기 때문에 체온이 크게 변하지 않는다. 반대로 어떤 \n내온동물은 체온의 변화가 급격하게 일어나기도 한다. 예컨대 \n박쥐 중에는 겨울잠을 자면서 체온을 40 °C나 떨어뜨리는 종류도 \n있다. 내온동물과 외온동물을 구분하는 방식과 항온동물과 \n변온동물을 구분하는 방식 사이에는 어떠한 상관관계도 없다.\n\n8. 윗글의 ㉠～㉣과 바꿔 쓸 수 있는 유사한 표현으로 적절하지 않은 \n것은?\n①㉠: 얻는다\n②㉡: 올린다\n③㉢: 나누기도\n④㉣: 살기",
+        "options": [
+          "㉠: 얻는다",
+          "㉡: 올린다",
+          "㉢: 나누기도",
+          "㉣: 살기"
+        ],
+        "answer": 2,
+        "reasons": [
+          "외부에서 열을 획득한다는 말은 열을 얻는다는 뜻이다.",
+          "그늘을 찾아 체온을 낮추는 행동도 포함한다. 올린다로 바꾸면 범위가 좁아진다.",
+          "두 부류로 구분하는 것은 나누는 일이다.",
+          "물에서 서식한다는 것은 그 환경에서 산다는 뜻이다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "[9 ∼10] 다음 글을 읽고 물음에 답하시오.\n  이집트 벽화에서 신, 파라오, 귀족은 특이한 모습으로 표현\n된다. 신체의 주요 부위를 이상적으로 보여줄 수 있도록 눈은 \n정면, 얼굴은 측면, 가슴은 정면, 발은 측면을 향하게 조합\n하여 그린 것이다. 이는 단일한 시점에서 대상을 표현한 것이 \n아니라 여러 시점에서 바라본 모습을 하나의 형상에 집약한 \n것이다. 이렇게 그려진 ㉠그들의 모습은 이상적인 부분끼리의 \n조합을 통해 완전하고 완벽하며 장중한 형상을 보여 주고자 \n한 의도의 결과이다. 그런데 벽화에 표현된 대상들 중 신, \n파라오, 귀족과 같은 고귀한 존재는 이렇게 그려지고, 평범한 \n일반인은 곧잘 이런 방식과 관계없이 꽤 사실적으로 그려졌다. \n㉡그들을 서로 다른 방식으로 표현하였다는 점은 이집트 미술이 \n특정한 이데올로기를 통해 양식화되어 있음을 선명하게 보여 \n준다.\n  이 이데올로기에 따르면, 신과 파라오, 나아가 귀족은 ‘존재\n하는 자’이고, 죽을 운명을 가진 평범한 사람들은 그저 ‘행위\n하는 자’이다. 평범한 사람들이 일하는 모습을 그릴 때 사실적\n으로, 그러니까 얼굴이 측면이면 가슴도 측면으로 자연스럽게 \n그리는 것은, 그들이 썩어 없어질 찰나의 인생을 살고 있기 \n때문이다. 그러기에 ㉢그들은 이 세상에서 실제로 행위하는 \n모습 그대로 그려진다. 반면 고귀한 존재는 삼라만상의 변화와 \n관계없이 영원한 세계의 이상을 반영한다. 그러기에 ㉣그들은 \n이상적 규범에 따라 불변의 양식으로 그려진다.\n  이렇게 같은 인간을 표현해도 위계에 따라 표현 방식을 \n달리한 것은 이집트 종교의 영향 때문이다. 이집트 종교는 \n수직적이고 이원적인 정신성에 그 토대를 두고 있다. 이런 \n이원론적인 정신성은 양식화된 이상주의적 미술로 표현되는 \n경향이 있다. 이집트의 벽화가 바로 그 대표적인 사례이다.\n\n9. 윗글에서 추론한 내용으로 가장 적절한 것은?\n①이집트의 벽화에서는 존재와 행위를 동등한 가치로 표현하고 있다.\n②이집트의 종교가 가지는 정신성은 이집트의 미술 양식에 영향을 \n끼쳤다.\n③이집트의 이상주의적 미술에서는 평범한 사람들은 그리지 않고 \n고귀한 존재들만 표현하였다.\n④이집트인들은 신체를 바라보는 독특한 시점을 토대로 예술에 관한 \n이데올로기를 형성하였다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "고귀한 존재와 일반인을 서로 다른 위계에 놓았다.",
+          "종교의 이원적 세계관이 신분에 따른 그림 표현을 낳았다고 마지막 문단에서 밝힌다.",
+          "평범한 사람도 일하는 모습 그대로 사실적으로 그렸다.",
+          "신체 표현을 결정한 것이 이데올로기다. 원인과 결과를 바꿨다."
+        ]
+      },
+      {
+        "topic": "문맥파악",
+        "text": "[9 ∼10] 다음 글을 읽고 물음에 답하시오.\n  이집트 벽화에서 신, 파라오, 귀족은 특이한 모습으로 표현\n된다. 신체의 주요 부위를 이상적으로 보여줄 수 있도록 눈은 \n정면, 얼굴은 측면, 가슴은 정면, 발은 측면을 향하게 조합\n하여 그린 것이다. 이는 단일한 시점에서 대상을 표현한 것이 \n아니라 여러 시점에서 바라본 모습을 하나의 형상에 집약한 \n것이다. 이렇게 그려진 ㉠그들의 모습은 이상적인 부분끼리의 \n조합을 통해 완전하고 완벽하며 장중한 형상을 보여 주고자 \n한 의도의 결과이다. 그런데 벽화에 표현된 대상들 중 신, \n파라오, 귀족과 같은 고귀한 존재는 이렇게 그려지고, 평범한 \n일반인은 곧잘 이런 방식과 관계없이 꽤 사실적으로 그려졌다. \n㉡그들을 서로 다른 방식으로 표현하였다는 점은 이집트 미술이 \n특정한 이데올로기를 통해 양식화되어 있음을 선명하게 보여 \n준다.\n  이 이데올로기에 따르면, 신과 파라오, 나아가 귀족은 ‘존재\n하는 자’이고, 죽을 운명을 가진 평범한 사람들은 그저 ‘행위\n하는 자’이다. 평범한 사람들이 일하는 모습을 그릴 때 사실적\n으로, 그러니까 얼굴이 측면이면 가슴도 측면으로 자연스럽게 \n그리는 것은, 그들이 썩어 없어질 찰나의 인생을 살고 있기 \n때문이다. 그러기에 ㉢그들은 이 세상에서 실제로 행위하는 \n모습 그대로 그려진다. 반면 고귀한 존재는 삼라만상의 변화와 \n관계없이 영원한 세계의 이상을 반영한다. 그러기에 ㉣그들은 \n이상적 규범에 따라 불변의 양식으로 그려진다.\n  이렇게 같은 인간을 표현해도 위계에 따라 표현 방식을 \n달리한 것은 이집트 종교의 영향 때문이다. 이집트 종교는 \n수직적이고 이원적인 정신성에 그 토대를 두고 있다. 이런 \n이원론적인 정신성은 양식화된 이상주의적 미술로 표현되는 \n경향이 있다. 이집트의 벽화가 바로 그 대표적인 사례이다.\n\n10. 윗글의 ㉠～㉣중 문맥상 지시 대상이 같은 것만으로 묶인 것은?\n①㉠, ㉣\n②㉡, ㉢\n③㉠, ㉡, ㉣\n④㉠, ㉢, ㉣",
+        "options": [
+          "㉠, ㉣",
+          "㉡, ㉢",
+          "㉠, ㉡, ㉣",
+          "㉠, ㉢, ㉣"
+        ],
+        "answer": 1,
+        "reasons": [
+          "㉠과 ㉣은 모두 이상적으로 그려진 신·파라오·귀족이다.",
+          "㉡은 비교한 양쪽 집단, ㉢은 평범한 사람만 가리킨다.",
+          "㉡에는 일반인까지 포함되므로 고귀한 존재만 가리키는 두 표현과 다르다.",
+          "㉢은 현실에서 행위하는 일반인을 가리킨다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "[11 ∼12] 다음 글을 읽고 물음에 답하시오.\n  조선 시대 소설은 표기 문자에 따라 한자로 ㉠표기한 한문\n소설과 한글로 표기한 한글소설, 두 가지로 나뉜다. 한문소설은 \n중국에서 들여온 한문소설, 조선에서 창작한 한문소설, 조선의 \n한글소설을 ㉡번역한 한문소설로 나뉜다. 그리고 한글소설은 \n중국소설을 번역한 한글소설, 조선에서 창작한 한문소설을 \n번역한 한글소설, 조선에서 창작한 한글소설로 나뉜다. 조선 \n시대에 많은 한글소설이 창작되어 읽혔지만, 이를 저급한 \n오락물로 여겼던 당대의 지식인들은 한글소설을 외면했으므로 \n그에 관해 ㉢기록한 문헌을 거의 남기지 않았다. 반면에 이들은 \n한문소설, 특히 중국에서 들여온 한문소설을 즐겨 읽고 이에 \n관한 많은 기록을 남겼다.\n  중국에서 들여온 한문소설은 조선에서도 인쇄된 책으로 \n읽혔기 때문에 필사본이 거의 없다. 이와 대조적으로 조선에서 \n창작한 한문소설은 필사본으로 유통되었다. 조선의 필사본 \n소설은 뚜렷한 특징을 보이는데, 한문소설을 ㉣필사한 경우는 \n이본별 내용 차이가 거의 없는 반면 한글소설을 필사한 경우는 \n그렇지 않다는 점이다. 한글소설은 같은 제목의 소설이라도 \n내용이 상당히 다른 다양한 이본이 있었다. 이는 한문소설의 \n독자는 문자 그대로 독자였던 것에 비하여 한글소설의 독자는 \n독자이면서 이야기를 개작하는 작자이기도 했기 때문이다. \n한자에 비해 한글은 익히기 쉽고 그만큼 쓰기도 편해서 한글\n소설의 필사자는 내용을 바꾸고 싶다는 의지가 있다면 쉽게 \n바꿀 수 있었다. 한글소설은 인쇄본이 아니라 필사본으로 많이 \n유통되었기 때문에 (가) 옮겨 쓰는 과정에서 다양한 이본이 \n생겨났다.\n  조선 시대 소설을 이해하는 데 있어서 소설을 표기한 문자는 \n무엇보다 중요하다. 표기 문자는 소설의 종류를 나누는 기준이 \n되었을 뿐만 아니라, 소설의 감상 및 유통, 이본 생산에 직접적인 \n영향을 미쳤다.\n\n11. 윗글에서 추론한 내용으로 가장 적절한 것은?\n①조선 시대의 소설은 한글소설보다 한문소설의 종류가 훨씬 다양\n했다. \n②조선 시대의 지식인들은 조선에서 창작한 한문소설을 저급한 \n오락물로 여겼다.\n③한자로 필사할 때보다 한글로 필사할 때 필사자의 의견이 반영\n되어 개작되기 쉬웠다.\n④조선의 필사본 소설 중 한문소설을 필사한 것은 소수였고 한글\n소설을 필사한 것이 대부분이었다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "표기별로 각각 세 갈래를 제시했으므로 한쪽이 훨씬 다양하다고 할 수 없다.",
+          "저급하다고 외면한 대상은 한글소설이다.",
+          "한글이 익히고 쓰기 쉬워 필사자가 내용을 고쳐 여러 이본이 생겼다.",
+          "유통 방식은 제시했지만 전체 필사본 가운데 두 종류가 차지한 비중은 없다."
+        ]
+      },
+      {
+        "topic": "문맥파악",
+        "text": "[11 ∼12] 다음 글을 읽고 물음에 답하시오.\n  조선 시대 소설은 표기 문자에 따라 한자로 ㉠표기한 한문\n소설과 한글로 표기한 한글소설, 두 가지로 나뉜다. 한문소설은 \n중국에서 들여온 한문소설, 조선에서 창작한 한문소설, 조선의 \n한글소설을 ㉡번역한 한문소설로 나뉜다. 그리고 한글소설은 \n중국소설을 번역한 한글소설, 조선에서 창작한 한문소설을 \n번역한 한글소설, 조선에서 창작한 한글소설로 나뉜다. 조선 \n시대에 많은 한글소설이 창작되어 읽혔지만, 이를 저급한 \n오락물로 여겼던 당대의 지식인들은 한글소설을 외면했으므로 \n그에 관해 ㉢기록한 문헌을 거의 남기지 않았다. 반면에 이들은 \n한문소설, 특히 중국에서 들여온 한문소설을 즐겨 읽고 이에 \n관한 많은 기록을 남겼다.\n  중국에서 들여온 한문소설은 조선에서도 인쇄된 책으로 \n읽혔기 때문에 필사본이 거의 없다. 이와 대조적으로 조선에서 \n창작한 한문소설은 필사본으로 유통되었다. 조선의 필사본 \n소설은 뚜렷한 특징을 보이는데, 한문소설을 ㉣필사한 경우는 \n이본별 내용 차이가 거의 없는 반면 한글소설을 필사한 경우는 \n그렇지 않다는 점이다. 한글소설은 같은 제목의 소설이라도 \n내용이 상당히 다른 다양한 이본이 있었다. 이는 한문소설의 \n독자는 문자 그대로 독자였던 것에 비하여 한글소설의 독자는 \n독자이면서 이야기를 개작하는 작자이기도 했기 때문이다. \n한자에 비해 한글은 익히기 쉽고 그만큼 쓰기도 편해서 한글\n소설의 필사자는 내용을 바꾸고 싶다는 의지가 있다면 쉽게 \n바꿀 수 있었다. 한글소설은 인쇄본이 아니라 필사본으로 많이 \n유통되었기 때문에 (가) 옮겨 쓰는 과정에서 다양한 이본이 \n생겨났다.\n  조선 시대 소설을 이해하는 데 있어서 소설을 표기한 문자는 \n무엇보다 중요하다. 표기 문자는 소설의 종류를 나누는 기준이 \n되었을 뿐만 아니라, 소설의 감상 및 유통, 이본 생산에 직접적인 \n영향을 미쳤다.\n\n12. 윗글의 ㉠～㉣중 문맥상 (가)의 의미와 가장 가까운 것은?\n①㉠\n②㉡\n③㉢\n④㉣",
+        "options": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 4,
+        "reasons": [
+          "표기는 어떤 문자로 적는지에 초점을 둔다.",
+          "번역은 다른 언어로 옮기는 작업이다.",
+          "기록은 사실을 적어 남기는 넓은 개념이다.",
+          "여기서는 기존 소설을 손으로 베껴 쓰며 이본이 생겼으므로 필사와 같다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "13. 다음 글에서 추론한 내용으로 가장 적절한 것은?\n  언어에는 중요한 몇 가지 특징이 있다. 첫째, 언어의 형식인 \n말소리와 언어의 내용인 의미 간에는 필연적 관계가 없다. \n이를 언어의 ‘자의성’이라 한다. 즉 어떤 내용을 나타내는 \n형식은 약속으로 정할 뿐이라는 것이다. 둘째, 언어에서 형식과 \n내용의 관계에 대한 사회적 약속은 한번 정해지면 개인이 \n쉽게 바꿀 수가 없다. 이를 언어의 ‘사회성’이라 한다. 셋째, \n언어는 시간의 흐름에 따라 사회 구성원이 바뀌면서 끊임없이 \n변화한다. 이를 언어의 ‘역사성’이라 한다. 넷째, 하나의 언어 \n형식은 수많은 구체적 대상이 가진 공통적인 속성을 개념화하여 \n표현한 것이다. 예컨대 우리는 세상에 존재하는 여러 책상들의 \n공통적 속성을 추출하여 하나의 언어 형식인 ‘책상’으로 표현\n한다. 이를 언어의 ‘추상성’이라 한다. \n①같은 언어 안에도 다양한 방언 형태가 존재한다는 것은 언어의 \n자의성을 보여주는 사례이다.\n②가족과 대화할 때는 직장 동료와 대화할 때와 다른 표현을 사용\n한다는 것은 언어의 사회성을 보여주는 사례이다.\n③유명인이 개인적으로 사용한 유행어가 시간이 지나도 표준어로 \n인정되지 않는다는 것은 언어의 역사성을 보여주는 사례이다.\n④새로운 줄임말이 끊임없이 만들어지고 있다는 것은 언어의 \n추상성을 보여주는 사례이다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "같은 뜻을 지역마다 다른 소리로 나타낼 수 있어 형식과 의미가 필연적으로 묶이지 않는다.",
+          "상황에 따른 말투 차이는 개인이 공동의 약속을 임의로 못 바꾼다는 사례와 다르다.",
+          "표준어로 받아들여지지 않은 사실만으로 시간에 따른 언어 변화를 보이기 어렵다.",
+          "줄임말 생성은 형식 변화다. 여러 대상의 공통 속성을 추리는 사례가 아니다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "14. 다음 글에서 추론한 내용으로 적절하지 않은 것은?\n  국어의 표준 발음법 규정에서는 이중모음의 발음과 관련한 \n여러 조항들을 찾을 수 있다. 이중모음은 기본적으로 글자 \n그대로 발음해야 하지만, 글자와 다르게 발음하는 원칙이 덧붙은 \n경우도 있다. 이중모음 ‘ㅢ’의 발음에는 세 가지 원칙이 적용\n된다. 첫째, 초성이 자음인 음절의 ‘ㅢ’는 단모음 [ㅣ]로 발음\n해야 한다. 둘째, 첫음절 이외의 음절에서 ‘ㅢ’는 이중모음 \n[ㅢ]로 발음하는 것이 원칙이나 단모음 [ㅣ]로도 발음할 수 \n있다. 셋째, 조사 ‘의’는 이중모음 [ㅢ]로 발음하는 것이 원칙\n이나 단모음 [ㅔ]로도 발음할 수 있다. \n  이 세 가지 원칙을 적용하여 발음하려 할 때 원칙 간에 \n충돌이 발생할 때가 있다. ‘무늬’의 경우, 첫째 원칙에 따르면 \n[무니]로 발음해야 하는데 둘째 원칙에 따르면 [무늬]도 가능\n하고 [무니]도 가능하게 된다. 이렇게 첫째와 둘째가 충돌할 \n때에는 첫째 원칙을 따른다. 하지만 물어본다는 뜻의 명사 ‘문의\n(問議)’처럼 앞 음절의 받침이 뒤 음절의 초성으로 오게 되는 \n경우에는 첫째 원칙이 적용되지 않고 둘째 원칙이 적용된다. \n‘문의 손잡이’에서의 ‘문의’ 역시 받침이 이동하여 발음되기는 \n하지만 조사 ‘의’가 포함되어 있다. 이처럼 둘째와 셋째가 \n충돌하는 상황에서는 셋째 원칙을 따른다. \n①‘꽃의 향기’에서 ‘꽃의’는 두 가지 발음이 가능하다.\n②‘거의 끝났다’에서 ‘거의’는 한 가지 발음만 가능하다.\n③‘편의점에 간다’에서 ‘편의점’은 두 가지 발음이 가능하다.\n④‘한 칸을 띄고 쓴다’에서 ‘띄고’는 한 가지 발음만 가능하다.",
+        "options": [
+          "‘꽃의 향기’에서 ‘꽃의’는 두 가지 발음이 가능하다.",
+          "‘거의 끝났다’에서 ‘거의’는 한 가지 발음만 가능하다.",
+          "‘편의점에 간다’에서 ‘편의점’은 두 가지 발음이 가능하다.",
+          "‘한 칸을 띄고 쓴다’에서 ‘띄고’는 한 가지 발음만 가능하다."
+        ],
+        "answer": 2,
+        "reasons": [
+          "조사 의는 원칙 발음과 [ㅔ] 발음이 모두 가능하다.",
+          "거의의 의는 첫 음절도 조사도 아니다. [거의]와 [거이] 모두 허용한다.",
+          "앞 받침이 이동해도 본래 초성 자음이 아니므로 둘째 원칙의 두 발음이 가능하다.",
+          "띄의 초성 ㄸ은 원래 있던 자음이라 ㅢ를 [ㅣ]로만 읽는다."
+        ]
+      },
+      {
+        "topic": "대화완성",
+        "text": "15. 다음 대화의 빈칸에 들어갈 말로 가장 적절한 것은?\n갑: 설명회는 다음 달 셋째 주 목요일이나 넷째 주 목요일에 \n개최해야 합니다.\n을: 설명회를 \n.\n병: 설명회를 다음 달 셋째 주 목요일에 개최하면, 홍보 포스터 \n제작을 이번 주 안에 완료해야 합니다.\n정: 여러분의 의견대로 하자면, 반드시 이번 주 안에 홍보 \n포스터 제작을 완료해야 하겠군요.\n①다음 달 넷째 주 목요일에 개최해야 합니다\n②다음 달 셋째 주 목요일에 개최할 수 없습니다\n③다음 달 넷째 주 목요일에 개최할 수 없습니다\n④다음 달 넷째 주 목요일에 개최하면, 이번 주 안에 홍보 포스터 \n제작을 완료하지 않아도 됩니다",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "넷째 주를 택하면 셋째 주에 관한 포스터 조건이 작동하지 않는다.",
+          "셋째 주를 제외하면 이번 주 완료를 이끌 수 없다.",
+          "두 후보 중 넷째 주를 제외하면 셋째 주가 확정되고 병의 조건으로 결론이 나온다.",
+          "넷째 주에는 미뤄도 된다면 이번 주 완료가 필수가 되지 않는다."
+        ]
+      },
+      {
+        "topic": "전제추론",
+        "text": "16. (가) ∼(다)를 전제로 할 때 빈칸에 들어갈 결론으로 가장 적절한 것은?\n(가) 인공일반지능이 만들어지거나 인공지능 산업이 쇠퇴한다.\n(나) 인공일반지능이 만들어지면, 인간의 생활이 편리해지는 \n동시에 많은 사람이 직장을 잃는다.\n(다) 인공지능 산업이 쇠퇴하면, 많은 사람이 직장을 잃는 \n동시에 세계 경제가 침체된다.\n따라서 \n.\n①세계 경제가 침체된다 \n②인간의 생활이 편리해진다\n③많은 사람이 직장을 잃는다\n④인간의 생활이 편리해지고 세계 경제가 침체된다",
+        "options": [
+          "세계 경제가 침체된다",
+          "인간의 생활이 편리해진다",
+          "많은 사람이 직장을 잃는다",
+          "인간의 생활이 편리해지고 세계 경제가 침체된다"
+        ],
+        "answer": 3,
+        "reasons": [
+          "산업 쇠퇴가 일어날 때의 결과만 골랐다.",
+          "인공일반지능이 만들어질 때의 결과만 골랐다.",
+          "어느 쪽이 일어나도 실직자가 많아진다는 공통 결과가 남는다.",
+          "두 경우가 모두 일어난다는 전제가 없어 두 고유 결과를 함께 보장할 수 없다."
+        ]
+      },
+      {
+        "topic": "조건추론",
+        "text": "17. 다음 진술이 모두 참일 때 반드시 참인 것은?\n○갑이 제주도 출장을 가면, 을은 제주도 출장을 가지 않는다.\n○을이 제주도 출장을 가지 않으면, 병은 휴가를 내지 않는다.\n○병이 휴가를 낸다. \n①갑이 제주도 출장을 가지 않는다. \n②을이 제주도 출장을 가지 않는다. \n③갑이 제주도 출장을 가고 병은 휴가를 낸다.\n④을이 제주도 출장을 가고 병은 휴가를 내지 않는다.",
+        "options": [
+          "갑이 제주도 출장을 가지 않는다.",
+          "을이 제주도 출장을 가지 않는다.",
+          "갑이 제주도 출장을 가고 병은 휴가를 낸다.",
+          "을이 제주도 출장을 가고 병은 휴가를 내지 않는다."
+        ],
+        "answer": 1,
+        "reasons": [
+          "병이 쉬면 둘째 명제의 대우로 을은 출장을 간다. 첫째의 대우로 갑은 가지 않는다.",
+          "을이 가지 않는다면 병이 휴가를 냈다는 사실과 충돌한다.",
+          "병의 휴가는 맞지만 갑의 출장은 불가능하다.",
+          "병이 휴가를 낸다는 직접 진술에 어긋난다."
+        ]
+      },
+      {
+        "topic": "논지강화",
+        "text": "18. 다음 글의 논지를 강화하는 것으로 가장 적절한 것은?\n  A국은 도시 이외 지역의 초중고 교사가 부족하다. 이 상황을 \n심각하게 받아들인 A국 정부는 도시 이외 지역의 교사 충원율을 \n높이기 위해, 도시 이외 지역의 교사 연봉을 10 % 인상하고 \n교사 양성 프로그램을 확대하는 정책을 제시했다. 하지만 \n이 정책은 근본적인 해결책이 되기 어렵다. 문제를 해결하기 \n위해서는, 단기간에 교사의 수를 늘리거나 교사의 연봉을 인상\n하기보다는 도시 이외의 지역에서 근무할 수 있는 충분한 \n교육 환경과 사회 기반 시설을 확보하는 것이 급선무이다. \n현직 교사들뿐 아니라 교사를 지망하는 대학 졸업 예정자들 \n다수는 교육 환경과 사회 기반 시설이 열악한 도시 이외의 \n지역에서 일하기를 꺼리기 때문이다.\n①A국은 정부의 교육 예산이 풍부해서 도시 이외 지역의 교육 \n환경과 도시의 교육 환경에 별 차이가 없다는 것이 밝혀졌다.\n②A국에서 도시 이외의 지역에 근무하던 사회 초년생들이 연봉을 \n낮추어서라도 도시로 이직한 주된 이유는 교통 시설의 부족으로 \n밝혀졌다.\n③A국과 유사한 상황이었던 B국에서는 교사 연봉을 5 % 인상한 \n후, 도시 이외 지역의 학생 1인당 교사 비율이 크게 증가했다.\n④A국과 유사한 상황이었던 C국에서는 교사 양성 프로그램을 \n확대한 이후에 도시뿐 아니라 도시 이외의 지역에서 교사의 수가 \n크게 증가했다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "교육 환경에 차이가 없으면 열악한 환경이 원인이라는 근거가 약해진다.",
+          "급여 손해까지 감수하고 교통 때문에 옮겼다면 기반 시설이 급여보다 중요하다는 주장에 힘이 실린다.",
+          "임금 인상만으로 교사가 늘어났다면 정부 대책을 지지한다.",
+          "양성 확대가 도시 밖에서도 통했다면 필자의 비판이 약해진다."
+        ]
+      },
+      {
+        "topic": "논증평가",
+        "text": "19. 다음 글의 (가)를 강화하는 것으로 가장 적절한 것은?\n  쿤은 자연과학과 사회과학 모두를 포함하는 과학의 발전 \n단계를 세 시기로 구분한다. 패러다임을 한 번도 정립하지 못한 \n전정상과학 시기, 하나의 패러다임이 지배하는 정상과학 시기, \n기존 패러다임이 새 패러다임으로 교체되는 과학혁명 시기가 \n그것이다. 패러다임은 모든 과학자에게 동일한 연구 방향 및 \n평가 기준을 따르게 하여, 연구의 효율성을 높이고 과학의 \n발전 단계를 성숙한 수준으로 올려놓는다. 한 번도 패러다임을 \n정립하지 못해 전정상과학 시기에 머물러 있는 과학 분야는 \n과학자 모두가 제각기 연구 활동을 한다. 과학의 발전 단계상 \n성숙한 수준에 도달하지 못한 것이다. 어떤 과학 분야라도 \n패러다임을 정립하면 정상과학 시기에 들어서게 되는데, 그 뒤에 \n다시 전정상과학 시기로 되돌아갈 수는 없다. 정상과학 시기는 \n언제나 과학혁명 시기로 이어지고, 과학혁명 시기는 언제나 \n정상과학 시기로 이어지기 때문이다. 정상과학 시기의 과학자는 \n동일한 패러다임에 따라, 과학혁명 시기의 과학자는 기존 패러다임 \n혹은 새 패러다임에 따라 과학 활동을 하기에 그 두 시기에 \n있는 과학 분야는 모두 성숙한 수준에 도달해 있는 것이다. 이 \n구분에 따를 때, (가) 일부 사회과학 분야는 과학의 발전 단계상 \n아직도 성숙한 수준에 도달하지 못했다는 것이 쿤의 진단이다. \n①패러다임이 교체된 적이 있지만 과학자들의 연구 방향 및 평가 \n기준이 동일한 사회과학 분야가 있다.\n②패러다임이 교체되는 중이고 과학자들의 연구 방향 및 평가 \n기준이 서로 다른 사회과학 분야가 있다.\n③패러다임이 정립된 적이 있지만 과학자들의 연구 방향 및 평가 \n기준이 서로 다른 사회과학 분야가 있다.\n④패러다임이 정립된 적이 없고 과학자들의 연구 방향 및 평가 \n기준이 서로 다른 사회과학 분야가 있다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "패러다임 교체를 이미 겪었다면 성숙 단계에 진입했다.",
+          "교체 중인 과학혁명 시기도 성숙한 단계다.",
+          "한 번이라도 정립했다면 기준이 다르더라도 전정상과학으로 되돌아가지 않는다.",
+          "공통 기준이 없고 정립한 적도 없어야 아직 성숙하지 못한 전정상과학의 예가 된다."
+        ]
+      },
+      {
+        "topic": "대화분석",
+        "text": "20. 다음 대화를 분석한 내용으로 적절하지 않은 것은?\n보은: 기차가 달리고 있는 선로에 다섯 명의 인부가 일하고 \n있고, 그들에게 그 기차를 피할 시간적 여유는 없어. \n그런데 스위치를 눌러서 선로를 변경하면 다섯 명의 인부 \n대신 다른 선로에 있는 한 사람이 죽게 돼. 이 선택의 \n딜레마 상황에서 너희들은 어떻게 할 거야?\n소현: 이런 경우엔 행위에 따른 결과가 선택의 기준이 된다고 \n생각해. 그래서 나는 스위치를 눌러서 한 명이 죽더라도 \n다섯 명을 살리는 선택을 할 거야. 그건 결과적으로 \n봤을 때 불가피한 조치 아니겠어?\n은주: 글쎄, 행위에 따른 결과보다 행위 자체의 도덕성을 기준에 \n두어야 하는 거 아니야? 행위 자체의 도덕성을 따진다면, \n스위치를 눌러서 사람을 ‘죽이는 것’과 아무것도 하지 \n않고 ‘죽게 내버려 두는 것’ 중에 당연히 살인에 해당하는 \n전자가 더 나쁘지.\n보은: 나도 그렇게 생각해. 스위치를 누르면 살인이고, 누르지 \n않으면 방관일 텐데, 법적인 측면에서 보더라도 전자는 \n후자보다 무겁게 처벌되잖아. 게다가 생명의 가치는 \n수량화할 수 없으니 한 사람보다 다섯 사람이 가지는 \n생명의 가치가 더 크다고 말할 수 없어.\n영민: 생명의 가치를 수량화할 수 없다는 데 원론적으로는 \n나도 동의해. 하지만 지금처럼 불가피한 선택의 상황에서 \n무엇보다 우선해야 할 것은 명확한 기준을 세우는 일이야. \n나는 이 상황에서 어떻게 하면 죽는 사람의 수를 최소화\n하는가가 그 기준이 되어야 한다고 생각해.\n①스위치를 누르는 일을 살인으로 본다는 점에 대해 은주는 보은과 \n견해를 같이한다.\n②생명의 가치를 수량화할 수 없다는 점에 대해 영민은 원론적\n으로는 보은과 견해를 같이한다.\n③선택의 딜레마 상황에서 소현은 행위에 따른 결과를, 은주는 \n행위 자체의 도덕성을 선택의 기준으로 삼는다.\n④인명피해가 불가피한 선택의 상황에 놓인다면, 영민은 죽는 사람의 \n수를 최소화하는 선택을 하고, 소현은 그렇게 하지 않는다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "은주와 보은은 모두 직접 스위치를 누르는 일을 살인으로 분류한다.",
+          "영민도 생명을 수량화할 수 없다는 원칙 자체에는 동의했다.",
+          "소현은 생존 결과를, 은주는 직접 죽이는 행위의 도덕성을 중시한다.",
+          "소현도 다섯 명을 살리는 선택을 한다. 사망자를 최소화한다는 결론은 영민과 같다."
+        ]
+      }
+    ]
+  },
+  "cy20250405": {
+    "subject": "행정법총론",
+    "booklet": "나",
+    "questions": [
+      {
+        "topic": "일반원칙",
+        "text": "지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함\n1. 행정법의 일반원칙에 대한 설명으로 옳지 않은 것은?\n①폐기물처리업에 대하여 사전에 관할 관청으로부터 사업계획 \n적합통보를 받고 막대한 비용을 들여 허가요건을 갖춘 다음 \n허가신청을 하였음에도 다수 청소업자의 난립으로 안정적이고 \n효율적인 청소업무의 수행에 지장이 있다는 이유로 한 불허가\n처분은 신뢰보호의 원칙 및 비례의 원칙에 반하는 것으로서 \n재량권을 남용한 위법한 처분이다.\n②지방자치단체장이 사업자에게 주택사업계획승인을 하면서 그 \n주택사업과는 아무런 관련이 없는 토지를 기부채납하도록 하는 \n부관을 주택사업계획승인에 붙인 경우, 그 부관은 부당결부금지의 \n원칙에 위반되어 위법하다.\n③지방의회의 조사ㆍ감사를 위해 채택된 증인의 불출석 등에 대한 \n과태료를 그 사회적 신분에 따라 차등 부과할 것을 규정한 조례안은 \n과태료를 부과하는 목적에 비추어 볼 때 그 합리성을 인정할 수 \n있어서 헌법에 규정된 평등의 원칙에 위배되지 않는다.\n④과세관청이 납세의무자에게 부가가치세 면세사업자용 사업자\n등록증을 교부한 행위는 그가 영위하는 사업에 관하여 부가가치세를 \n과세하지 아니함을 시사하는 언동이나 공적인 견해를 표명한 \n것으로 볼 수 없다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "적합통보를 믿고 허가요건을 갖춘 비용과 불허가로 얻을 공익을 비교한다. 단순한 업체 난립 우려로 뒤집으면 신뢰보호와 비례 원칙에 어긋난다.",
+          "승인 대상 사업과 무관한 토지의 기부채납을 요구하면 처분과 부담 사이에 실질적 관련성이 없어 부당결부가 된다.",
+          "출석을 확보하려는 목적과 증인의 사회적 신분 사이에는 합리적인 관련성이 없다. 신분별 과태료 차등은 평등 원칙에 위반된다.",
+          "사업자등록증은 등록 사실을 증명한다. 면세사업자용으로 교부했어도 장래에 과세하지 않겠다는 공적 약속까지 한 것은 아니다."
+        ]
+      },
+      {
+        "topic": "사인의공법행위",
+        "text": "2. 사인의 공법행위에 대한 설명으로 옳지 않은 것은?\n①\n체육시설의 설치ㆍ이용에 관한 법률상의 신고체육시설업에 \n있어서 적법한 요건을 갖춘 신고의 경우에는 행정청의 수리처분 \n등 별단의 조처를 기다릴 필요 없이 그 접수시에 신고로서의 \n효력이 발생하는 것이므로 그 수리가 거부되었다고 하여 무신고 \n영업이 되는 것은 아니다.\n②허가대상 건축물의 양수인이 구건축법 시행규칙에 규정되어 \n있는 형식적 요건을 갖추어 시장ㆍ군수 등 행정관청에 적법하게 \n건축주의 명의변경을 신고한 때에는 행정관청은 그 신고를 수리\n하여야지 실체적인 이유를 내세워 신고의 수리를 거부할 수는 \n없다.\n③인허가의제 효과를 수반하는 건축신고는 일반적인 건축신고와는 \n달리 특별한 사정이 없는 한 행정청이 그 실체적 요건에 관한 \n심사를 한 후 수리하여야 하는 이른바 ‘수리를 요하는 신고’에 \n해당한다.\n④구장사 등에 관한 법률상 납골당설치 신고는 수리를 요하지 \n않는 자기완결적 신고에 해당하므로, 형식적 요건을 갖춘 신고서가 \n접수기관에 도달한 때 곧바로 효력이 발생한다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "이 사건 신고체육시설업은 적법한 신고가 접수되면 효력이 생긴다. 수리를 거부해도 이미 한 신고가 사라지지 않는다.",
+          "구 시행규칙의 건축주 명의변경은 형식적 요건을 갖추면 수리해야 한다. 행정청이 사법관계의 실체를 심사해 거절할 수 없다.",
+          "다른 인허가까지 받은 것으로 보려면 그 허가기준 충족 여부도 살펴야 한다. 따라서 실체 심사와 수리가 필요하다.",
+          "구 장사법상 납골당은 시설과 설비 등 실질 요건을 확인해야 한다. 신고서가 도달한 것만으로 설치 신고의 효력이 생기지 않는다."
+        ]
+      },
+      {
+        "topic": "직권취소",
+        "text": "3. 행정행위의 취소에 대한 설명으로 옳지 않은 것은?\n①도로관리청이 도로점용허가 중 특별사용의 필요가 없는 부분을 \n소급적으로 직권취소하였더라도, 도로관리청은 이미 징수한 점용료 \n중 취소된 부분의 점용면적에 해당하는 점용료를 반환하여야 \n하는 것은 아니다.\n②과세관청이 조세부과처분을 취소하면 그 부과처분으로 인한 \n법률효과는 일단 소멸하는 것이므로, 그 후 다시 동일한 과세\n대상에 대하여 조세부과처분을 하여도 이미 소멸한 법률효과가 \n다시 회복되는 것은 아니다.\n③수익적 행정처분에 대한 취소권의 행사는 기득권의 침해를 \n정당화할 만한 중대한 공익상의 필요 또는 제3자의 이익보호의 \n필요가 있는 때에 한하여 허용될 수 있다는 법리는 쟁송취소의 \n경우에는 적용되지 않는다.\n④행정청이 의료법인의 이사에 대한 이사취임승인취소처분(제1처분)을 \n직권으로 취소(제2처분)한 경우, 제1처분과 제2처분 사이에 법원에 \n의하여 선임결정된 임시이사들의 지위는 법원의 해임결정이 \n없더라도 당연히 소멸된다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "허가 일부를 소급 취소하면 그 면적에 대한 점용료를 보유할 근거도 사라진다. 해당 부분의 점용료는 돌려줘야 한다.",
+          "동일한 대상에 다시 과세해도 새 처분의 효력이 생길 뿐이다. 취소된 종전 부과처분이 살아나지는 않는다.",
+          "신뢰보호를 위한 직권취소의 제한을 위법한 처분의 취소를 구하는 쟁송에 그대로 적용하지 않는다.",
+          "승인취소를 직권취소하면 본래 이사의 지위가 회복된다. 임시이사를 둘 원인이 사라지므로 별도 해임결정이 필요 없다."
+        ]
+      },
+      {
+        "topic": "행정계획",
+        "text": "4. 행정계획에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ. 구도시 및 주거환경정비법에 따른 주택재건축정비사업조합이 \n수립한 사업시행계획은 인가ㆍ고시를 통해 확정되면 구속적 \n행정계획으로서 행정처분에 해당한다.\nㄴ. 환지계획은 환지예정지 지정이나 환지처분의 근거가 되고 \n그 자체가 직접 토지소유자 등의 법률상의 지위를 변동\n시키거나 다른 고유한 법률효과를 수반하는 것이어서 항고\n소송의 대상이 되는 처분에 해당한다.\nㄷ. 비구속적 행정계획안이나 행정지침이라도 국민의 기본권에 \n직접적으로 영향을 끼치고, 앞으로 법령의 뒷받침에 의하여 \n그대로 실시될 것이 틀림없을 것으로 예상될 수 있을 때에는, \n공권력행위로서 예외적으로 헌법소원의 대상이 될 수 있다.\n①ㄱ, ㄴ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+        "options": [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        "answer": 2,
+        "reasons": [
+          "ㄱ의 사업시행계획은 인가·고시로 확정되면 조합원을 구속한다. ㄴ의 환지계획까지 처분으로 본 점이 틀렸다.",
+          "ㄱ의 확정된 사업시행계획은 처분이다. ㄷ도 기본권에 직접 영향을 주고 그대로 시행될 것이 확실하다면 예외적으로 헌법소원이 가능하다.",
+          "ㄴ에서 권리관계를 직접 바꾸는 것은 환지예정지 지정이나 환지처분이다. 그 근거인 계획 자체에 처분성이 있지는 않다.",
+          "행정소송상 처분성과 헌법소원 대상성은 별개다. ㄱ과 ㄷ만 맞고 독자적 법률효과를 인정한 ㄴ은 제외한다."
+        ]
+      },
+      {
+        "topic": "부관",
+        "text": "5. 행정행위의 부관에 대한 설명으로 옳지 않은 것은?\n①어업면허처분에서 면허의 유효기간을 1년으로 정하는 경우, 면허의 \n유효기간은 어업면허처분의 효력을 제한하기 위한 행정행위의 \n부관이라 할 것이고 이러한 행정행위의 부관은 독립하여 행정소송의 \n대상이 될 수 없다.\n②도로점용허가의 점용기간은 행정행위의 본질적인 요소에 해당한다고 \n볼 것이어서 부관인 점용기간을 정함에 있어서 위법사유가 있다면 \n이로써 도로점용허가 처분 전부가 위법하게 된다.\n③행정처분과 실제적 관련성이 없어 부관으로 붙일 수 없는 부담은 \n사법상 계약의 형식으로도 행정처분의 상대방에게 부과할 수 없다.\n④사도개설허가에서 정해진 공사기간은 사도개설허가 자체의 존속\n기간을 정한 것이라 보아야 하므로, 공사기간 내에 사도로 준공\n검사를 받지 못하였다면 사도개설허가는 당연히 실효된다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "면허기간은 효력이 언제 끝나는지를 정하는 기한이다. 독립해 의무를 지우는 부담과 달리 기한만 떼어 취소를 구할 수 없다.",
+          "도로를 언제까지 점용하는지는 허가의 핵심이다. 기간 설정이 위법하면 그와 불가분인 허가 전체가 위법하다.",
+          "처분과 무관한 부담을 별도 계약으로 강요해 부당결부금지 원칙을 우회할 수도 없다.",
+          "사도 공사를 마치도록 정한 기한과 허가 자체의 유효기간을 구별해야 한다. 기간 안에 준공검사를 받지 못해도 허가가 자동 소멸하지 않는다."
+        ]
+      },
+      {
+        "topic": "행정행위",
+        "text": "6. 행정행위에 대한 설명으로 옳은 것은?\n①사실상 영업이 양도ㆍ양수되었지만 승계신고 및 그 수리처분이 \n있기 이전에 양도인이 양수인으로 하여금 영업을 하도록 허락\n하였다면 양수인의 영업 중 발생한 위반행위에 대한 행정적인 \n책임은 양도인에게 귀속된다.\n②산림청장이 산림법등이 정하는 바에 따라 국유임야를 대부하는 \n행위는 사경제적 주체로서 하는 사법상 계약이지만, 이 대부계약에 \n의한 대부료부과 조치는 행정청이 공권력의 주체로서 일방적으로 \n행하는 행정처분이다.\n③인가처분에 하자가 없더라도 기본행위에 하자가 있다면, 기본행위의 \n하자를 내세워 바로 그에 대한 행정청의 인가처분의 취소를 \n구할 수 있다.\n④행정청이 행정처분을 하면서 논리적으로 당연히 수반되어야 \n하는 의사표시를 명시적으로 하지 않았으면, 그것이 행정청의 \n추단적 의사에 부합하고 상대방이 이를 알 수 있는 경우에도, \n행정처분에 이와 같은 의사표시가 묵시적으로 포함되어 있다고 \n볼 수 없다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "승계신고가 수리되기 전에는 양도인이 여전히 행정법상 영업자다. 양수인에게 영업을 허락했다면 그 위반에 따른 책임도 양도인이 진다.",
+          "국유임야 대부계약의 대부료를 요구하는 행위도 계약상 채권 행사다. 일방적으로 금액을 알렸다고 처분이 되지 않는다.",
+          "인가는 기본행위의 효력을 보충한다. 기본행위에만 하자가 있으면 그 행위를 직접 다투어야 한다.",
+          "처분에 논리적으로 따라오는 의사표시는 행정청의 의사에 부합하고 상대방도 알 수 있다면 묵시적으로 포함될 수 있다."
+        ]
+      },
+      {
+        "topic": "공법상계약",
+        "text": "7. 공법상 계약에 대한 설명으로 옳은 것은?\n①甲 주식회사가 국책사업인 ‘한국형헬기 개발사업’에 개발주관사업자 \n중 하나로 참여하여 국가 산하 중앙행정기관인 방위사업청과 \n체결한 ‘한국형헬기 민군겸용 핵심구성품 개발협약’의 법률관계는 \n공법관계에 해당한다.\n②구예산회계법상 입찰보증금의 국고귀속조치는 국가가 공권력을 \n행사하는 것이므로 이에 관한 분쟁은 행정소송의 대상이 된다.\n③과학기술기본법령상 국가연구개발사업 협약의 해지 통보는 단순히 \n대등 당사자의 지위에서 형성된 공법상 계약을 계약당사자의 \n지위에서 종료시키는 의사표시에 불과하다.\n④국립의료원 부설주차장에 관한 위탁관리용역운영계약은 관리청인 \n국립의료원이 순전히 사경제주체로서 행한 사법상 계약이다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "국가의 방위사업을 공동 수행하기 위해 법령에 근거해 정한 협약이다. 개발 주체와 방위사업청 사이의 권리·의무는 공법관계다.",
+          "구 예산회계법상 입찰보증금의 국고귀속은 입찰 약정에 따른 사법상 조치다. 그 분쟁은 민사소송으로 다툰다.",
+          "해당 국가연구개발 협약의 해지는 법령에 따른 우월적 지위에서 사업 참여를 종료시키는 처분으로 본다.",
+          "국립의료원 부설주차장은 행정재산이다. 계약이라는 명칭에도 그 사용·수익을 허용하는 공법상 성격을 고려한다."
+        ]
+      },
+      {
+        "topic": "기속과재량",
+        "text": "8. 기속행위와 재량행위에 대한 설명으로 옳지 않은 것은?\n①구 여객자동차 운수사업법령상 마을버스 한정면허시 확정되는 \n마을버스 노선을 정함에 있어서 기존 일반노선버스의 노선과의 \n중복 허용 정도에 대한 판단은 행정청의 재량에 속한다.\n②구수도권 대기환경개선에 관한 특별법에서 정한 대기오염물질 \n총량관리사업장 설치의 허가는 부작위의무를 해제해 주는 행위로서 \n그 처분의 여부 및 내용의 결정은 기속행위에 해당한다.\n③국유재산의 무단점유 등에 대한 변상금 징수의 요건은 구국유\n재산법에 명백히 규정되어 있으므로 변상금을 징수할 것인가는 \n처분청의 기속행위이다.\n④\n국토의 계획 및 이용에 관한 법률상 개발행위허가는 허가기준 \n및 금지요건이 불확정개념으로 규정된 부분이 많아 그 요건에 \n해당하는지 여부는 행정청의 재량판단의 영역에 속한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "기존 노선과의 중복을 얼마나 허용할지는 주민 편의와 운송질서 등을 종합해 정하는 정책적 판단이다.",
+          "대기오염 총량을 관리하려면 지역 환경과 배출 허용량 등을 함께 판단해야 한다. 사업장 설치허가에는 재량이 인정된다.",
+          "구 국유재산법은 무단점유에 대한 징수 요건을 명확히 정했다. 요건을 충족하면 변상금을 징수해야 한다.",
+          "개발행위가 주변 환경과 조화를 이루는지 등 불확정개념의 판단에는 행정청의 재량이 인정된다."
+        ]
+      },
+      {
+        "topic": "행정절차",
+        "text": "9.\n행정절차법상 행정절차에 대한 설명으로 옳은 것은?\n①행정청은 행정입법안에 관하여 공청회를 마친 후 입법할 때까지 \n새로운 사정이 발견되어 공청회를 다시 개최할 필요가 있다고 \n인정할 때에는 공청회를 다시 개최하여야 한다.\n②구국적법에 따른 귀화는 성질상 행정절차를 거치기 곤란하거나 \n거칠 필요가 없다고 인정되는 사항이 아니므로, 처분의 이유제시를 \n규정한 행정절차법이 적용된다.\n③국가에 대해 행정처분을 할 때에도 사전 통지, 의견청취, 이유 \n제시와 관련한 행정절차법이 그대로 적용된다고 보아야 한다.\n④다수의 당사자등에 의해 선정된 대표자가 있는 경우에는 당사자등은 \n직접 또는 그 대표자를 통하여 행정절차에 관한 행위를 할 수 \n있다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "새 사정이 생기고 필요성이 인정되면 공청회를 다시 열 수 있다. 재개최를 의무로 바꾼 것이 오류다.",
+          "구 국적법상 귀화는 일반 행정절차의 적용이 제외되는 사안이다. 행정절차법의 이유제시 규정을 곧바로 적용할 수 없다.",
+          "국가도 처분의 상대방이 될 수 있다. 그 경우 국가라는 이유만으로 사전통지·의견청취·이유제시 절차가 면제되지 않는다.",
+          "대표자를 선정하면 당사자들은 그 대표자를 통해서만 절차상 행위를 한다. 직접 행사와 대표를 자유로이 병행할 수 없다."
+        ]
+      },
+      {
+        "topic": "정보공개",
+        "text": "10.\n공공기관의 정보공개에 관한 법률상 정보공개에 대한 설명으로 \n옳은 것만을 모두 고르면?\nㄱ. 정보비공개결정에 대하여 이의신청이 있는 경우 국가기관등은 \n정보공개심의회를 개최해야 하는데, 법령에 따라 비밀로 \n규정된 정보에 대한 청구에 해당하는 경우에는 정보공개\n심의회를 개최하지 아니할 수 있다.\nㄴ. 공공기관이 보유ㆍ관리하고 있는 정보가 제3자와 관련이 \n있는 경우, 제3자의 비공개요청이 있다는 사유만으로도 \n공공기관의 정보공개에 관한 법률상 정보의 비공개사유에 \n해당한다.\nㄷ. 재소자가 교도관의 가혹행위를 이유로 형사고소 및 민사\n소송을 제기하면서 그 증명자료 확보를 위해 ‘징벌위원회 \n회의록’ 등의 정보공개를 요청한 경우, 징벌위원회 회의록 \n중 징벌절차 진행 부분은 비공개사유에 해당한다.\n①ㄱ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+        "options": [
+          "ㄱ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        "answer": 1,
+        "reasons": [
+          "ㄱ만 맞다. 법령상 비밀인 정보를 청구한 경우 이의신청이 있어도 심의회 개최를 생략할 수 있다.",
+          "ㄷ의 징벌절차 진행 기록은 공개만으로 심의의 공정성을 현저히 해친다고 보기 어렵다. 위원의 심의 의견과 구별한다.",
+          "ㄴ의 제3자 요청은 참고 의견이다. 기관이 법정 비공개 사유를 따로 판단해야 하고 ㄷ의 절차 진행 부분도 비공개 대상이 아니다.",
+          "심의회 생략이 가능한 ㄱ과 달리 제3자의 의사나 징벌위원회 기록이라는 명칭만으로 비공개할 수 없다."
+        ]
+      },
+      {
+        "topic": "제재처분",
+        "text": "11. 제재처분에 대한 설명으로 옳지 않은 것은?\n①자동차운수사업면허조건 등을 위반한 사업자에 대한 과징금부과\n처분이 법이 정한 한도액을 초과하여 위법할 경우 법원으로서는 \n그 전부를 취소할 수밖에 없다.\n②\n행정기본법상 제재처분 제척기간의 적용 대상인 제재처분은 \n‘인허가의 정지ㆍ취소ㆍ철회, 등록 말소, 영업소 폐쇄와 정지를 \n갈음하는 과징금 부과’에 한정된다.\n③여러 처분사유에 관하여 하나의 제재처분을 하였을 때 그중 \n일부가 인정되지 않고 나머지 처분사유들만으로 처분의 정당성이 \n인정된다고 하더라도 그 처분은 위법하다고 보아 취소할 수 있다.\n④효력기간이 정해져 있는 제재적 행정처분의 효력이 발생한 \n이후에도 행정청은 특별한 사정이 없는 한 상대방에 대한 별도의 \n처분으로써 효력기간의 시기와 종기를 다시 정할 수 있다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "재량으로 액수를 정하는 과징금은 법원이 적정액을 대신 정할 수 없다. 한도 초과 시 부과처분 전체를 취소한다.",
+          "행정기본법의 제척기간은 열거된 제재에 적용된다. 과징금도 정지를 갈음해 부과하는 경우로 범위를 좁힌다.",
+          "일부 사유가 빠져도 남은 사유만으로 같은 제재가 정당하다면 일부 사유의 흠만으로 처분을 취소할 수 없다.",
+          "효력이 시작된 뒤에도 특별한 사정이 없으면 별도 처분으로 제재의 시작일과 종료일을 다시 정할 수 있다."
+        ]
+      },
+      {
+        "topic": "부당이득",
+        "text": "12. 공법상 부당이득에 대한 설명으로 옳지 않은 것은?\n①개발부담금 부과처분이 취소된 이상 그 후의 부당이득으로서의 \n과오납금 반환에 관한 법률관계는 단순한 민사 관계에 불과한 \n것이고, 행정소송 절차에 따라야 하는 관계로 볼 수 없다.\n②조세환급금은 조세채무가 처음부터 존재하지 않거나 그 후 \n소멸하였음에도 불구하고 국가가 법률상 원인 없이 수령하거나 \n보유하고 있는 부당이득에 해당하고, 환급가산금은 그 부당이득에 \n대한 법정이자로서의 성질을 가진다.\n③당연무효인 변상금부과처분에 의하여 납부한 오납금에 대한 \n납부자의 부당이득반환청구권은 처음부터 법률상 원인이 없이 \n납부된 것이므로 납부시에 발생하여 확정된다.\n④국가는 국유재산의 무단점유자를 상대로 구국유재산법에 따른 \n변상금 부과ㆍ징수권을 행사해야 하고, 이와 별도로 국유재산의 \n소유자로서 민사상 부당이득반환청구의 소를 제기할 수는 없다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "부과처분이 취소된 뒤 이미 낸 개발부담금의 반환만 구할 때는 민사상 부당이득반환으로 다툰다.",
+          "국가가 원인 없이 보유한 세금이 환급금이다. 환급가산금은 이를 보유한 기간에 대한 법정이자 성격을 갖는다.",
+          "당연무효라면 처음부터 납부 근거가 없다. 취소판결을 기다리지 않고 납부 시점에 반환청구권이 확정된다.",
+          "국가에는 공법상 변상금 징수권과 소유자로서 민사상 부당이득반환청구권이 별도로 인정된다. 민사소송도 가능하다."
+        ]
+      },
+      {
+        "topic": "실효성확보",
+        "text": "13. 행정의 실효성 확보수단에 대한 설명으로 옳지 않은 것은?\n①대집행에 요한 비용을 \n국세징수법의 예에 의하여 징수하였을 \n때에는 그 징수금은 사무비의 소속에 따라 국고 또는 지방자치\n단체의 수입으로 한다.\n②외국인의 출입국에 관한 사항에 관하여는 행정기본법상 행정상 \n강제 규정이 적용된다.\n③\n부동산 실권리자명의 등기에 관한 법률상 장기미등기자가 \n같은 법에 규정된 기간이 지나서 등기신청의무를 이행하였다고 \n하더라도 이행강제금을 부과할 수 없다.\n④지방자치단체 소속 공무원이 지방자치단체 고유의 자치사무를 \n수행하던 중 도로법의 규정에 의한 위반행위를 한 경우, 지방\n자치단체는 도로법의 양벌규정에 따라 처벌대상이 되는 법인에 \n해당한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "대집행 비용은 국세 체납처분의 예로 징수할 수 있다. 수입의 귀속은 해당 사무비를 부담하는 주체에 따른다.",
+          "외국인의 출입국에 관한 사항은 행정기본법상 행정상 강제 규정의 적용에서 제외된다.",
+          "이행강제금은 장래 이행을 압박하는 수단이다. 기한을 넘겼어도 부과 전에 등기를 신청했다면 더 압박할 의무가 없다.",
+          "고유 자치사무를 수행하는 지방자치단체는 독립한 법인이다. 소속 공무원의 위반에 도로법상 양벌규정이 적용될 수 있다."
+        ]
+      },
+      {
+        "topic": "제소기간",
+        "text": "14. 행정소송의 제소기간과 행정심판의 청구기간에 대한 설명으로 옳지 \n않은 것은?\n①부작위위법확인의 소는 부작위상태가 계속되는 한 제소기간의 \n제한을 받지 않으므로, 행정심판 등 전심절차를 거친 경우에도 \n행정소송법상 제소기간이 적용되지 않는다.\n②당사자소송에 관하여 법령에 제소기간이 정하여져 있는 때에는 \n그 기간은 불변기간으로 한다.\n③행정청이 법정 심판청구기간보다 긴 기간으로 잘못 알린 경우에 \n그 잘못 알린 기간 내에 심판청구가 있으면 그 심판청구는 법정 \n심판청구기간 내에 제기된 것으로 본다는 취지의 행정심판법의 \n규정은 행정소송 제기에도 당연히 적용되는 규정이라고 할 수는 \n없다.\n④처분이 있음을 안 날부터 90일을 넘겨 청구한 부적법한 행정심판\n청구에 대한 재결이 있은 후 재결서를 송달받은 날부터 90일 \n이내에 원래의 처분에 대하여 취소소송을 제기하였다고 하여 \n취소소송이 다시 제소기간을 준수한 것으로 되는 것은 아니다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "부작위가 계속되면 원칙적으로 기간 제한이 없지만 전심절차를 거쳤다면 재결서 송달 등을 기준으로 제소기간을 지켜야 한다.",
+          "행정소송법은 당사자소송에 별도 법령이 정한 제소기간을 불변기간으로 취급한다.",
+          "행정심판 기간을 길게 잘못 고지한 경우의 구제 규정은 심판청구에 관한 것이다. 소송의 제소기간이 자동으로 연장되지는 않는다.",
+          "기간을 넘긴 부적법한 심판청구는 원처분의 제소기간을 다시 시작시키지 않는다. 재결 후 90일만 따져서는 안 된다."
+        ]
+      },
+      {
+        "topic": "피고적격",
+        "text": "15. 항고소송의 피고적격에 대한 설명으로 옳은 것은?\n①조례에 대한 무효확인소송에서 피고적격이 있는 행정청은 지방\n의회이다.\n②합의제 행정기관의 처분에 대해서는 그 기관 자체가 피고가 \n되므로, 중앙노동위원회의 처분에 대한 소는 중앙노동위원회가 \n피고가 된다.\n③국가공무원에 대한 징계처분의 처분청이 대통령인 경우에는 \n대통령이 피고가 된다.\n④대리기관이 대리관계를 표시하고 피대리 행정청을 대리하여 \n행정처분을 한 때에는 피대리 행정청이 피고가 된다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "처분적 조례를 다툴 때는 의결한 지방의회가 아니라 공포권을 가진 지방자치단체장이 피고가 된다.",
+          "중앙노동위원회에는 특별규정이 있다. 재심판정 등은 중앙노동위원회 위원장을 피고로 다툰다.",
+          "국가공무원법상 대통령의 징계처분은 소속 장관이 피고가 되는 특례가 있다.",
+          "대리관계를 명시하면 처분의 효과가 피대리 행정청에 귀속된다. 소송에서도 피대리 행정청이 피고다."
+        ]
+      },
+      {
+        "topic": "토지보상",
+        "text": "16.\n공익사업을 위한 토지 등의 취득 및 보상에 관한 법률의 내용으로 \n옳지 않은 것은?\n①사업시행자가 사업인정고시가 된 날부터 1년 이내에 재결신청을 \n하지 아니한 경우에는 사업인정고시가 된 날부터 1년이 되는 날의 \n다음 날에 사업인정은 그 효력을 상실한다.\n②재결에 계산상 또는 기재상의 잘못이 있는 것이 명백할 때에는 \n토지수용위원회는 직권으로 또는 당사자의 신청에 의하여 경정\n재결을 할 수 있다.\n③보상액의 산정은 협의에 의한 경우에는 협의 성립 당시의 가격을, \n재결에 의한 경우에는 수용 또는 사용의 재결 당시의 가격을 \n기준으로 한다.\n④중앙토지수용위원회는 이의신청을 받은 경우 재결이 위법하다고 \n인정할 때에는 그 재결의 전부 또는 일부를 취소할 수 있고 \n보상액을 변경할 수는 없다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "재결신청 없이 사업인정 고시일부터 1년이 지나면 그 1년이 되는 날의 다음 날에 사업인정이 실효된다.",
+          "계산이나 기재의 명백한 착오는 경정재결로 바로잡는다. 위원회 직권과 당사자 신청이 모두 가능하다.",
+          "보상액의 가격 기준일은 협의취득이면 협의 성립일, 수용·사용이면 해당 재결일이다.",
+          "중앙토지수용위원회는 이의재결에서 원재결을 전부 또는 일부 취소할 수 있고 보상액도 변경할 수 있다."
+        ]
+      },
+      {
+        "topic": "영조물책임",
+        "text": "17.\n국가배상법상 영조물의 설치ㆍ관리의 하자로 인한 손해배상책임에 \n대한 설명으로 옳지 않은 것은? \n①\n국가배상법상의 영조물의 설치ㆍ관리상의 하자로 인한 책임은 \n무과실책임이고 나아가 민법상의 공작물의 점유자의 책임과는 \n달리 면책사유도 규정되어 있지 않다. \n②‘공공의 영조물’이라 함은 국가 또는 지방자치단체에 의하여 \n특정 공공의 목적에 공여된 유체물 내지 물적 설비를 말하며, \n국가 또는 지방자치단체가 소유권, 임차권 그 밖의 권한에 기하여 \n관리하고 있는 경우뿐만 아니라 사실상의 관리를 하고 있는 \n경우도 포함된다.\n③‘영조물의 설치 또는 관리의 하자’에는 영조물이 공공의 목적에 \n이용됨에 있어 그 이용상태 및 정도가 일정한 한도를 초과하여 \n제3자에게 사회통념상 수인할 것이 기대되는 한도를 넘는 피해를 \n입히는 경우까지 포함된다.\n④공유나 사유임을 불문하고 사실상 도로로 사용되고 있었다면, \n도로의 노선인정 기타 공용개시가 없었다고 하여도 해당 도로는 \n국가배상법상 영조물이라고 할 수 있다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "영조물 자체의 안전성 결여가 기준이다. 관리자가 주의를 다했다는 사유만으로 벗어나는 민법상 점유자의 면책 규정이 없다.",
+          "공공목적에 제공되고 국가나 지자체가 실제로 관리하면 소유권 등 정식 권원이 없어도 영조물이 될 수 있다.",
+          "설비에 물리적 결함이 없어도 이용 정도가 지나쳐 제3자에게 수인한도 이상의 피해를 주면 기능상 하자가 될 수 있다.",
+          "사람들이 사실상 통행한다는 사실만으로 공공 영조물이 되지는 않는다. 공용개시나 공공주체의 사실상 관리 여부도 확인해야 한다."
+        ]
+      },
+      {
+        "topic": "판례비교",
+        "text": "18. 판례의 입장으로 옳지 않은 것은?\n①증액경정처분이 있는 경우 당초처분은 증액경정처분에 흡수되어 \n소멸하고, 소멸한 당초처분의 절차적 하자는 존속하는 증액경정\n처분에 승계되지 아니한다.\n②\n공무원연금법상 퇴직연금의 환수결정은 당사자에게 의무를 \n과하는 처분이므로 퇴직연금의 환수결정에 앞서 당사자에게 \n의견진술의 기회를 주지 아니하면 \n행정절차법상 의견제출에 \n관한 규정이나 신의칙에 어긋난다.\n③거부처분이 있은 후 당사자가 다시 신청을 한 경우에는 그 내용이 \n새로운 신청을 하는 취지라면 관할 행정청이 이를 다시 거절하는 \n것은 새로운 거부처분이라고 보아야 한다.\n④처분청이 행정절차법상 고지절차에 관한 규정에 따른 고지의무를 \n이행하지 아니하였다고 하더라도 경우에 따라 행정심판의 제기\n기간이 연장될 수 있음에 그칠 뿐, 그 때문에 심판의 대상이 되는 \n행정처분이 위법하다고 할 수는 없다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "증액경정은 전체 세액을 새로 결정한다. 당초처분이 흡수되더라도 그 절차상 흠까지 새 처분으로 넘어가지는 않는다.",
+          "판례는 해당 퇴직연금 환수결정 전에 의견진술 기회를 주지 않았다는 사정만으로 의견제출 규정이나 신의칙을 위반했다고 보지 않았다.",
+          "종전 거절에 대한 항의인지 새 신청인지가 기준이다. 새 신청에 대한 거절이면 독립해 다툴 수 있는 새 처분이다.",
+          "불복방법을 알리지 않은 흠은 심판청구기간에 영향을 줄 수 있다. 원처분 자체의 위법사유가 되지는 않는다."
+        ]
+      },
+      {
+        "topic": "행정입법",
+        "text": "19. 행정입법에 대한 설명으로 옳지 않은 것은?\n①행정규칙의 내용이 상위법령에 반하는 것이라면 법치국가원리에서 \n파생되는 법질서의 통일성과 모순금지 원칙에 따라 그것은 법질서상 \n당연무효이고, 행정내부적 효력도 인정될 수 없다.\n②행정처분이 법규성이 없는 내부지침 등의 규정에 위배된다고 \n하더라도 그 이유만으로 처분이 위법하게 되는 것은 아니고, 또 \n내부지침 등에서 정한 요건에 부합한다고 하여 반드시 그 처분이 \n적법한 것이라고 할 수도 없다.\n③행정관청 내부의 사무처리규정에 불과한 전결규정에 위반하여 \n원래의 전결권자 아닌 보조기관 등이 처분권자인 행정관청의 \n이름으로 행정처분을 하였다면 그 처분은 권한 없는 자에 의하여 \n행하여진 무효의 처분이다.\n④행정소송에 대한 대법원판결에 의하여 명령ㆍ규칙이 헌법 또는 \n법률에 위반된다는 것이 확정된 경우에는 대법원은 지체없이 그 \n사유를 행정안전부장관에게 통보하여야 한다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "상위법령과 충돌하는 행정규칙은 법질서의 통일성에 반하므로 내부에서도 구속력을 인정받지 못한다.",
+          "법규성이 없는 지침은 내부 기준이다. 적법성은 지침 준수만으로 결정되지 않고 법령과 재량의 한계 등을 기준으로 판단한다.",
+          "전결은 내부 결재 배분이다. 권한 있는 행정청 명의로 처분했다면 내부 전결 위반만으로 무권한자의 무효 처분이 되지 않는다.",
+          "행정소송법상 명령·규칙의 위헌·위법이 대법원판결로 확정되면 대법원은 그 사유를 지체 없이 행정안전부장관에게 통보한다."
+        ]
+      },
+      {
+        "topic": "인허가의제",
+        "text": "20. 인허가의제에 대한 설명으로 옳지 않은 것은?\n①인허가의제의 효과는 주된 인허가의 해당 법률에 규정된 관련 \n인허가에 한정된다.\n②\n국토의 계획 및 이용에 관한 법률상 건축물의 건축에 관한 \n개발행위허가가 의제되는 건축허가신청이 국토의 계획 및 이용에 \n관한 법령이 정한 개발행위허가기준에 부합하지 아니하면 \n허가권자로서는 이를 거부할 수 있다.\n③주택건설사업계획 승인처분에 따라 의제된 인허가가 위법함을 \n다투고자 하는 이해관계인은 의제된 인허가의 취소를 구할 것이 \n아니라 주택건설사업계획 승인처분의 취소를 구하여야 한다.\n④어떤 개발사업의 시행과 관련하여 인허가의 근거 법령에서 절차\n간소화를 위하여 관련 인허가를 의제 처리할 수 있는 근거 규정을 \n둔 경우, 사업시행자는 인허가를 신청하면서 반드시 관련 인허가의제 \n처리를 신청할 의무가 있는 것은 아니다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "의제는 법률이 정한 범위에서만 생긴다. 주된 인허가의 근거 법률에 없는 다른 인허가까지 연쇄적으로 의제되지 않는다.",
+          "개발행위허가 절차가 통합돼도 실체적 허가기준은 충족해야 한다. 미충족 시 건축허가를 거절할 수 있다.",
+          "주택건설사업계획 승인으로 의제된 인허가도 독자적 효력이 있다. 그 위법을 다투려면 해당 인허가 자체의 취소를 구할 수 있다.",
+          "절차 간소화를 위해 의제를 허용했다는 이유만으로 의제 신청이 강제되지는 않는다. 관련 인허가를 개별적으로 받는 방법도 있다."
+        ]
+      }
+    ]
+  },
+  "cz20260404": {
+    "subject": "행정학개론",
+    "booklet": "가",
+    "questions": [
+      {
+        "topic": "행정학의발전",
+        "text": "1. 행정학의 발전과정에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ. 귤릭(Gulick)은 POSDCoRB를 제시하였다.\nㄴ. 관방학은 관료에게 국가 통치에 필요한 행정기술과 지식을 \n제공하기 위해 프랑스에서 시작되었다.\nㄷ. 윌슨(W. Wilson)은 행정연구를 통해 정당정치의 개입으로부터 \n자유로운 행정영역을 확립하려는 정치ㆍ행정이원론을 주장했다.\n①ㄱ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+        "options": [
+          "ㄱ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        "answer": 2,
+        "reasons": [
+          "귤릭의 관리 기능 일곱 가지는 맞지만 윌슨도 포함해야 한다.",
+          "귤릭의 POSDCoRB와 윌슨의 정치·행정 분리를 모두 짚었다.",
+          "관방학은 독일어권의 관료 양성에서 출발했다.",
+          "프랑스에서 시작했다는 ㄴ을 빼야 한다."
+        ]
+      },
+      {
+        "topic": "엽관주의와실적주의",
+        "text": "2. 엽관주의와 실적주의에 대한 설명으로 옳지 않은 것은?\n①엽관주의는 행정의 민주화에 공헌하였다.\n②엽관주의는 정치적 중립성을 확보하기 어렵고 행정의 안정성과 \n지속성을 저해한다.\n③실적주의는 사회적 형평성을 실현하고 소외 계층의 공직 진출 \n기회를 확대하는 데 효과적이다.\n④실적주의는 공개경쟁채용시험, 공무원의 정치적 중립을 규정한 \n펜들턴법에 의해 확립되었다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "정권 교체로 공직을 개방해 소수 계층의 독점을 완화했다.",
+          "정당에 대한 충성이 임용과 교체를 좌우해 직업 안정성이 약하다.",
+          "동일한 경쟁 조건만으로 소외 집단의 진출을 보장하기 어렵다. 적극적 형평은 대표관료제가 강조한다.",
+          "미국 펜들턴법은 공개경쟁과 정치적 중립을 제도화했다."
+        ]
+      },
+      {
+        "topic": "정책참여자",
+        "text": "3. 정책참여자에 대한 설명으로 옳지 않은 것은?\n①의회는 공식적 참여자로서 입법권을 행사하여 정책결정에 영향을 \n미친다.\n②대통령은 공식적 참여자로서 행정부 수반의 지위를 갖고 정책과정 \n전반에 강력한 영향력을 행사한다.\n③행정기관은 공식적 참여자로서 대통령과 의회가 결정한 정책을 \n전문성과 정치적 중립성을 바탕으로 집행하기 때문에 재량권을 \n행사할 수 없다.\n④언론은 비공식적 참여자로서 입법부ㆍ사법부ㆍ행정부를 견제하고 \n감시하며 제4부로 지칭되기도 한다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "법을 제정하는 의회는 정책의 내용을 직접 정한다.",
+          "대통령은 의제 설정부터 집행 감독까지 관여한다.",
+          "법령이 모든 상황을 정하지 못하므로 집행기관도 구체적 수단을 고를 재량이 있다.",
+          "언론은 법정 결정권 없이도 보도와 감시로 정책에 영향을 준다."
+        ]
+      },
+      {
+        "topic": "무의사결정론",
+        "text": "4. 무의사결정론에 대한 설명으로 옳지 않은 것은?\n①무의사결정은 의제설정과정뿐만 아니라 정책결정, 집행을 포함한 \n정책과정 전반에 걸쳐 나타난다.\n②엘리트들에게 안전한 이슈만을 논의하고 불리한 문제는 거론조차 \n못하게 봉쇄한다.\n③바흐라흐(Bachrach)와 바라츠(Baratz)는 권력의 두 가지 모습을 \n제시하면서 무의사결정론을 주장하였다.\n④무의사결정의 행사는 주로 기존의 규칙과 절차를 동원하기 때문에 \n강압적ㆍ폭력적 방법을 사용하지 않는다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "채택된 정책도 예산이나 집행을 막아 무력화할 수 있다.",
+          "지배 집단이 토론 범위를 제한하는 것 자체가 권력 행사다.",
+          "두 학자는 드러난 결정과 쟁점의 사전 배제를 구별했다.",
+          "절차를 이용하는 방식 외에 위협과 물리적 강제도 배제 수단이다."
+        ]
+      },
+      {
+        "topic": "민츠버그",
+        "text": "5. 민츠버그(Mintzberg)의 조직유형 중 다음 설명에 해당하는 것은?\n○주된 조정방법은 기술의 표준화이다.\n○핵심운영부문(operating core)의 규모가 크다.\n○대표적인 예로 병원, 대학 등이 있다.\n①사업부제\n②애드호크라시\n③기계적 관료제\n④전문적 관료제",
+        "options": [
+          "사업부제",
+          "애드호크라시",
+          "기계적 관료제",
+          "전문적 관료제"
+        ],
+        "answer": 4,
+        "reasons": [
+          "사업부별 산출 기준으로 성과를 조정한다.",
+          "혁신 과제에 맞춰 전문가끼리 상호 조정한다.",
+          "작업 과정을 규칙으로 표준화하는 유형이다.",
+          "의사·교수처럼 훈련으로 숙련을 표준화한 전문가가 핵심 업무를 맡는다."
+        ]
+      },
+      {
+        "topic": "예산안편성",
+        "text": "6. 정부의 예산안 편성과정을 순서대로 바르게 나열한 것은?\n(가) 각 중앙관서 장의 예산요구서 작성 및 제출\n(나) 국회 본회의 심의ㆍ의결\n(다) 국회 예산결산특별위원회의 종합심사\n(라) 정부의 예산안 국회 제출\n①(가) →(라) →(나) →(다)\n②(가) →(라) →(다) →(나)\n③(다) →(가) →(라) →(나)\n④(다) →(가) →(나) →(라)",
+        "options": [
+          "(가) →(라) →(나) →(다)",
+          "(가) →(라) →(다) →(나)",
+          "(다) →(가) →(라) →(나)",
+          "(다) →(가) →(나) →(라)"
+        ],
+        "answer": 2,
+        "reasons": [
+          "예결특위의 종합심사가 본회의 의결보다 앞선다.",
+          "각 부처 요구를 정부가 종합해 제출한 뒤 예결특위 심사와 본회의 의결을 거친다.",
+          "정부안이 제출되기도 전에 예결특위가 심사할 수 없다.",
+          "본회의 의결은 정부 제출 이후의 마지막 단계다."
+        ]
+      },
+      {
+        "topic": "세외수입",
+        "text": "7. 지방자치단체의 세외수입 중 경상적 수입에 해당하지 않는 것은?\n①사업수입\n②이자수입\n③사용료수입\n④재산매각수입",
+        "options": [
+          "사업수입",
+          "이자수입",
+          "사용료수입",
+          "재산매각수입"
+        ],
+        "answer": 4,
+        "reasons": [
+          "지자체가 운영하는 사업에서 반복적으로 얻는다.",
+          "여유 자금 운용으로 정기적인 이자가 발생한다.",
+          "공공시설을 사용할 때마다 대가를 받는다.",
+          "자산을 팔면 같은 자산에서 반복 수입이 생기지 않아 임시적 세외수입이다."
+        ]
+      },
+      {
+        "topic": "대표관료제",
+        "text": "8. 대표관료제에 대한 설명으로 옳지 않은 것은?\n①대표관료제는 할당제를 강요하기 때문에 실적주의를 효율적으로 \n구현하는 제도이다.\n②대표관료제를 반영한 인사제도로는 양성평등채용목표제, 지역인재\n추천채용제 등이 있다.\n③대표관료제는 국민의 다양한 요구에 대한 대응성을 높일 수 있지만 \n행정의 전문성과 생산성을 저해할 우려도 있다.\n④대표관료제라는 용어를 처음 사용한 사람은 킹슬리(Kingsley)이고, \n이후 모셔(Mosher)는 소극적 대표와 적극적 대표로 구분하였다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "집단별 대표성을 높이려는 할당은 개인 실적만으로 뽑는 원칙과 충돌할 수 있다.",
+          "성별·지역별 구성의 불균형을 개선하는 장치다.",
+          "주민 요구를 반영하기 쉬운 반면 전문성 약화를 걱정하는 견해도 있다.",
+          "킹슬리가 용어를 제시했고 모셔는 구성의 대표성과 실제 행동을 구별했다."
+        ]
+      },
+      {
+        "topic": "정책이론",
+        "text": "9. 다음 설명에 해당하는 정책분석기법은?\n○메타문제(meta-problem)를 추정하기 위해 이해당사자의 \n포화표본을 다단계 과정으로 추출한다.\n○이해관계자의 수를 수평축으로, 이들이 제시한 문제요소의 \n수를 수직축으로 하는 누적도수 분포표를 작성한다.\n①경계분석\n②분류분석\n③유추분석\n④인과분석",
+        "options": [
+          "경계분석",
+          "분류분석",
+          "유추분석",
+          "인과분석"
+        ],
+        "answer": 1,
+        "reasons": [
+          "새 이해관계자를 더해도 새 쟁점이 늘지 않는 포화점으로 문제의 범위를 찾는다.",
+          "속성이 비슷한 문제들을 범주로 묶는 방법이다.",
+          "다른 사례와의 유사성을 이용해 해결의 실마리를 얻는다.",
+          "결과를 낳는 원인과 경로를 밝히는 분석이다."
+        ]
+      },
+      {
+        "topic": "조직기술",
+        "text": "10. 페로(Perrow)의 기술유형 중 다음 설명에 해당하는 것은?\n이 기술유형은 과업의 다양성과 문제의 분석가능성이 높은 특성을 \n가진다. 이 때문에 조직구조는 신축적이지만 의사결정은 집권적\n으로 이루어진다.\n①기능(craft)\n②공학(engineering)\n③정형화된(routine) 기술\n④비정형화된(non-routine) 기술",
+        "options": [
+          "기능(craft)",
+          "공학(engineering)",
+          "정형화된(routine) 기술",
+          "비정형화된(non-routine) 기술"
+        ],
+        "answer": 2,
+        "reasons": [
+          "예외가 적고 경험과 숙련으로 판단한다.",
+          "예외는 많아도 해법을 계산하거나 규칙으로 분석할 수 있다.",
+          "표준 절차로 풀 수 있지만 예외도 적다.",
+          "예외가 많고 해법도 미리 정하기 어렵다."
+        ]
+      },
+      {
+        "topic": "주인과대리인",
+        "text": "11. 주인－대리인 문제의 해결 방안에 대한 설명으로 옳은 것은?\n①선별(screening): 다수의 대리인을 고용하여 상호경쟁과 통제를 \n유도한다.\n②평판(reputation): 조직 내 정보체계나 공동지식을 구축하여 정보의 \n비대칭성을 완화한다.\n③신호발송(signaling): 대리인 스스로가 학력과 경력 등을 통해 \n자신의 능력과 지식에 관한 정보를 주인에게 드러낸다.\n④다수 대리인(multiple agents): 주인이 차별화된 복수의 계약을 \n제시하여 대리인의 정보를 파악한다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "여럿을 경쟁시키는 방식은 다수 대리인 전략이다.",
+          "공동 지식 구축은 정보 공유다. 평판은 과거 행동에서 얻는 평가다.",
+          "정보를 더 가진 대리인이 학력과 경력을 제시해 능력을 알리는 것이 신호다.",
+          "주인이 계약 조건을 여러 개 제시해 유형을 알아내는 것은 선별이다."
+        ]
+      },
+      {
+        "topic": "정책오류",
+        "text": "12. 정책오류에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ. 실제로 정책효과가 없는데, 효과가 있다고 잘못 판단하여 \n정책을 펼치면 제1종 오류에 해당한다.\nㄴ. 실제로 정책효과가 있는데, 효과가 없다고 잘못 판단하여 \n정책을 폐기하는 경우 제2종 오류에 해당한다.\nㄷ. 정책문제 자체를 잘못 정의하여 엉뚱한 대안을 제시하는 \n경우 제3종 오류에 해당한다.\n①ㄱ\n②ㄱ, ㄴ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+        "options": [
+          "ㄱ",
+          "ㄱ, ㄴ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        "answer": 4,
+        "reasons": [
+          "효과가 없는데 있다고 보는 오류 외에 반대 방향의 오류도 있다.",
+          "판정 오류 두 종류만 담아 문제 설정의 오류를 빠뜨렸다.",
+          "효과 없는 정책을 채택하는 ㄱ도 맞다.",
+          "없는 효과를 인정하면 1종, 있는 효과를 놓치면 2종, 문제를 잘못 잡으면 3종이다."
+        ]
+      },
+      {
+        "topic": "행정책임",
+        "text": "13. 롬젝(Romzek)과 듀브닉(Dubnick)의 행정책임성 유형에 대한 설명으로 \n옳지 않은 것은?\n①법률적(legal) 책임성은 통제의 원천이 내부에 있으며 통제의 \n강도가 높다.\n②정치적(political) 책임성은 통제의 원천이 외부에 있으며 통제의 \n강도가 낮다.\n③전문적(professional) 책임성은 관료가 전문지식을 가지고 문제를 \n해결하는 것으로 통제 강도가 낮다.\n④계층적(bureaucratic) 책임성은 표준운영절차나 상급자의 명령ㆍ\n지시를 준수하는 것을 의미한다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "법률적 책임은 법원 등 외부의 강한 통제다. 내부의 강한 통제는 계층적 책임이다.",
+          "시민 등 외부의 요구에 반응하며 구체적 지시는 약하다.",
+          "전문가의 자율적 판단을 존중하므로 직접 통제가 약하다.",
+          "조직 내부의 명령 체계와 표준 절차를 따르는 유형이다."
+        ]
+      },
+      {
+        "topic": "성과평가",
+        "text": "14. 성과평가에서 발생하는 오류에 대한 설명으로 옳지 않은 것은?\n①초두효과(primacy effect): 초기의 실적이 평정에 더 많이 영향을 \n미치는 현상\n②상동오차(stereotyping): 피평정자가 속한 범주와 집단에 대한 \n고정관념에 의한 착오\n③뿔효과(horn effect): 하나의 평정요소가 긍정적인 경우 다른 \n평정요소에도 모두 긍정적인 영향을 미치는 현상\n④체계적 오류(systematic error): 평정자의 특정 성향이 일정하게 \n영향을 주어 평정결과가 모두 높아지거나, 모두 낮아지는 편향적 경향",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "처음 보인 성과에 이후 판단이 끌리는 현상이다.",
+          "개인의 성과보다 소속 집단에 대한 편견이 앞선다.",
+          "긍정적 인상의 확산은 후광효과다. 뿔효과는 한 가지 단점이 다른 항목까지 낮추는 현상이다.",
+          "한 방향으로 반복되는 관대화·엄격화가 대표적이다."
+        ]
+      },
+      {
+        "topic": "공직자윤리법",
+        "text": "15.\n공직자윤리법에 규정된 내용만을 모두 고르면?\nㄱ. 공직자 재산등록\nㄴ. 영리업무 및 겸직 금지\nㄷ. 퇴직자 사적 접촉 신고\nㄹ. 주식의 매각 또는 신탁\n①ㄱ, ㄴ\n②ㄱ, ㄹ\n③ㄴ, ㄷ\n④ㄴ, ㄹ",
+        "options": [
+          "ㄱ, ㄴ",
+          "ㄱ, ㄹ",
+          "ㄴ, ㄷ",
+          "ㄴ, ㄹ"
+        ],
+        "answer": 2,
+        "reasons": [
+          "영리업무·겸직 금지는 국가공무원법상 복무 의무다.",
+          "재산등록과 주식 매각·백지신탁 모두 공직자윤리법이 규율한다.",
+          "퇴직자 사적 접촉 신고는 이해충돌방지법에서 다룬다.",
+          "주식 관련 의무는 맞지만 겸직 금지 대신 재산등록을 골라야 한다."
+        ]
+      },
+      {
+        "topic": "임기제공무원",
+        "text": "16. 임기제공무원 제도에 대한 설명으로 옳지 않은 것은?\n①일정한 근무기간을 정해 임용된 별정직공무원이다.\n②일반임기제공무원은 직제 등 법령에 규정된 경력직공무원의 정원에 \n해당하는 직위에 임용된다.\n③전문임기제공무원은 특정 분야에 대한 전문적 지식이나 기술 등이 \n요구되는 업무를 수행하기 위해 임용된다.\n④시간선택제임기제공무원은 주당 15시간에서 35시간 이하의 \n범위에서 임용권자 또는 임용제청권자가 정한 시간을 근무한다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "기간을 정해 임용해도 경력직이다. 특수경력직인 별정직과 구분한다.",
+          "일반임기제는 법령상 경력직 정원에 속하는 직위를 채운다.",
+          "전문임기제는 업무에 필요한 특수 지식과 기술에 초점을 둔다.",
+          "시험 당시 시간선택제임기제의 주당 근무 범위는 15~35시간이다."
+        ]
+      },
+      {
+        "topic": "지방재정조정",
+        "text": "17. 지방재정조정제도에 대한 설명으로 옳지 않은 것은?\n①중앙정부는 지방재정조정제도로 지방교부세, 국고보조금 등을 \n운영한다.\n②지방교부세는 보통교부세, 특별교부세, 부동산교부세, 소방안전\n교부세로 구분된다.\n③중앙정부와 지방정부의 불균형을 조정하는 기능뿐만 아니라 \n지방정부 간 불균형을 조정하는 기능도 있다.\n④\n지방교부세법에 따르면 소방안전교부세는 담배에 부과하는 \n개별소비세 총액의 50 %를 재원으로 한다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "교부세와 국고보조금은 중앙에서 지방으로 재원을 이전한다.",
+          "보통·특별·부동산·소방안전의 네 유형이다.",
+          "중앙과 지방 사이의 수직적 격차와 지자체 사이의 수평적 격차를 함께 조정한다.",
+          "시험 당시 담배 개별소비세 총액의 45%가 기준이다. 50%와 구별한다."
+        ]
+      },
+      {
+        "topic": "예비타당성조사",
+        "text": "18. 예비타당성조사에 대한 설명으로 옳지 않은 것은?\n①대규모 재정사업의 타당성을 객관적ㆍ중립적인 조사를 통해 \n결정하므로 예산낭비를 방지할 수 있다.\n②지방자치단체보조사업, 민간투자사업 등 정부 재정지원이 포함되는 \n사업은 대상이 될 수 있다.\n③분석 방법으로 경제성 분석, 정책성 분석, 지역균형발전 분석 중 \n한 가지를 선택하여 실시한다.\n④도로 유지보수, 노후 상수도 개량 등 기존 시설의 효용성 증진을 \n위한 단순개량 및 유지보수사업은 면제사업이다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "사업 착수 전에 타당성을 점검해 재정 낭비를 줄인다.",
+          "사업 주체가 지자체나 민간이어도 국가 재정 지원이 있으면 대상이 될 수 있다.",
+          "경제성·정책성·지역균형발전 등 적용되는 평가 항목을 종합한다. 임의로 하나만 고르지 않는다.",
+          "기존 시설의 단순 개량·보수는 신규 대규모 투자와 구분해 면제한다."
+        ]
+      },
+      {
+        "topic": "예산이론",
+        "text": "19. 루빈(Rubin)의 실시간 예산운영(real-time budgeting) 모형에 대한 \n설명으로 옳은 것만을 모두 고르면?\nㄱ. 의사결정 흐름으로 세입, 세출, 균형, 집행, 과정을 제시하였다.\nㄴ. 의사결정 흐름은 서로 느슨하게 연계되어 있다.\nㄷ. 세입 의사결정 흐름의 특징은 ‘제약조건의 정치’이다.\n①ㄱ\n②ㄱ, ㄴ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+        "options": [
+          "ㄱ",
+          "ㄱ, ㄴ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        "answer": 2,
+        "reasons": [
+          "다섯 흐름뿐 아니라 이들의 느슨한 연결도 맞다.",
+          "세입·세출·균형·집행·과정이 각자 진행되면서 서로 영향을 준다.",
+          "세입에서는 조세 부담을 수용하도록 설득하는 일이 핵심이다.",
+          "제약조건의 정치는 세입과 세출을 맞추는 균형 흐름에 해당한다."
+        ]
+      },
+      {
+        "topic": "전자정부",
+        "text": "20. 전자정부 유형에 대한 설명으로 옳지 않은 것은?\n①G4C는 국민을 위한 행정서비스 제고를 목적으로 하며 ‘국세청 \n홈택스’가 대표적이다.\n②C2G는 정부와 국민의 공동생산을 목적으로 하며 ‘정부24’가 \n대표적이다.\n③G2G는 행정업무 효율화를 목적으로 하며 ‘온－나라 업무관리\n시스템’이 대표적이다.\n④G2B는 기업에 대한 행정서비스 제고를 목적으로 하며 ‘국가종합\n전자조달 나라장터’가 대표적이다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "홈택스의 전자 신고는 국민을 위한 정부 서비스다.",
+          "정부24의 민원 발급은 정부가 국민에게 제공하는 서비스다. 시민이 정책에 참여하는 C2G와 다르다.",
+          "온나라는 정부 기관 사이의 업무 처리를 지원한다.",
+          "나라장터는 정부 조달에 기업이 참여하는 창구다."
+        ]
+      }
+    ]
+  },
+  "w920260404": {
+    "subject": "영어",
+    "booklet": "가",
+    "questions": [
+      {
+        "topic": "어휘",
+        "text": "[1 ～5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n1.\nToday, as climate change makes some areas less hospitable \nthan others, increasing numbers of people will move to the \nmore __________ areas.\n①inhumane\n②habitable\n③vulnerable\n④barren",
+        "options": [
+          "inhumane",
+          "habitable",
+          "vulnerable",
+          "barren"
+        ],
+        "answer": 2,
+        "reasons": [
+          "inhumane은 사람을 대하는 방식이 잔인하다는 뜻이다.",
+          "살기 힘들어진 곳을 떠나므로 거주 가능한 habitable이 들어간다.",
+          "vulnerable은 피해에 취약하다는 말로 이동 목적과 반대다.",
+          "barren은 땅이 척박해 오히려 정착이 어렵다는 뜻이다."
+        ]
+      },
+      {
+        "topic": "어휘",
+        "text": "[1 ～5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n2.\nThe message was _____________, drawing my attention \ninvoluntarily and leaving me unable to look away from the \nspeaker.\n①trivial\n②boring\n③compelling\n④monotonous",
+        "options": [
+          "trivial",
+          "boring",
+          "compelling",
+          "monotonous"
+        ],
+        "answer": 3,
+        "reasons": [
+          "trivial은 사소해서 관심을 끌기 어렵다는 쪽이다.",
+          "boring은 지루하다는 뜻으로 눈을 못 뗀다는 결과와 어긋난다.",
+          "자기도 모르게 집중할 만큼 강렬한 메시지이므로 compelling이다.",
+          "monotonous는 변화 없이 단조롭다는 뜻이다."
+        ]
+      },
+      {
+        "topic": "문법",
+        "text": "[1 ～5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n3.\nSustainable electric energy systems require that we utilize \nrenewable sources for generating electricity and ___________ \nit as efficiently as possible.\n①use\n②used\n③to use\n④are used",
+        "options": [
+          "use",
+          "used",
+          "to use",
+          "are used"
+        ],
+        "answer": 1,
+        "reasons": [
+          "require that 뒤에서 we가 하는 두 행동이다. utilize와 use를 and로 연결한다.",
+          "used로 바꾸면 앞의 동사원형과 형태가 맞지 않는다.",
+          "앞에 to utilize가 없으므로 to use를 병렬로 둘 수 없다.",
+          "we가 전기를 사용하는 주체이고 it이 목적어이므로 능동형이 필요하다."
+        ]
+      },
+      {
+        "topic": "대화완성",
+        "text": "[1 ～5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n4.\n①Who should I talk to about this\n②When will the printer be replaced\n③Where is the paper for the printer\n④Why does this printer fail when I’m busy",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "답이 비서에게 알리라는 말이고 내선번호까지 묻는다. 연락할 사람을 물은 것이다.",
+          "교체 일정을 알려 주는 대답이 없다.",
+          "용지는 이미 확인해 문제가 없다고 했다.",
+          "고장 이유에 대한 설명 대신 담당자를 알려 준다."
+        ]
+      },
+      {
+        "topic": "대화완성",
+        "text": "[1 ～5] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n5.\nA: Good morning, Jinu! How’s it going?\nB: I’m doing well. Thank you for asking. How are you?\nA: Actually, I’m very tired. I only got about 3 hours of sleep \nlast night.\nB: Why is that?\nA: I have been working overtime 4 days in a row on the new \nproject.\nB: Oh, I see... but make sure you take care of your health \nas well.\nA: Thank you. That’s nice of you to say that. I really have \nto stay healthy until I finish this project.\nB: _________________________________________?\nA: We don’t have a definite date, but it’ll probably take another \nweek to complete.\n①How long have you been working on the project\n②When do you think you’re going to get it done\n③How did you get so much work done\n④Why haven’t you asked for help",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "이미 일해 온 기간이라면 과거부터 지금까지의 시간이 답이 된다.",
+          "정해진 날짜는 없지만 한 주 더 걸린다는 말은 예상 완료 시점에 대한 답이다.",
+          "일을 처리한 방법을 묻는데 답은 기간이다.",
+          "도움을 청하지 않은 이유를 말하지 않는다."
+        ]
+      },
+      {
+        "topic": "제목",
+        "text": "[6 ～7] 다음 글을 읽고 물음에 답하시오.\n\n6. (A)에 들어갈 윗글의 제목으로 가장 적절한 것은?\n①Waste Collection Evaluation\n②Regional Differences in Recycling Systems\n③Causes of Household Waste\n④Simpler Recycling Policy",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "수거 실적을 평가한 수치나 결과가 없다.",
+          "지역별 차이를 소개하기보다 규칙을 통일하려 한다.",
+          "쓰레기가 발생하는 원인을 분석하지 않는다.",
+          "품목을 통일하고 용기를 네 종류로 정리해 분리배출을 간소화한다."
+        ]
+      },
+      {
+        "topic": "내용일치",
+        "text": "[6 ～7] 다음 글을 읽고 물음에 답하시오.\n\n7. 윗글의 내용과 일치하는 것은?\n①가정의 재활용 가능 품목과 학교의 재활용 가능 품목은 다를 \n것이다.\n②시민들은 재활용 가능 품목을 지역별로 계속 확인해야 할 것이다.\n③적절한 경우에는 정원 쓰레기가 음식물 쓰레기와 함께 배출될 \n수 있을 것이다.\n④종이는 플라스틱, 금속, 유리와 동일한 용기에 함께 배출될 수 \n있을 것이다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "집과 학교에서 같은 재활용 품목 기준을 적용한다.",
+          "더는 지역 규칙을 일일이 확인할 필요가 없다고 했다.",
+          "if appropriate라는 조건 아래 음식물과 정원 쓰레기를 함께 담는다.",
+          "종이는 별도 용기다. 플라스틱·금속·유리를 함께 모은다."
+        ]
+      },
+      {
+        "topic": "글의목적",
+        "text": "[8 ～9] 다음 글을 읽고 물음에 답하시오.\nwater department\nhttps://waterdepartment.com\nWater Rates\nDuring the rainy season, when the city’s water supply is at \nits peak, residents and commercial businesses will enjoy a \nlow off-peak rate.\nDuring the drier months, when demand on the water \nsystem is high, rates will increase by about 15 %, to reflect \nthe added cost of supplying water to the city.\nThis seasonal rate will help us meet our greenest city goal \nof reducing water consumption by 10 %, which has two \nbenefits for all residents:\n▪Reduce the strain on our existing water system, \neliminating the need for costly system upgrades that \ncould lead to higher utility rates.\n▪Help us live within our water means, ensuring that all \nresidents have access to abundant, safe, clean water, no \nmatter how much the city grows.\n\n8. 윗글의 목적으로 가장 적절한 것은?\n①to report problems with water rates\n②to advertise a lower water rate year-round\n③to explain the seasonal water rate changes\n④to justify the need for water system upgrades",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "요금 제도의 문제점을 신고하는 글이 아니다.",
+          "건기에는 약 15% 인상되므로 연중 할인이 아니다.",
+          "우기와 건기의 요금 차이 및 절수 효과를 안내한다.",
+          "비싼 설비 개선을 피하는 것이 절수의 이점이다."
+        ]
+      },
+      {
+        "topic": "어휘",
+        "text": "[8 ～9] 다음 글을 읽고 물음에 답하시오.\nwater department\nhttps://waterdepartment.com\nWater Rates\nDuring the rainy season, when the city’s water supply is at \nits peak, residents and commercial businesses will enjoy a \nlow off-peak rate.\nDuring the drier months, when demand on the water \nsystem is high, rates will increase by about 15 %, to reflect \nthe added cost of supplying water to the city.\nThis seasonal rate will help us meet our greenest city goal \nof reducing water consumption by 10 %, which has two \nbenefits for all residents:\n▪Reduce the strain on our existing water system, \neliminating the need for costly system upgrades that \ncould lead to higher utility rates.\n▪Help us live within our water means, ensuring that all \nresidents have access to abundant, safe, clean water, no \nmatter how much the city grows.\n\n9. 문맥상 밑줄 친 strain의 의미와 가장 가까운 것은?\n①variety\n②tendency\n③pressure\n④element",
+        "options": [
+          "variety",
+          "tendency",
+          "pressure",
+          "element"
+        ],
+        "answer": 3,
+        "reasons": [
+          "variety는 다양성으로 시설의 과부하와 무관하다.",
+          "tendency는 일정한 방향의 경향이다.",
+          "물을 절약하면 기존 급수망의 부담이 줄어든다. strain은 pressure에 가깝다.",
+          "element는 구성 요소라서 설비가 받는 부담을 나타내지 못한다."
+        ]
+      },
+      {
+        "topic": "글의목적",
+        "text": "10. 다음 글의 목적으로 가장 적절한 것은?\nDdLee@cmail.com\njihooo@koogle.com\nMarch 24, 2026\nFeedback on Anniversary Event Proposal\nDear David Lee,\nThank you for your proposal for the 25th anniversary event. \nYour idea to include eastern and western cultural contents \nwas unique and interesting.\nWe have checked your draft plan of the anniversary event. \nIn my opinion, your proposed venue will not be large \nenough for the event. Since we expect more guests this \nyear, we will need a bigger venue than last year’s.\nWhat about reserving a larger conference hall instead? If \nthe proposed venue was chosen due to budget constraints, \nwe may be able to adjust our budget accordingly in \nconsultation with the accounting department.\nCould you please send me the revised plan by the end of \nthis month?\nBest regards,\nJiho Kim\nPublic Relations Department\n①to approve the proposed venue for the event\n②to suggest a more spacious venue for the event\n③to offer praise for the anniversary proposal\n④to reject the suggested idea due to budget concerns",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "현재 장소는 좁다고 판단해 승인을 보류했다.",
+          "예상 인원이 늘어 더 넓은 회의장을 예약하도록 제안하고 수정을 요청한다.",
+          "서두의 칭찬은 수정 요청에 앞선 인사다.",
+          "예산은 조정할 수 있다고 했으며 행사 아이디어도 거절하지 않았다."
+        ]
+      },
+      {
+        "topic": "내용일치",
+        "text": "11. 다음 글의 내용과 일치하지 않는 것은?\n①Visitors need to purchase tickets for guided tours.\n②The Museum is closed on Christmas Day and New Year’s Day.\n③Maps can be downloaded or picked up at the Museum.\n④The programs offered at the Museum can be enjoyed by everyone.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "안내 투어에도 입장권이 필요 없다고 명시한다. 일부 사전 등록과 구매를 혼동하면 안 된다.",
+          "휴관일은 12월 25일과 1월 1일이다.",
+          "지도는 내려받거나 입구에서 받을 수 있다.",
+          "접근성 항목에서 누구나 프로그램을 이용할 수 있도록 한다고 했다."
+        ]
+      },
+      {
+        "topic": "내용일치",
+        "text": "12. 다음 글에서 The National Energy Cooperation에 대한 내용과 일치\n하는 것은?\nNEC\nhttps://nec.kr.kr\nThe National Energy Cooperation\nThe National Energy Cooperation works with government \ninstitutions, industry, and academia to shape a secure and \nsustainable energy future in the nation. Its goal is to build \na strong energy cooperation system in our country.\nOur Missions\n— Collaborative Efforts:\nWe work with a broad range of national organizations \nand forums to ensure secure, affordable and sustainable \nenergy systems.\n— Technology Collaboration:\nOur technology program provides the basis for public \nand private research partnerships in the nation.\n— Emergency Response:\nWe help ensure a quick and effective response to energy \nsupply disruptions through emergency response measures.\n－Training:\nWe carry out domestic training activities on energy \nstatistics, modeling, technology, and policies for clean \nenergy transitions.\n①It aims to establish a solid national energy cooperation system.\n②Its technology program is limited to supporting public research \npartnerships.\n③Its response to energy supply disruptions focuses on long-term \nplans instead of immediate action.\n④It provides training activities on energy statistics in other countries.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "국내 에너지 협력 체계를 튼튼히 한다는 목표 문장과 같다.",
+          "public and private이므로 민간 연구도 지원한다.",
+          "공급 중단에 빠르게 대응하는 조치를 명시했다.",
+          "domestic은 국내다. 해외에서 교육한다는 해석은 반대다."
+        ]
+      },
+      {
+        "topic": "어법",
+        "text": "[13 ～14] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n13.\n①Regardless of the loaded aesthetic, philological, moral, \nconfessional, and philosophical origins of the term Middle Ages, \nthe period it defines ②is important because it witnessed the \nemergence of a distinctive European civilization ③centered in a \nregion ④where was on the periphery of ancient Mediterranean \ncivilization.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "Regardless of 다음에 origins를 중심으로 한 명사구가 왔다.",
+          "주어는 단수 period이고 it defines는 이를 꾸미므로 is가 맞다.",
+          "centered는 문명이 특정 지역에 중심을 둔 상태를 나타내는 분사다.",
+          "was의 주어가 비어 있다. 장소 부사 where 대신 주격 관계대명사 which나 that이 필요하다."
+        ]
+      },
+      {
+        "topic": "어법",
+        "text": "[13 ～14] 밑줄 친 부분 중 어법상 옳지 않은 것을 고르시오.\n\n14.\nFor many experts, lab-grown meat ①has failed to live up to \nits promise of replacing traditional meat and ②reining in \nclimate change by reducing greenhouse gases that are emitted \nfrom livestock farming. The price tag of the quarter-pound \nbags of cultivated meat at Huber’s is a testament to how \n③incredibly expensive it is to produce it. “There are enormous \nscaling challenges between where we are and where we need \nto get to, and those scaling challenges are not guaranteed \n④to solve,” Mr. Tetrick said.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "주어 lab-grown meat는 불가산 단수라 has가 맞다.",
+          "전치사 of에 replacing과 reining이 병렬로 걸린다.",
+          "형용사 expensive의 정도를 부사 incredibly가 수식한다.",
+          "난제는 해결되는 대상이므로 to be solved로 고친다."
+        ]
+      },
+      {
+        "topic": "주제",
+        "text": "15. 다음 글의 주제로 가장 적절한 것은?\n“AUV” stands for autonomous underwater vehicle. AUVs are \nunmanned underwater robots, and as their name suggests, they \noperate independently of humans. Unlike remotely operated \nvehicles (ROVs), which are tethered to a service vessel, AUVs \nhave no physical connection to their operator. Rather, AUVs \nare programmed or controlled by operators who may be on a \nvessel or even on shore, who tell an AUV where, when, and \nwhat should be sampled. AUVs carry a variety of equipment \nfor sampling and surveying such as cameras, sonar, and depth \nsensors. Unlike ROVs, which transmit video via their tethers \nalmost instantaneously to a control room on a ship, an AUV \nstores all data, including images and other sensor data, on \nonboard computers until it can be retrieved after the AUV is \nrecovered at the end of a dive. \n①the impact of replacing AUVs with ROVs \n②the historical overview of unmanned robots\n③technical challenges in transmitting real-time video from AUVs\n④characteristics and operational mechanisms of AUVs",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "두 기기의 교체 효과를 검토한 글이 아니다.",
+          "시대별 발달 과정이 제시되지 않았다.",
+          "실시간 전송은 비교 대상인 ROV의 특징이다.",
+          "자율 운항, 장비, 자료 저장과 회수까지 AUV가 작동하는 방식을 설명한다."
+        ]
+      },
+      {
+        "topic": "문장삽입",
+        "text": "16. 주어진 문장이 들어갈 위치로 가장 적절한 것은?\nBut by getting aggressive, they might not only damage their \nrelationships but also miss the chance of growing through \nconstructive feedback.\nConflict management can be challenging. When conflict arises, \nwe can often see nature’s fight-or-flight response―either attacking \nthe enemy or running away. ( ①) The ‘fight’ reaction is when \npeople start to prepare themselves for an argument. ( ②) \nThe ‘flight’ response involves ignoring the issue altogether. \n( ③) People suppress their feelings, hide disagreements and \npretend that everything is fine when it is not. ( ④) However, \nthe conflict remains unresolved and the problem gets worse.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "아직 공격적으로 반응하는 사람들에 관한 설명이 없다.",
+          "싸움을 준비하는 사람들을 they로 받아 공격의 손실을 설명한 뒤 회피 반응으로 넘어간다.",
+          "이미 회피 설명이 시작돼 공격 이야기로 돌아가면 끊긴다.",
+          "감정을 감추는 회피 행동과 미해결이라는 결과 사이에 끼어든다."
+        ]
+      },
+      {
+        "topic": "글의흐름",
+        "text": "17. 다음 글의 흐름상 어색한 문장은?\nBetter known as Gen Z, this generation was born between \n1997 and 2012. They began entering the workforce around \n2020. ①Having grown up amid the Great Recession and the \npandemic, they are cynical and it is coloring their view of \nwork. ②Perhaps, the most telling trend to date is conscious \nunbossing or the practice of avoiding management roles. \n③Since these young workers have a strong desire to supervise \nothers, they are eager to work hard to get promoted. ④More \nthan half of Gen Z workers surveyed by a research team said \nthey don’t want to be managers. Clearly, Gen Z workers are \nshunning traditional career paths and norms that society has \naccepted for ages.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "불황과 팬데믹 경험이 일에 대한 냉소로 이어진다는 배경이다.",
+          "관리직 기피를 conscious unbossing으로 소개한다.",
+          "감독 권한과 승진을 원한다는 내용은 앞뒤의 관리자 기피와 충돌한다.",
+          "과반수가 관리직을 원치 않는다는 조사로 앞의 경향을 뒷받침한다."
+        ]
+      },
+      {
+        "topic": "문단배열",
+        "text": "18. 주어진 글 다음에 이어질 글의 순서로 가장 적절한 것은?\nLet’s consider what happens when you engage in a single \ntask like cooking dinner.\n(A) This network includes areas of your brain that are involved \nin executive function, or the ability to plan and carry out \ngoal-oriented behavior.\n(B) From the moment you decide what to make, different \nregions of your brain, collectively referred to as the \ncognitive control network, collaborate to make it happen.\n(C) Together they create a mental model of the job at hand \nand what you need to accomplish it. Your brain might do \nthis by drawing on both external and internal information, \nlike ingredients in your fridge or your memory of the \nrecipe.\n①(B) －(A) －(C)\n②(B) －(C) －(A)\n③(C) －(A) －(B)\n④(C) －(B) －(A)",
+        "options": [
+          "(B) －(A) －(C)",
+          "(B) －(C) －(A)",
+          "(C) －(A) －(B)",
+          "(C) －(B) －(A)"
+        ],
+        "answer": 1,
+        "reasons": [
+          "B가 뇌의 연결망을 소개하고 A의 This network가 이를 받는다. C에서 영역들이 함께 하는 일을 설명한다.",
+          "C의 요리 예시 뒤에 연결망의 정의가 뒤늦게 나온다.",
+          "C의 they가 가리킬 여러 뇌 영역이 아직 소개되지 않았다.",
+          "B와 A는 이어지지만 C를 첫머리에 놓으면 Together의 주체가 없다."
+        ]
+      },
+      {
+        "topic": "빈칸추론",
+        "text": "[19 ～20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n19.\nFrom AI crafting emails, to AI systems recommending TV \nshows and even helping diagnose disease, the presence of \nmachine intelligence in everyday life is no longer science \nfiction. And yet, for all the promises of speed, accuracy and \noptimization, there’s a lingering discomfort. Some people love \nusing AI tools. Others feel anxious, suspicious, even betrayed \nby them. Why? The answer isn’t just about how AI works. \nIt’s about how we work. We don’t understand it, so we don’t \ntrust it. Human beings are more likely to trust systems they \nunderstand. Traditional tools feel familiar: you turn a key, \nand a car starts. You press a button, and a lift arrives. But \nmany AI systems operate as black boxes: you type something \nin, and a decision appears. The logic in between is __________. \nPsychologically, this is unnerving. We like to see cause and \neffect, and we like being able to interrogate decisions. When \nwe can’t, we feel disempowered.\n①measured\n②hidden\n③highly explicit\n④readily translated",
+        "options": [
+          "measured",
+          "hidden",
+          "highly explicit",
+          "readily translated"
+        ],
+        "answer": 2,
+        "reasons": [
+          "측정 여부가 불안의 원인이라는 말은 없다.",
+          "입력과 판단 사이의 과정이 블랙박스처럼 보이지 않는다는 뜻이다.",
+          "매우 명확하다면 원인을 이해하지 못한다는 뒤 문장과 모순된다.",
+          "번역의 용이성은 의사결정 과정을 볼 수 있는지와 다르다."
+        ]
+      },
+      {
+        "topic": "빈칸추론",
+        "text": "[19 ～20] 밑줄 친 부분에 들어갈 말로 가장 적절한 것을 고르시오.\n\n20.\n_______________________________________________. If we \nincrease our speed on most tasks, we generally lose accuracy; \nto increase precision, we must slow down. If a successful \nbusiness expands, it is likely to suffer a decline in the informality \nand access to the boss that may have been a large part of its \ninitial success. Human beings are blessed with unsurpassed \nintelligence, but biologists tell us that getting the large brains \nresponsible for that intelligence through the narrow birth canal \nrequires that we be born prematurely and that we suffer an \nunusually long infancy of uncommon helplessness as a result.\n①We must be careful in small matters as well as in great ones\n②Life is full of unexpected happy moments\n③If you really want something, you will find a way\n④For every benefit gained, there is usually some cost",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "일의 규모별 주의가 사례들의 공통점은 아니다.",
+          "사례마다 이득과 함께 불리한 점이 나온다.",
+          "의지로 어려움을 극복한 사례가 없다.",
+          "속도를 얻으면 정확도가, 성장을 얻으면 친밀감이 줄어드는 상충 관계를 일반화했다."
+        ]
+      }
+    ]
+  },
+  "g320260404": {
+    "subject": "국어",
+    "booklet": "가",
+    "questions": [
+      {
+        "topic": "공공언어",
+        "text": "1. <공공언어 바로 쓰기 원칙>에 따라 <공문서>의 ㉠～㉣을 수정한 \n것으로 적절하지 않은 것은?\n<공공언어 바로 쓰기 원칙>\n○대등한 것끼리 접속할 때는 구조가 같은 표현을 사용할 것.\n○문장 성분 간의 호응 관계를 정확히 표현할 것.\n○여러 뜻으로 해석되는 표현을 삼갈 것.\n○문맥에 맞는 정확한 어휘를 사용할 것.\n<공문서>\n□□기술교육원\n수신\n수신처 참조\n제목\n2026년 <디지털 취약계층 역량 강화 지원 사업> 참여자 \n모집 협조 요청\n1. 귀 기관의 무궁한 발전을 기원합니다.\n2. 본원은 디지털 취약계층의 ㉠생활 편의 증진과 사회 참여를 \n확대하기 위해 2026년 <디지털 취약계층 역량 강화 지원 \n사업>을 추진하고자 합니다. 본 사업에 참여할 시민들을 \n모집하는 데 귀 기관의 협조를 요청합니다.\n3. 본원은 관내 어르신ㆍ장애인ㆍ저소득층 등 디지털 취약계층을 \n대상으로 ㉡디지털 활용 교육 프로그램이 제공될 예정입니다. \n이를 통해 디지털 취약계층은 디지털 기기를 활용하여 \n㉢공공서비스의 효율적인 이용이 가능할 것입니다.\n4. 참여 희망자가 신청서를 ㉣접수할 수 있도록 사업 안내 및 \n신청서 작성 지원에 협조하여 주시기 바랍니다.\n①㉠: 생활 편의를 증진하고 사회 참여를 확대하기 위해\n②㉡: 디지털 활용 교육 프로그램을 제공할 예정입니다\n③㉢: 효율적인 공공서비스의 이용\n④㉣: 제출할 수 있도록",
+        "options": [
+          "㉠: 생활 편의를 증진하고 사회 참여를 확대하기 위해",
+          "㉡: 디지털 활용 교육 프로그램을 제공할 예정입니다",
+          "㉢: 효율적인 공공서비스의 이용",
+          "㉣: 제출할 수 있도록"
+        ],
+        "answer": 3,
+        "reasons": [
+          "생활 편의를 증진하다와 사회 참여를 확대하다를 같은 구조로 연결했다.",
+          "주어가 본원이므로 프로그램을 제공한다고 능동으로 고쳤다.",
+          "효율적인 것이 서비스인지 이용 방식인지 모호해진다. ‘공공서비스를 효율적으로 이용할 수 있을 것입니다’가 분명하다.",
+          "신청서를 내는 쪽은 참여자이고 받는 쪽은 기관이다. 참여자는 제출한다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "2. 다음 글에서 추론한 내용으로 적절한 것은?\n  용언의 어간이 어미와 만나 활용할 때, 어간의 형태가 변하지 \n않으면 그 어간은 규칙 활용을, 어간의 형태가 변하면 그 어간은 \n불규칙 활용을 한 것이다.\n  예를 들어, ‘손에 흙이 묻다’에서 ‘묻다’의 어간 ‘묻-’은 \n어미와 만날 때 ‘묻으니’, ‘묻어서’처럼 활용 전 어간의 형태가 \n활용 후 어간의 형태와 같다. 따라서 ‘묻다’의 어간이 규칙 \n활용을 한 것이며, 어간의 종성이 ‘ㄷ’이어서 이때의 ‘묻다’는 \n‘ㄷ’ 규칙 용언이 된다. 반면 어간의 종성이 ‘ㄷ’이더라도 ‘안부를 \n묻다’에서 ‘묻다’의 어간 ‘묻-’은 어미와 만날 때 ‘물으니’, \n‘물어서’처럼 어간의 종성 ‘ㄷ’이 ‘ㄹ’로 바뀐다. 따라서 ‘묻다’의 \n어간이 불규칙 활용을 한 것이며, 어간의 종성이 ‘ㄷ’이어서 \n이때의 ‘묻다’는 ‘ㄷ’ 불규칙 용언이 된다.\n①‘땅이 굳다’에서 ‘굳다’는 ‘ㄷ’ 규칙 용언이다.\n②‘문을 닫다’에서 ‘닫다’는 ‘ㄷ’ 불규칙 용언이다.\n③‘물을 긷다’에서 ‘긷다’는 ‘ㄷ’ 규칙 용언이다.\n④‘자세가 곧다’에서 ‘곧다’는 ‘ㄷ’ 불규칙 용언이다.",
+        "options": [
+          "‘땅이 굳다’에서 ‘굳다’는 ‘ㄷ’ 규칙 용언이다.",
+          "‘문을 닫다’에서 ‘닫다’는 ‘ㄷ’ 불규칙 용언이다.",
+          "‘물을 긷다’에서 ‘긷다’는 ‘ㄷ’ 규칙 용언이다.",
+          "‘자세가 곧다’에서 ‘곧다’는 ‘ㄷ’ 불규칙 용언이다."
+        ],
+        "answer": 1,
+        "reasons": [
+          "굳어·굳으니에서 어간 굳-의 ㄷ이 유지된다.",
+          "닫아·닫으니로 활용하므로 규칙이다.",
+          "길어·길으니처럼 ㄷ이 ㄹ로 바뀌는 불규칙이다.",
+          "곧아·곧으니에서도 ㄷ이 그대로다."
+        ]
+      },
+      {
+        "topic": "조건추론",
+        "text": "3. 다음 진술이 모두 참일 때 반드시 참인 것은?\n○이 축제에 참여하는 사람들은 지역 특산물 할인권이나 \n전통 놀이 체험권 중 적어도 하나를 받는다.\n○가영은 이 축제에 참여하였으나 지역 특산물 할인권을 \n받지 못했다.\n○나희는 지역 특산물 할인권과 전통 놀이 체험권 중 아무것도 \n받지 못했다.\n①지역 특산물 할인권을 받지 못한 사람 누구도 이 축제에 참여하지 \n않았다.\n②이 축제에 참여하는 사람 중 지역 특산물 할인권과 전통 놀이 \n체험권 둘 다 받는 사람은 없다.\n③가영과 나희 모두 이 축제에 참여하였다.\n④가영은 전통 놀이 체험권을 받았지만 나희는 그렇지 않다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "가영이 할인권 없이 참여한 반례다.",
+          "적어도 하나라는 조건은 두 장 모두 받는 경우도 허용한다.",
+          "두 권 모두 없는 나희는 참여할 수 없다.",
+          "참여한 가영은 할인권이 없어 체험권이 필수다. 나희는 어느 것도 받지 않았다."
+        ]
+      },
+      {
+        "topic": "개요작성",
+        "text": "4. <지침>에 따라 <개요>를 작성할 때 (가) ～(라)에 들어갈 내용으로 \n적절하지 않은 것은?\n<지  침>\n○서론에는 보고서 작성의 배경 및 필요성을 포함할 것.\n○본론은 제목에서 밝힌 내용을 두 개의 장으로 구성하되, \n2장의 하위 항목과 3장의 하위 항목이 각각 대응하도록 할 것.\n○결론에는 기대 효과와 향후 과제를 순서대로 제시할 것.\n<개  요>\n○제목: 장애인활동지원제도의 이용 활성화 방안\n1장서론\n  1절\n(가)\n  2절장애인활동지원제도의 이용률 미흡에 대한 원인 분석 및 \n대안 마련의 필요성\n2장장애인활동지원제도의 이용률 미흡 원인\n  1절\n(나)\n  2절활동지원인력의 비전문성에 따른 낮은 만족도\n3장장애인활동지원제도의 이용 활성화 방안\n  1절신청 절차 간소화 및 심사 과정에 대한 투명한 공개\n  2절\n(다)\n4장결론\n  1절장애인활동지원제도의 이용률 제고\n  2절\n(라)\n①(가): 장애인활동지원제도의 연간 이용률 및 문제점\n②(나): 신청 절차의 복잡함 및 심사 과정의 불투명성\n③(다): 활동지원인력의 충원 및 업무 환경 개선\n④(라): 전문 활동지원인력의 지속적 확보를 위한 전담 교육기관 \n설립",
+        "options": [
+          "(가): 장애인활동지원제도의 연간 이용률 및 문제점",
+          "(나): 신청 절차의 복잡함 및 심사 과정의 불투명성",
+          "(다): 활동지원인력의 충원 및 업무 환경 개선",
+          "(라): 전문 활동지원인력의 지속적 확보를 위한 전담 교육기관 설립"
+        ],
+        "answer": 3,
+        "reasons": [
+          "연간 이용률과 문제점은 보고서를 쓰게 된 배경이다.",
+          "복잡함과 불투명성은 간소화와 투명한 공개에 각각 대응한다.",
+          "인원과 환경의 개선은 비전문성에 직접 대응하지 않는다. 전문 교육과 실습 강화가 알맞다.",
+          "전담 교육기관 설립은 기대 효과 뒤에 놓을 향후 과제다."
+        ]
+      },
+      {
+        "topic": "내용이해",
+        "text": "5. 다음 글을 이해한 내용으로 적절하지 않은 것은?\n  전 세계에는 수천 개의 언어가 있다. 이 중 12개의 주요 \n언어를 사용하는 사람 수를 합치면 세계 인구의 절반이 넘는다. \n이에 비해 나머지 수천 개의 언어는 사용자 수가 각각 5천 명이 \n되지 않고, 특히 그 가운데 약 1천 개의 언어는 사용자 수가 \n각각 10여 명에 불과하여 사라질 위험에 처해 있다. 이러한 \n현상이 발생한 이유는 특정 언어가 확산해 가면서 소수 언어를 \n대체했기 때문이다.\n  역사적으로 이러한 언어의 확산은 두 가지 유형으로 구분할 \n수 있다. 첫 번째 유형은 그 언어를 사용하는 인구 자체가 \n원래 많은 경우이다. 중국어가 대표적인데, 이런 언어들은 \n중심지에 거대한 인구 집단이 있고 이들이 인근 지역으로 \n서서히 이동하면서 확산되었다. 두 번째 유형은 인근 지역이 \n아닌 원격지로 언어가 확산된 경우로 영어, 스페인어, 포르투갈어 \n등이 이에 해당한다. 근대 세계의 언어 분포에 결정적 영향을 \n미친 것은 이 가운데 두 번째 유형이다.\n  중국어나 힌디어 등 첫 번째 유형에 해당하는 언어들은 \n주로 근대 이전에 확산되었으며 문화나 종교 등이 확산의 \n동력이 되었다. 대개 육지를 통해 이루어진 이러한 언어 확산은 \n그 속도와 범위가 제한적이다. 이에 비해 근대 이후 해양 이동을 \n통해 확산된 유럽 언어들은 대륙 단위로 급속도로 퍼져나갔으며, \n이러한 확산은 무력에 근거한 소위 침투의 방식으로 진행되었다.\n①중국어는 문화나 종교 등을 동력으로 하여 다른 지역으로 \n퍼져나갔다.\n②유럽 언어들은 무력을 통해 인근 지역으로 침투하는 방식으로 \n확산되었다.\n③12개의 주요 언어를 사용하는 인구가 나머지 언어를 사용하는 \n인구보다 많다.\n④힌디어는 언어 확산의 두 가지 유형 중 그 언어를 사용하는 \n인구 자체가 많은 경우에 해당한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "중국어는 문화·종교를 동력으로 퍼진 첫 유형의 예다.",
+          "무력 침투는 맞지만 유럽 언어의 확산 대상은 해양을 건넌 원격지였다.",
+          "12개 언어의 사용자가 세계 인구 절반을 넘는다는 첫 문단이 근거다.",
+          "힌디어는 중심지의 큰 인구 집단이 이동한 유형이다."
+        ]
+      },
+      {
+        "topic": "문단배열",
+        "text": "6. (가) ～(라)를 맥락에 맞추어 가장 적절하게 나열한 것은?\n(가) 이러한 전실 자식을 가정에서 축출하기 위해 계모는 전실 \n자식에게 유교적 관념에 어긋나는 누명을 씌워 모함한다. \n전실 자식의 억울한 누명은 여성의 경우 부정한 행실이, \n남성의 경우 가장에 대한 음해가 일반적이다.\n(나) 가정 밖으로 이탈한 전실 자식은 여성의 경우 극단적인 \n선택을, 남성의 경우 가출과 유랑을 하는 등 고난을 겪는다. \n비참한 처지에 놓인 이들은 우연히 환상적 사건을 겪고 \n누명을 벗을 기회를 얻게 된다.\n(다) 계모형 가정소설은 간악한 계모가 착한 전실 자식을 모함하는 \n내용이 주를 이룬다. 이들 작품에서 전실 자식은 새롭게 \n편입된 계모보다 가정에서의 위상이 확고하며, 집안에서의 \n평판도 상당히 좋다.\n(라) 계모는 모함에 성공함으로써 가정 내에서 위상이 확고해진다. \n반면 전실 자식은 그 위상이 흔들려서 가정 내에서 곤경에 \n처하고 가정 밖으로 이탈하게 된다.\n①(나) －(가) －(라) －(다)\n②(나) －(라) －(가) －(다)\n③(다) －(가) －(라) －(나)\n④(다) －(라) －(가) －(나)",
+        "options": [
+          "(나) －(가) －(라) －(다)",
+          "(나) －(라) －(가) －(다)",
+          "(다) －(가) －(라) －(나)",
+          "(다) －(라) －(가) －(나)"
+        ],
+        "answer": 3,
+        "reasons": [
+          "가정 밖의 고난부터 나오면 이탈한 이유가 없다.",
+          "이탈이 먼저 나오고 원인인 모함이 나중에 나온다.",
+          "다의 높은 위상→가의 모함→라의 가정 이탈→나의 고난과 기회 순이다.",
+          "라의 모함 성공은 가에서 모함의 방법이 제시된 뒤에 와야 한다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "[7 ∼8] 다음 글을 읽고 물음에 답하시오.\n  송강 정철의 <관동별곡>은 강원도 관찰사에 제수된 이의 \n들뜬 마음으로 시작한다. 첫 구절 “강호에 병이 깊어 죽림에 \n누웠더니 / 관동 팔백리에 방면을 맡기시니 / 어와 성은이야 \n갈수록 망극하다”는, 조정에서 물러나 시골에 머물고 있던 \n자신을 잊지 않고 강원도 관찰사라는 높은 벼슬을 제수한 \n임금의 은혜가 끝이 없다는 의미이다.\n  그런데 이렇게 들뜬 정서는 작품 안에서 춘천의 소양강을 \n지날 때, “고신거국에 백발이 많기도 많구나”라고 한 구절에서 \n급변한다. 지금까지의 정서와는 도무지 어울리지 않게 자신을 \n“고신거국”, 즉 ‘㉠도성을 떠나는 외로운 신하’라고 표현한 \n이유는 무엇일까? 정철을 포함한 조선 전기 사대부들은 내직을 \n중시하고 외직을 천시했기 때문에, 조정의 ㉡내직에 복무했다가 \n지역의 외직으로 가게 되면 좌천되어 유배 가는 것처럼 여겼다. \n그리고 정철은 정치적 쟁투가 첨예하게 벌어지는 상황에서 \n㉢임금 곁을 떠남으로써 자신의 충언이 더는 받아들여질 수 \n없다고 생각했다. 이러한 이유들로 정철은 승지에서 관찰사가 \n되어 품계가 상승했음에도 불구하고, ‘도성을 떠나는 외로운 \n신하’라고 표현한 것이다.\n  정철의 이러한 감정은 이어지는 구절인 “회양 옛 이름이 \n때마침 같을시고 / 급장유의 풍채를 고쳐 아니 볼 게이고”에서는 \n과거의 인물을 통해 구체화된다. 여기서 급장유는 중국 한나라 때 \n인물로, 황제에게 자주 직간을 했다가 변방인 회양 태수로 \n좌천되었다. 급장유 역시 정철과 동일한 정치적 경험을 지니고 \n있었으니, 그러한 급장유를 소환하여 ㉣변방으로 밀려난 데에서 \n오는 자신의 소외감을 부각한 것이다. “높을시고 망고대 외로울사 \n혈망봉이 / 하늘에 추밀어 무슨 일을 사뢰려고 / 천만겁 지나도록 \n굽힐 줄 모르는고” 역시 마찬가지이다. 이 구절에는 그가 조정에 \n있을 때 직간을 했지만 받아들여지지 않았고 그것으로 인해 \n유배를 오게 되었다는 인식이 투영되어 있다. 이런 점에서 \n“높을시고 망고대”는 정치적 신념을 굽히지 않았던 드높은 \n절개를, “외로울사 혈망봉이”는 그로 인해 임금으로부터 \n멀어지게 된 외로운 처지를 비유적으로 드러낸 것이다.\n\n7. 윗글에서 추론한 내용으로 적절하지 않은 것은?\n①“강호에 병이 깊어 죽림에 누웠더니”는 승지로 복귀하게 된 \n정철의 들뜬 마음을 담고 있는 표현이다.\n②“고신거국”은 강원도 관찰사로 가게 된 것을 좌천되어 유배 \n갔다고 여기는 정철의 마음을 담고 있는 표현이다.\n③“급장유”는 외직으로 밀려난 데에서 오는 소외감을 부각하기 \n위해 소환된 대상을 지칭하는 표현이다.\n④“높을시고 망고대”는 임금으로부터 정철이 멀어지게 된 이유를 \n담고 있는 표현이다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "죽림은 낙향한 상태이고 새로 받은 벼슬은 강원도 관찰사다. 승지 복귀가 아니다.",
+          "외직을 낮춰 본 인식 때문에 품계가 올라도 유배처럼 느꼈다.",
+          "직간 뒤 변방에 간 급장유에게 자신의 소외를 겹쳐 본다.",
+          "망고대의 높이는 임금에게서 멀어져도 굽히지 않은 정치적 절개를 나타낸다."
+        ]
+      },
+      {
+        "topic": "문맥파악",
+        "text": "[7 ∼8] 다음 글을 읽고 물음에 답하시오.\n  송강 정철의 <관동별곡>은 강원도 관찰사에 제수된 이의 \n들뜬 마음으로 시작한다. 첫 구절 “강호에 병이 깊어 죽림에 \n누웠더니 / 관동 팔백리에 방면을 맡기시니 / 어와 성은이야 \n갈수록 망극하다”는, 조정에서 물러나 시골에 머물고 있던 \n자신을 잊지 않고 강원도 관찰사라는 높은 벼슬을 제수한 \n임금의 은혜가 끝이 없다는 의미이다.\n  그런데 이렇게 들뜬 정서는 작품 안에서 춘천의 소양강을 \n지날 때, “고신거국에 백발이 많기도 많구나”라고 한 구절에서 \n급변한다. 지금까지의 정서와는 도무지 어울리지 않게 자신을 \n“고신거국”, 즉 ‘㉠도성을 떠나는 외로운 신하’라고 표현한 \n이유는 무엇일까? 정철을 포함한 조선 전기 사대부들은 내직을 \n중시하고 외직을 천시했기 때문에, 조정의 ㉡내직에 복무했다가 \n지역의 외직으로 가게 되면 좌천되어 유배 가는 것처럼 여겼다. \n그리고 정철은 정치적 쟁투가 첨예하게 벌어지는 상황에서 \n㉢임금 곁을 떠남으로써 자신의 충언이 더는 받아들여질 수 \n없다고 생각했다. 이러한 이유들로 정철은 승지에서 관찰사가 \n되어 품계가 상승했음에도 불구하고, ‘도성을 떠나는 외로운 \n신하’라고 표현한 것이다.\n  정철의 이러한 감정은 이어지는 구절인 “회양 옛 이름이 \n때마침 같을시고 / 급장유의 풍채를 고쳐 아니 볼 게이고”에서는 \n과거의 인물을 통해 구체화된다. 여기서 급장유는 중국 한나라 때 \n인물로, 황제에게 자주 직간을 했다가 변방인 회양 태수로 \n좌천되었다. 급장유 역시 정철과 동일한 정치적 경험을 지니고 \n있었으니, 그러한 급장유를 소환하여 ㉣변방으로 밀려난 데에서 \n오는 자신의 소외감을 부각한 것이다. “높을시고 망고대 외로울사 \n혈망봉이 / 하늘에 추밀어 무슨 일을 사뢰려고 / 천만겁 지나도록 \n굽힐 줄 모르는고” 역시 마찬가지이다. 이 구절에는 그가 조정에 \n있을 때 직간을 했지만 받아들여지지 않았고 그것으로 인해 \n유배를 오게 되었다는 인식이 투영되어 있다. 이런 점에서 \n“높을시고 망고대”는 정치적 신념을 굽히지 않았던 드높은 \n절개를, “외로울사 혈망봉이”는 그로 인해 임금으로부터 \n멀어지게 된 외로운 처지를 비유적으로 드러낸 것이다.\n\n8. 윗글의 ㉠～㉣중 문맥상 의미가 가장 이질적인 것은?\n①㉠\n②㉡\n③㉢\n④㉣",
+        "options": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 4,
+        "reasons": [
+          "도성은 임금과 조정이 있는 중심지다.",
+          "내직은 조정 안에서 맡는 관직이다.",
+          "임금 곁은 직접 충언할 수 있는 중앙의 자리다.",
+          "변방만 임금에게서 멀어진 외직의 공간이다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "[9 ∼10] 다음 글을 읽고 물음에 답하시오.\n  과학 이론에 대한 입증은 해당 이론이 참이라는 것을 밝히는 \n검증과 거짓이라는 것을 밝히는 반증으로 나뉜다. 입증은 대개 \n다음과 같은 순서로 진행되는데, 누군가가 이론을 제안하면 \n㉠그것으로부터 관찰할 수 있을 현상을 예측한 후 예측한 \n현상이 실제로 발생하는지를 관찰 혹은 실험을 통해 확인한다. \n그 결과 ㉡그것이 발생하지 않았다는 것이 확인된다면 제안된 \n이론은 반증된다. 그렇다면 예측한 현상이 실제로 발생한 것이 \n확인되면 ㉢그것은 참이라고 검증되는가? 그렇지 않다. 우리가 \n말할 수 있는 것은 단지 그 이론이 아직 반증되지 않았다는 \n것뿐이니, 우리는 ㉣그것이 참이라거나, 참일 확률이 높아졌다고 \n결론 내릴 수 없다. 우리가 내릴 수 있는 결론은 단지 반증되지 \n않았다는 것뿐이다.\n  과학 이론의 경우와 같이, 법칙이 참이라고 밝히는 것과 \n거짓이라고 밝히는 것 사이에는 큰 차이가 있다. ‘모든 F는 \nG이다’와 같은 보편진술 형식의 법칙을 생각해보자. 과학에 \n등장하는 거의 모든 법칙은 이 형식으로 바꿔 쓸 수 있다. 이 \n법칙이 거짓이라는 것은 ‘F이면서 G가 아닌 것’을 관찰하기만 \n하면 된다. 하지만 ‘F이면서 G인 것’을 아무리 많이 관찰하더라도 \n이 법칙이 참이라고 단정할 수는 없다. 미래의 언젠가 혹은 \n우주 어딘가에, 우리가 아직 관찰하지는 못했지만 ‘F이면서 \nG가 아닌 것’이 있을 수 있기 때문이다. 이러한 점을 고려하면 \n위와 같은 보편진술은 거짓이라고 반증할 수는 있지만, 참이라고 \n검증할 수는 없다.\n\n9. 윗글에서 추론한 내용으로 가장 적절한 것은?\n①흰색인데 고니가 아닌 것을 관찰하면 ‘모든 고니는 흰색이다’가 \n반증된다.\n②과학 이론으로부터 예측한 현상이 발생하지 않는다는 것을 실험을 \n통해 확인하더라도 그 이론은 반증되지 않는다.\n③과학 이론으로부터 예측한 현상이 발생한다는 것을 실험을 통해 \n확인한다면 그 이론이 참일 확률은 높아진다.\n④‘모든 고니는 흰색이다’가 거짓이라는 것은 밝힐 수 있지만 \n참이라는 것은 밝힐 수 없다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "흰색인 다른 새는 고니에 대한 명제의 반례가 아니다.",
+          "예측한 현상이 일어나지 않았으면 글의 기준상 반증된다.",
+          "글은 예측이 맞아도 참일 확률까지 높아진다고 말할 수 없다고 본다.",
+          "흰색이 아닌 고니 한 마리면 반증되지만 흰 고니만 관찰해도 미래의 반례를 배제하지 못한다."
+        ]
+      },
+      {
+        "topic": "지시대상",
+        "text": "[9 ∼10] 다음 글을 읽고 물음에 답하시오.\n  과학 이론에 대한 입증은 해당 이론이 참이라는 것을 밝히는 \n검증과 거짓이라는 것을 밝히는 반증으로 나뉜다. 입증은 대개 \n다음과 같은 순서로 진행되는데, 누군가가 이론을 제안하면 \n㉠그것으로부터 관찰할 수 있을 현상을 예측한 후 예측한 \n현상이 실제로 발생하는지를 관찰 혹은 실험을 통해 확인한다. \n그 결과 ㉡그것이 발생하지 않았다는 것이 확인된다면 제안된 \n이론은 반증된다. 그렇다면 예측한 현상이 실제로 발생한 것이 \n확인되면 ㉢그것은 참이라고 검증되는가? 그렇지 않다. 우리가 \n말할 수 있는 것은 단지 그 이론이 아직 반증되지 않았다는 \n것뿐이니, 우리는 ㉣그것이 참이라거나, 참일 확률이 높아졌다고 \n결론 내릴 수 없다. 우리가 내릴 수 있는 결론은 단지 반증되지 \n않았다는 것뿐이다.\n  과학 이론의 경우와 같이, 법칙이 참이라고 밝히는 것과 \n거짓이라고 밝히는 것 사이에는 큰 차이가 있다. ‘모든 F는 \nG이다’와 같은 보편진술 형식의 법칙을 생각해보자. 과학에 \n등장하는 거의 모든 법칙은 이 형식으로 바꿔 쓸 수 있다. 이 \n법칙이 거짓이라는 것은 ‘F이면서 G가 아닌 것’을 관찰하기만 \n하면 된다. 하지만 ‘F이면서 G인 것’을 아무리 많이 관찰하더라도 \n이 법칙이 참이라고 단정할 수는 없다. 미래의 언젠가 혹은 \n우주 어딘가에, 우리가 아직 관찰하지는 못했지만 ‘F이면서 \nG가 아닌 것’이 있을 수 있기 때문이다. 이러한 점을 고려하면 \n위와 같은 보편진술은 거짓이라고 반증할 수는 있지만, 참이라고 \n검증할 수는 없다.\n\n10. 윗글의 ㉠～㉣중 지시 대상이 나머지와 다른 하나는?\n①㉠\n②㉡\n③㉢\n④㉣",
+        "options": [
+          "㉠",
+          "㉡",
+          "㉢",
+          "㉣"
+        ],
+        "answer": 2,
+        "reasons": [
+          "현상을 예측하는 출발점은 제안된 이론이다.",
+          "발생하지 않았다는 말의 주어는 예측한 현상이다. 다른 셋은 이론이다.",
+          "참으로 검증되는지 묻는 대상은 이론이다.",
+          "참일 확률을 논하는 대상도 이론이다."
+        ]
+      },
+      {
+        "topic": "조건추론",
+        "text": "11. 다음 글의 내용이 참일 때 반드시 참인 것은?\n  A부서에서는 갑, 을, 병의 상황에 대해 다음과 같이 예측하였다.\n○갑이 출장을 간다.\n○을이 휴가를 가고 갑이 출장을 간다.\n○병이 휴직을 하거나 갑이 출장을 간다.\n  세 예측 중 하나만 그르고 나머지는 모두 옳은 것으로 이후에 \n밝혀졌다.\n①갑이 출장을 가지 않는다.\n②을이 휴가를 가지 않는다.\n③병이 휴직을 한다.\n④병이 휴직을 하지 않는다.",
+        "options": [
+          "갑이 출장을 가지 않는다.",
+          "을이 휴가를 가지 않는다.",
+          "병이 휴직을 한다.",
+          "병이 휴직을 하지 않는다."
+        ],
+        "answer": 2,
+        "reasons": [
+          "갑이 가지 않으면 첫째와 둘째가 동시에 거짓이 된다.",
+          "갑의 출장으로 첫째와 셋째가 참이다. 둘째만 거짓이려면 을은 휴가를 가지 않아야 한다.",
+          "갑의 출장만으로 셋째가 성립해 병의 휴직을 확정할 수 없다.",
+          "병이 휴직해도 참인 예측 수는 둘이다."
+        ]
+      },
+      {
+        "topic": "내용추론",
+        "text": "[12 ∼13] 다음 글을 읽고 물음에 답하시오.\n  빛의 파장 차이를 구별하여 색을 분별하는 시각적인 감각을 \n색각이라고 한다. 우리 눈의 망막에는 빛을 감지하는 세포인 \n추상체가 세 종류 있다. S－추상체, M－추상체, L－추상체가 \n그것으로, 이 추상체들은 각각 빛의 특정한 파장에 반응하는데, \n추상체의 반응이 서로 가감된 결과 가시광선 영역 내의 색을 \n인지하게 된다. 이 상태를 정상색각이라고 한다. 추상체의 \n종류가 부족하거나 추상체의 화학적 조성이 일반적인 경우와 \n다르면 정상색각에 비해 인지할 수 있는 색각 영역이 확연히 \n감소된다. 이 상태를 이상색각이라고 한다.\n  이상색각은 크게 세 부류로 나뉜다. 세 종류의 추상체가 \n모두 있으나 빛에 대한 반응 방식이 정상색각과 다른 경우를 \n3색형 이상색각이라 하며, 이를 일반적으로 색약이라 한다. \n두 종류의 추상체만 있는 2색형 이상색각은 부분색맹으로, \n한 종류의 추상체만 있는 1색형 이상색각은 전색맹으로 \n㉠불린다. 흔히들 이상색각에 속하는 이들에 대해 가시광선 \n영역 내의 색을 전혀 인지하지 못하고 모든 사물을 가시광선 \n영역 밖의 흑백으로만 인지한다고 생각하기 쉬운데, 전색맹을 \n제외하고는 누구나 가시광선 영역 내의 색을 인지할 수 있다. \n단지 남들과 다르게 인지할 뿐이다.\n  예컨대, 부분색맹 중 L－추상체만 없는 경우 가시광선 영역 내의 \n색을 노란색과 파란색으로만 인지하게 된다. 이 경우 빨간색과 \n초록색 모두 노란색으로 인지하기 때문에 두 색을 구별하기는 \n어렵다. 이를 적록색맹이라 부르는데, 빨간색과 초록색 모두 \n노란색으로 인지되기는 하나 채도나 명도가 다르게 느껴지므로 \n신호등에 나타나는 교통신호는 구별할 수 있다.\n  이상색각은 남성에게 훨씬 많이 나타난다. 이상색각을 결정하는 \n유전자가 X 염색체에 실려 있는데 남성은 X 염색체가 한 개뿐\n이어서 해당 유전자가 있으면 곧바로 증상이 나타나기 때문이다. \n남성 인구의 약 8 %가 이상색각을 가지고 있는 반면 여성은 \n약 0.5 %만이 이상색각을 가지고 있는데, 남성이든 여성이든 \n이상색각을 가진 사람들은 대부분 색약이다.\n\n12. 윗글에서 추론한 내용으로 가장 적절한 것은?\n①이상색각을 가진 사람은 정상색각을 가진 사람보다 추상체의 \n종류가 적다.\n②부분색맹 중 L－추상체만 없는 사람은 신호등에 나타나는 \n교통신호를 구별할 수 없다.\n③한 종류의 추상체만 있는 사람은 가시광선 영역 내의 색을 \n인지할 수 없다.\n④남성 인구의 약 8 %는 두 종류의 추상체를 가진 이상색각에 \n속한다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "색약은 세 종류가 다 있어도 반응 방식이 다르다.",
+          "색을 같게 느껴도 채도나 명도 차이로 신호를 구분한다.",
+          "지문에서 추상체 한 종류는 전색맹이고 색을 인지하는 경우에서 제외된다.",
+          "8%는 남성의 이상색각 전체 비율이다. 그중 대부분은 세 종류가 있는 색약이다."
+        ]
+      },
+      {
+        "topic": "의미파악",
+        "text": "[12 ∼13] 다음 글을 읽고 물음에 답하시오.\n  빛의 파장 차이를 구별하여 색을 분별하는 시각적인 감각을 \n색각이라고 한다. 우리 눈의 망막에는 빛을 감지하는 세포인 \n추상체가 세 종류 있다. S－추상체, M－추상체, L－추상체가 \n그것으로, 이 추상체들은 각각 빛의 특정한 파장에 반응하는데, \n추상체의 반응이 서로 가감된 결과 가시광선 영역 내의 색을 \n인지하게 된다. 이 상태를 정상색각이라고 한다. 추상체의 \n종류가 부족하거나 추상체의 화학적 조성이 일반적인 경우와 \n다르면 정상색각에 비해 인지할 수 있는 색각 영역이 확연히 \n감소된다. 이 상태를 이상색각이라고 한다.\n  이상색각은 크게 세 부류로 나뉜다. 세 종류의 추상체가 \n모두 있으나 빛에 대한 반응 방식이 정상색각과 다른 경우를 \n3색형 이상색각이라 하며, 이를 일반적으로 색약이라 한다. \n두 종류의 추상체만 있는 2색형 이상색각은 부분색맹으로, \n한 종류의 추상체만 있는 1색형 이상색각은 전색맹으로 \n㉠불린다. 흔히들 이상색각에 속하는 이들에 대해 가시광선 \n영역 내의 색을 전혀 인지하지 못하고 모든 사물을 가시광선 \n영역 밖의 흑백으로만 인지한다고 생각하기 쉬운데, 전색맹을 \n제외하고는 누구나 가시광선 영역 내의 색을 인지할 수 있다. \n단지 남들과 다르게 인지할 뿐이다.\n  예컨대, 부분색맹 중 L－추상체만 없는 경우 가시광선 영역 내의 \n색을 노란색과 파란색으로만 인지하게 된다. 이 경우 빨간색과 \n초록색 모두 노란색으로 인지하기 때문에 두 색을 구별하기는 \n어렵다. 이를 적록색맹이라 부르는데, 빨간색과 초록색 모두 \n노란색으로 인지되기는 하나 채도나 명도가 다르게 느껴지므로 \n신호등에 나타나는 교통신호는 구별할 수 있다.\n  이상색각은 남성에게 훨씬 많이 나타난다. 이상색각을 결정하는 \n유전자가 X 염색체에 실려 있는데 남성은 X 염색체가 한 개뿐\n이어서 해당 유전자가 있으면 곧바로 증상이 나타나기 때문이다. \n남성 인구의 약 8 %가 이상색각을 가지고 있는 반면 여성은 \n약 0.5 %만이 이상색각을 가지고 있는데, 남성이든 여성이든 \n이상색각을 가진 사람들은 대부분 색약이다.\n\n13. 윗글의 문맥상 ㉠의 의미와 가장 가까운 것은?\n①갑작스러운 바람에 낙엽이 불려 날아갔다.\n②그 사람은 사기 혐의로 경찰서에 불려 갔다.\n③행사가 시작되자 참석자의 이름이 하나하나 불렸다.\n④새참으로 마시는 탁주는 농민들에게 농주라 불렸다.",
+        "options": [
+          "갑작스러운 바람에 낙엽이 불려 날아갔다.",
+          "그 사람은 사기 혐의로 경찰서에 불려 갔다.",
+          "행사가 시작되자 참석자의 이름이 하나하나 불렸다.",
+          "새참으로 마시는 탁주는 농민들에게 농주라 불렸다."
+        ],
+        "answer": 4,
+        "reasons": [
+          "바람의 힘에 낙엽이 움직이는 물리적 의미다.",
+          "경찰서로 출석을 요구받는 소환의 뜻이다.",
+          "이미 있는 이름을 소리 내어 읽는 행위다.",
+          "전색맹이라 부르듯 탁주에 농주라는 명칭을 붙인 경우다."
+        ]
+      },
+      {
+        "topic": "문맥파악",
+        "text": "14. 다음 글의 (가) ～(다)에 들어갈 말을 적절하게 나열한 것은?\n  방향 반의어는 역의 관계, 역행 관계, 대척 관계 등으로 \n구분된다. 역의 관계는 반의 관계에 있는 두 단어가 서로 자리를 \n바꾸어 나타날 수 있는 단어의 짝이다. 즉 반의어 짝을 X, \nY라고 할 때 ‘A가 B의 X다’가 성립하면 ‘B가 A의 Y다’도 \n성립한다. 가령, ‘A가 B의 아래다’가 성립하면 ‘B가 A의 위다’도 \n성립하므로 ‘아래’와 ‘위’는 역의 관계에 있다.\n  다음으로 역행 관계는 ‘집에서 학교에 가다’와 ‘학교에서 \n집에 오다’에서 ‘감’과 ‘옴’의 관계처럼, 서로 반대 방향을 향하는 \n단어의 짝을 말한다. 역행 관계는 움직임이나 상태 변화를 \n나타내는 단어들 사이에서 많이 발생하는데, 여기서 움직임은 \n서로 반대 방향으로 이동하는 것이고 상태 변화는 서로 반대인 \n상태로 바뀌는 것이다.\n  마지막으로 대척 관계는 ‘수업의 시작’과 ‘수업의 끝’에서 \n‘시작’과 ‘끝’의 관계처럼, 두 단어가 일정한 대상이나 사건을 \n구성하는 양극단 간의 관계를 말한다. 지구의 대척점인 ‘북극점’과 \n‘남극점’의 관계가 여기에 해당한다.\n  이렇게 볼 때, 공의 부피와 관련하여 ‘팽창’과 ‘수축’의 \n관계는 \n(가)\n이고, 플라톤과 아리스토텔레스 사이의 ‘스승’과 \n‘제자’의 관계는 \n(나)\n이며, 100 m 달리기에서 ‘출발선’과 \n‘결승선’의 관계는 \n(다)\n이다.\n(가)\n(나)\n(다)\n①역행 관계\n대척 관계\n역의 관계\n②역행 관계\n역의 관계\n대척 관계\n③역의 관계\n대척 관계\n역행 관계\n④역의 관계\n역행 관계\n대척 관계",
+        "options": [
+          "역행 관계 대척 관계 역의 관계",
+          "역행 관계 역의 관계 대척 관계",
+          "역의 관계 대척 관계 역행 관계",
+          "역의 관계 역행 관계 대척 관계"
+        ],
+        "answer": 2,
+        "reasons": [
+          "스승과 제자는 두 끝점이 아니라 위치를 바꾸면 관계가 뒤집히는 짝이다.",
+          "팽창과 수축은 반대 변화, 스승과 제자는 관계의 전환, 두 선은 경주의 양 끝이다.",
+          "부피 변화는 역행이고 두 선 자체는 움직이지 않는다.",
+          "스승과 제자 사이에는 반대 방향의 이동이나 상태 변화가 없다."
+        ]
+      },
+      {
+        "topic": "문맥파악",
+        "text": "15. 다음 글의 ㉠～㉣중 문맥상 어색한 곳을 수정한 것으로 가장 \n적절한 것은?\n  그림 형제의 동화는 독일에서 성경 다음으로 많이 읽힌 책으로, \n전 세계 온갖 대중매체에 활용되어 왔다. 그림 형제의 동화가 \n전 세계 아이들의 사회화 과정에 적지 않은 영향을 미친 것이다. \n㉠그런데 그런 영향을 긍정적으로만 바라보기는 어렵다.\n  그림 형제는 구전 민담을 활용해서 동화를 창작했다. 그 \n과정에서 부르주아 계급의 아이에게 해로울 만한 이야기는 \n아예 선택하지 않았고, ㉡선택한 이야기 중에서도 해로울 것 \n같은 대목들을 삭제했다. 그리고 그 자리에 부르주아 계급의 \n도덕률을 강화하는 메시지를 삽입했다. 결국, 그림 형제의 \n동화는 부르주아 계급의 허위의식을 강화하게 되었다.\n  이런 부정적인 영향력은 안데르센의 동화에서도 찾아볼 수 \n있다. 안데르센은 ㉢신분 상승 소재를 유달리 선호했던 작가로, \n하층민의 신분이 상승하는 소재를 즐겨 사용하였다. 그의 작품에서 \n이러한 소재가 자주 등장한 이유는 그가 지배 계급의 도덕적 \n가치관을 지향했기 때문이다. 그의 작품은 ㉣지배 계급의 \n도덕률을 해체하는 구조를 가지고 있는 것이다.\n①㉠: 그러므로 그런 영향을 긍정적으로 바라볼 필요가 있다\n②㉡: 선택한 이야기 중에서 해로울 것 같은 대목들은 수용했다\n③㉢: 신분 상승 소재에 유달리 비판적인 작가로\n④㉣: 지배 계급의 도덕률을 옹호하는 구조를 가지고 있는 것이다",
+        "options": [
+          "㉠: 그러므로 그런 영향을 긍정적으로 바라볼 필요가 있다",
+          "㉡: 선택한 이야기 중에서 해로울 것 같은 대목들은 수용했다",
+          "㉢: 신분 상승 소재에 유달리 비판적인 작가로",
+          "㉣: 지배 계급의 도덕률을 옹호하는 구조를 가지고 있는 것이다"
+        ],
+        "answer": 4,
+        "reasons": [
+          "뒤에서 부정적 영향을 지적하므로 전환 표현을 유지한다.",
+          "그 자리에 새 메시지를 넣었다는 말은 기존 대목을 삭제했음을 전제한다.",
+          "신분 상승을 즐겨 썼다는 설명은 선호와 이어진다.",
+          "지배 계급의 가치관을 지향했다면 도덕률을 옹호하는 구조라는 결론이 자연스럽다."
+        ]
+      },
+      {
+        "topic": "논증평가",
+        "text": "16. 다음 글의 ㉠에 대한 평가로 적절한 것만을 모두 고르면?\n  일상적으로 사람들은 특정 행동을 의도하고 그 의도가 원인이 \n되어 행동이라는 결과가 일어난다고 여긴다. 의도는 행동의 \n원인인가? 신경과학자 벤자민 리벳은 특정 행동에 대한 의도는 \n그 행동이 일어나기 약 0.5초 전에 발생하는 반면, 그 행동과 \n관련한 뇌의 무의식적 변화 즉 ‘준비전위’는 약 0.85초 전에 \n발생한다는 것을 밝혀냈다. 행동을 의도하기 약 0.35초 전에 \n행동과 관련한 준비전위가 발생했다는 것이다.\n  리벳 실험을 통해, 심리학자 수전 블랙모어는 의도가 행동의 \n원인이라기에는 너무 느리게 발생한다고 말한다. 즉, 행동을 \n의도하기 전에 우리가 의식하지 못하는 뇌의 물리적 작용인 \n준비전위가 있기 때문에, 바로 이 작용이 우리 행동의 원인이지 \n우리의 의도가 행동의 원인이라고 보기는 어렵다는 것이다. \n그래서 그녀는 ㉠행동이 의도의 결과가 아니라 우리가 의식하지 \n못하는 뇌의 물리적 작용의 결과라고 주장한다.\nㄱ. 행동에 대한 의도가 항상 준비전위 이후에 발생한다는 \n연구 결과는 ㉠을 강화한다.\nㄴ. 준비전위가 구체적으로 어떤 행동과 연관된 신호인지 \n알 수 없다는 연구 결과는 ㉠을 강화한다.\nㄷ. 행동이 일어나지 않으면서 준비전위가 발생하는 경우가 \n있다는 연구 결과는 ㉠을 약화한다.\n①ㄱ\n②ㄱ, ㄷ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+        "options": [
+          "ㄱ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        "answer": 2,
+        "reasons": [
+          "ㄱ 외에도 행동 없는 준비전위가 인과 설명을 약하게 만드는 ㄷ이 맞다.",
+          "준비전위의 시간적 선행은 뒷받침하고, 행동으로 이어지지 않는 사례는 설명력을 낮춘다.",
+          "어떤 행동과 관련된 신호인지 모른다면 해당 행동의 원인이라는 근거가 약해진다.",
+          "ㄴ은 강화가 아니므로 세 진술을 전부 고를 수 없다."
+        ]
+      },
+      {
+        "topic": "문맥파악",
+        "text": "17. 다음 글의 (가)와 (나)에 들어갈 말을 적절하게 나열한 것은?\n  한국어 문법 단위 중 형태소는 자립성의 유무에 따라 자립 \n형태소와 의존 형태소로 나누기도 하고, 실질적 의미의 유무에 \n따라 어휘 형태소와 문법 형태소로 나누기도 한다.\n  먼저, 명사, 대명사, 수사 등과 같이 다른 형태소에 의존하지 \n않고서도 단독으로 쓰일 수 있는 형태소를 자립 형태소라고 \n하고, 용언의 어간, 어미, 조사 등과 같이 다른 요소와 결합해야만 \n쓰일 수 있는 형태소를 의존 형태소라고 한다. 다음으로, \n명사, 부사, 용언의 어간 등과 같이 구체적인 대상이나 동작, \n상태 등에 대한 실질적 의미를 나타내는 형태소를 어휘 \n형태소라고 하고, 조사나 어미 등과 같이 문법적 기능만을 \n나타내는 형태소를 문법 형태소라고 한다.\n  가령, ‘산에는 밤꽃이 가득 피었다.’라는 문장을 형태소로 \n나누면, ‘산’, ‘에’, ‘는’, ‘밤’, ‘꽃’, ‘이’, ‘가득’, ‘피-’, ‘-었-’, \n‘-다’가 된다. 여기에서 ‘산’, ‘밤’, ‘꽃’, ‘가득’은 단독으로 쓰일 수 \n있고 실질적 의미를 지니고 있으므로 \n(가)\n. ‘에’, ‘는’, \n‘이’, ‘-었-’, ‘-다’는 단독으로 쓰일 수 없고 문법적 기능만을 \n나타내므로 의존 형태소이면서 문법 형태소이다. 그런데 이 \n문장에서 ‘피-’는 다른 요소와 결합해야만 쓰일 수 있고 \n구체적인 동작에 대한 실질적 의미를 나타내므로 \n(나)\n.\n①(가): 자립 형태소이고 어휘 형태소이다\n(나): 자립 형태소는 아니고 어휘 형태소이다\n②(가): 자립 형태소이고 문법 형태소가 아니다\n(나): 자립 형태소이고 어휘 형태소이다\n③(가): 자립 형태소이고 어휘 형태소이다\n(나): 자립 형태소는 아니고 문법 형태소이다\n④(가): 자립 형태소는 아니고 문법 형태소이다\n(나): 자립 형태소도 어휘 형태소도 아니다",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "산·밤·꽃·가득은 자립하며 의미가 있다. 피-는 홀로 못 쓰지만 동작을 나타낸다.",
+          "피-는 어미를 붙여야 하므로 자립하지 못한다.",
+          "피-는 구체적인 동작을 나타내므로 어휘 형태소다.",
+          "가의 낱말들은 자립하며 피-도 어휘 의미는 있다."
+        ]
+      },
+      {
+        "topic": "대화분석",
+        "text": "18. 다음 대화를 분석한 내용으로 적절하지 않은 것은?\n가온: 오늘 아침에 자율주행차로 회사에 가다 사고가 났어. \n누가 책임을 져야 할까? 운전자가 시스템에 주행을 맡긴 \n순간부터 시스템 자체가 운전자를 대신한 것이고, 따라서 \n사고 주체는 시스템이 되지. 시스템의 판단 착오와 알고리즘 \n오류로 사고가 발생한 것이니까 그것을 만들어 판매한 \n기업이 책임을 져야 해.\n민준: 자율주행 기술이 완벽하다면 가온의 말이 맞지. 하지만 \n자율주행 기술이 완벽해지는 것은 불가능해. 이 불완전한 \n기계를 도로에 끌고 나온 건 운전자이고, 시스템에 오류가 \n발생할 가능성이 크기 때문에 언제든 오류에 대처할 \n준비를 하고 있어야 해. 제조사 측에서 운전자에게 전방을 \n항상 주시하고 비상시에 개입하기를 적극 요청하는 것도 \n이 때문이야. 사고는 시스템 때문이 아니라 이 요청을 \n무시해서 발생한 것이니까 사고에 대한 책임은 운전자가 \n져야 해.\n윤호: 실제 사고 상황을 고려하면 민준의 말은 부당해. 시스템이 \n수만 번의 연산 끝에 저지른 오류를 인간이 찰나의 순간에 \n바로잡는 것은 아무리 주의를 기울인다 해도 불가능해. \n이는 운전자의 부주의가 아니라 제조물 결함의 영역이고, \n따라서 사고의 원인이 기계적 메커니즘에 있기 때문에 \n사고의 책임 역시 기업이 지는 게 타당해.\n상현: 윤호는 기술적 한계를 근거로 운전자를 두둔하지만 사고 \n관련 문제는 법적인 문제이기 때문에 법의 기준에 따라 \n검토될 수밖에 없어. 우리의 법체계에서 주체는 의사\n결정권을 가진 인격체로 제한하고 있어. 그런데 시스템은 \n도구일 뿐이라서 어떤 종류의 주체도 될 수 없지. 따라서 \n자율주행차를 소유하고 운행하는 사람이 사고 주체이면서 \n동시에 책임 주체가 되는 것이 맞아.\n①자율주행차의 시스템이 사고 주체라는 점에 대해 가온은 동의하지만 \n상현은 동의하지 않는다.\n②자율주행차 사고의 원인이 운전자에게 있다는 것에 대해 가온은 \n동의하지 않지만 민준은 동의한다.\n③운행 중 발생하는 자율주행차의 오류에 운전자가 대처할 수 \n있다는 점에 대해 민준은 동의하지만 윤호는 동의하지 않는다.\n④자율주행차 사고의 책임을 운전자가 져야 한다는 점에 대해 \n윤호는 동의하지만 상현은 동의하지 않는다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "가온은 시스템 자체를 주체로 보지만 상현은 도구로만 본다.",
+          "가온은 알고리즘 오류를, 민준은 운전자의 주시 의무 소홀을 지목한다.",
+          "민준은 개입이 가능하다고 보지만 윤호는 찰나에 바로잡기 어렵다고 한다.",
+          "두 사람의 결론을 뒤집었다. 윤호는 기업, 상현은 운전자에게 책임을 묻는다."
+        ]
+      },
+      {
+        "topic": "조건추론",
+        "text": "19. 다음 글의 내용이 참일 때 반드시 참인 것은?\n  갑, 을, 병이 중국, 일본, 태국 중 한 나라를 택하여 함께 \n해외여행을 가려 하는데, 두 사람 이상이 가 본 나라는 배제하기로 \n한다. 이와 관련하여 알려진 정보는 다음과 같다.\n○갑이 가 본 나라는 세 나라 중 중국을 포함해 두 나라뿐이다.\n○을은 갑이 가 본 나라에 가 본 적이 없다.\n○병은 일본에 가 본 적이 있고 태국에 가 본 적은 없다.\n①태국은 배제된다.\n②중국은 배제되지 않는다.\n③세 나라 중 을이 가 본 나라가 있다면, 일본은 배제된다.\n④세 나라 중 병이 가 본 나라가 하나뿐이라면, 중국은 배제된다.",
+        "options": [
+          "태국은 배제된다.",
+          "중국은 배제되지 않는다.",
+          "세 나라 중 을이 가 본 나라가 있다면, 일본은 배제된다.",
+          "세 나라 중 병이 가 본 나라가 하나뿐이라면, 중국은 배제된다."
+        ],
+        "answer": 3,
+        "reasons": [
+          "병은 태국에 안 갔고 갑과 을은 겹치지 않아 태국 방문자는 최대 한 명이다.",
+          "병도 중국에 갔다면 갑과 겹쳐 중국이 제외된다.",
+          "을이 간 나라가 있다면 갑이 안 간 한 나라다. 일본은 갑·을 중 한 명과 병이 방문했다.",
+          "병이 일본만 갔다면 중국 방문자는 갑뿐이라 제외되지 않는다."
+        ]
+      },
+      {
+        "topic": "주장분석",
+        "text": "20. 갑～병의 주장에 대한 평가로 적절한 것만을 모두 고르면?\n갑: 얼룩말의 줄무늬는 포식자의 공격을 방해하기 위한 위장과 \n혼란 전략이다. 줄무늬는 신체의 윤곽을 불분명하게 하여 \n사자와 같은 포식자가 피식자의 정확한 형태를 파악하기 \n어렵게 하며, 무리 지어 움직일 때 포식자가 개별 목표물을 \n특정하거나 움직이는 물체를 정확히 겨냥하는 것을 방해한다.\n을: 얼룩말의 줄무늬는 질병을 옮기거나 피를 빠는 흡혈 파리의 \n공격을 피하기 위한 수단이다. 말파리나 체체파리와 같은 \n흡혈 파리들은 단색의 균일한 표면보다 검은색과 흰색이 \n교차하는 줄무늬 표면을 식별하는 데 더 어려움을 느껴 \n얼룩말의 몸에 대부분 내려앉지 못한다.\n병: 얼룩말의 또렷한 흑백 줄무늬는 뜨거운 서식 환경에서 \n살아남기 위한 열 냉각 장치이다. 빛을 반사하는 흰색 \n부분과 빛을 흡수하는 검은색 부분 사이에 온도 차이가 \n발생하여 피부 바로 위에서 공기 대류 현상이 일어난다. \n이 과정에서 발생하는 공기의 흐름이 얼룩말의 체온을 \n높이거나 낮추는데, 두 색의 구분이 또렷할 때 온도를 \n낮추는 효과를 낸다.\nㄱ. 사자가 활동하는 지역에 서식하는 사자의 전체 먹잇감 중 \n얼룩말이 차지하는 비율보다 해당 지역에서 사자가 사냥한 \n먹잇감 중 얼룩말이 차지하는 비율이 더 높다는 관찰 결과가 \n있다면, 갑의 주장은 강화된다.\nㄴ. 실험용 말 모형을 검은색 또는 흰색으로만 칠했을 때보다 \n흑백 줄무늬를 칠했을 때 내려앉는 흡혈 파리 수가 현저히 \n적다는 연구 결과가 있다면, 을의 주장은 약화된다.\nㄷ. 기온 이외에는 서식 환경이 같은 두 지역 중 기온이 높은 \n지역에 서식하는 얼룩말 줄무늬의 검은색과 흰색 사이의 \n구분이 또렷하고 기온이 낮은 지역의 얼룩말 줄무늬의 \n두 색의 구분이 흐릿한 경향이 나타난다면, 병의 주장은 \n강화된다.\n①ㄷ\n②ㄱ, ㄴ\n③ㄴ, ㄷ\n④ㄱ, ㄴ, ㄷ",
+        "options": [
+          "ㄷ",
+          "ㄱ, ㄴ",
+          "ㄴ, ㄷ",
+          "ㄱ, ㄴ, ㄷ"
+        ],
+        "answer": 1,
+        "reasons": [
+          "더운 곳에서 줄무늬 대비가 더 뚜렷하다면 냉각 가설의 예측에 맞는다.",
+          "사냥 비중이 높으면 위장설에 불리하다. 파리가 적게 앉으면 회피설에 유리하다.",
+          "ㄴ의 실험은 줄무늬의 파리 억제 효과를 지지하므로 약화라는 판단이 틀렸다.",
+          "ㄱ과 ㄴ은 증거의 방향을 거꾸로 보았으므로 ㄷ만 남는다."
+        ]
+      }
+    ]
+  },
+  "cy20260404": {
+    "subject": "행정법총론",
+    "booklet": "가",
+    "questions": [
+      {
+        "topic": "일반원칙",
+        "text": "지문의 내용에 대해 학설의 대립 등 다툼이 있는 경우 판례에 의함\n1. 행정법의 법원칙에 대한 설명으로 옳지 않은 것은?\n①재량준칙이 정한 바에 따라 되풀이 시행되어 행정관행이 이루어지게 \n되면 평등의 원칙이나 신뢰보호의 원칙에 따라 행정기관은 상대방에 \n대한 관계에서 그 규칙에 따라야 할 자기구속을 받게 된다.\n②법률이 주민의 권리의무에 관한 사항을 조례로 정하도록 위임하는 \n경우에는 대통령령이나 부령에 위임하는 경우에 비하여 포괄위임\n금지의 원칙을 더욱 엄격하게 지켜야 한다.\n③국민건강보험공단이 직장가입자와 사실상 혼인관계에 있는 동성(同性) \n동반자를 피부양자로 인정하지 않고, 피부양자 자격을 상실시키는 \n처분을 한 것은 헌법상 평등원칙을 위반하여 위법하다.\n④헌법재판소의 위헌결정은 행정청이 개인에 대하여 신뢰의 대상이 \n되는 공적인 견해를 표명한 것이라고 할 수 없으므로 그 결정에 \n관련한 개인의 행위에 대하여는 신뢰보호의 원칙이 적용되지 \n아니한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "반복된 재량준칙이 관행으로 굳으면 평등과 신뢰보호를 매개로 자기구속이 생긴다.",
+          "주민 대표인 지방의회의 자치입법에는 위임의 구체성 요구가 법규명령보다 완화된다.",
+          "대법원은 건강보험 피부양자 인정에서 동성 동반자를 합리적 이유 없이 달리 대우했다고 보았다.",
+          "위헌결정은 재판 작용이다. 행정청이 개인에게 한 공적 약속으로 보지 않는다."
+        ]
+      },
+      {
+        "topic": "행정입법",
+        "text": "2. 행정입법에 대한 설명으로 옳지 않은 것은?\n①개별토지가격의 결정 절차를 규정한 구 \n개별토지가격합동조사\n지침\n제6조는 집행명령에 해당하므로 법규적 성질을 갖지 않는다.\n②법규명령의 경우 위임의 근거가 없어 무효였더라도 나중에 법 \n개정으로 위임의 근거가 부여되면 그때부터는 유효한 법규명령으로 \n볼 수 있다.\n③법률의 위임에 따라 시외버스운송사업의 사업계획변경에 관한 \n절차, 인가기준 등을 구체적으로 규정한 구 \n여객자동차 운수\n사업법 시행규칙은 대외적 구속력이 있는 법규명령이다.\n④행정규칙의 내용이 상위법령에 반하는 것이라면 법원은 해당 \n행정규칙이 법질서상 부존재하는 것으로 취급하여 행정기관이 \n한 조치의 당부를 상위법령의 규정과 입법 목적 등에 따라서 \n판단하여야 한다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "지침이라는 이름에도 해당 조항은 법률을 보충하는 집행명령으로 법규적 효력이 인정됐다.",
+          "위임 근거가 나중에 생기면 그 시점부터 효력을 가질 수 있다. 처음부터 소급하는 것은 아니다.",
+          "법률 위임에 따라 인가 기준 등을 구체화한 조항은 국민과 법원도 구속한다.",
+          "상위법에 반하는 내부 기준을 배제하고 법령과 입법 목적에 비춰 판단한다."
+        ]
+      },
+      {
+        "topic": "행정절차",
+        "text": "3. 행정절차에 대한 설명으로 옳지 않은 것은?\n①\n군인사법상 보직해임처분을 할 때에는 \n행정절차법에 따라 \n처분의 근거와 이유를 제시하지 않아도 된다.\n②행정청이 구 관광진흥법에 따라 유원시설업자 지위승계신고를 \n수리하는 처분을 하는 경우, 종전 유원시설업자에게 사전통지절차를 \n거쳐야 한다. \n③상대방 있는 행정처분이 상대방에게 고지되지 아니하였더라도 \n상대방이 다른 경로를 통해 행정처분의 내용을 알게 되었다면 \n행정처분의 효력이 발생한 것으로 보아야 한다.\n④법령에서 청문을 실시하여야 하는 사유로 명시되어 있다면, \n행정처분의 상대방에 대한 청문통지서가 반송되었다거나 그 \n상대방이 청문일시에 불출석하였다는 이유로 청문의 실시 없이 \n이루어진 침해적 행정처분은 위법하다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "군인사법상 보직해임에 관한 판례는 행정절차법상 이유 제시 규정의 적용을 인정하지 않았다.",
+          "승계신고를 수리하면 종전 사업자의 지위가 사라지므로 그에게도 사전통지가 필요하다.",
+          "상대방 있는 처분은 적법한 고지가 있어야 효력이 생긴다. 다른 경로로 알았다는 사정만으로 대체되지 않는다.",
+          "통지 반송이나 불출석만으로 법정 청문 자체를 생략할 수 없다."
+        ]
+      },
+      {
+        "topic": "정보공개",
+        "text": "4. 정보공개에 대한 설명으로 옳지 않은 것은?\n①국민의 ‘알권리’, 즉 정보에의 접근ㆍ수집ㆍ처리의 자유는 자유권적 \n성질과 청구권적 성질을 공유하는 것으로서 헌법 제21조에 의하여 \n직접 보장되는 권리이다.\n②법인이 거래하는 금융기관의 계좌번호에 관한 정보는 법인의 영업상 \n비밀에 관한 사항으로서 공개될 경우 법인의 정당한 이익을 \n현저히 해칠 우려가 있다고 인정되는 정보에 해당한다.\n③\n검찰보존사무규칙은 법무부령이므로, 그에 따른 열람ㆍ등사의 \n제한은 공공기관의 정보 공개에 관한 법률\n제9조제1항제1호의 \n‘다른 법률 또는 법률에서 위임한 명령’에 따른 비밀이나 비공개 \n사항으로 규정된 정보에 해당한다. \n④공개청구의 대상이 되는 정보가 이미 다른 사람에게 널리 알려져 \n있다거나 인터넷이나 관보 등을 통하여 공개되어 인터넷 검색이나 \n도서관에서의 열람 등을 통하여 쉽게 알 수 있다는 사정만으로는 \n소의 이익이 없다거나 비공개결정이 정당화될 수는 없다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "알 권리는 방해받지 않을 자유와 정보 제공을 청구할 권리를 함께 갖는다.",
+          "법인의 거래 계좌번호는 공개에 따른 영업상 이익 침해가 인정된 사례다.",
+          "정보공개법 제9조는 비공개에 관한 법률 근거를 요구한다. 부령 형식만으로 해당 규칙에 법률 위임이 생기지 않는다.",
+          "이미 알려졌다는 사실만으로 청구한 방식의 공개를 받을 이익이 사라지지 않는다."
+        ]
+      },
+      {
+        "topic": "이행강제금",
+        "text": "5. 이행강제금에 대한 설명으로 옳지 않은 것은?\n①이행강제금은 의무 불이행이라는 과거의 사실에 대한 제재인 \n과징금과 달리, 의무의 이행을 간접적으로 강제하는 수단이다.\n②\n행정기본법에 따르면, 행정청은 의무자가 의무를 이행하면 새로운 \n이행강제금의 부과를 즉시 중지하되, 이미 부과한 이행강제금은 \n징수하여야 한다.\n③\n건축법상 이행강제금의 납부의무는 상속인에게 승계될 수 없는 \n일신전속적인 성질의 것이므로, 이미 사망한 사람에게 이행강제금을 \n부과하는 내용의 처분이나 결정은 당연무효이다.\n④행정기본법령에 따르면, 이행강제금 부과 금액이 합의제행정기관의 \n의결을 거쳐 결정되는 경우에도, 이행강제금 부과의 근거가 되는 \n법률에는 부과 금액 산정기준 및 연간 부과 횟수나 횟수의 상한을 \n명확하게 규정하여야 한다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "금전 부담을 예고해 장래의 의무 이행을 유도한다.",
+          "행정기본법 제31조상 이행 뒤 새 부과는 멈추되 기존 부과분은 징수한다.",
+          "건축법상 의무는 일신전속적이므로 사망자에 대한 부과로 상속인의 의무가 생기지 않는다.",
+          "합의제 기관 의결 등 법령이 정한 예외가 있다. 산정 기준과 연간 횟수를 언제나 법률에 정해야 한다는 단정이 틀렸다."
+        ]
+      },
+      {
+        "topic": "대상적격",
+        "text": "6. 항고소송의 대상적격에 대한 설명으로 옳은 것은?\n①행정처분이 그 처분의 근거 법률에서 행정소송 이외의 다른 \n절차에 의하여 불복할 것을 예정하고 있는 처분은 항고소송의 \n대상이 될 수 없다.\n②어떠한 처분이 상대방의 권리 의무에 직접 영향을 미치는 \n행위라도 그 처분의 근거나 법적인 효과가 행정규칙에 규정되어 \n있다면, 내부적 구속력이 있을 뿐이므로 항고소송의 대상이 되는 \n행정처분으로 볼 수 없다.\n③법률에 의하여 당연퇴직된 공무원이 자신을 복직시켜 줄 것을 \n요구하는 신청에 대한 행정청의 거부행위는 공무원의 실체상의 \n권리관계에 직접적인 변동을 일으키는 것으로, 항고소송의 대상이 \n되는 행정처분에 해당한다.\n④건축허가권자가 건축불허가처분을 하면서 그 처분사유로 \n구 소방법에 따른 소방서장의 건축부동의 사유를 들고 있는 경우, \n건축불허가처분 외에 별개로 건축부동의처분이 존재하는 것이 \n아니므로, 그 건축불허가처분을 받은 사람은 건축불허가처분에 \n관한 쟁송에서 건축불허가 사유 외에 소방서장의 부동의 사유에 \n관하여 다툴 수 없다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "특별법이 항고소송을 대신할 별도 불복절차를 마련했다면 그 절차를 따른다.",
+          "근거가 내부 규칙이어도 실제 권리·의무에 직접 영향을 주는지 따져야 한다.",
+          "당연퇴직은 법률로 발생한다. 단순 복직 거부로 신분이 새로 달라지지 않는다.",
+          "부동의가 독립 처분이 아니므로 오히려 건축불허가를 다투며 그 사유도 문제 삼을 수 있다."
+        ]
+      },
+      {
+        "topic": "과징금",
+        "text": "7. 다음 사례에 대한 설명으로 옳지 않은 것은?\nA행정청은 甲에게 3천만원의 과징금을 부과하는 처분을 하였다가 \n그 처분의 하자를 이유로 1천만원을 감액하였다. 그 후 과징금 \n부과권한은 B행정청으로 승계되었고, 甲은 취소소송으로 과징금 \n부과처분을 다투려고 한다.\n①甲이 제기하는 취소소송의 피고는 A행정청으로 하여야 한다.\n②甲은 1천만원을 감액하는 처분을 취소소송의 대상으로 할 수는 \n없다.\n③甲이 제기하는 취소소송의 제소기간 준수 여부는 감액처분이 아니라 \n당초 3천만원의 과징금 부과처분을 기준으로 판단하여야 한다.\n④과징금 부과의 여부와 정도에 관하여 재량이 인정되는 경우라면, \n수소법원은 심리 결과 재량권의 일탈을 이유로 적정하다고 인정하는 \n금액을 초과한 부분만 취소할 수는 없다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "행정소송법 제13조에 따라 처분 뒤 권한이 승계되면 피고는 승계한 B행정청이다.",
+          "감액은 부담을 줄인다. 다툴 대상은 원처분 가운데 남은 2천만 원이다.",
+          "감액으로 원처분의 제소기간이 새로 시작하지 않는다.",
+          "법원이 재량을 대신 행사해 적정 과징금을 정한 뒤 초과분만 취소할 수 없다."
+        ]
+      },
+      {
+        "topic": "질서위반행위",
+        "text": "8. 질서위반행위규제법령상 과태료에 대한 설명으로 옳지 않은 것은?\n①행정청은 당사자가 의견 제출 기한 이내에 과태료를 자진하여 \n납부하고자 하는 경우에는 부과될 과태료의 100분의 20의 범위 \n이내에서 과태료를 감경할 수 있다.\n②행정청은 당사자가 납부기한까지 과태료를 납부하지 아니한 때에는 \n납부기한을 경과한 날부터 체납된 과태료에 대하여 100분의 3에 \n상당하는 가산금을 징수한다.\n③행정청 및 법원은 과태료를 정함에 있어서 질서위반행위 당시의 \n동기ㆍ목적ㆍ방법을 고려하여야 하나, 질서위반행위 이후의 정황까지 \n고려하여야 하는 것은 아니다.\n④행정청의 과태료 부과에 불복하는 당사자는 과태료 부과 통지를 \n받은 날부터 60일 이내에 해당 행정청에 서면으로 이의제기를 \n할 수 있고, 이의제기가 있는 경우 과태료 부과처분은 그 효력을 \n상실한다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "의견 제출 기한 안에 자진 납부하면 20% 이내 감경이 가능하다.",
+          "기한을 넘기면 체납액의 3%가 최초 가산금이다.",
+          "질서위반행위규제법 제14조는 행위 뒤의 태도와 정황도 과태료 산정에 고려하도록 한다.",
+          "통지 후 60일 안에 서면으로 이의를 제기하면 행정청의 부과 효력이 사라진다."
+        ]
+      },
+      {
+        "topic": "직접강제",
+        "text": "9.\n행정기본법상 직접강제에 대한 설명으로 옳지 않은 것은?\n①직접강제를 실시하기 위하여 현장에 파견되는 집행책임자는 그가 \n집행책임자임을 표시하는 증표를 보여 주어야 한다.\n②직접강제는 행정대집행이나 이행강제금 부과의 방법으로는 \n행정상 의무 이행을 확보할 수 없거나 그 실현이 불가능한 경우에 \n실시하여야 한다.\n③행정청은 직접강제를 실시하기 전에 미리 의무자에게 적절한 \n이행기간을 정하여 그 기한까지 행정상 의무를 이행하지 아니하면 \n직접강제를 실시한다는 뜻을 문서로 계고하여야 한다.\n④집행책임자는 직접강제를 하려는 재산의 소유자 또는 점유자를 \n알 수 없거나 현장에서 그 소재를 즉시 확인하기 어려운 경우에는 \n직접강제를 실시한 후 집행책임자의 이름 및 그 이유와 내용을 \n고지할 수 있다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "현장 집행책임자는 신분과 권한을 증표로 확인시켜야 한다.",
+          "행정기본법 제32조상 대집행이나 이행강제금으로 해결하기 어려울 때 쓰는 보충적 수단이다.",
+          "이행할 기간과 불이행 시 집행한다는 뜻을 미리 서면으로 알린다.",
+          "소유자 등을 바로 찾기 어려워 사후 고지를 허용하는 규정은 즉시강제에 관한 것이다."
+        ]
+      },
+      {
+        "topic": "행정심판",
+        "text": "10.\n행정심판법상 행정심판의 재결에 대한 설명으로 옳지 않은 것은?\n①재결은 피청구인 또는 행정심판위원회가 심판청구서를 받은 \n날부터 60일 이내에 하여야 하나, 부득이한 사정이 있는 경우에는 \n위원장이 직권으로 30일을 연장할 수 있다.\n②행정심판위원회의 간접강제 결정이 있는 경우, 결정서 정본은 그 \n결정에 불복하는 행정소송의 제기와 관계없이 \n민사집행법에 \n따른 강제집행에 관하여 집행권원과 같은 효력을 가진다.\n③처분의 이행을 명하는 재결이 있었음에도 불구하고 피청구인이 \n재결의 내용에 따르지 아니하는 처분을 한 경우 행정심판위원회는 \n당사자의 신청에 따라 시정을 명하고 그 기간에 이행하지 않으면 \n직접 처분을 할 수 있다.\n④조정은 당사자가 합의한 사항을 조정서에 기재한 후 당사자가 \n서명 또는 날인하고 행정심판위원회가 이를 확인함으로써 성립하며, \n조정에 대하여는 제49조(재결의 기속력 등)는 물론 제50조(위원회의 \n직접 처분)와 제50조의2(위원회의 간접강제)의 규정도 준용된다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "재결은 접수 후 60일이 원칙이며 부득이하면 위원장이 30일 연장할 수 있다.",
+          "간접강제 결정서 정본의 집행력은 불복소송 제기만으로 사라지지 않는다.",
+          "행정심판법 제50조의 직접 처분은 재결 뒤 처분을 하지 않은 경우다. 다른 내용의 처분을 한 경우와 구별한다.",
+          "조정이 성립하면 기속력과 직접 처분·간접강제에 관한 조항도 준용한다."
+        ]
+      },
+      {
+        "topic": "행정행위의효력",
+        "text": "11. 행정행위의 효력에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ. 과세처분의 하자가 단지 취소할 수 있는 정도에 불과할 \n때에는 과세관청이 이를 스스로 취소하거나 항고소송절차에 \n의하여 취소되지 않는 한 그로 인한 조세의 납부가 부당이득이 \n된다고 할 수 없다.\nㄴ. 위법한 행정대집행이 완료되면 그 처분의 무효확인 또는 \n취소를 구할 소의 이익은 없다 하더라도, 미리 그 행정처분의 \n취소판결이 있어야만 그 행정처분의 위법임을 이유로 한 \n손해배상청구를 할 수 있는 것은 아니다.\nㄷ. 민사소송에 있어서 어느 행정처분의 당연무효 여부가 \n선결문제로 되는 때에는 이를 판단하여 당연무효임을 전제로 \n판결할 수 있고 반드시 행정소송 등의 절차에 의하여 그 \n취소나 무효확인을 받아야 하는 것은 아니다.\nㄹ.\n폐기물관리법에 따라 행정청으로부터 폐기물 처리에 대한 \n조치명령을 받은 자가 이를 위반한 경우, 그 조치명령이 \n당연무효가 아니더라도 위법한 것으로 인정되면 조치명령 \n위반죄가 성립될 수 없으며, 조치명령이 절차적 하자로 \n인하여 위법한 경우에도 마찬가지이다. \n①ㄱ, ㄹ\n②ㄱ, ㄴ, ㄷ\n③ㄴ, ㄷ, ㄹ\n④ㄱ, ㄴ, ㄷ, ㄹ",
+        "options": [
+          "ㄱ, ㄹ",
+          "ㄱ, ㄴ, ㄷ",
+          "ㄴ, ㄷ, ㄹ",
+          "ㄱ, ㄴ, ㄷ, ㄹ"
+        ],
+        "answer": 4,
+        "reasons": [
+          "ㄴ의 배상청구와 ㄷ의 민사법원 무효 판단을 누락했다.",
+          "위법한 폐기물 조치명령을 어긴 경우를 설명한 ㄹ도 맞다.",
+          "취소사유에 그친 과세는 취소 전까지 납부의 근거가 남으므로 ㄱ도 맞다.",
+          "ㄱ은 취소 전 효력, ㄴ은 위법성 심사, ㄷ은 당연무효 판단이다. ㄹ의 범죄는 절차까지 적법한 명령을 전제로 한다."
+        ]
+      },
+      {
+        "topic": "행정행위의종류",
+        "text": "12. 행정행위의 종류에 대한 설명으로 옳지 않은 것은?\n①구 \n임대주택법에 따른 분양전환승인 중 분양전환가격을 승인\n하는 부분은 강학상 ‘인가’에 해당한다고 볼 수 없다.\n②종전의 토지가 단독으로 환지되었다면 그 환지가 제자리 환지라 \n하더라도 환지처분은 대인적 처분의 성격을 갖는다.\n③요양기관 업무정지처분은 의료인 개인의 자격에 대한 제재가 아니라 \n요양기관의 업무 자체에 대한 것으로서 대물적 처분의 성격을 \n갖는다.\n④건축허가는 대물적 성질을 갖는 것이어서 행정청으로서는 허가를 \n할 때에 건축주 또는 토지소유자가 누구인지 등 인적 요소에 \n관하여는 형식적 심사만 한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "가격 승인에는 사인 간 법률행위의 효력을 보충하는 인가와 다른 기능이 있다.",
+          "제자리 환지여도 종전 토지에 관한 권리를 바꾸는 대물적 처분이다. 사람의 자격에 관한 처분이 아니다.",
+          "업무정지는 의료인의 면허가 아니라 해당 요양기관 업무에 작용한다.",
+          "건축물과 대지의 요건이 중심이므로 건축주 등 인적 사항은 형식적으로 심사한다."
+        ]
+      },
+      {
+        "topic": "국가배상",
+        "text": "13. 공무원의 직무상 위법행위로 인한 손해배상에 대한 설명으로 옳은 \n것은?\n①공무를 위탁받은 사인은 \n국가배상법상 ‘공무원’에 포함되나, \n공무의 위탁이 일시적이고 한정적인 사항에 관한 활동을 위한 \n경우에는 그러하지 아니하다.\n②국가배상청구의 요건인 ‘공무원의 직무’에는 국가나 지방자치단체의 \n권력적 작용은 포함되지만, 비권력적 작용과 단순한 사경제의 \n주체로서 하는 작용은 포함되지 않는다.\n③어떠한 행정처분이 후에 항고소송에서 취소되었다면, 국가배상청구\n소송에서 당해 행정처분은 곧바로 공무원의 고의 또는 과실로 \n인한 것으로서 불법행위를 구성한다고 보아야 한다.\n④공법인이 국가로부터 위탁받은 공행정사무를 집행하는 과정에서 \n공법인의 임직원이 고의 또는 과실로 법령을 위반하여 타인에게 \n손해를 입힌 경우에는, 공법인은 위탁받은 공행정사무에 관한 \n행정주체의 지위에서 배상책임을 부담하여야 한다.",
+        "options": [],
+        "answer": 4,
+        "reasons": [
+          "일시적·한정적인 위탁이어도 공무를 실제로 수행하면 포함될 수 있다.",
+          "비권력적 공행정도 직무에 포함된다. 순수한 사경제 활동과 구분한다.",
+          "취소판결로 위법성이 확인돼도 담당자의 주의의무 위반은 별도로 판단한다.",
+          "공행정사무를 위탁받은 공법인은 그 범위에서 독립한 행정주체로 배상책임을 진다."
+        ]
+      },
+      {
+        "topic": "토지보상",
+        "text": "14.\n공익사업을 위한 토지 등의 취득 및 보상에 관한 법률(이하 \n‘토지보상법’이라 함)상 손실보상에 대한 설명으로 옳지 않은 것은?\n①토지보상법에 의한 보상합의는 사법상 계약의 실질을 가지는 \n것으로서, 당사자 간의 합의로 토지보상법 소정의 손실보상의 \n기준에 의하지 아니한 손실보상금을 정할 수 있다.\n②공익사업으로 인하여 영업을 폐지하거나 휴업하는 자가 토지\n보상법에 따른 재결절차를 거치지 않은 채 곧바로 사업시행자를 \n상대로 손실보상을 청구하는 것은 허용되지 않는다.\n③토지소유자가 손실보상대상에 해당한다고 주장하며 보상을 \n요구하는데도 사업시행자가 손실보상대상에 해당하지 아니한다며 \n보상대상에서 이를 제외한 채 협의를 하지 않은 경우에는, \n토지소유자가 사업시행자를 상대로 관할 토지수용위원회에 \n재결신청을 하도록 청구할 수 없다.\n④사업시행자와 토지소유자 및 관계인 사이에 토지보상법에 따른 \n절차를 거쳐 협의가 성립되었을 때에는 사업시행자가 재결 \n신청기간 이내에 해당 토지소유자 및 관계인의 동의를 받아 관할 \n토지수용위원회에 협의 성립의 확인을 신청할 수 있으며, 이에 \n따른 협의 성립의 확인은 토지보상법에 따른 재결로 본다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "보상 합의는 사법상 계약으로 당사자가 보상액을 합의할 여지가 있다.",
+          "폐업·휴업 손실은 재결 절차를 건너뛰고 직접 보상 소송을 할 수 없다.",
+          "시행자가 보상 대상에서 빼 협의를 거부해도 소유자는 재결신청을 청구할 수 있다. 제외만으로 구제 통로가 닫히지 않는다.",
+          "관계인 동의를 받아 수용위원회가 협의 성립을 확인하면 재결로 본다."
+        ]
+      },
+      {
+        "topic": "재량과기속",
+        "text": "15. 재량행위와 기속행위에 대한 설명으로 옳지 않은 것은?\n①행정처분이 재량권의 한계를 벗어난 것이어서 위법하다는 점은 \n그 행정처분의 효력을 다투는 자가 주장ㆍ증명하여야 한다.\n②\n대기환경보전법상 대기오염물질배출시설 설치허가는 특정인에게 \n대기오염물질을 배출할 수 있는 특정한 권리를 설정하여 주는 \n행위로서 그 처분의 여부 및 내용의 결정은 행정청의 재량에 \n속한다.\n③건축허가권자는 중대한 공익상의 필요가 없음에도 불구하고 \n건축법\n등 관계 법령에서 정하는 제한사유 이외의 사유를 들어 \n요건을 갖춘 자에 대한 건축허가를 거부할 수는 없다.\n④\n국토의 계획 및 이용에 관한 법률에 따른 토지의 형질변경허가는 \n그 금지요건이 불확정개념으로 규정되어 있어 그 금지요건에 \n해당하는지 여부를 판단함에 있어서 행정청에게 재량권이 부여되어 \n있으므로, \n국토의 계획 및 이용에 관한 법률에 따라 지정된 \n도시지역 안에서 토지의 형질변경행위를 수반하는 건축허가는 \n재량행위에 속한다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "재량의 한계를 벗어났다는 사정은 원칙적으로 다투는 쪽이 증명한다.",
+          "배출시설 설치허가는 일반적 금지를 해제한다. 오염물질 배출권을 새로 설정하는 특허로 볼 수 없다.",
+          "보통의 건축허가는 요건을 갖추면 중대한 공익상 필요 없이 법정 밖의 이유로 거부하지 못한다.",
+          "형질변경이 수반되면 개발행위 요건에 관한 재량 판단까지 필요하다."
+        ]
+      },
+      {
+        "topic": "무효",
+        "text": "16. 행정행위의 무효에 대한 설명으로 옳지 않은 것은?\n①환경영향평가를 거쳐야 할 대상사업에 대하여 환경영향평가를 \n거치지 아니하였음에도 불구하고 승인 등 처분이 이루어진 경우, \n그 하자는 중대ㆍ명백하여 당연무효이다.\n②과세예고 통지 후 과세전적부심사 청구기간이 지나지 않은 상태에서, \n과세전적부심사 청구나 그에 대한 결정이 있기도 전에 이루어진 \n과세처분은 특별한 사정이 없는 한 절차상 하자가 중대하고도 \n명백하여 무효이다.\n③어느 법률관계에 대하여 해당 법령의 규정을 적용할 수 없다는 \n법리가 명백히 밝혀지지 아니하여 해석에 다툼의 여지가 있음에도 \n불구하고, 과세관청이 잘못 해석하여 과세처분을 하였다면 그 하자가 \n중대ㆍ명백하여 무효에 해당한다.\n④수리를 요하는 신고의 경우, 행정청이 그 신고를 수리하였다고 \n하더라도 신고서 위조 등의 사유가 있어 신고행위 자체가 효력이 \n없다면, 그 수리행위는 유효한 대상이 없는 것으로서 수리행위 \n자체에 중대ㆍ명백한 하자가 있는지를 따질 것도 없이 당연히 \n무효이다.",
+        "options": [],
+        "answer": 3,
+        "reasons": [
+          "의무적인 평가를 전혀 하지 않은 경우는 단순히 평가가 부실한 경우보다 하자가 크다.",
+          "특별한 사정 없이 사전 구제기간을 무시한 과세는 절차적 권리를 본질적으로 침해한다.",
+          "법 해석에 합리적 다툼이 있으면 잘못 적용해도 하자가 객관적으로 명백하다고 보기 어렵다.",
+          "위조된 신고가 무효면 수리할 유효한 대상 자체가 없어 수리도 효력을 갖지 못한다."
+        ]
+      },
+      {
+        "topic": "입지선정",
+        "text": "17. 다음 사례에 대한 설명으로 옳지 않은 것은?\nA군수는 폐기물처리시설 설치촉진 및 주변지역지원 등에 관한 \n법률에 따른 입지선정위원회 구성과 입지 선정 등에 관한 절차를 \n제대로 밟지 않은 채 폐기물처리시설 입지를 결정ㆍ고시하였고, \nA군의 담당공무원 甲이 위조한 입지 선정 절차 관련 서류를 \nB도지사에게 제출하여 B도지사로부터 폐기물처리시설의 \n설치승인을 받았다. 인근주민 乙은 이에 불복하면서 정신적 \n손해배상을 요구하고 있다.\n①乙이 입지선정위원회 구성 및 입지 선정 등에 관한 행정절차에 \n참여할 권리는 그 자체로 사적 권리의 성질을 지닌다.\n②입지선정위원회의 구성방법이 위법한 경우에는 그 하자 있는 \n입지선정위원회의 의결에 터잡아 이루어진 폐기물처리시설 \n입지결정처분도 위법하게 된다.\n③乙의 행정절차 참여권 침해를 이유로 A군의 손해배상책임이 \n인정될 수 있기 위해서는 乙이 입지선정결정 당시 해당 지역 \n주민이었다는 사실을 주장ㆍ증명하여야 한다.\n④주민의 의견제출 등 절차적 권리를 보장하지 않아 위법이 있다고 \n하더라도 행정소송을 통하여 폐기물처리시설의 설치승인 처분을 \n취소하는 판결이 확정되었다면, 특별한 사정이 없는 한 乙의 \n절차적 권리 침해로 인한 정신적 고통에 대한 배상은 인정되지 \n않는다.",
+        "options": [],
+        "answer": 1,
+        "reasons": [
+          "입지 선정에 참여하는 권리는 공법상 절차적 권리다. 그 자체를 사법상 권리로 보지 않는다.",
+          "적법하게 구성되지 않은 위원회의 의결에 의존한 입지 결정도 위법하다.",
+          "그 당시 지역 주민이어야 침해된 참여권의 주체였다고 주장할 수 있다.",
+          "승인 취소로 절차상 침해가 회복된 경우 별도 위자료에는 특별한 사정이 필요하다."
+        ]
+      },
+      {
+        "topic": "비례원칙",
+        "text": "18. 비례의 원칙에 대한 설명으로 옳은 것만을 모두 고르면?\nㄱ.\n건설기술 진흥법에 따른 벌점부과처분이 기속행위에 \n해당하더라도, 비례의 원칙 위반에 따른 재량권 일탈ㆍ남용 \n여부를 판단하여야 한다.\nㄴ. 헌법상 과잉금지의 원칙 내지 비례의 원칙을 위반하여 \n국민의 기본권을 침해한 국가작용은 국가배상책임에 있어 \n법령을 위반한 가해행위가 될 수 있다.\nㄷ. 음주운전으로 인한 운전면허취소가 비례의 원칙을 위반하여 \n재량권 일탈ㆍ남용에 해당하는지 여부를 심사할 경우, \n운전면허의 취소로 입게 될 당사자의 불이익보다 음주운전으로 \n인한 교통사고를 방지하여야 하는 일반예방적 측면이 더 \n강조되어야 하는 것은 아니다.\n①ㄴ\n②ㄱ, ㄴ\n③ㄱ, ㄷ\n④ㄴ, ㄷ",
+        "options": [
+          "ㄴ",
+          "ㄱ, ㄴ",
+          "ㄱ, ㄷ",
+          "ㄴ, ㄷ"
+        ],
+        "answer": 1,
+        "reasons": [
+          "기본권을 침해한 과잉 국가작용도 국가배상에서 말하는 법령 위반에 포함될 수 있다.",
+          "ㄱ의 기속적 벌점 부과에는 일탈·남용을 따질 재량이 없다.",
+          "ㄱ은 기속행위와 재량행위를 혼동했고 ㄷ은 교통안전의 중요성을 낮췄다.",
+          "음주운전 면허취소는 사고 예방이라는 공익을 더 강조하므로 ㄷ을 뺀다."
+        ]
+      },
+      {
+        "topic": "취소와철회",
+        "text": "19. 행정행위의 취소와 철회 및 변경에 대한 설명으로 옳지 않은 것은?\n①선행처분의 주요 부분을 실질적으로 변경하는 내용으로 후행처분을 \n한 경우에 선행처분은 특별한 사정이 없는 한 효력을 상실한다.\n②직권취소란 일단 유효하게 성립한 행정처분에 위법 또는 부당한 \n하자가 있음을 이유로 소급하여 그 효력을 소멸시키는 것이므로 \n별개의 행정처분은 아니다.\n③실정법상 ‘취소’라고 규정되어 있더라도 후발적 사정을 이유로 \n적법하게 성립한 행정행위의 효력을 장래를 향해 소멸시키는 \n경우에는 ‘철회’로 봄이 상당하다.\n④과세관청이 조세부과처분을 취소한 경우 그 취소에 위법사유가 \n있다고 하더라도 당연무효가 아닌 한 그 부과처분의 효력이 \n확정적으로 상실되는 것이므로, 과세관청은 그 부과의 취소를 다시 \n취소함으로써 원부과처분을 소생시킬 수는 없다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "핵심 내용이 실질적으로 대체되면 종전 처분은 원칙적으로 효력을 잃는다.",
+          "직권취소도 법률관계를 바꾸는 별도의 행정처분이다. 소급효 여부와 처분성은 별개다.",
+          "명칭보다 사유 발생 시점을 본다. 적법했던 처분을 사후 사유로 장래에 없애면 철회다.",
+          "부과취소가 유효하면 원부과는 사라진다. 취소의 취소만으로 되살아나지 않는다."
+        ]
+      },
+      {
+        "topic": "제재처분",
+        "text": "20. 제재처분에 대한 설명으로 옳은 것은?\n①\n행정기본법상 ‘제재처분’은 법령등에 따른 의무를 위반하거나 \n이행하지 아니하였음을 이유로 당사자에게 의무를 부과하거나 \n권익을 제한하는 처분으로서, 강제징수도 이에 포함된다.\n②행정법규 위반에 대한 제재처분인 영업정지 처분은 반드시 현실적인 \n행위자가 아니라도 법령상 책임자로 규정된 자에게 부과되고, \n특별한 사정이 없는 한 위반자에게 고의나 과실이 없더라도 \n부과할 수 있다.\n③제재처분의 기준이 부령 형식으로 규정되어 있는 경우 관할 \n행정청이나 담당공무원은 이를 준수할 의무가 있으므로, 제재처분이 \n적법한지는 상위법령의 규정과 입법목적 등에 적합한지 여부가 \n아니라 제재처분의 기준에 적합한지 여부에 따라 판단하여야 한다.\n④\n행정기본법에 따르면, 합의제행정기관은 법령등의 위반행위가 \n종료된 날부터 5년이 지나면 해당 위반행위에 대하여 제재처분을 \n할 수 없으나, 법원의 판결에 따라 제재처분이 취소된 경우에는 \n판결이 확정된 날부터 1년이 지나기 전까지 그 취지에 따른 \n새로운 제재처분을 할 수 있다.",
+        "options": [],
+        "answer": 2,
+        "reasons": [
+          "강제징수는 이미 성립한 의무의 이행을 확보하는 강제수단으로 제재처분에서 제외된다.",
+          "영업정지는 객관적 위반과 법령상 책임을 중심으로 한다. 정당한 사유 등 특별한 사정이 없으면 고의·과실은 필수가 아니다.",
+          "부령의 내부적 제재 기준에 맞아도 상위법과 비례원칙 등에 어긋나면 위법할 수 있다.",
+          "행정기본법 제23조상 재처분 특례는 일반 행정청 1년, 합의제행정기관 2년이다."
+        ]
+      }
+    ]
+  }
+}

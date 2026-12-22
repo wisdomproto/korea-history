@@ -1,4 +1,5 @@
 "use client";
+import { NotebookBuddy } from "./HomeIcons";
 import {useSyncExternalStore} from "react";
 import {soundEnabled,toggleSound,watchSound} from "@/lib/sounds";
 import {streak,subscribeRun} from "@/lib/quiz-streak";
@@ -28,7 +29,7 @@ export function Combo(){
 
 export function Verdict({right,choice,answer,points,animate,run}:{run:number|null;right:boolean;choice:number;answer:number;points?:number;animate:boolean}){
   return <div role="status" className={styles.result} data-win={right} data-play={animate}>
-    <span className={styles.medal}><GameIcon name={right?"correct":"wrong"} size={64}/></span>
+    <span className={styles.medal}><NotebookBuddy mood={right?"win":"retry"}/></span>
     <div><strong>{right?(run&&run>1?run+"연속 정답!":"정답!"):"오답"}</strong>
       <p>{right?answer+"번을 정확히 골랐어요.":"내 선택 "+choice+"번　·　정답 "+answer+"번"}</p>
     </div>

@@ -1,4 +1,5 @@
 "use client";
+import ExamCover from "@/components/ExamCover";
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
@@ -102,15 +103,7 @@ export default function NotesHome({ notes, grouped }: Props) {
 
   return (
     <div>
-      <div className="flex items-center gap-3 mb-6">
-        <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
-        </svg>
-        <div>
-          <h1 className="text-2xl font-extrabold text-gray-900">한능검 요약노트</h1>
-          <p className="text-sm text-gray-400">시대별 핵심 정리 · {notes.length}편 무료</p>
-        </div>
-      </div>
+      <ExamCover compact theme="history" tag="한국사능력검정시험" title="한능검 요약노트" description={`시대별 핵심 정리 · ${notes.length}편`}/>
 
       {/* Search */}
       <div className="flex items-center gap-2.5 rounded-2xl border border-gray-200/80 bg-white px-4 py-3 mb-5">
@@ -139,7 +132,7 @@ export default function NotesHome({ notes, grouped }: Props) {
 
       {/* Note list */}
       <div className="mb-4 flex flex-wrap gap-2">
-        {["all", ...SECTION_ORDER].map(id => <button key={id} onClick={() => filter(search, id)} aria-pressed={section===id} className={`rounded-full px-3 py-2 text-xs font-bold ${section===id ? "bg-emerald-700 text-white" : "bg-white border border-gray-200 text-slate-600"}`}>{id==="all" ? "전체 시대" : grouped[id]?.[0]?.eraLabel ?? id}</button>)}
+        {["all", ...SECTION_ORDER].map(id => <button key={id} onClick={() => filter(search, id)} aria-pressed={section===id} className={`rounded-full px-3 py-2 text-xs font-bold ${section===id ? "bg-[var(--gc-amber)] text-white" : "bg-white border border-gray-200 text-slate-600"}`}>{id==="all" ? "전체 시대" : grouped[id]?.[0]?.eraLabel ?? id}</button>)}
         <StudyLink href={mapLink} eventId={selectedEvent?.id} className="ml-auto py-2 px-2 text-sm font-bold text-teal-800 hover:underline">전체 연대표 · 역사 지도 →</StudyLink>
       </div>
       {!search && <SourceGallery mode="all" />}

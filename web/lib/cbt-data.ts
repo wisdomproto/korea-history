@@ -7,6 +7,8 @@
  *   {R2_PUBLIC_URL}/cbt/{stem}/exams/{examId}.json → CbtExamData
  */
 
+import { mergeNational, nationalExam } from "./national-exams";
+
 const R2_PUBLIC_URL =
   process.env.R2_PUBLIC_URL || "https://pub-777d764118c647a2a715fb0b17072419.r2.dev";
 
@@ -53,6 +55,9 @@ export interface CbtQuestion {
   correct_answer: number;
   answer_rate: number | null;
   explanation: string | null;
+  choiceReasons?: string[];
+  originalText?: string;
+  answerSource?: string;
 }
 
 export interface CbtExamData {
@@ -75,6 +80,10 @@ function buildUrl(stem: string, suffix: string): string {
  * CBT 시험 카테고리의 매니페스트 (회차 목록).
  */
 export async function getCbtManifest(stem: string): Promise<CbtCategoryManifest | null> {
+  return mergeNational(stem, await remoteManifest(stem));
+}
+
+async function remoteManifest(stem: string): Promise<CbtCategoryManifest | null> {
   const url = buildUrl(stem, "manifest.json");
   try {
     const res = await fetch(url, { next: { revalidate: 3600 } });
@@ -121,6 +130,8 @@ function rewriteImageUrls(data: CbtExamData): CbtExamData {
  * 이미지 URL은 R2 미러로 자동 교체 (cbtbank.kr 403 차단 우회).
  */
 export async function getCbtExam(stem: string, examId: string): Promise<CbtExamData | null> {
+  const local = nationalExam(stem, examId);
+  if (local) return local;
   const url = buildUrl(stem, `exams/${examId}.json`);
   try {
     const res = await fetch(url, { next: { revalidate: 3600 } });

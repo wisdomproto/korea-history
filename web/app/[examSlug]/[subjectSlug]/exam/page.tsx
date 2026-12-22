@@ -1,3 +1,4 @@
+import ExamCover from "@/components/ExamCover";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Metadata } from "next";
@@ -112,10 +113,8 @@ export default async function CbtRoundListPage({ params }: PageProps) {
         ]}
       />
 
-      <h1 className="text-xl font-extrabold text-slate-900 mb-0.5">회차별 기출문제</h1>
-      <p className="text-slate-500 text-[13px] mb-5">
-        {exam.shortLabel} · {subject.label} · {manifest.category.examCount}개 회차 · {manifest.category.questionCount.toLocaleString()}문항
-      </p>
+      <ExamCover compact theme={exam.category==="civil"?"civil":"cert"} tag={exam.shortLabel}
+        title={`${subject.label} 기출문제`} description={`${manifest.category.examCount}개 회차 · ${manifest.category.questionCount.toLocaleString()}문항`}/>
 
       <RoundList items={items} />
     </div>

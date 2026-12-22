@@ -92,7 +92,7 @@ export default async function CbtQuestionPage({ params }: PageProps) {
   question.choiceCount = cbtQ.choices.length;
 
   // 9급 단권화 단원 자동 매칭 — 사전 인덱스 우선, 없으면 동적 매칭 fallback
-  let relatedNotes = getRelatedTopicsForQuestionFromIndex(
+  let relatedNotes = cbtQ.originalText ? [] : getRelatedTopicsForQuestionFromIndex(
     subject.label,
     examId,
     qNum,
@@ -100,14 +100,14 @@ export default async function CbtQuestionPage({ params }: PageProps) {
   if (relatedNotes.length === 0) {
     relatedNotes = getRelatedTopicsForQuestion(
       subject.label,
-      cbtQ.text || "",
+      cbtQ.originalText || cbtQ.text || "",
       (cbtQ.choices || []).map((c) => c.text || "").join(" "),
       3,
     );
   }
 
   // 자동 가이드 매칭 (수동 노트 없을 때, 730 stem 자동 분류)
-  if (relatedNotes.length === 0 && stem) {
+  if (relatedNotes.length === 0 && stem && !cbtQ.originalText) {
     const autoMatched = await getAutoRelatedTopicsForQuestion(stem, examId, qNum);
     if (autoMatched.length > 0) {
       const autoMeta = await getAutoMeta(stem);
@@ -165,10 +165,10 @@ export default async function CbtQuestionPage({ params }: PageProps) {
 
         <div className="mt-4 mb-6 flex items-baseline justify-between">
           <h1 className="font-serif-kr text-xl md:text-2xl font-bold text-[var(--gc-ink)]">
-            {qNum} / {total}
+            {cbtQ.originalText && `${examData.date.slice(0,4)}년 ${subject.label} · `}{qNum} / {total}
           </h1>
           <Link
-            href={baseUrl}
+            href={`${exam.routes.main}/${subject.slug}/exam`}
             className="text-xs font-bold text-[var(--gc-amber)] hover:underline"
           >
             전체 회차 →
@@ -228,12 +228,12 @@ export default async function CbtQuestionPage({ params }: PageProps) {
           ) : (
             <span />
           )}
-          <Link
-            href={baseUrl}
-            className="rounded-full bg-[var(--gc-ink)] text-white px-4 py-2 text-sm font-bold"
-          >
-            문제 목록
-          </Link>
+          <details className="relative">
+            <summary className="cursor-pointer rounded-full bg-[var(--gc-ink)] text-white px-4 py-2 text-sm font-bold">문제 목록</summary>
+            <div className="absolute bottom-full left-1/2 mb-2 grid w-64 -translate-x-1/2 grid-cols-5 gap-1 rounded-xl border border-stone-200 bg-white p-2 shadow-xl max-h-60 overflow-auto">
+              {examData.questions.map(({number}) => <Link key={number} prefetch={false} href={`${baseUrl}/${number}`} aria-current={qNum === number ? "page" : undefined} className="rounded-md p-2 text-center hover:bg-stone-100 aria-[current=page]:bg-teal-800 aria-[current=page]:text-white">{number}</Link>)}
+            </div>
+          </details>
           {next ? (
             <Link
               href={`${baseUrl}/${next}`}

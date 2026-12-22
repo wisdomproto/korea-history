@@ -25,21 +25,12 @@ export default function MultiExamStrip() {
       style={{
         background: "var(--gc-paper)",
         color: "var(--gc-ink)",
-        borderTop: "1px solid var(--gc-amber)",
-        borderBottom: "1px solid var(--gc-amber)",
+        borderTop: "1px solid var(--gc-hairline)",
+        borderBottom: "1px solid var(--gc-hairline)",
       }}
     >
       <div className="max-w-6xl mx-auto">
-        <p
-          className="font-sans-kr text-base md:text-lg"
-          style={{ fontWeight: 500 }}
-        >
-          공무원 시험도 같은 학습 시스템으로 — 9급 13과목 단원별 정리 완비
-        </p>
-        <p className="font-mono-kr text-xs mt-1 opacity-70">
-          9급 13과목 + 인기 자격증 단원별 정리 노트 완비
-        </p>
-
+        <div className="flex justify-between items-center"><strong className="text-xl">다른 시험 둘러보기</strong><Link className="font-bold text-[var(--gc-amber)]" href="/certificates">자격증 찾기 →</Link></div>
         <div
           className="mt-4 flex gap-2 overflow-x-auto md:flex-wrap"
           style={{ scrollbarWidth: "none" }}
@@ -50,7 +41,7 @@ export default function MultiExamStrip() {
               href={chip.href}
               className="shrink-0 rounded-full px-4 py-2 text-sm font-sans-kr transition-colors hover:bg-[var(--gc-amber)] hover:text-[var(--gc-paper)]"
               style={{
-                border: "1px solid var(--gc-amber)",
+                border: "1px solid var(--gc-hairline)",
                 color: "var(--gc-amber)",
                 background: "transparent",
               }}
@@ -67,7 +58,7 @@ export default function MultiExamStrip() {
               border: "1px solid var(--gc-ink)",
             }}
           >
-            전체 547과목 →
+            전체 시험 →
           </Link>
         </div>
       </div>

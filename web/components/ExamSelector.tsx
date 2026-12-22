@@ -6,6 +6,7 @@ import type { MenuExam as ExamType, MenuSubject as Subject } from "@/lib/exam-me
 import { hasCivilNoteFor } from "@/lib/civil-notes-client";
 
 interface Props {
+  simple?: boolean;
   /** 현재 활성 시험 (드롭다운 라벨) */
   current: ExamType | null;
   /** 현재 활성 과목 slug (URL 기반, null이면 시험 단위) */
@@ -24,7 +25,7 @@ const CATEGORY_LABELS: Record<string, { label: string; icon: string }> = {
   language: { label: "어학", icon: "🌐" },
 };
 
-export default function ExamSelector({ current, currentSubjectSlug, examTypes, subjects }: Props) {
+export default function ExamSelector({ simple, current, currentSubjectSlug, examTypes, subjects }: Props) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const ref = useRef<HTMLDivElement>(null);
@@ -93,13 +94,13 @@ export default function ExamSelector({ current, currentSubjectSlug, examTypes, s
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-label={ariaContextLabel}
-        className="flex items-center gap-1.5 rounded-full border-2 bg-white pl-3 pr-2 py-1.5 text-sm font-bold text-[var(--gc-ink)] transition-colors hover:bg-[var(--gc-amber)] hover:text-white"
+        className={simple ? "flex items-center gap-1 font-bold text-sm lg:text-base py-2 px-2 hover:text-blue-600" : "flex items-center gap-1.5 rounded-full border-2 bg-white pl-3 pr-2 py-1.5 text-sm font-bold text-[var(--gc-ink)] transition-colors hover:bg-[var(--gc-amber)] hover:text-white"}
         style={{
           borderColor: "var(--gc-amber)",
           letterSpacing: "-0.01em",
         }}
       >
-        <span aria-hidden className="text-[15px] leading-none">📚</span>
+        {!simple && <span aria-hidden className="text-[15px] leading-none">📚</span>}
         <span className="whitespace-nowrap">다른 시험</span>
         <span
           aria-hidden
@@ -107,11 +108,11 @@ export default function ExamSelector({ current, currentSubjectSlug, examTypes, s
           style={{
             width: 20,
             height: 20,
-            background: "var(--gc-amber)",
-            color: "#FFFFFF",
+            background: simple ? "transparent" : "var(--gc-amber)",
+            color: simple ? "currentColor" : "#FFFFFF",
           }}
         >
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
+          <svg width={simple ? 15 : 10} height={simple ? 15 : 10} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3.5">
             <path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
         </span>
@@ -119,7 +120,7 @@ export default function ExamSelector({ current, currentSubjectSlug, examTypes, s
 
       {open && (
         <div
-          className="absolute left-0 mt-2 w-[320px] sm:w-[380px] max-h-[75vh] overflow-y-auto rounded-2xl border border-[var(--gc-hairline)] bg-white shadow-xl z-50"
+          className="absolute -left-24 sm:left-0 mt-2 w-[min(320px,90vw)] sm:w-[380px] max-h-[75vh] overflow-y-auto rounded-2xl border border-[var(--gc-hairline)] bg-white shadow-xl z-50"
           role="menu"
         >
           <div className="p-2">

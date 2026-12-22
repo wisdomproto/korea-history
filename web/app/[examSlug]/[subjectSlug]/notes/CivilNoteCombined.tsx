@@ -15,6 +15,7 @@ interface TopicData {
 }
 
 interface Props {
+  theme: "civil" | "cert";
   examLabel: string;
   examMain: string;
   subjectLabel: string;
@@ -45,6 +46,7 @@ const GROUP_COLORS = [
  * 개별 단원 URL `/civil-notes/{slug}/{topicId}`은 SEO/직접링크용으로 유지.
  */
 export default function CivilNoteCombined({
+  theme,
   examLabel,
   examMain,
   subjectLabel,
@@ -62,6 +64,12 @@ export default function CivilNoteCombined({
     containerRef.current
       ?.querySelectorAll<HTMLDetailsElement>("details[data-civil-topic]")
       .forEach((d) => d.setAttribute("open", ""));
+    // 펼치기 전의 접힌 높이로 계산한 링크 위치를 바로잡는다.
+    const target = document.getElementById(window.location.hash.slice(1));
+    if (target && containerRef.current?.contains(target)) {
+      const frame = requestAnimationFrame(() => target.scrollIntoView({block:"start",behavior:"instant"}));
+      return () => cancelAnimationFrame(frame);
+    }
   }, []);
 
   // 스크롤 스파이 — viewport 상단 근처에 들어온 단원을 active로
@@ -72,26 +80,22 @@ export default function CivilNoteCombined({
     );
     if (elements.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        // 모든 요소 중 가장 위에 있으면서 visible인 것을 active로
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .map((e) => ({
-            id: e.target.id.replace(/^topic-/, ""),
-            top: e.boundingClientRect.top,
-          }))
-          .sort((a, b) => a.top - b.top);
-        if (visible.length > 0) {
-          setActiveId(visible[0].id);
-        }
-      },
-      // 상단 25%~70% 사이에 들어온 요소만 카운트 — 사용자 시선 위치
-      { rootMargin: "-25% 0px -70% 0px", threshold: 0 },
-    );
-
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    // rootMargin의 %는 화면 너비를 기준으로 하므로 고정 헤더 아래의 픽셀 위치를 사용한다.
+    let observer: IntersectionObserver;
+    const watch = () => {
+      observer?.disconnect();
+      observer = new IntersectionObserver(() => {
+        const current = elements.find(el => el.getBoundingClientRect().bottom > 152);
+        if (current) setActiveId(current.id.replace(/^topic-/, ""));
+      }, {rootMargin: `-152px 0px -${Math.max(0,window.innerHeight - 154)}px 0px`});
+      elements.forEach(el => observer.observe(el));
+    };
+    watch();
+    window.addEventListener("resize", watch);
+    return () => {
+      window.removeEventListener("resize", watch);
+      observer.disconnect();
+    };
   }, [topics.length]);
 
   const expandAll = useCallback(() => {
@@ -110,7 +114,7 @@ export default function CivilNoteCombined({
   const items: NoteListItem[] = topics.map((t) => ({
     id: t.topicId,
     ord: t.ord,
-    title: t.title,
+    title: t.title.replace(/^\d+\.\s*/, ""),
     href: `#topic-${t.topicId}`,
     keywords: t.keywords,
     freqCount: t.freq,
@@ -132,7 +136,7 @@ export default function CivilNoteCombined({
   }
 
   const shellMeta: NotesShellMeta = {
-    eyebrow: `Civil Notes · ${examLabel}`,
+    eyebrow: examLabel,
     titleLead: subjectLabel,
     titleAccent: "요약노트",
     subtitle: `${meta.subtitle} · ${meta.totalTopics}단원${meta.chars ? ` · 약 ${Math.round(meta.chars / 100) * 100}자` : ""}`,
@@ -161,29 +165,17 @@ export default function CivilNoteCombined({
     .replace(/\r\n/g, "\n");
 
   return (
-    <NotesShell meta={shellMeta} groups={groups} breadcrumb={breadcrumb} activeId={activeId}>
+    <NotesShell theme={theme} meta={shellMeta} groups={groups} breadcrumb={breadcrumb} activeId={activeId}>
       {/* 노트 디자인 시스템 (cream/amber) — 원본 HTML 임베디드 스타일 적용 */}
-      <style dangerouslySetInnerHTML={{ __html: cleanStyle }} />
+      <style dangerouslySetInnerHTML={{ __html: `@scope (.civil-topic-body) { ${cleanStyle} }` }} />
 
-      {/* Hero — children mode에서는 NotesShell이 헤더를 안 그리므로 직접 노출 */}
-      <header className="mb-5">
-        <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--gc-amber)] font-bold mb-2">
-          {shellMeta.eyebrow}
-        </div>
-        <h1 className="font-serif-kr text-3xl md:text-4xl font-black text-[var(--gc-ink)] tracking-tight">
-          <span>{subjectLabel} </span>
-          <span className="text-[var(--gc-amber)]">요약노트</span>
-        </h1>
-        {shellMeta.subtitle && (
-          <p className="text-sm text-[var(--gc-ink2)] mt-2">{shellMeta.subtitle}</p>
-        )}
-      </header>
+
 
       {/* Toolbar — 전체 펼치기/닫기 */}
-      <div className="flex items-center gap-2 mb-4 sticky top-2 z-10">
+      <div className="flex items-center gap-2 mb-4 relative">
         <button
           onClick={expandAll}
-          className="flex items-center gap-1.5 rounded-full bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-700 transition-colors shadow-sm"
+          className="flex items-center gap-1.5 rounded-full bg-[var(--gc-amber)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--exam-dark)] transition-colors shadow-sm"
         >
           <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -210,16 +202,16 @@ export default function CivilNoteCombined({
               key={t.topicId}
               id={`topic-${t.topicId}`}
               data-civil-topic
-              className={`rounded-2xl border-l-4 ${accentColor} border border-[var(--gc-hairline)] bg-white scroll-mt-20 group overflow-hidden shadow-sm hover:shadow-md transition-shadow open:shadow-md`}
+              className={`rounded-2xl border-l-4 ${accentColor} border border-[var(--gc-hairline)] bg-white scroll-mt-36 group overflow-hidden shadow-sm hover:shadow-md transition-shadow open:shadow-md`}
             >
               <summary
-                className="cursor-pointer list-none px-5 py-4 flex items-center gap-3 select-none transition-all bg-gradient-to-r from-white to-[var(--gc-bg)] group-open:from-[#FFF7ED] group-open:to-[#FED7AA]/40 group-open:border-b group-open:border-[var(--gc-amber)]/20"
+                className="cursor-pointer list-none px-5 py-4 flex items-center gap-3 select-none transition-all bg-gradient-to-r from-white to-[var(--gc-bg)] group-open:from-[var(--gc-amber-soft)] group-open:to-white group-open:border-b group-open:border-[var(--gc-amber)]/20"
               >
                 <span className="font-mono text-xs font-bold text-slate-400 group-open:text-[var(--gc-amber)] shrink-0">
                   {String(t.ord).padStart(2, "0")}
                 </span>
-                <span className="font-serif-kr text-lg md:text-xl font-black text-[var(--gc-ink)] group-open:text-[#7C2D12] flex-1 min-w-0 leading-tight">
-                  {t.title}
+                <span className="font-serif-kr text-lg md:text-xl font-black text-[var(--gc-ink)] group-open:text-[var(--exam-dark)] flex-1 min-w-0 leading-tight">
+                  {t.title.replace(/^\d+\.\s*/, "")}
                 </span>
                 {t.freq > 0 && (
                   <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--gc-amber)]/10 text-[var(--gc-amber)] shrink-0">
@@ -239,7 +231,7 @@ export default function CivilNoteCombined({
 
               {/* topic.style이 자체 색상/테이블/뱃지 시스템 보유 — note-content 클래스 미사용 (덮어쓰기 방지) */}
               <div className="px-5 sm:px-6 py-5">
-                <article dangerouslySetInnerHTML={{ __html: t.html }} />
+                <article className="civil-topic-body overflow-x-auto" dangerouslySetInnerHTML={{ __html: t.html }} />
               </div>
             </details>
           );

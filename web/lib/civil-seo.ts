@@ -146,8 +146,10 @@ export function civilQuestionMeta(
   examId: string,
   qNum: number,
 ): Metadata {
-  const title = `${exam.shortLabel} ${subject.label} 기출 ${qNum}번 정답·해설`;
-  const description = `${exam.label} ${subject.label} 기출문제 ${qNum}번의 정답과 해설. 무료 풀이 — 기출노트.`;
+  const year = examId.match(/((?:19|20)\d{2})\d{4}$/)?.[1];
+  const prefix = year ? year + "년 " : "";
+  const title = `${prefix}${exam.shortLabel} ${subject.label} 기출 ${qNum}번 정답·해설`;
+  const description = `${prefix}${exam.label} ${subject.label} 기출문제 ${qNum}번의 정답과 해설. 무료 풀이 — 기출노트.`;
   const path = `${exam.routes.main}/${subject.slug}/exam/${examId}/${qNum}`;
   return {
     title,

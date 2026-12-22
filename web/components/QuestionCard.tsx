@@ -176,7 +176,7 @@ export default function QuestionCard({
             <span className={marked?"":"grayscale opacity-60"}><GameIcon name="star" size={21}/></span> {marked ? "표시됨" : "헷갈려"}
           </button>
           <SoundSwitch/>
-          {!embedded&&<Link href={`/board/suggestion/write?examNumber=${examNumber}&questionNumber=${question.questionNumber}`} className={game.report}>문제 오류 제보</Link>}
+          {!embedded&&<Link href={question.answerSource ? "/board/suggestion/write" : `/board/suggestion/write?examNumber=${examNumber}&questionNumber=${question.questionNumber}`} className={game.report}>문제 오류 제보</Link>}
         </div>
       )}
       {!embedded && examNumber !== undefined && (atlasReturn || (evidence ? revealed : mapLink)) && (
@@ -195,10 +195,10 @@ export default function QuestionCard({
       </p>
 
       {/* Passage image */}
-      <PassageViewer src={question.imageUrl} passage={question.passage} label={`제${examNumber??""}회 ${question.questionNumber}번 문제 자료`} fullQuestion={question.fullQuestionImage} />
+      <PassageViewer src={question.imageUrl} passage={question.passage} label={`${question.answerSource ? question.content : "제"+(examNumber??"")+"회"} ${question.questionNumber}번 문제 자료`} fullQuestion={question.fullQuestionImage} />
 
       {/* Choices */}
-      <div className="space-y-2 mb-4">
+      <div className={question.fullQuestionImage && !question.choices.some(Boolean) ? "grid grid-cols-4 gap-2 mb-4" : "space-y-2 mb-4"}>
         {question.choices.slice(0,question.choiceCount).map((choice, i) => {
           const choiceNum = i + 1;
           const isChoiceCorrect = choiceNum === question.correctAnswer;
@@ -236,12 +236,13 @@ export default function QuestionCard({
           return (
             <button
               key={i}
+              style={!choice && !choiceImage ? {justifyContent:"center",gap:2,padding:"10px 0"} : undefined}
               onClick={() => handleSelect(choiceNum)}
               disabled={revealed}
               aria-pressed={isSelected} className={`${btnClass} ${graded?extraClass:""}`}
             >
               <div className={badgeClass}>{badgeContent}</div>
-              <div className="flex-1 min-w-0">
+              <div className={choice || choiceImage ? "flex-1 min-w-0" : "sr-only"}>
                 {choiceImage && (
                   <img
                     src={choiceImage}
@@ -289,11 +290,20 @@ export default function QuestionCard({
             <div className="explanation-box">
               <div className="flex items-center gap-2 mb-3">
                 <GameIcon name="book" size={34}/>
-                <span className="text-sm font-black text-slate-800">해설</span>
+                <span className="text-sm font-black text-slate-800">{question.choiceReasons ? "선지별 해설" : "해설"}</span>
+                {question.answerSource && <a href={question.answerSource} className="ml-auto text-xs text-teal-800 underline" target="_blank" rel="noopener noreferrer">인사혁신처 최종정답 ↗</a>}
               </div>
-              <p className="text-[15px] text-slate-700 leading-7 whitespace-pre-line">
+              {question.choiceReasons ? <ol className="space-y-2">
+                {question.choiceReasons.map((reason,i) => {
+                  const answer = i+1 === question.correctAnswer;
+                  const mine = i+1 === selected;
+                  return <li key={i} className={`rounded-xl px-4 py-3 text-[15px] leading-7 ${answer ? "bg-emerald-50 text-emerald-950" : mine ? "bg-rose-50 text-rose-950" : "bg-white text-slate-700"}`}>
+                    <strong className="mr-2">{i+1}번{answer ? " · 정답" : mine ? " · 내 선택" : ""}</strong>{reason}
+                  </li>;
+                })}
+              </ol> : <p className="text-[15px] text-slate-700 leading-7 whitespace-pre-line">
                 {question.explanation}
-              </p>
+              </p>}
             </div>
           )}
 

@@ -1,122 +1,51 @@
 import Link from "next/link";
-import { getCivilNoteIndex } from "@/lib/civil-notes";
+import { getCivilNoteIndex, getNoteTopicsIndex } from "@/lib/civil-notes";
+import styles from "@/app/home.module.css";
 
-/**
- * 9급 공무원 자동 단권화 노트 13개 카드 섹션 — 홈 노출용.
- * 한능검 사이트의 부가 가치 콘텐츠 (cross-sell).
- */
-export default function CivilNotesSection() {
+const majors = [
+  ["korean", "국어"], ["english", "영어"], ["admin-law", "행정법"], ["admin-pa", "행정학"],
+];
+const civil = new Set(["criminal-law","criminal-procedure","accounting","tax-law","corrections","social-welfare","education","international-law","customs-law","constitution"]);
+
+export default function CivilNotesSection({directory = false}: {directory?: boolean}) {
   const notes = getCivilNoteIndex();
-  if (notes.length === 0) return null;
-
-  return (
-    <section
-      style={{
-        background: "var(--gc-paper, #fff)",
-        borderTop: "1px solid var(--gc-hairline, rgba(31,26,20,.08))",
-        padding: "64px 0",
-      }}
-    >
-      <div className="mx-auto max-w-[1080px] px-6">
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 24, flexWrap: "wrap", gap: 12 }}>
-          <div>
-            <div
-              style={{
-                fontFamily: "var(--gc-font-mono, monospace)",
-                fontSize: 11,
-                letterSpacing: "0.18em",
-                color: "var(--gc-amber)",
-                fontWeight: 700,
-                textTransform: "uppercase",
-                marginBottom: 8,
-              }}
-            >
-              Auto Summary Note · 9급 공무원
-            </div>
-            <h2
-              className="font-serif-kr"
-              style={{
-                fontSize: "clamp(24px, 3vw, 32px)",
-                fontWeight: 900,
-                margin: 0,
-                color: "var(--gc-ink)",
-                letterSpacing: "-0.015em",
-              }}
-            >
-              <span style={{ color: "var(--gc-amber)" }}>9급 공무원</span> 단권화 노트 (13과목)
-            </h2>
-            <p style={{ fontSize: 14, color: "var(--gc-subtle, #5A4F3F)", margin: "8px 0 0", lineHeight: 1.6 }}>
-              200문제 시드 분석 + 빈출 주제 100% 커버 · 학원 단권화 개론 수준 · 완전 무료
-            </p>
-          </div>
-          <Link
-            href="/civil-notes"
-            style={{
-              padding: "10px 18px",
-              background: "var(--gc-ink)",
-              color: "#fff",
-              borderRadius: 8,
-              textDecoration: "none",
-              fontSize: 13,
-              fontWeight: 700,
-              whiteSpace: "nowrap",
-            }}
-          >
-            전체 보기 →
+  const remaining = notes.filter(n => !majors.some(([slug]) => slug === n.slug));
+  return <section className={styles.notes}>
+    {directory ? <>
+      <Link className={styles.back} href="/">← 기출노트 홈</Link>
+      <h1>공무원 요약노트</h1>
+      <p>과목을 고르면 단원별 핵심 정리와 기출문제를 볼 수 있어요.</p>
+    </> : null}
+    <div className={styles.line}>
+      <h2>{directory ? "9급 국가직 일반행정" : "공무원 요약노트"}</h2>
+      <Link href={directory ? "/9급-국가직-일반행정" : "/civil-notes"}>{directory ? "기출문제" : "전체 과목"} →</Link>
+    </div>
+    <div className={styles.subjects}>
+      {majors.map(([slug,subject],idx) => {
+        const note = notes.find(n=>n.slug === slug);
+        if (!note) return null;
+        const topics = getNoteTopicsIndex(slug);
+        const href = `/9급-국가직-일반행정/${subject}/notes`;
+        return <article key={slug}>
+          <Link href={href} className={styles.noteLink} prefetch={false}>
+            <span aria-hidden="true">{["가","Aa","§","政"][idx]}</span>
+            <strong>{note.subject}</strong>
+            <small>{topics.length}단원</small>
           </Link>
-        </div>
-
-        <div
-          style={{
-            display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-            gap: 12,
-          }}
-        >
-          {notes.map((n) => (
-            <Link
-              key={n.slug}
-              href={`/civil-notes/${n.slug}`}
-              style={{
-                display: "block",
-                padding: "16px 18px",
-                background: "var(--gc-bg, #F5EFE4)",
-                borderRadius: 12,
-                textDecoration: "none",
-                color: "inherit",
-                transition: "transform 0.15s ease",
-              }}
-              className="civil-cross-card"
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                <span style={{ fontSize: 22, lineHeight: 1 }}>{n.icon}</span>
-                <span
-                  className="font-serif-kr"
-                  style={{ fontSize: 16, fontWeight: 800, color: "var(--gc-ink)", letterSpacing: "-0.01em" }}
-                >
-                  {n.subject}
-                </span>
-              </div>
-              <div
-                style={{
-                  fontFamily: "var(--gc-font-mono, monospace)",
-                  fontSize: 11,
-                  color: "var(--gc-subtle, #94724D)",
-                }}
-              >
-                {n.topics}단원 · {n.keywords}키워드
-              </div>
-            </Link>
-          ))}
-        </div>
+          {directory && <div className={styles.topics}>
+            {topics.slice(0,3).map(t=><Link key={t.topicId} prefetch={false} href={href+"#topic-"+t.topicId}>{t.title.replace(/\s*출제\s*\d+회.*$/,"")}</Link>)}
+            <Link className={styles.more} href={href} prefetch={false}>전체 단원 보기 →</Link>
+          </div>}
+        </article>;
+      })}
+    </div>
+    {directory && [true,false].map(isCivil=><section key={String(isCivil)}>
+      <h2 className={styles.line}>{isCivil ? "다른 공무원 과목" : "자격증 요약노트"}</h2>
+      <div className={styles.subjects}>
+        {remaining.filter(n=>civil.has(n.slug)===isCivil).map(n=><Link className={styles.noteLink} href={`/civil-notes/${n.slug}`} key={n.slug} prefetch={false}>
+          <strong>{n.subject}</strong><small>{n.topics}단원</small>
+        </Link>)}
       </div>
-      <style>{`
-        .civil-cross-card:hover {
-          transform: translateY(-1px);
-          background: #fff !important;
-          box-shadow: 0 4px 12px rgba(180, 83, 9, 0.06);
-        }
-      `}</style>
-    </section>
-  );
+    </section>)}
+  </section>;
 }

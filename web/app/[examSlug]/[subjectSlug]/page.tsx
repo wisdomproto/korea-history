@@ -1,3 +1,4 @@
+import ExamCover from "@/components/ExamCover";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Metadata } from "next";
@@ -125,7 +126,7 @@ export default async function SubjectLanding({ params }: PageProps) {
       : [];
 
   return (
-    <div>
+    <div className="exam-landing">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -140,25 +141,8 @@ export default async function SubjectLanding({ params }: PageProps) {
         ]}
       />
 
-      {/* Hero */}
-      <header className="mb-8">
-        <div className="font-mono text-xs uppercase tracking-wider text-[var(--gc-amber)] mb-2">
-          {exam.icon} {exam.shortLabel}
-        </div>
-        <h1 className="font-serif-kr text-3xl md:text-5xl font-black text-[var(--gc-ink)]">
-          {subject.label}
-        </h1>
-        {subject.description && (
-          <p className="mt-3 text-sm md:text-base text-[var(--gc-ink2)] max-w-2xl">
-            {subject.description}
-          </p>
-        )}
-        {manifest && (
-          <p className="mt-2 text-xs text-[var(--gc-ink2)]">
-            {manifest.category.examCount}회차 · {manifest.category.questionCount.toLocaleString()}문항
-          </p>
-        )}
-      </header>
+      <ExamCover compact theme={exam.category==="civil"?"civil":"cert"} title={subject.label} tag={exam.shortLabel}
+        description={manifest ? `${manifest.category.examCount}회차 · ${manifest.category.questionCount.toLocaleString()}문항` : subject.description}/>
 
       {/* CTA grid */}
       <div className="grid gap-3 grid-cols-2 md:grid-cols-4 mb-10">
@@ -263,7 +247,7 @@ function CtaCard({
       href={href}
       className={`rounded-2xl border p-4 text-center transition-all hover:scale-[1.02] ${
         primary
-          ? "border-[var(--gc-amber)] bg-[var(--gc-ink)] text-white"
+          ? "border-[var(--gc-amber)] bg-[var(--gc-amber)] text-white"
           : "border-slate-200 bg-white text-slate-900 hover:border-[var(--gc-amber)]"
       }`}
     >

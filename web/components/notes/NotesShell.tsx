@@ -2,9 +2,11 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
+import ExamCover from "../ExamCover";
 import type { NoteGroup, NoteListItem, NotesShellMeta, BreadcrumbItem } from "./types";
 
 interface Props {
+  theme?: "civil" | "cert";
   meta: NotesShellMeta;
   groups: NoteGroup[];
   breadcrumb: BreadcrumbItem[];
@@ -20,6 +22,7 @@ interface Props {
  * 한능검·단권화·자동 가이드 공통 노트 셸 — 좌측 사이드바(트리) + 우측 본문/카드 그리드.
  */
 export default function NotesShell({
+  theme,
   meta,
   groups,
   breadcrumb,
@@ -50,7 +53,7 @@ export default function NotesShell({
 
   return (
     <main className="bg-[var(--gc-bg)] min-h-[calc(100vh-68px)]">
-      <div className="mx-auto max-w-[1200px] px-5 py-8 md:py-10">
+      <div className="mx-auto max-w-[1200px] px-0 py-1 md:px-4">
         {/* Breadcrumbs */}
         {breadcrumb.length > 0 && (
           <nav className="text-xs text-[var(--gc-ink2)] mb-4 font-mono">
@@ -70,7 +73,8 @@ export default function NotesShell({
         )}
 
         {/* Header (인덱스에서만 — 상세 페이지는 children 안에서 자체 헤더) */}
-        {!children && (
+        {theme ? <ExamCover compact theme={theme} tag={meta.eyebrow}
+          title={[meta.titleLead,meta.titleAccent].filter(Boolean).join(" ")} description={meta.subtitle}/> : !children && (
           <header className="mb-6">
             <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--gc-amber)] font-bold mb-2">
               {meta.eyebrow}
@@ -88,7 +92,7 @@ export default function NotesShell({
         <div className="md:flex md:gap-6">
           {/* 좌측 사이드바 */}
           <aside className="md:w-72 md:shrink-0 mb-6 md:mb-0">
-            <div className="md:sticky md:top-20 space-y-3">
+            <div className="md:sticky md:top-32 space-y-3">
               {/* 검색 */}
               <div className="rounded-2xl border border-[var(--gc-hairline)] bg-white px-3 py-2 flex items-center gap-2">
                 <svg className="w-4 h-4 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -172,7 +176,7 @@ export default function NotesShell({
                       <Link
                         key={a.href}
                         href={a.href}
-                        className="block text-xs text-center font-bold text-[var(--gc-ink)] bg-[var(--gc-bg)] rounded-lg py-2 hover:bg-[#FFF7ED] hover:text-[var(--gc-amber)]"
+                        className="block text-xs text-center font-bold text-[var(--gc-ink)] bg-[var(--gc-bg)] rounded-lg py-2 hover:bg-[var(--gc-amber-soft)] hover:text-[var(--gc-amber)]"
                       >
                         {a.label}
                       </Link>
@@ -219,7 +223,7 @@ function SidebarLink({ item, active }: { item: NoteListItem; active?: boolean })
       href={item.href}
       className={`flex items-center gap-2 px-2.5 py-1.5 text-[13px] rounded-md transition-colors ${
         active
-          ? "bg-[#FFF7ED] text-[var(--gc-amber)] font-bold"
+          ? "bg-[var(--gc-amber-soft)] text-[var(--gc-amber)] font-bold"
           : "text-[var(--gc-ink)] hover:bg-[var(--gc-bg)] hover:text-[var(--gc-amber)]"
       }`}
     >

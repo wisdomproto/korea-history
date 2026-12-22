@@ -5,7 +5,15 @@
 .result[data-win] strong {font-size:21px;line-height:1.3;font-weight:900;color:#ffe6a0}
 .result[data-win] p {font-size:14px;font-weight:600;color:#fffaf1;margin:2px 0 0}
 .result b {display:flex;align-items:center;gap:5px;color:#ffe29a;font-size:20px;margin-left:auto}
-.medal {position:relative;display:flex}
+.medal {position:relative;display:flex;flex:none;width:clamp(56px,14vw,82px)}
+.medal svg {width:100%;height:auto}
+body:has(header[data-exam-theme]) .hud {background:linear-gradient(115deg,var(--exam-dark),var(--gc-amber));box-shadow:0 5px 12px var(--exam-shadow)}
+body:has(header[data-exam-theme]) .sound {background:white;border-color:transparent;color:var(--exam-dark)}
+.result[data-win=true] {background:linear-gradient(110deg,#096453,#0c826c)}
+.result[data-win=false] {background:linear-gradient(110deg,#93344a,#b94051)}
+.result[data-win] strong {color:#fff}
+.result[data-win] p {color:#fff;line-height:1.55}
+.result b {flex:none}
 @media(prefers-reduced-motion:no-preference){
   .result[data-play=true][data-win=true] .medal {animation:stamp .55s ease both}
   .result[data-play=true][data-win=true] .medal::before {content:"";position:absolute;inset:50% auto auto 50%;width:150px;height:150px;transform:translate(-50%,-50%);background:url(/board-spark.webp) no-repeat 0 0/300% 200%;animation:shine .52s .19s steps(1,end) both;opacity:0}

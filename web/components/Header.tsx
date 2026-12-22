@@ -57,9 +57,10 @@ const hair    = "var(--gc-hairline)";
 interface HeaderProps {
   examTypes: ExamType[];
   subjects: Subject[];
+  children: React.ReactNode;
 }
 
-export default function Header({ examTypes, subjects }: HeaderProps) {
+export default function Header({ examTypes, subjects, children }: HeaderProps) {
   const pathname = usePathname();
   function openNotes(e: { preventDefault: () => void }) {
     setMobileOpen(false);
@@ -110,14 +111,23 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
     !pathname.startsWith("/wrong-answers") &&
     !pathname.startsWith("/my-record");
 
-  const navItems = buildNavItems(effectiveSlug, subjectSlugInUrl, isMultiSubjectExamPage);
+  const isHistory = examSlug === "한능검" && !/^\/(blog|board|privacy|terms|about|admin)(\/|$)/.test(pathname);
+  const theme = pathname === "/certificates" ? "cert" : pathname === "/" ? undefined : pathname.startsWith("/civil-notes") ? "civil"
+    : isHistory ? "history" : !currentExam ? undefined : currentExam.category === "civil" ? "civil" : "cert";
+  const hub = pathname === "/certificates" || pathname === "/" || pathname.startsWith("/civil-notes") ||
+    Boolean(theme && pathname.split("/").filter(Boolean).length === 1 && currentExam && !isHistory);
+  const navItems = hub ? [
+    { href: "/한능검", label: "한능검", match: ["/한능검"] },
+    { href: "/9급-국가직", label: "9급 공무원", match: ["/9급-국가직","/civil-notes"] },
+    { href: "/blog", label: "블로그", match: ["/blog"] },
+  ] : buildNavItems(effectiveSlug, subjectSlugInUrl, isMultiSubjectExamPage);
 
   return (
     <>
-      <header
+      <header data-exam-theme={theme}
         className="sticky top-0 z-50 backdrop-blur-xl"
         style={{
-          background: "rgba(245, 239, 228, 0.92)",
+          background: "var(--home-header, rgba(245, 239, 228, 0.92))",
           borderBottom: `1px solid ${hair}`,
         }}
       >
@@ -142,15 +152,21 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
           </Link>
 
           {/* Exam selector — always visible, default = 한능검 */}
+          {hub && <nav aria-label="시험" className="hidden lg:flex gap-7 ml-5 font-bold text-[16px]">
+            {navItems?.slice(0,2).map(item => <Link key={item.href} href={item.href}
+              className="hover:text-blue-600" style={{color:isActive(item.match) ? amber : undefined}}>{item.label}</Link>)}
+          </nav>}
+          {!hub && theme && <Link className="hidden sm:block font-bold whitespace-nowrap text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{currentExam?.shortLabel ?? "한능검"}</Link>}
           <ExamSelector
-            current={currentExam}
+            simple={hub || !!theme}
+            current={hub ? null : currentExam}
             currentSubjectSlug={subjectSlugInUrl}
             examTypes={examTypes}
             subjects={subjects}
           />
 
           {/* On smaller screens this link is in the menu. */}
-          <Link
+          {!hub && !theme && <Link
             href="/9급-국가직"
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full font-sans-kr no-underline transition-all shrink-0 hover:scale-[1.03] text-[14px]"
             style={{
@@ -172,10 +188,10 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
           >
             <span className="lg:hidden xl:inline">←&nbsp;9급 공무원 시험</span>
             <span className="hidden lg:inline xl:hidden">9급 공무원</span>
-          </Link>
+          </Link>}
 
           {/* Desktop Nav (학습 메뉴) — 다과목 시험 페이지에선 숨김 */}
-          {navItems && (
+          {navItems && !hub && (
             <nav className="hidden lg:flex items-center gap-4 xl:gap-7 shrink-0">
               {navItems.map(({ href, label, match }) => {
                 const active = isActive(match);
@@ -205,6 +221,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
 
           <div className="flex-1" />
 
+          {hub && <Link href="/blog" className="hidden lg:block text-[15px] font-medium text-[var(--gc-subtle)] hover:text-blue-600">블로그</Link>}
           {/* 게시판 — 항상 우측 별도 노출 */}
           <Link
             href="/board"
@@ -266,6 +283,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
             }}
           >
             <div className="mx-auto max-w-[1280px] px-6 py-3">
+              {!hub && theme && <Link className="block font-bold py-3 text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{currentExam?.shortLabel ?? "한능검"} 홈</Link>}
               {(navItems ?? []).map(({ href, label, match }) => {
                 const active = isActive(match);
                 return (
@@ -293,7 +311,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
                   </StudyLink>
                 );
               })}
-              <Link
+              {!hub && !theme && <Link
                 href="/9급-국가직"
                 className="flex items-center no-underline transition-colors"
                 style={{
@@ -305,7 +323,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
                 }}
               >
                 <span>9급 공무원 시험 →</span>
-              </Link>
+              </Link>}
               <Link
                 href="/board"
                 className="flex items-center no-underline transition-colors"
@@ -326,6 +344,7 @@ export default function Header({ examTypes, subjects }: HeaderProps) {
           </nav>
         </div>
       )}
+      {theme !== "civil" && theme !== "cert" && children}
     </>
   );
 }

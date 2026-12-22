@@ -6,46 +6,18 @@ import Footer from "@/components/Footer";
 import SideRails from "@/components/SideRails";
 import { examMenu } from "@/lib/exam-menu";
 import "./globals.css";
+import "./exam-theme.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gcnote.co.kr"),
   title: {
-    default: "기출노트 — 한능검 기출문제와 요약노트 무료",
+    default: "기출노트 | 시험별 기출문제와 요약노트",
     // suffix에서 "한능검" 제거 — 공무원/자격증 페이지의 page-level title과 충돌 회피.
     // 한능검 페이지는 page-level title에 이미 "한능검" 포함되어 사이트와이드 시그널 손실 없음.
     template: "%s | 기출노트",
   },
-  description:
-    "기출노트는 한능검(한국사능력검정시험) 기출문제 1,900+ 문항과 시대별 요약노트 87편을 무료로 제공하는 학습 플랫폼입니다. AI 해설과 강의 영상까지.",
-  keywords: [
-    "기출노트",
-    "기출노트 한능검",
-    "한국사능력검정시험",
-    "한능검",
-    "한능검 요약노트",
-    "한능검 기출문제",
-    "한국사",
-    "요약노트",
-    "해설",
-    "1급",
-    "2급",
-    "심화",
-    // 공무원·자격증 시그널 — Tier S "공무원 기출노트" + Tier A·B 패턴 D 키워드 (낮은 dilution risk)
-    "공무원 기출노트",
-    "공무원 기출문제",
-    "공무원 단원별 정리",
-    "공무원 한국사",       // Tier B vol 1,160
-    "공무원 한국사 정리",
-    "9급 공무원 한국사",   // Tier B vol 390
-    "9급 공무원 기출",
-    "행정학 기출",          // Tier A vol 340
-    "행정법 기출",          // Tier A vol 300
-    "7급 공무원",
-    "자격증 기출",
-    // 한국사 통합 결정 (2026-05-24) — 공무원 한국사 = 한능검 cross 시그널
-    "공무원 한국사 한능검",
-    "한국사 한능검 대체",
-  ],
+  description: "기출노트에서 한능검, 공무원, 자격증 기출문제를 풀고 요약노트와 오답노트로 복습하세요.",
+  keywords: ["기출노트", "기출문제", "요약노트", "오답노트"],
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -65,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "ko_KR",
-    siteName: "기출노트 한능검",
+    siteName: "기출노트",
   },
   twitter: {
     card: "summary_large_image",
@@ -91,7 +63,7 @@ const ORGANIZATION_SCHEMA = {
       alternateName: ["gcnote", "기출노트 한능검"],
       url: "https://gcnote.co.kr",
       description:
-        "한국사능력검정시험(한능검) 기출문제와 시대별 요약노트를 무료로 제공하는 학습 플랫폼. 1인 개발자가 직접 기획·개발·운영합니다.",
+        "한능검, 공무원, 자격증 기출문제와 요약노트를 제공하는 학습 플랫폼입니다.",
       foundingDate: "2025-09-01",
       founder: {
         "@type": "Person",
@@ -110,14 +82,14 @@ const ORGANIZATION_SCHEMA = {
         "한국사능력검정시험",
         "한능검",
         "한국사 학습",
-        "역사 교육",
+        "역사 교육", "공무원 시험", "자격증 시험",
       ],
     },
     {
       "@type": "WebSite",
       "@id": "https://gcnote.co.kr/#website",
-      name: "기출노트 한능검",
-      alternateName: "기출노트",
+      name: "기출노트",
+      alternateName: ["기출노트 한능검", "GCNote"],
       url: "https://gcnote.co.kr",
       inLanguage: "ko-KR",
       publisher: { "@id": "https://gcnote.co.kr/#organization" },
@@ -175,8 +147,9 @@ export default function RootLayout({
       </head>
       <body className="antialiased">
         <div className="flex min-h-screen flex-col">
-          <Header {...examMenu()} />
-          <AnnouncementBar available={getAllExamNumbers()} />
+          <Header {...examMenu()}>
+            <AnnouncementBar available={getAllExamNumbers()} />
+          </Header>
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
             {children}
           </main>

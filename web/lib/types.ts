@@ -46,6 +46,8 @@ export interface Question {
   category: Category;
   difficulty: 1 | 2 | 3;
   explanation?: string;
+  choiceReasons?: string[];
+  answerSource?: string;
   keywords?: string[];
 }
 

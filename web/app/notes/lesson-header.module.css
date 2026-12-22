@@ -5,7 +5,7 @@
 }
 .chapter,.switcher,.choose,.arrow,.viewRow {display:flex;align-items:center}
 .chapter {
-  gap:16px;padding:14px 18px;background:#174d44;color:#fffdf5;
+  gap:16px;padding:14px 18px;background:var(--exam-dark,#174d44);color:#fffdf5;
   border-radius:15px 15px 0 0;
 }
 .chapter h1 {
@@ -27,13 +27,13 @@
 .choose {gap:7px;padding-inline:12px;font-size:14px;font-weight:750}
 .arrow:hover:not(:disabled),.choose:hover,.choose[aria-expanded=true] {background:#ffffff28}
 .viewRow {
-  gap:8px;background:#fffdf7;border:1px solid #dcd7c8;border-top:0;
+  gap:8px;background:var(--gc-paper);border:1px solid var(--gc-hairline);border-top:0;
   border-radius:0 0 15px 15px;padding-inline:8px;
 }
 .viewRow nav {display:flex;flex:1;min-width:0;gap:0}
 .viewRow nav button {flex:1;border-radius:0;padding:13px 0;margin:0;font-size:15px}
-.viewRow nav button[aria-pressed=true] {background:#e4efe9;color:#124b41;border-color:#1b695a}
-.viewRow nav button:hover {background:#eef4ed}
+.viewRow nav button[aria-pressed=true] {background:var(--gc-amber-soft);color:var(--exam-dark,#124b41);border-color:var(--gc-amber)}
+.viewRow nav button:hover {background:var(--gc-amber-soft)}
 .viewRow>a {margin-right:6px}
 @media(max-width:760px) {
   .header {margin-bottom:12px}

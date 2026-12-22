@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "predev": "node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs",
     "dev": "next dev",
     "prebuild": "npx tsx scripts/fetch-data.ts && node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs && node scripts/build-question-topic-index.mjs",
     "build": "node scripts/fetch-data.mjs && node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs && node scripts/build-question-topic-index.mjs && next build",
