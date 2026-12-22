@@ -10,6 +10,7 @@ export interface SummaryData {
 }
 
 interface Props {
+  children?:React.ReactNode;
   data: SummaryData;
   label?: string;
   date?: string;
@@ -18,7 +19,7 @@ interface Props {
   review?: boolean;
 }
 
-export default function LessonSummary({data, label, date, clue, count, review}: Props) {
+export default function LessonSummary({children,data, label, date, clue, count, review}: Props) {
   const context = label && <div className={styles.selectionInfo}>
     {date && <small>{date}</small>}
     <strong>{label.replace(/\s*\(시작 연대는 [^)]+\)$/, "")}</strong>
@@ -27,6 +28,6 @@ export default function LessonSummary({data, label, date, clue, count, review}: 
   </div>;
   return <section>
       {data.showHeading && <h2 className="mb-4 font-serif-kr text-xl font-extrabold">단원 전체 정리</h2>}
-      <NoteContent html={data.html} title={data.title} context={context}/>
+      <NoteContent diagram={children} html={data.html} title={data.title} context={context}/>
   </section>;
 }

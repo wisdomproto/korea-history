@@ -5,7 +5,7 @@ import styles from "./kings/kings.module.css";
 export const views = {
   memory:["핵심 암기","M12 2 9 9l-7 3 7 3 3 7 3-7 7-3-7-3Z"],
   summary:["전체 요약","M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"],
-  board:["판서","M3 4h18v13H3zM12 17v4m-4 0h8M6 13l4-4 3 2 4-4"],
+  board:["빈칸 도전","M21 12a9 9 0 1 1-9-9m5 9a5 5 0 1 1-5-5m0 5 9-9m-4 0v4h4"],
   map:["역사 지도","M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2ZM9 3v16M15 5v16"],
   sources:["관련 사료","M3 4h18v16H3zM3 17l5-5 4 4 4-6 5 6M10.5 9a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"],
   practice:["기출 훈련","M9 5H4v16h16V5h-5M9 3h6v4H9ZM8 14l3 3 5-6"],

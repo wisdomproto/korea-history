@@ -7,6 +7,7 @@ import { comparable } from "@/lib/note-passages";
 import styles from "./atlas/events.module.css";
 
 export function revealPassage(row: HTMLElement) {
+  if(row.closest("[hidden]"))return;
   for (let parent=row.parentElement; parent; parent=parent.parentElement) {
     if (parent instanceof HTMLDetailsElement) parent.open=true;
   }

@@ -57,4 +57,4 @@
 @media print {.header {display:none}}
 
 @media(max-width:680px){.viewRow nav:has(button:nth-child(6)) svg {display:none}}
-@media(max-width:420px){.viewRow nav:has(button:nth-child(6)) button:nth-child(3){flex:.65}}
+@media(max-width:420px){.viewRow nav:has(button:nth-child(6)) button{flex:1;font-size:clamp(11px,3.25vw,13px)}}

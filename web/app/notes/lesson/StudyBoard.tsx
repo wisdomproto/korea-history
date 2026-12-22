@@ -1,14 +1,19 @@
 "use client";
 import { createPortal } from "react-dom";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import {useChallenge} from "./useChallenge";
 import {useBoardFeedback} from "./useBoardFeedback";
 import {SoundSwitch} from "@/components/StudyGame";
-import {plans,kingCards,type Layout} from "@/lib/board-plans";
+import {kingCards} from "@/lib/board-plans";
 import type {Card} from "@/lib/lesson-links";
-import {boardPages,type Page} from "./board-pages";
+import {boardPages,topicSheets,type Topic} from "./board-pages";
+import {composeLeaves} from "./board-pagination";
 import BoardDetail from "./BoardDetail";
-import BoardScene,{Finds} from "./BoardScene";
-import {timelines} from "./board-scenes";
+import {KingChronicle,chronicleSteps,chronicleAnswers,NotePlates} from "./KingChronicle";
+import BoardScene from "./BoardScene";
+import LessonDiagram from "./LessonDiagram";
+import {diagrams,sequence} from "./lesson-diagrams";
+import {pairs} from "./board-pairs";
 import css from "./sarim.module.css";
 
 const sarimSteps = [
@@ -23,43 +28,44 @@ const sarimSteps = [
   ["1683", "숙종 때 서인도 두 갈래로 갈라지다", "n307-1683"],
 ] as const;
 const sarimAnswers = ["사장","삼사","조의제문","폐비 윤씨","조광조","현량과","위훈 삭제","윤원형","서원","향약","이조 전랑","김효원","심의겸","기축옥사","정철","남인","북인","노론","소론"];
-type Group={title:string;seq:boolean;first:number;length:number};
-type Props={summary:{html:string;title:string};id:string;cards?:Card[];map:(event:string)=>void;practice:(event:string)=>void;count:(event:string)=>number};
+type Props={continuous?:boolean;focus?:string;summary:{html:string;title:string};id:string;cards?:Card[];map:(event:string)=>void;practice:(event:string)=>void;count:(event:string)=>number};
 
-export default function StudyBoard({summary,id,cards=[],map,practice,count}:Props){
-  const [pages,setPages]=useState<Page[]>([]);
+export default function StudyBoard({continuous,focus,summary,id,cards=[],map,practice,count}:Props){
+  const [pages,setPages]=useState<Topic[]>([]);
   const [sheet,setSheet]=useState(0);
   useEffect(()=>{
-    const parsed=boardPages(summary.html,summary.title,(id==="s1-04"?kingCards:cards).map(c=>c.answer));
+    const parsed=composeLeaves(id,topicSheets(boardPages(summary.html,summary.title,(id==="s1-04"?kingCards:cards).map(c=>c.answer))));
+
     setPages(parsed);
     const fromUrl=Number(new URLSearchParams(location.search).get("sheet"));
-    if(Number.isInteger(fromUrl)&&fromUrl>0&&fromUrl<=parsed.length){setSheet(fromUrl);setIndex(parsed[fromUrl-1].rows.length-1);}
-  },[id,summary.html,summary.title]);
+    if(!continuous&&Number.isInteger(fromUrl)&&fromUrl>0&&fromUrl<=parsed.length){setSheet(fromUrl);setIndex(parsed[fromUrl-1].rows.length-1);}
+  },[id,summary.html,summary.title,continuous]);
   const page=pages[sheet-1];
-  const plan=plans[id];
-  const source=id==="s1-04"?kingCards:cards;
-  const ordered:Card[]=[];
-  const groups=plan?.[1].map(([title,seq,terms])=>{
-    const first=ordered.length;
-    for(const term of terms)ordered.push(source.find(card=>card.answer===term)!);
-    return {title,seq,first,length:terms.length};
-  });
-  const overviewSteps=plan?ordered.map(card=>[card.answer,card.clue,card.event!] as const):sarimSteps;
+  const plan=diagrams[id];
+  const ordered=plan?sequence(plan).map(answer=>cards.find(c=>c.answer===answer)!):[];
+  const chronicle=id==="s1-04";
+  const overviewSteps=chronicle?chronicleSteps:plan?ordered.map(card=>[card.answer,card.clue,card.event!] as const):sarimSteps;
   const steps=page?page.rows.map((_,j)=>[String(j+1),page.title,""] as const):overviewSteps;
-  const answers=page?page.answers:plan?ordered.map(c=>c.answer):sarimAnswers;
+  const answers=page?page.answers:chronicle?chronicleAnswers:plan?ordered.map(c=>c.answer):sarimAnswers;
   const last=steps.length-1;
   const [index,setIndex]=useState(last);
   const [playing,play]=useState(false);
   const [seconds,speed]=useState(6);
-  const [quiz,quizMode]=useState(false);
+  const [challenge,quizMode]=useState(!continuous);
+  const quiz=challenge&&answers.length>0;
+  const game=useChallenge(id,[chronicle?chronicleAnswers:plan?ordered.map(c=>c.answer):sarimAnswers,...pages.map(p=>p.answers)],sheet,!continuous);
+  const {shown,locked}=game;
+  const choices=game.round||(challenge&&answers.length)?game.playable:[0,...pages.map((_,i)=>i+1)];
+  const prev=choices.filter(n=>n<sheet).at(-1);
+  const next=choices.find(n=>n>sheet);
   const {feedback}=useBoardFeedback(quiz);
-  const [shown,reveal]=useState<number[]>([]);
+
   const [year,heading,event]=steps[index];
   const total=quiz||page?0:count(event);
 
   const [expanded,expand]=useState(false);
   const [small,setSmall]=useState(false);
-  const [reading,setReading]=useState(false);
+  const [reading,setReading]=useState(true);
   const narrow=small&&(reading||quiz);
   const board=useRef<HTMLElement>(null);
   useEffect(()=>{
@@ -76,12 +82,13 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
     return ()=>{document.body.style.overflow=overflow;window.removeEventListener("keydown",escape)};
   },[expanded]);
   const paper=useRef<HTMLDivElement>(null);
+  const [autoAsk,setAutoAsk]=useState(false);
   function turn(n:number){
     if(n<0||n>pages.length)return;
+    setAutoAsk(true);
     setSheet(n);
     setIndex(n?pages[n-1].rows.length-1:overviewSteps.length-1);
-    reveal([]);play(false);
-    if(!pages[n-1]?.answers.length&&n)quizMode(false);
+    game.pick(null);play(false);
     const url=new URL(location.href);
     if(n)url.searchParams.set("sheet",String(n));
     else url.searchParams.delete("sheet");
@@ -93,9 +100,49 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
       if(top<offset-10)window.scrollBy(0,top-offset);
     }
   }
+  const selectedBlank=useRef<Element|null>(null);
+  const options=useRef<HTMLDivElement>(null);
+  const question=game.question;
+  const unanswered=answers.findIndex((_,i)=>!shown.includes(i));
+  function askNext(){
+    if(unanswered<0)return;
+    const target=paper.current?.querySelector<HTMLElement>(`[data-slot="${unanswered}"]`);
+    if(!target)return;
+    selectedBlank.current=target;
+    game.prompt(unanswered);
+  }
+  useEffect(()=>{
+    if(!autoAsk)return;
+    setAutoAsk(false);
+    if(quiz&&game.choice)askNext();
+  },[autoAsk,quiz,game.choice,unanswered,sheet]);
+  useEffect(()=>{
+    const target=selectedBlank.current;
+    if(!question||!target)return;
+    if(question.selected===undefined){
+      target.setAttribute("data-asking","true");
+      const rect=target.getBoundingClientRect();
+      const top=parseFloat(getComputedStyle(board.current!).getPropertyValue("--lesson-content-top"))||190;
+      if(rect.top<top||rect.bottom>(options.current?.getBoundingClientRect().top??innerHeight)-10)
+        target.scrollIntoView({block:"center",behavior:"instant"});
+      options.current?.querySelector("button")?.focus({preventScroll:true});
+    }
+    function escape(e:KeyboardEvent){
+      if(e.key==="Escape"){game.pick(null);(target as HTMLElement).focus({preventScroll:true})}
+    }
+    window.addEventListener("keydown",escape);
+    return ()=>{target.removeAttribute("data-asking");window.removeEventListener("keydown",escape)};
+  },[question]);
   function mark(i:number,target:Element){
+    if(!shown.includes(i)&&target.getBoundingClientRect().bottom>innerHeight-(game.choice?205:125)){
+      target.scrollIntoView({block:"center",behavior:"instant"});
+    }
+    if(game.choice&&!shown.includes(i)&&game.prompt(i)){
+      selectedBlank.current=target;
+      return;
+    }
     feedback(target,!shown.includes(i));
-    reveal(old=>old.includes(i)?old.filter(v=>v!==i):[...old,i]);
+    game.flip(i);
   }
   function jump(n:number,run=false){
     if(page&&n===0)paper.current?.scrollTo(0,0);
@@ -108,13 +155,18 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
     return ()=>clearTimeout(id);
   },[index,playing,seconds]);
   useEffect(()=>{
-    if(!playing||(!page&&!narrow))return;
-    const step=paper.current?.querySelector('[data-step="'+(index+1)+'"]');
-    if(step&&step.getBoundingClientRect().bottom>innerHeight-30)
+    if(!playing||(!page&&!narrow&&!chronicle&&!plan))return;
+    const start=page?.blocks.find(b=>index>=b.start&&index<b.start+b.page.rows.length)?.start;
+    const root=start===undefined?paper.current:paper.current?.querySelector('[data-block="'+start+'"]');
+    const step=root?.querySelector('[data-step="'+(index+1-(start??0))+'"]');
+    if(step&&(step.getBoundingClientRect().bottom>innerHeight-30||step.getBoundingClientRect().top<200))
       step.scrollIntoView({block:"center",behavior:"instant"});
-  },[index,page,playing,narrow]);
+  },[index,page,playing,narrow,chronicle,plan]);
   function toggle(){
-    play(false);setIndex(last);reveal([]);quizMode(!quiz);
+    play(false);setIndex(last);game.pick(null);
+    setAutoAsk(!challenge);
+    if(!challenge&&!answers.length)turn(game.playable.find(n=>n>sheet)??game.playable[0]??0);
+    quizMode(!challenge);
   }
 
   const ink="#243440", blue="#19618c", red="#b03947", green="#126a57", ochre="#a15b16";
@@ -135,15 +187,18 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
     const open=shown.includes(i);
     const click=(target:SVGElement)=>mark(i,target);
     const h=narrow?28:30;
-    if(!quiz)return <g>
+    if(!quiz||locked(i))return <g>
       <path pathLength="1" d={`M${x-w*.44} ${y+size*.27}l${w*.88} -2`} stroke="#ffda62" opacity=".58" strokeWidth={size*.44}/>
       {label(x,y,answers[i],color,size)}
     </g>;
-    return <g role="button" tabIndex={0} aria-pressed={open} className={css.blank}
+    return <g role="button" tabIndex={0} data-slot={i} data-glint={i%7} aria-pressed={open} className={css.blank}
       aria-label={open?answers[i]+" 다시 가리기":(i+1)+"번 정답 보기"}
       onClick={e=>click(e.currentTarget)} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)click(e.currentTarget)}}}>
-      <rect x={x-w/2} y={y-h/2} width={w} height={h} rx="5" fill={open?"#fff3bd":"#e6f1ec"} stroke="#498379" strokeDasharray={open?"":"4 2"}/>
-      {label(x,y,open?answers[i]:String(i+1),open?color:green,open?size:18)}
+      <rect x={x-w/2} y={y-h/2} width={w} height={h} rx="5" fill={open?"#fff3bd":"#086357"} stroke={open?"#498379":"#e8ac36"} strokeWidth={open?1:1.7}/>
+      {label(x,y,open?answers[i]:String(i+1),open?color:"#fff",open?size:18)}
+      {!open&&<g transform={`translate(${x+w/2-3} ${y-h/2+3})`} aria-hidden="true">
+        <path className={css.twinkle} fill="#ffdb61" stroke="#fff9dc" strokeWidth="1" d="M0 -8 Q1 -1 7 0 Q1 1 0 8 Q-1 1 -7 0 Q-1 -1 0 -8Z"/>
+      </g>}
     </g>;
   }
   function part(n:number,body:ReactNode){
@@ -151,205 +206,30 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
     return <g className={css.step} data-step={n+1}>{body}</g>;
   }
 
-  function overview(layout:Layout,groups:Group[]){
-    const colors=[blue,red,green];
-    const units=(text:string)=>[...text].reduce((sum,c)=>sum+(/\s/.test(c)?.32:/[a-zA-Z0-9·]/.test(c)?.55:1),0);
-    const termWidth=(i:number,width:number)=>Math.min(width-4,Math.max(72,units(answers[i])*(narrow?20:27)+14));
-    function entry(i:number,x:number,y:number,width:number,color:string){
-      const term=answers[i], clue=steps[i][1];
-      const size=Math.min(narrow?20:27,(width-14)/units(term));
-      const font=narrow?17:21;
-      const lines=[""];
-      const available=narrow?207:width;
-      for(const chunk of clue.split(/\s+(?![·→])/)){
-        const last=lines.length-1;
-        const next=(lines[last]+" "+chunk).trim();
-        if(lines[last]&&units(next)*font>available)lines.push(chunk);
-        else lines[last]=next;
-      }
-      return <>
-        {word(i,x,y,termWidth(i,width),color,size)}
-        {lines.map((text,j)=><g key={j}>{label(narrow?288:x,narrow?y+(j-(lines.length-1)/2)*17:y+33+j*21,text,ink,font)}</g>)}
-      </>;
-    }
-    const dates=timelines[id];
-    if(!narrow&&dates){
-      const order=id==="s3-08"?[0,3,1,2,4,5]:dates.map((_,i)=>i);
-      const gap=720/(order.length-1);
-      return <>
-        {line("M34 253Q400 251 1008 253",ink,true,2.6)}
-        {order.map((i,j)=>{
-          const x=160+gap*j,below=id==="s3-08"?i>=3:j%2===1;
-          const color=i<groups[1].first?blue:red;
-          const tx=id==="s3-08"?160+360*(i%3):x;
-          const width=Math.min(314,gap*2-12);
-          return <g key={i}>{part(i,<>
-            <circle cx={x} cy={253} r="8" stroke="#fffdf7" strokeWidth="3" fill={color}/>
-            {label(x,below?227:278,dates[i],ochre,21)}
-            {line(below?`M${x} 265V301H${tx}V336`:`M${x} 241V207H${tx}V172`,color)}
-            {entry(i,tx,below?369:55,width,color)}
-          </>)}</g>;
-        })}
-      </>;
-    }
-    if(!narrow&&id==="s1-01")return <>
-      {[0,1,2,3].map(i=><g key={i} transform={`translate(${130+i*260} 0)`}>
-        {part(i,<>{!quiz&&<Finds index={i}/>}
-          {entry(i,0,quiz?68:150,228,blue)}
-          {i>0&&line(quiz?"M-159 68h58":"M-159 150h58",blue)}
-        </>)}
-      </g>)}
-      {groups.slice(1).map(({title,first},g)=><g key={title} transform={`translate(${g*510+15} 0)`}>
-        {part(first,<>{ring(250,305,title,colors[g+1],168)}
-          {line("M250 328v24H126v21",colors[g+1])}</>)}
-        {part(first+1,line("M250 352H374v21",colors[g+1]))}
-        {[0,1].map(j=><g key={j}>{part(first+j,entry(first+j,126+j*248,402,225,colors[g+1]))}</g>)}
-      </g>)}
-    </>;
-    if(!narrow&&id==="s6-11")return <>
-      {[0,1,2].map(i=><g key={i}>{part(i,<>{entry(i,166+350*i,65,298,blue)}
-        {i>0&&line(`M${310+350*(i-1)} 65h60`,blue)}</>)}</g>)}
-      {part(3,<>{line("M866 180V214H262V283",red)}{label(343,251,"화북 이동",red)}</>)}
-      {part(4,<>{line("M866 214H778V283",green)}{label(690,251,"충칭 잔류",green)}</>)}
-      {[3,4].map(i=><g key={i}>{part(i,entry(i,i===3?262:778,327,390,i===3?red:green))}</g>)}
-    </>;
-    if(!narrow&&id==="s3-17")return <>
-      {label(520,39,"자의대비의 상복을 얼마나 입을까?",ink,29)}
-      {["효종 사망","인선왕후 사망"].map((title,g)=><g key={title} transform={`translate(${g*508+18} 0)`}>
-        {part(g*2,<>{ring(247,105,title,colors[g],210)}
-          {line("M247 128v28",colors[g])}
-          {entry(g*2,247,182,430,colors[g])}
-          {!quiz&&<>{label(117,294,g?"서인 · 9개월":"서인 · 1년",blue,23)}
-            {label(377,294,g?"남인 · 1년":"남인 · 3년",red,23)}</>}
-        </>)}
-        {part(g*2+1,<>{line(`M${g?377:117} 319v18H247v24`,colors[g])}
-          {entry(g*2+1,247,391,420,colors[g])}</>)}
-      </g>)}
-    </>;
-    if(!narrow&&id==="s3-16")return <>
-      {ring(520,40,"사림",ink,110)}
-      {groups.map(({first,title},g)=>{
-        const x=260+520*g,color=colors[g];
-        return <g key={title}>
-          {part(first,<>{line(`M520 62V78H${x}V115`,color)}
-            {ring(x,140,title.replace(/에서$/,""),color,115)}
-            {label(x,194,g?"송시열과 윤증의 대립":"정철 처벌을 둘러싼 갈등",color,23)}
-          </>)}
-          {[0,1].map(j=><g key={j}>{part(first+j,<>
-            {line(`M${x} 219V250h${j?122:-122}v48`,color)}
-            {entry(first+j,x+(j?122:-122),330,206,color)}
-          </>)}</g>)}
-        </g>;
-      })}
-    </>;
-    if(!narrow&&["s1-04","s1-06","s2-11","s7-16"].includes(id)){
-      return groups.map(({title,seq,first,length},g)=>{
-        const x=176+344*g,color=colors[g];
-        return <g key={title}>
-          {part(first,<>{ring(x,40,title,color,Math.max(142,title.length*26+24))}
-            {g>0&&<path d={`M${x-172} 20v468`} stroke="#9caa9f" strokeDasharray="4 6"/>}
-          </>)}
-          {id==="s2-11"&&g===2&&!quiz&&part(last,<>{line(`M${x-135} 342h270`,"#bac5be",false,1)}
-            {label(x,386,"요세",green,27)}{label(x,419,"강진 · 백련 결사",ink)}</>)}
-          {Array.from({length},(_,j)=>{
-            const y=106+j*140;
-            return <g key={j}>{part(first+j,<>
-              {j>0&&(seq?line(`M${x} ${y-52}v27`,color):line(`M${x-135} ${y-44}h270`,"#bac5be",false,1))}
-              {entry(first+j,x,y,296,color)}
-            </>)}</g>;
-          })}
-        </g>;
-      });
-    }
-    return groups.map(({title,seq,first,length},g)=>{
-      const color=colors[g];
-      const reverse=layout==="path"&&g%2===1;
-      const row=510/groups.length, col=1032/groups.length;
-      const node=(j:number)=>{
-        const i=first+j;
-        const bottom=j===length-1;
-        if(narrow){
-          const top=first*57+g*39;
-          const y=top+64+j*57;
-          return <>
-            {!j&&<>{label(200,top+19,title,color,21)}
-              {line("M20 "+(top+30)+" Q200 "+(top+33)+" 380 "+(top+29),color,false,1.3)}</>}
-            {seq&&j>0&&line("M100 "+(y-39)+"v20",color)}
-            {!seq&&line("M21 "+y+"h-9v"+(bottom?0:57),color,false)}
-            {entry(i,101,y,155,color)}
-          </>;
-        }
-        if(layout==="pillars"){
-          const x=4+col*(g+.5),left=x-col/2+18,h=437/length,y=65+h*(j+.5)-21;
-          return <>
-            {!j&&<>
-              {!!g&&<g className={css.guides}><path d={"M"+(left-18)+" 15v483"}/></g>}
-              {ring(x,33,title,color,Math.max(148,title.length*24+18))}
-            </>}
-            {seq&&j>0&&line("M"+(x-col*.42)+" "+(y-h+11)+"q-9 "+(h/2)+" 0 "+(h-12),color)}
-            {!seq&&line("M"+(left+14)+" "+y+"h-12"+(bottom?"":"v"+h),color,false)}
-            {entry(i,x+6,y,col-64,color)}
-          </>;
-        }
-        if(layout==="tree"){
-          const x=4+col*(g+.5),left=x-col/2+30,h=400/length,y=92+h*(j+.5)-22;
-          const tip=x+20-termWidth(i,col-104)/2-8;
-          return <>
-            {!j&&<>
-              {ring(x,38,title,color,Math.max(160,title.length*24+22))}
-              {line("M"+x+" 59v13H"+left+"V"+y,color,false)}
-            </>}
-            {j>0&&line(`M${left} ${y-h}V${y}`,color,false)}
-            {j>0&&seq&&line(`M${left} ${y-h*.65}v${h*.15}`,color)}
-            {line(`M${left} ${y}H${tip}`,color)}
-            {entry(i,x+20,y,col-104,color)}
-          </>;
-        }
-        const h=8+row*g, path=layout==="path";
-        const start=path?18:190;
-        const span=(1020-start)/length;
-        const x=start+span*((reverse?length-j-1:j)+.5);
-        const y=h+row/2-(path?11:23);
-        const edge=x+(reverse?1:-1)*span/2;
-        // Turn from the last term of the previous row into this one, even
-        // when the two rows contain different numbers of terms.
-        function turnPath(){
-          const prevSpan=(1020-start)/groups[g-1].length;
-          const sign=reverse?1:-1;
-          const rail=edge-sign*6;
-          const from=edge-sign*(prevSpan/2-termWidth(i-1,prevSpan-42)/2-5);
-          const to=x+sign*(termWidth(i,span-42)/2+8);
-          return `M${from} ${y-row} H${rail-sign*10} q${sign*10} 0 ${sign*10} 10 V${y-10} q0 10 ${-sign*10} 10 H${to}`;
-        }
-        return <>
-          {!j&&<>
-            {g>0&&!path&&<g className={css.guides}><path d={"M12 "+h+"h1016"}/></g>}
-            {path?<>{label(520,h+22,title,color,24)}
-              {line("M390 "+(h+36)+"q130 3 260 -2",color,false,1.5)}</>
-              :<>{label(91,y+18,title,color,Math.min(22,146/units(title)))}{line("M166 "+(y-19)+"h12v75h-12",color,false,2.5)}</>}
-            {path&&g>0&&line(turnPath(),color)}
-          </>}
-          {j>0&&seq&&line("M"+(edge+(reverse?14:-14))+" "+y+"h"+(reverse?-28:28),color,true,2.5)}
-          {j>0&&!seq&&label(edge,y,"✦",ochre,15)}
-          {entry(i,x,y,span-42,color)}
-        </>;
-      };
-      return <g key={title}>{Array.from({length},(_,j)=><g key={j}>{part(first+j,node(j))}</g>)}</g>;
-    });
-  }
-
   const full=!quiz;
-  const mobileHeight=groups?ordered.length*57+groups.length*39+8:572;
-  const diagram=page?<BoardDetail id={id} sheet={sheet} key={sheet} page={page} index={index} quiz={quiz} shown={shown} toggle={mark}/>:<svg
+  const withPlates=!page&&!chronicle&&full&&index===last;
+  const mobileHeight=572;
+  const pair=pairs[id];
+  function details(page:Topic,number:number,until:number){
+    return <div className={css.topic} data-dense={page.rows.length>=5} data-note={id} key={number}>
+    {page.blocks.map(({page:block,start,ordinal},i)=>until>=start&&<div key={start} data-block={start} data-heading={block.title!==page.blocks[i-1]?.page.title}>
+      <BoardDetail showRoute={!page.blocks.slice(0,i).some(b=>b.page.title===block.title&&b.page.rows.every(row=>row.length===1))} pages={pages} id={id} sheet={ordinal} page={block} index={Math.min(until-start,block.rows.length-1)}
+        quiz={quiz} locked={locked} shown={shown} toggle={mark}/>
+    </div>)}
+  </div>;
+  }
+  const diagram=page?details(page,sheet,index):chronicle?
+    <KingChronicle pages={pages} index={index} quiz={quiz} locked={locked} shown={shown} toggle={mark} map={map}/>:plan?
+    <LessonDiagram id={id} cards={ordered} pages={pages} index={index} quiz={quiz} locked={locked} shown={shown} toggle={mark} map={map} narrow={narrow}/>:<svg
     viewBox={narrow?"0 0 400 "+(mobileHeight+(full?694:0)):full?"0 0 1380 644":"0 0 1040 516"}
     className={css.paper} data-reading={narrow}
-    aria-label={groups?groups.map(g=>g.title).join(" · "):"사림과 붕당의 전개"} role="group">
+    aria-label="사림과 붕당의 전개" role="group">
     <defs>{[ink,blue,red,green,ochre].map(c=><marker key={c} id={"pen-"+c.slice(1)} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto" overflow="visible">
       <path d="M1 1L6.5 4L1 7" stroke={c} strokeWidth="1.5" strokeLinecap="round" fill="none"/>
     </marker>)}</defs>
     {full&&<g transform={narrow?`translate(0 ${mobileHeight})`:undefined}><BoardScene id={id} compact={narrow}/></g>}
     <g transform={full&&!narrow?"translate(0 125)":undefined}>
-      {groups?overview(plan[0],groups):narrow?MobileSheet():WideSheet()}
+      {narrow?MobileSheet():WideSheet()}
     </g>
   </svg>;
 
@@ -497,16 +377,70 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
       </>)}
     </>;
   }
-  const panel=<section ref={board} className={expanded?css.board+" "+css.expanded:css.board} aria-label="단원 판서">
-    <div className={css.bar}>
+  useEffect(()=>{
+    if(!continuous||!pages.length||!board.current)return;
+    const nodes=Array.from(board.current.querySelectorAll<HTMLElement>("[data-block] [data-step]"));
+    const clean=(s:string)=>s.replace(/\s/g,"");
+    const terms=(chronicle?kingCards:cards).filter(c=>c.event).sort((a,b)=>b.answer.length-a.answer.length);
+    for(const node of nodes){
+      const text=clean(node.textContent??"");
+      const match=terms.find(c=>text.startsWith(clean(c.answer)));
+      if(match)node.dataset.mapEvent=match.event;
+    }
+    if(!focus)return;
+    const target=nodes.find(n=>n.dataset.mapEvent===focus)??board.current.querySelector<HTMLElement>("[data-map-event='"+CSS.escape(focus)+"']");
+    if(!target)return;
+    target.dataset.focus="true";
+    const frame=requestAnimationFrame(()=>target.scrollIntoView({block:"center",behavior:"instant"}));
+    return ()=>{cancelAnimationFrame(frame);delete target.dataset.focus};
+  },[continuous,pages,focus,chronicle,cards]);
+  if(continuous)return <section ref={board} className={css.board+" "+css.reader} data-book={id} aria-label="도식 요약">
+    <div className={css.sheet} data-detail="true" data-plates="true">
+      {pair&&<div className={css.pair}><strong>{pair[0]}</strong>{pair.slice(1).map(t=><div key={t}>{t}</div>)}</div>}
+      {diagram}
+      {withPlates&&<NotePlates id={id} pages={pages}/>}
+      {pages.map((p,i)=>details(p,i+1,p.rows.length-1))}
+    </div>
+  </section>;
+  const pct=game.total?Math.floor(game.seen*100/game.total):0;
+  const panel=<section ref={board} className={expanded?css.board+" "+css.expanded:css.board} data-choosing={quiz&&!!question} data-ready={pages.length>0} aria-label="빈칸 도전">
+    <div className={css.status}>
+      <div className={css.modes} role="group" aria-label="도전 방식">
+        {[false,true].map(value=><button key={String(value)} aria-pressed={challenge&&game.choice===value}
+          onClick={()=>{
+            if(quiz&&value===game.choice){
+              if(value&&!question){
+                if(unanswered<0)game.reset();
+                setAutoAsk(true);
+              }
+              return;
+            }
+            setAutoAsk(value);
+            game.changeMode(value);quizMode(true);play(false);setIndex(last);
+            if(!answers.length)turn(game.playable[0]??0);
+          }}>{value?"2지선다":"빈칸"}</button>)}
+      </div>
+      <div className={css.score}>
+        <strong>단원 진도 <b>{pct}%</b></strong>
+        <progress aria-label="단원 진도" value={game.seen} max={game.total||1}/>
+        <span>{game.seen} / {game.total}개 확인</span>
+      </div>
+      <button className={css.star} disabled={!game.stars&&!game.round} aria-pressed={!!game.round}
+        onClick={()=>{const n=game.review();quizMode(true);turn(n)}}>
+        {game.round?"전체 도전으로":"★ 헷갈린 것만 "+game.stars}
+      </button>
+      <SoundSwitch/>
+      <button aria-label={expanded?"전체 화면 닫기":"전체 화면"} onClick={()=>expand(!expanded)}>{expanded?"닫기":"⛶"}</button>
+    </div>
+    {game.offline&&<small>이 브라우저에서는 진도가 저장되지 않아요.</small>}
+    <div className={css.bar+" "+css.controls}>
       <div className={css.deck}>
-        <button aria-label="이전 장" disabled={!sheet} onClick={()=>turn(sheet-1)}>‹</button>
-        <select aria-label="판서 목차" value={sheet} onChange={e=>turn(Number(e.target.value))}>
-          <option value={0}>1. 한눈에 보는 전체 흐름</option>
-          {pages.map((p,i)=><option key={i} value={i+1}>{i+2}. {p.title}</option>)}
+        <button aria-label="이전 장" disabled={prev===undefined} onClick={()=>prev!==undefined&&turn(prev)}>‹</button>
+        <select aria-label="도전 목차" value={sheet} onChange={e=>turn(Number(e.target.value))}>
+          {(choices.includes(sheet)?choices:[...choices,sheet].sort((a,b)=>a-b)).map(n=>
+            <option key={n} value={n}>{n+1}. {n?pages[n-1].title:"한눈에 보는 전체 흐름"}</option>)}
         </select>
-        <span>{sheet+1} / {pages.length+1}장</span>
-        <button aria-label="다음 장" disabled={sheet>=pages.length} onClick={()=>turn(sheet+1)}>›</button>
+        <button aria-label="다음 장" disabled={next===undefined} onClick={()=>next!==undefined&&turn(next)}>›</button>
       </div>
       {!quiz&&!last?<strong>{page?.rows[0].flat().some(p=>p.image)?"사진을 눌러 확대":"한 장 보기"}</strong>:!quiz?<div className={css.transport}>
         <button className={css.main} onClick={()=>playing?play(false):jump(index===last?0:index,true)}>
@@ -519,22 +453,61 @@ export default function StudyBoard({summary,id,cards=[],map,practice,count}:Prop
           <option value="9">느리게</option><option value="6">보통</option><option value="3">빠르게</option>
         </select>
       </div>:<div className={css.transport}>
-        <strong aria-live="polite">{shown.length} / {answers.length} 확인</strong>
-        <button onClick={()=>reveal([])}>다시 가리기</button>
-        <button onClick={()=>reveal(answers.map((_,i)=>i))}>정답 전체 보기</button>
-        <SoundSwitch/>
+        <button onClick={()=>{game.reset();setAutoAsk(true)}} disabled={!game.done}>다시 가리기</button>
+        {!game.choice&&<button onClick={()=>game.reset(true)} disabled={game.done===game.amount}>정답 전체 보기</button>}
       </div>}
-      {!!answers.length&&<button className={css.study} aria-pressed={quiz} onClick={toggle}>{quiz?"판서로 돌아가기":"빈칸 암기"}</button>}
-      <button aria-label={expanded?"판서 축소":"판서 확대"} onClick={()=>expand(!expanded)}>{expanded?"닫기":"⛶"}</button>
+      <button className={css.study} aria-pressed={challenge} onClick={toggle}>{challenge?"▷ 판서 보기":"빈칸 도전"}</button>
       {!page&&!quiz&&<div className={css.track} style={{gridTemplateColumns:"repeat("+steps.length+",minmax(0,1fr))"}}>
         {steps.map(([label,title],i)=><button key={i} title={label+" · "+title} aria-current={i===index?"step":undefined} data-done={i<=index} onClick={()=>jump(i)}>{plan&&narrow?i+1:label}</button>)}
       </div>}
     </div>
-    <div ref={paper} className={css.sheet} data-detail={!!page} data-reading={narrow&&!page}
-      data-pan={expanded&&small&&!narrow&&!page}>{diagram}</div>
-    {page&&<div className={css.links}><button onClick={()=>turn(0)}>전체 흐름</button>{!quiz&&index<last&&<button onClick={()=>jump(last)}>전체 보기</button>}<span/>{sheet<pages.length&&<button onClick={()=>turn(sheet+1)}>다음 장으로 →</button>}</div>}
+    <div ref={paper} className={css.sheet} data-detail={!!page||chronicle||!!plan} data-reading={narrow&&!page}
+      data-pan={expanded&&small&&!narrow&&!page&&!chronicle} data-plates={full&&!page&&!chronicle}>
+      {quiz?<div className={css.hint}>
+        <span>{game.done===game.amount?"이 장의 빈칸을 모두 열었어요":game.choice?(question?question.index+1+"번 빈칸 · "+(question.selected===undefined?"아래에서 답을 고르세요":"채점 완료"):"번호를 누르면 보기가 열려요"):game.round?"★ 헷갈린 빈칸 복습":"답을 떠올린 뒤 번호를 눌러 보세요"}</span>
+        <strong aria-live="polite">이 장 {game.done} / {game.amount}</strong>
+      </div>:challenge?<div className={css.hint}>빈칸이 없는 참고 자료입니다.</div>:null}
+      {!page&&full&&index===last&&pair&&<div className={css.pair}>
+        <strong>{pair[0]}</strong>
+        {pair.slice(1).map((text,i)=>{
+          const [term,...detail]=text.split(" · ");
+          return <div key={i}><b>{term}</b> {detail.join(" · ")}</div>;
+        })}
+      </div>}
+      {diagram}
+      {withPlates&&<NotePlates id={id} pages={pages}/>}
+    </div>
+    {quiz&&question&&createPortal(<div className={css.choices} role="group" aria-label="두 보기 중 선택" ref={options}>
+      <div aria-live="polite">
+        <strong>{question.index+1}번</strong>
+        {question.selected===undefined?"빈칸에 알맞은 말은?":question.selected===answers[question.index]?"정답이에요!":"오답이에요. ★ 복습에 추가했어요."}
+      </div>
+      {question.options.map((text,i)=><button key={text} disabled={question.selected!==undefined}
+        data-result={question.selected===undefined?undefined:text===answers[question.index]?"right":"wrong"}
+        onClick={()=>game.answer(text)}>
+        <b>{question.selected===undefined?i+1:text===answers[question.index]?"✓":"✕"}</b>{text}
+      </button>)}
+      {question.selected!==undefined&&<button className={css.advance} onClick={()=>{
+        if(unanswered>=0)askNext();
+        else if(next!==undefined)turn(next);
+        else game.pick(null);
+      }}>{unanswered>=0?"다음 문제 →":next!==undefined?"다음 장으로 →":"완료"}</button>}
+      <button aria-label="보기 닫기" onClick={()=>{game.pick(null);(selectedBlank.current as HTMLElement)?.focus({preventScroll:true})}}>×</button>
+    </div>,document.body)}
+    {quiz&&game.picked!==null&&createPortal(<div className={css.rating} role="group" aria-label="단어 복습 표시">
+      <strong aria-live="polite">{game.picked+1}. {answers[game.picked]}</strong>
+      <button aria-pressed={game.isStar} onClick={()=>game.rate(true)}>★ 헷갈려요</button>
+      <button onClick={()=>game.rate(false)}>✓ 기억했어요</button>
+      <button aria-label="표시 닫기" onClick={()=>game.pick(null)}>×</button>
+    </div>,document.body)}
+    {challenge?<div className={css.links}>
+      <span>{game.round?"복습 "+(choices.indexOf(sheet)+1)+" / "+choices.length:game.choice?(game.excluded?`비교 가능한 ${game.amount}개만 출제해요. 나머지 ${game.excluded}개는 빈칸 모드에서 풀 수 있어요.`:"틀린 답은 ★ 복습에 저장돼요."):"직접 연 빈칸만 진도에 반영돼요."}</span>
+      {next!==undefined?<button onClick={()=>turn(next)}>다음 장으로 →</button>:
+        game.round?<button onClick={()=>turn(game.review())}>복습 마치기</button>:
+        <button onClick={()=>turn(0)}>첫 장으로</button>}
+    </div>:page&&<div className={css.links}><button onClick={()=>turn(0)}>전체 흐름</button>{!quiz&&index<last&&<button onClick={()=>jump(last)}>전체 보기</button>}<span/>{sheet<pages.length&&<button onClick={()=>turn(sheet+1)}>다음 장으로 →</button>}</div>}
     {!page&&!quiz&&<div className={css.links}>
-      {small&&<button onClick={()=>{setReading(!reading);paper.current?.scrollTo(0,0)}}>{reading?"한 장 보기":"크게 읽기"}</button>}
+      {small&&!chronicle&&<button onClick={()=>{setReading(!reading);paper.current?.scrollTo(0,0)}}>{reading?"한 장 보기":"크게 읽기"}</button>}
       <span aria-live="polite">{year} · {heading}</span>{index<last&&<button onClick={()=>jump(last)}>전체 보기</button>}<button onClick={()=>map(event)}>지도 보기</button>
       {!!total&&<button onClick={()=>practice(event)}>기출 {total}문항</button>}</div>}
   </section>;

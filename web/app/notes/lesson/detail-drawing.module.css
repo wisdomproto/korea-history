@@ -1,0 +1,140 @@
+.drawing{--rule:#bccac2;--pen:#0b695e;--red:#b33243;--navy:#195e91;--gold:#965312;color:#19374a;line-height:1.55;min-width:0}
+.drawing :is(.item,.section,.match,.routes>div):nth-child(3n+2){--pen:var(--navy)}
+.drawing :is(.item,.section,.match,.routes>div):nth-child(3n){--pen:var(--red)}
+.drawing :is(.net,.head,.fields,.groups,.routes,.matrix,.match,.field,.item,.section)>*{min-width:0}
+.routes{display:flex;gap:.65em 1.3em;align-items:center;justify-content:space-evenly;flex-wrap:wrap;padding:.45em .4em .9em;margin-bottom:.8em;border-bottom:1px dashed var(--rule)}
+.routes>div{display:flex;align-items:center;justify-content:center;gap:.45em;flex-wrap:wrap}
+.routes b{font-size:1.08em;color:var(--pen);background:linear-gradient(178deg,transparent 61%,#ffdc7b91 61% 88%,transparent 88%)}
+.routes b:first-child{border:2px solid currentColor;border-radius:48% 55% 46% 57%;padding:.18em .7em;background:none}
+.routes i{display:block;font-size:0;width:26px;height:14px;background:var(--pen);clip-path:polygon(0 43%,75% 38%,55% 0,100% 50%,57% 100%,75% 57%,0 64%)}
+.net{display:grid;gap:.72em 1.1em}
+.item{position:relative;display:grid;align-items:center;grid-template-columns:minmax(5.2em,23%) minmax(0,1fr);gap:.55em 1.1em;padding:.48em 0}
+.item+.item{border-top:1px dashed var(--rule)}
+.head{text-align:center;display:flex;flex-direction:column;align-items:center;gap:.25em}
+.label{color:var(--pen);font-weight:750;font-size:1.07em;line-height:1.38;text-align:center;width:fit-content;max-width:100%;margin:auto;background:linear-gradient(177deg,transparent 61%,#ffe291aa 61% 89%,transparent 89%)}
+.drawing .label strong{color:inherit;background:none}
+.date{color:var(--gold);font-size:.94em}
+.fields,.explain{display:grid;gap:.4em;position:relative}
+.field{display:flex;gap:.6em;align-items:baseline}
+.field small,.match small{flex:none;max-width:30%;color:var(--gold);font-weight:650;font-size:.87em}
+.field>div{flex:1}
+.line+.line{margin-top:.22em}
+.result{grid-column:2;color:var(--pen);border-left:3px solid currentColor;padding-left:.6em;background:#eaf1e86b}
+.item:has(>.explain:only-child){grid-template-columns:1fr}
+.item>.fields:before,.item>.explain:not(:only-child):before{content:"";position:absolute;top:50%;right:calc(100% + .1em);width:.98em;height:.6em;background:var(--pen);clip-path:polygon(0 42%,72% 40%,54% 0,100% 50%,54% 100%,72% 59%,0 63%)}
+.drawing[data-form=signal] .net{gap:0}
+.drawing[data-form=signal] .item>.explain:only-child{text-align:center;max-width:44em;margin:auto;text-wrap:pretty}
+.drawing[data-form=signal] .item>.explain:only-child .line+.line{border-top:1px dotted var(--rule);padding-top:.4em}
+.drawing:is([data-form=branches],[data-form=offices],[data-form=profiles],[data-form=portrait],[data-form=places]) .net{grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:1.2em .8em}
+.drawing:is([data-form=branches],[data-form=offices],[data-form=profiles],[data-form=portrait],[data-form=places]) .item{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:.9em .3em .25em;border-top:2px solid var(--pen)}
+.drawing:is([data-form=branches],[data-form=offices],[data-form=profiles],[data-form=portrait],[data-form=places]) .item:before{position:absolute;content:"";top:0;height:.7em;border-left:2px solid var(--pen)}
+.drawing:is([data-form=branches],[data-form=offices],[data-form=profiles],[data-form=portrait],[data-form=places]) .item :is(.fields,.explain):before{display:none}
+.drawing:is([data-form=branches],[data-form=offices],[data-form=portrait]) .label{margin:0;border:2px solid currentColor;border-radius:54% 46% 52% 48%;padding:.17em .65em;background:none}
+.drawing:is([data-form=profiles],[data-form=offices],[data-form=places]) .field{display:block;text-align:center}
+.drawing[data-form=places] .head:before{content:"";width:.55em;height:.55em;border:3px solid var(--pen);border-radius:55% 55% 55% 0;transform:rotate(-45deg)}
+.drawing[data-form=portrait] .item:first-child{grid-column:1/-1;border:none;padding:0;text-align:center}
+.drawing[data-form=portrait] .item:first-child:before{display:none}
+.drawing[data-form=portrait] .item:first-child .label{background:#fdf0c1}
+.drawing:is([data-form=sequence],[data-form=reigns],[data-form=battle]) .net{gap:0;margin-left:.5em}
+.drawing:is([data-form=sequence],[data-form=reigns],[data-form=battle]) .item{padding:.6em .25em .6em 1em;border-left:2px solid var(--rule)}
+.drawing:is([data-form=sequence],[data-form=reigns],[data-form=battle]) .item:before{content:"";position:absolute;left:-.34em;top:calc(50% - .32em);width:.59em;height:.59em;border-radius:50%;border:2px solid var(--pen);background:#ffdb84;box-shadow:0 0 0 3px #fffdf6}
+.drawing[data-form=reigns] .label{border:2px solid currentColor;background:none;padding:.15em .66em;border-radius:52% 48% 44% 55%}
+.drawing[data-form=battle] .item:has(.result),.drawing[data-form=process] .item:has(.result){grid-template-columns:20% 1fr 34%;gap:1.2em}
+.drawing:is([data-form=battle],[data-form=process]) .result{grid-column:auto;padding:.45em .6em}
+.drawing:is([data-form=battle],[data-form=process]) .result .field{display:block}
+.drawing[data-form=levels] .item{margin-inline:auto;width:100%;padding:.52em 3%;border:none;background:#eaf3ed}
+.drawing[data-form=levels] .item:first-child{width:82%;background:#ffefc7}
+.drawing[data-form=levels] .item:nth-child(2){width:89%}
+.drawing[data-form=levels] .item:nth-child(3){width:95%}
+.drawing[data-form=levels] .net{gap:.28em}
+.drawing:is([data-form=recall],[data-form=objects],[data-form=ledger]) .net{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1.3em}
+.drawing:is([data-form=recall],[data-form=objects],[data-form=ledger]) .item{grid-template-columns:minmax(4em,31%) minmax(0,1fr);border:0;border-bottom:1px dashed var(--rule);padding-block:.65em}
+.drawing:is([data-form=recall],[data-form=objects],[data-form=ledger]) .field{display:block}
+.drawing[data-form=recall] .field:only-child small,.drawing[data-form=ledger] .field:only-child small{display:none}
+.drawing[data-form=recall] .item:has(.fields .field:nth-child(2)){grid-template-columns:26% 1fr}
+.drawing[data-form=objects] .head button:has(img){font-size:0}
+.drawing[data-form=objects] img{width:100%;height:9cqw;object-fit:contain;margin:6px auto}
+.drawing[data-form=gallery] .net{grid-template-columns:repeat(auto-fit,minmax(min(100%,11em),1fr))}
+.drawing[data-form=gallery] figure{margin:0;display:grid;align-content:start;gap:.3em;text-align:center}
+.drawing[data-form=gallery] img{height:clamp(160px,18cqw,300px);object-fit:contain}
+.drawing[data-form=gallery][data-count="1"] img{height:auto;max-height:min(54dvh,117mm)}
+@container(min-width:900px){
+ [data-note="s7-10"] .section:only-child{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45em 1.2em}
+ [data-note="s7-10"] .section:only-child h4{grid-column:1/-1}
+ [data-note="s6-11"] .drawing[data-form=sequence] .net .item{padding-block:.21em}
+ [data-note="s1-07"] .drawing[data-form=process] .item{padding-block:.2em}
+ [data-note="s1-07"] .drawing .net{row-gap:.4em}
+}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:1.3em}
+.section h4{position:relative;font:inherit;font-weight:750;color:var(--pen);font-size:1.12em;padding:.15em .45em;border-block:2px solid var(--pen);text-align:center}
+.point{position:relative;padding:.5em .25em .25em .95em;margin-left:.22em;border-left:1.5px solid var(--rule)}
+.point:before{content:"";position:absolute;left:-1px;top:1.13em;width:.66em;border-top:2px solid var(--pen)}
+.point .label{text-align:left;margin:0 0 .25em;font-size:1em}
+.matrix{display:grid;border-block:2px solid var(--rule)}
+.axes,.match{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:stretch}
+.axes{background:#205c54;color:#fffdf5;text-align:center}
+.axes b,.match>div{padding:.38em .45em}
+.match>div{display:flex;flex-direction:column;justify-content:center;text-align:center;border-top:1px solid var(--rule);border-inline:1px solid #c6d1c673}
+.match [data-axis=true]{color:#684519;background:#f4edd4}
+.match small{display:none}
+.match:nth-child(odd){background:#edf5ef88}
+@container(max-width:780px){
+ .drawing[data-form=objects] .net{grid-template-columns:1fr}
+ .drawing[data-form=objects] img{height:16cqw}
+}
+
+.drawing :is(.item,.match,.point,.routes,figure){break-inside:avoid-page}
+.section h4{break-after:avoid-page}
+@container(min-width:900px){
+ [data-dense=true] .drawing{line-height:1.42}
+ [data-dense=true] .drawing .item{padding-block:.38em}
+ [data-dense=true] .drawing .fields{gap:.2em}
+ [data-dense=true] .drawing .point{padding-block:.3em .18em}
+ [data-dense=true] .drawing .routes{margin-bottom:.45em;padding-block:.25em .5em}
+ [data-dense=true] .drawing[data-form=offices] .net{grid-template-columns:repeat(3,minmax(0,1fr))}
+ [data-dense=true] .drawing[data-form=reigns] .head{flex-direction:row;justify-content:space-evenly}
+ [data-dense=true] .drawing[data-form=reigns] .label{margin:0}
+ .drawing[data-form=objects] img{height:26mm}
+ .drawing[data-form=gallery] img{height:43mm}
+}
+@container(max-width:740px){
+ .drawing .net,.drawing .groups,.drawing:is([data-form=recall],[data-form=ledger]) .net{grid-template-columns:1fr}
+ .drawing:not([data-form=gallery]) .item:has(.head),.drawing .item{grid-template-columns:1fr;gap:.55em;width:100%}
+ .drawing .item>.fields:before,.drawing .item>.explain:before{display:none}
+ .drawing .item .result{grid-column:1}
+ .drawing .net .item .fields .field{display:block}
+ .drawing .net .item .fields .field small{max-width:100%}
+ .drawing[data-form=objects] img{height:38cqw}
+ .matrix,.match{display:block}
+ .axes{display:none}
+ .match{display:flex;flex-direction:column}
+ .match [data-axis=true]{order:-1}
+ .match small{display:block;max-width:none;text-align:center;color:var(--pen)}
+}
+
+@container(min-width:900px){
+ .groups:has(>.section:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}
+ .drawing[data-form=portrait][data-count="5"] .net{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+.drawing[data-form=objects] .item:has(img){grid-template-columns:35% 1fr;gap:.5em}
+.drawing[data-form=objects] .item:has(img) .head button{order:-1}
+.drawing[data-form=objects] .item:has(img) .fields:before{display:none}
+.drawing[data-form=objects] .item:has(img) img{height:clamp(105px,13cqw,140px)}
+.drawing[data-form=objects] .item:has(img) .head{gap:.18em}
+@container(max-width:560px){.drawing[data-form=objects] .net .item:has(img){grid-template-columns:1fr}}
+
+/* Balance the last row, and let very long explanations use the full measure. */
+@container(min-width:741px){
+ .drawing:is([data-form=branches],[data-form=offices],[data-form=profiles],[data-form=places]) .net:has(>.item:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+ .drawing:is([data-form=branches],[data-form=offices],[data-form=profiles],[data-form=places]) .net:has(>.item:nth-child(3n+7):last-child)>.item:last-child{grid-column:1/-1}
+ .drawing[data-form=branches][data-long=true] .net{grid-template-columns:1fr}
+ .drawing[data-form=branches][data-long=true] .net .item{display:grid;grid-template-columns:minmax(0,22%) minmax(0,1fr);align-items:center;justify-items:start;border-top:1px solid var(--rule);padding:.52em 0}
+ .drawing[data-form=branches][data-long=true] .net .item:before{display:none}
+ .drawing[data-form=branches][data-long=true] .item>.explain:only-child{grid-column:1/-1}
+ .drawing[data-form=branches][data-long=true] .net .item .label{border:0;border-radius:0;text-align:left}
+ .drawing[data-form=recall] .net .item:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:16% minmax(0,1fr)}
+}
+.drawing .item>.head:only-child{grid-column:1/-1}
+.drawing .item>.head:only-child .label{margin-inline:auto}
+.drawing .net .item .explain:only-child{grid-column:1/-1}

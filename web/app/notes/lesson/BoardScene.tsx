@@ -114,7 +114,7 @@ function Places({anchors}:{anchors:NonNullable<Scene[4]>}){
   </g>;
 }
 
-export default function BoardScene({id,compact}:{id:string;compact:boolean}){
+export default function BoardScene({id,compact,insetOnly=false}:{id:string;compact:boolean;insetOnly?:boolean}){
   const [focus,sketch,caption,slug,anchors=[],dates]=scenes[id as keyof typeof scenes];
   const photo=useMemo(()=>slug?heritageSources(new Map([[id,{id,title:focus}]])).find(p=>p.key==="heritage-"+slug):undefined,[slug,id,focus]);
   const [show,open]=useState(false);
@@ -123,11 +123,11 @@ export default function BoardScene({id,compact}:{id:string;compact:boolean}){
   const height=590-y;
   const title=photo?.title??caption;
   const content=<>
-    <g transform={compact?"scale(.385)":undefined}>
+    {!insetOnly&&<g transform={compact?"scale(.385)":undefined}>
     {photo?<g transform="translate(7 8)"><BoardSketch kind={sketch}/></g>:note(64,60,dates?"연표":pathsLabel(id),94,gold,26)}
     <SummaryLine id={id} dates={dates}/>
     <path d="M15 121Q465 117 1025 122" stroke="#899686" fill="none" strokeDasharray="5 5" strokeWidth="1.5"/>
-    </g>
+    </g>}
     <g transform={compact?"translate(36 49)":"translate(1044 0)"}>
       <path d="M0 15V625" stroke="#bfa878" strokeDasharray="5 6" strokeWidth="1.4"/>
       {note(165,36,focus,310,green,27)}

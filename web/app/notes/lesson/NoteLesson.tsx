@@ -56,7 +56,7 @@ export default function NoteLesson({id,data,passages,summary,more,imjin}:Props) 
       const center=(top+window.innerHeight)/2;
       const rows=Array.from(article.current?.querySelectorAll<HTMLElement>("[data-map-event]")??[])
         .map(el=>({event:el.dataset.mapEvent,rect:el.getBoundingClientRect()}))
-        .filter(({rect})=>rect.bottom>top && rect.top<window.innerHeight)
+        .filter(({rect})=>rect.height>0 && rect.bottom>top && rect.top<window.innerHeight)
         .sort((a,b)=>Math.abs(a.rect.top-center)-Math.abs(b.rect.top-center));
       if(rows.length && !rows.some(r=>r.event===selected?.id))
         return to==="map" ? map(rows[0].event) : move(to,{event:rows[0].event});
@@ -95,7 +95,9 @@ export default function NoteLesson({id,data,passages,summary,more,imjin}:Props) 
     </>}
     <div className={styles.summary} hidden={view!=="summary"} ref={article}>
       <LessonSummary data={summary} label={imjin ? undefined : active} date={selected && eventDate(selected)} clue={card?.clue}
-        count={total} review={contextOnly}/>
+        count={total} review={contextOnly}>
+        {view==="summary"&&<StudyBoard continuous focus={selected?.id} summary={summary} key={id} id={id} cards={cards} map={map} practice={event=>move("practice",{event})} count={event=>count({event})}/>}
+      </LessonSummary>
     </div>
   </div>;
 }

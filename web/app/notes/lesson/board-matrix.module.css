@@ -1,0 +1,22 @@
+.grid{display:grid;border-block:2px solid #44746b;line-height:1.5;color:#23363d;letter-spacing:-.02em}
+.head,.row{display:grid;grid-column:1/-1;grid-template-columns:subgrid;break-inside:avoid}
+.grid :is(.head,.row)>div{min-width:0;padding:.42em .64em;display:flex;align-items:center;border-left:1px solid #b9cbc6}
+.grid :is(.head,.row)>div:first-child{border-left:none}
+.head>div{background:#e3efea;justify-content:center;text-align:center;color:#185347;font-weight:800}
+.row>div{border-top:1px solid #cbd6d1}
+.row>div>div{width:100%;min-width:0}
+.row:nth-child(odd){background:#f7f9f6}
+.row [data-label="시기"][data-short=true]{padding-inline:.12em}
+.row [data-short=true]{text-align:center}
+.row [data-main=true]{font-weight:750;color:#10584d;background:#f0f5ef}
+.row [data-result=true]{background:#f9f3df80}
+.tomb{display:block;width:8em;max-width:100%;margin:.2em auto 0}
+@container(max-width:680px){
+ .grid,.row{display:block}
+ .row+.row{border-top:2px solid #749489}
+ .head{display:none}
+ .grid .row>div{border-left:0;text-align:left;align-items:baseline;gap:.75em;padding:.44em .45em}
+ .row>div:before{content:attr(data-label);color:#5c716a;font-size:.86em;font-weight:650;flex:0 0 24%}
+ .row>div>div{flex:1}
+ .row [data-main=true]{background:#e3efea}
+}

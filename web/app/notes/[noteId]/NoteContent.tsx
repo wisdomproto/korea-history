@@ -8,10 +8,13 @@ import styles from "./note-tools.module.css";
 interface NoteContentProps {
   html: string;
   title: string;
+  diagram?:ReactNode;
   context?: ReactNode;
 }
 
-export default function NoteContent({ html, title, context }: NoteContentProps) {
+export default function NoteContent({ diagram, html, title, context }: NoteContentProps) {
+  const [original,setOriginal]=useState(false);
+  const illustrated=!!diagram&&!original;
   const [fontSize,setFontSize] = useState(17);
   useEffect(() => {
     try {
@@ -48,7 +51,8 @@ export default function NoteContent({ html, title, context }: NoteContentProps) 
       {/* Toolbar */}
       <div className={styles.tools}>
         {context}
-        {/<details\b/i.test(html) && <div className={styles.folds}>
+        {diagram&&<div className={styles.folds}><button type="button" onClick={()=>setOriginal(!original)}>{illustrated?"기존 요약 보기":"도식 요약 보기"}</button></div>}
+        {!illustrated&&/<details\b/i.test(html) && <div className={styles.folds}>
           <button onClick={expandAll}>
             <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
@@ -78,8 +82,9 @@ export default function NoteContent({ html, title, context }: NoteContentProps) 
         </div>
       </div>
 
-      {/* Note HTML content */}
+      {illustrated&&<div style={{"--reading-size":fontSize+"px"} as React.CSSProperties}>{diagram}</div>}
       <div
+        hidden={illustrated}
         ref={contentRef}
         data-note-body=""
         style={{fontSize}}

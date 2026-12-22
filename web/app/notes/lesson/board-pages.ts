@@ -21,6 +21,28 @@ function pieces(node:Node):Piece[]{
   return children;
 }
 
+// Keep the original diagram boundaries within a topic. Each block has its
+// own column headings and layout, but playback and blanks span the sheet.
+export type Topic=Page & {blocks: {page:Page;start:number;ordinal:number}[]};
+export function topicSheets(pages:Page[]){
+  const topics:Topic[]=[];
+  pages.forEach((page,i)=>{
+    const title=page.title.replace(/ \(\d+\/\d+\)$/,"");
+    let topic=topics.at(-1);
+    if(!topic||topic.title!==title){
+      topic={title,columns:[],rows:[],answers:[],blocks:[]};
+      topics.push(topic);
+    }
+    const offset=topic.answers.length;
+    const rows=page.rows.map(row=>row.map(cell=>cell.map(piece=>
+      piece.blank===undefined?piece:{...piece,blank:piece.blank+offset})));
+    topic.blocks.push({page:{...page,title,rows},start:topic.rows.length,ordinal:i+1});
+    topic.rows.push(...rows);
+    topic.answers.push(...page.answers);
+  });
+  return topics;
+}
+
 // Keep the subject of each continued row when a table uses rowspan.
 function tableRows(table:HTMLTableElement){
   const carried:{left:number;value:Piece[]}[]=[];

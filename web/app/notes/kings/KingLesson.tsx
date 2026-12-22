@@ -57,6 +57,14 @@ export default function KingLesson({questions, summary, more}:Props) {
       // incident when the highlighted row is still in the reading area.
       const top = readingTop(root.current);
       const center = (top + window.innerHeight) / 2;
+      const visible=Array.from(article.current?.querySelectorAll<HTMLElement>("[data-book] [data-map-event]")??[])
+        .map(el=>({id:el.dataset.mapEvent,rect:el.getBoundingClientRect()}))
+        .filter(({rect})=>rect.bottom>top&&rect.top<innerHeight)
+        .sort((a,b)=>Math.abs(a.rect.top-center)-Math.abs(b.rect.top-center));
+      if(visible.length&&window.scrollY>120&&!visible.some(row=>selected?.id===row.id)){
+        const event=visible[0].id;
+        return to==="map"?map(event):move(to,{event});
+      }
       const rows = Array.from(article.current?.querySelectorAll<HTMLTableRowElement>("tr[data-reign]") ?? [])
         .map(row=>({name:row.dataset.reign!,rect:row.getBoundingClientRect()}))
         .filter(({rect})=>rect.bottom>top && rect.top<window.innerHeight);
@@ -116,7 +124,9 @@ export default function KingLesson({questions, summary, more}:Props) {
     </>}
     <div className={styles.summary} hidden={view!=="summary"} ref={article}>
       <LessonSummary data={summary} label={selected?.title} date={selected && eventDate(selected)}
-        count={total}/>
+        count={total}>
+        {view==="summary"&&<StudyBoard continuous focus={selected?.id} summary={summary} id={KINGS_NOTE} map={map} practice={event=>practice({event})} count={event=>eventLinks(event).links.length}/>}
+      </LessonSummary>
     </div>
   </div>;
 }
