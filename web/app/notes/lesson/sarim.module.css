@@ -6,8 +6,8 @@
 .bar button:hover,.links button:hover {background:#e4eee7;color:#194f43}
 .bar button:disabled {cursor:default;opacity:.4}
 .transport {display:flex;align-items:center;gap:8px;font-variant-numeric:tabular-nums}
-.transport span {min-width:35px;text-align:center}
-.transport button[aria-label$="판서"] {font:700 24px/1 sans-serif}
+.transport span {min-width:4em;text-align:center}
+.transport button[aria-label$="판서"],.bar .deck button {font:700 22px/1 sans-serif}
 .bar .main,.bar .study[aria-pressed=true] {background:#17594c;color:white;border-color:#17594c;min-width:110px}
 .bar .study {margin-left:auto;background:#fcf2d7;color:#885216;border-color:#e7cc91}
 .track {width:100%;display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
@@ -17,6 +17,8 @@
 
 .board {container-type:inline-size}
 .bar {position:relative;top:auto;z-index:1;margin:0;border-radius:14px 14px 0 0;border-bottom:0;padding:9px 14px;gap:6px}
+.bar :where(button,select,strong) {font-size:inherit}
+.bar > strong {margin-left:auto}
 .track button {min-height:24px}
 .sheet {display:flex;justify-content:center;background:radial-gradient(#bda87940 .7px,transparent .9px) 0 0/19px 19px,#fffef9;border:1px solid #dad7c7;border-radius:0 0 12px 12px;overflow:hidden}
 .paper {display:block;width:100%;max-height:max(345px,calc(100dvh - var(--lesson-content-top,190px) - 138px));font-family:Gaegu,sans-serif;font-weight:700;letter-spacing:-.035em;user-select:none}
@@ -45,9 +47,9 @@
   .links {font-size:11px}
 }
 @container (max-width:351px) {
-  .bar select {width:48px;font-size:10px;padding:0}
-  .transport,.bar button {font-size:10px}
-  .transport span {min-width:25px}
+  .bar button {padding-inline:2px}
+  .transport {gap:2px}
+  .bar select {width:48px;padding:0}
   .bar .track button {font-size:10px}
 }
 
@@ -72,10 +74,9 @@
 
 .track button {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-.deck {display:flex;align-items:center;flex:1 1 340px;min-width:0;gap:6px;margin-right:10px}
-.deck select {flex:1;width:0;text-overflow:ellipsis;font-size:15px;background:#eef4ec;border-color:#b4cabe}
-.deck span {font-variant-numeric:tabular-nums;white-space:nowrap;color:#635b49}
-.deck button {font-size:22px;line-height:1}
+.deck {display:flex;align-items:center;flex:0 0 calc(100% - 512px);min-width:0;gap:6px;margin-right:auto}
+.deck select {flex:1;width:0;min-width:0;text-overflow:ellipsis;background:#eef4ec;border-color:#b4cabe}
+.deck span {width:4.5em;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap;color:#635b49}
 .sheet[data-detail=true] {display:block;overflow:auto}
 .detail {font-family:Gaegu,sans-serif;font-size:clamp(19px,2.25cqw,26px);line-height:1.4;color:#22394b;font-weight:700;padding:22px 4% 32px;word-break:keep-all;overflow-wrap:anywhere}
 .detail h3 {width:fit-content;max-width:100%;margin:0 auto 24px;text-align:center;color:#0c655b;font-size:1.25em;line-height:1.25;position:relative}
@@ -90,6 +91,5 @@
 .picture img {display:block;max-width:100%;max-height:44dvh;margin:0 auto 8px;object-fit:contain}
 @container(max-width:849px){
  .deck {flex-basis:100%;margin-right:0}
- .deck select {width:0;font-size:13px}
  .detail {padding:16px 12px 24px}
 }
