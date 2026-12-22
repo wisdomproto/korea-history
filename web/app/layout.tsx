@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import Header from "@/components/Header";
+import {getAllExamNumbers} from "@/lib/data";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Footer from "@/components/Footer";
 import SideRails from "@/components/SideRails";
@@ -175,7 +176,7 @@ export default function RootLayout({
       <body className="antialiased">
         <div className="flex min-h-screen flex-col">
           <Header {...examMenu()} />
-          <AnnouncementBar />
+          <AnnouncementBar available={getAllExamNumbers()} />
           <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
             {children}
           </main>

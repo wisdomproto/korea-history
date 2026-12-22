@@ -11,15 +11,28 @@ import { usePathname } from "next/navigation";
 
 
 import { useEffect, useMemo, useState } from "react";
+import { historyNotices } from "@/lib/history-notices";
 import { getActiveAnnouncements } from "@/lib/announcements";
 
 const ROTATE_MS = 5000;
 const DISMISS_HOURS = 24;
 const DISMISS_KEY = "announcement_dismissed_until";
 
-export default function AnnouncementBar() {
+export default function AnnouncementBar({available}:{available:number[]}) {
   const pathname = usePathname();
-  const items = useMemo(() => getActiveAnnouncements(), []);
+  const [time,setTime] = useState<number|null>(null);
+  useEffect(()=>{
+    const refresh=()=>setTime(Date.now());
+    refresh();
+    const timer=setInterval(refresh,60000);
+    window.addEventListener("focus",refresh);
+    return ()=>{clearInterval(timer);window.removeEventListener("focus",refresh)};
+  },[]);
+  const items=useMemo(()=>{
+    if(time===null)return [];
+    const now=new Date(time);
+    return [...historyNotices(now,available),...getActiveAnnouncements(now)];
+  },[time,available]);
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -45,7 +58,7 @@ export default function AnnouncementBar() {
 
   if (dismissed || items.length === 0 || /^\/notes\/(?:atlas|s[1-7]-\d{2})$/.test(pathname)) return null;
 
-  const current = items[index];
+  const current = items[index % items.length];
 
   const dismiss = () => {
     try {
@@ -94,7 +107,7 @@ export default function AnnouncementBar() {
               {current.emoji}
             </span>
           )}
-          <span className="truncate">{current.text}</span>
+          <span className="line-clamp-2 whitespace-normal leading-tight">{current.text}</span>
         </Link>
 
         {/* 도트 인디케이터 (메시지 2개 이상일 때만, 데스크탑에서만) */}

@@ -1,3 +1,4 @@
+import historySchedule from "./history-schedule.json";
 /**
  * Multi-Exam Hub data layer.
  *
@@ -347,7 +348,11 @@ function getSchedule(): ExamScheduleFile {
 }
 
 export function getExamSchedule(examTypeId: string): ExamScheduleEvent[] {
-  return getSchedule().byExam[examTypeId] ?? [];
+  const rows = getSchedule().byExam[examTypeId] ?? [];
+  if(examTypeId !== "korean-history") return rows;
+  return [...rows,...historySchedule.rounds.filter(r=>!rows.some(e=>e.date===r.date)).map(r=>({
+    date:r.date, label:r.round+"회 한능검 ("+(r.basic?"기본·심화":"심화")+")", type:"본시험"
+  }))];
 }
 
 export interface NextExamEvent extends ExamScheduleEvent {
@@ -362,7 +367,7 @@ export function getNextExamEvent(
   now: Date = new Date(),
 ): NextExamEvent | null {
   const events = getExamSchedule(examTypeId);
-  const today = new Date(now.toISOString().slice(0, 10) + "T00:00:00Z");
+  const today = new Date(new Date(now.getTime()+9*3600000).toISOString().slice(0, 10) + "T00:00:00Z");
   const upcoming = events
     .map((e) => {
       const d = new Date(e.date + "T00:00:00Z");

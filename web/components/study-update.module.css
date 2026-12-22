@@ -1,0 +1,26 @@
+.notice{margin:auto;width:min(472px,calc(100vw - 28px));max-width:none;max-height:calc(100dvh - 36px);padding:0;border:0;border-radius:22px;overflow:auto;overscroll-behavior:contain;box-shadow:0 18px 90px #071b1966;background:#fffdf7;color:#202e2b;font:500 15px/1.5 var(--gc-font-sans);word-break:keep-all;letter-spacing:-.025em}
+.notice::backdrop{background:#071b19a6;backdrop-filter:blur(3px)}
+:global(html):has(.notice[open]){overflow:hidden}
+.notice button{cursor:pointer}
+.hero{position:relative;background:radial-gradient(circle at 81% 87%,#407761,transparent 40%),#104c42;color:white;padding:28px 26px 24px;overflow:hidden}
+.hero p{font-weight:750;color:#ffdc8e;font-size:14px}
+.hero h2{margin-top:10px;font:800 clamp(23px,6.2vw,31px)/1.35 var(--gc-font-serif);letter-spacing:-.04em}
+.hero em{color:#ffdc8e;font-style:normal}
+.mascot{position:absolute;right:4%;bottom:-8px;width:29%;line-height:0}
+.mascot span{max-width:100%}
+.close{position:absolute;right:10px;top:8px;width:38px;height:38px;display:grid;place-items:center;color:white;border-radius:50%}
+.close:hover{background:#ffffff24}
+.body{padding:6px 25px 0}
+.body li{display:flex;align-items:center;gap:14px;padding:16px 0}
+.body li+li{border-top:1px solid #e7e4d9}
+.body strong{font-size:17px;font-weight:800}
+.body li p{font-size:14px;color:#52615e;margin-top:2px}
+.actions,.footer{display:flex;gap:9px}
+.actions{margin-top:6px}
+.actions a{flex:1;text-align:center;padding:13px 2px;border-radius:11px;background:white;border:1px solid #9fbab3;color:#134e43;font-weight:750}
+.actions a+a{background:#126353;border-color:#126353;color:white;flex:1.2}
+.actions a:hover{filter:brightness(.94)}
+.footer{justify-content:space-between;padding:5px 0;color:#5c655f;font-size:13px}
+.footer button{min-height:42px}
+.footer button:hover{text-decoration:underline}
+@media(max-width:420px){.hero{padding:23px 16px 20px}.hero p{font-size:12px}.body{padding:3px 16px 0}.body li{gap:10px;padding:12px 0}.body strong{font-size:16px}.body li p,.actions a{font-size:13px}.mascot{right:2%;width:26%}}
