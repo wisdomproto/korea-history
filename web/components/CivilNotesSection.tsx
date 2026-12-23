@@ -14,7 +14,7 @@ export default function CivilNotesSection({directory = false}: {directory?: bool
     {directory ? <>
       <Link className={styles.back} href="/">← 기출노트 홈</Link>
       <h1>공무원 요약노트</h1>
-      <p>과목을 고르면 단원별 핵심 정리와 기출문제를 볼 수 있어요.</p>
+      <p>일반행정 4과목의 핵심 개념을 빈칸으로 복습하고, 같은 단원에 나온 국가직 기출을 풀어보세요.</p>
     </> : null}
     <div className={styles.line}>
       <h2>{directory ? "9급 국가직 일반행정" : "공무원 요약노트"}</h2>
@@ -30,7 +30,7 @@ export default function CivilNotesSection({directory = false}: {directory?: bool
           <Link href={href} className={styles.noteLink} prefetch={false}>
             <span aria-hidden="true">{["가","Aa","§","政"][idx]}</span>
             <strong>{note.subject}</strong>
-            <small>{topics.length}단원</small>
+            <small>{topics.length + Number(slug==="korean" || slug==="admin-law")}단원</small>
           </Link>
           {directory && <div className={styles.topics}>
             {topics.slice(0,3).map(t=><Link key={t.topicId} prefetch={false} href={href+"#topic-"+t.topicId}>{t.title.replace(/\s*출제\s*\d+회.*$/,"")}</Link>)}

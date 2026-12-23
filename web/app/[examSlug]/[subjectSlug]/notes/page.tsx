@@ -12,7 +12,6 @@ import NotesHome from "@/app/notes/NotesHome";
 import {
   getNoteForSubjectLabel,
   getNoteTopicsIndex,
-  getQuestionsForTopic,
   getCivilTopic,
 } from "@/lib/civil-notes";
 import {
@@ -22,6 +21,8 @@ import {
 } from "@/lib/civil-notes-auto";
 import CivilNotesHome from "./CivilNotesHome";
 import CivilNoteCombined from "./CivilNoteCombined";
+import NationalNotebook from "@/components/NationalNotebook";
+import { buildCourse, generalAdmin } from "@/lib/national-course";
 import { civilNotesMeta } from "@/lib/civil-seo";
 
 // ISR: 통합 노트는 정적 콘텐츠 — force-dynamic 제거로 봇 크롤마다 재실행 방지.
@@ -70,6 +71,10 @@ export default async function PerSubjectNotes({ params }: PageProps) {
   // 9급/자격증 본문 단권화 매칭 — 모든 단원 통합 accordion (한능검 NoteContent 패턴)
   const civilNoteMeta = getNoteForSubjectLabel(subject.label);
   if (civilNoteMeta) {
+    if (exam.slug === generalAdmin) {
+      const course = buildCourse(subject.slug, civilNoteMeta.slug);
+      if (course) return <NationalNotebook key={course.slug} course={course} base={exam.routes.main} />;
+    }
     const topicsIndex = getNoteTopicsIndex(civilNoteMeta.slug);
     // 각 단원 본문 HTML 로드 (sync, fs.readFileSync — 단원 13개 내외라 비용 무시 가능)
     const topicsFull = topicsIndex

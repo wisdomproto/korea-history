@@ -20,6 +20,8 @@ import {
   getCivilTopic,
 } from "@/lib/civil-notes";
 import { getAutoRelatedTopicsForQuestion, getAutoMeta } from "@/lib/civil-notes-auto";
+import { unitFor, courseTopic, generalAdmin } from "@/lib/national-course";
+import { archivedRow } from "@/lib/national-archive";
 import { civilQuestionMeta, civilQuizJsonLd } from "@/lib/civil-seo";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
@@ -97,6 +99,15 @@ export default async function CbtQuestionPage({ params }: PageProps) {
     examId,
     qNum,
   );
+  const unit = exam.slug === generalAdmin ? unitFor(examId, qNum) : undefined;
+  const old = unit && archivedRow(examId,qNum);
+  const manual = getNoteForSubjectLabel(subject.label);
+  const linked = unit && manual ? (old ? old[2] : [unit]).map(id=>courseTopic(manual.slug,id)).filter(t=>t!==null) : [];
+  if (linked.length && manual) {
+    relatedNotes = linked.map(t=>({ id: manual.slug+"-"+t.topicId, title:t.title,
+      eraLabel:subject.label,sectionId:t.topicId,
+      href:exam.routes.main+"/"+subject.slug+"/notes#topic-"+t.topicId }));
+  }
   if (relatedNotes.length === 0) {
     relatedNotes = getRelatedTopicsForQuestion(
       subject.label,
@@ -165,7 +176,8 @@ export default async function CbtQuestionPage({ params }: PageProps) {
 
         <div className="mt-4 mb-6 flex items-baseline justify-between">
           <h1 className="font-serif-kr text-xl md:text-2xl font-bold text-[var(--gc-ink)]">
-            {cbtQ.originalText && `${examData.date.slice(0,4)}년 ${subject.label} · `}{qNum} / {total}
+            {(old || cbtQ.originalText) && `${examData.date.slice(0,4)}년 ${subject.label} · `}{qNum} / {total}
+            {old && old[1]!==qNum && <small> (원문 {old[1]}번)</small>}
           </h1>
           <Link
             href={`${exam.routes.main}/${subject.slug}/exam`}
@@ -175,6 +187,10 @@ export default async function CbtQuestionPage({ params }: PageProps) {
           </Link>
         </div>
 
+        {old && old[3].startsWith("공통 지문 누락") && <p>원본 데이터에 공통 지문이 빠져 있습니다.</p>}
+        {linked.length>0 && <div className="mb-4 flex flex-wrap gap-2">{relatedNotes.map(n=><Link key={n.id} prefetch={false} className="rounded-xl bg-violet-50 p-3 text-sm font-bold text-violet-800" href={n.href}>
+          관련 요약노트 · {n.title} →
+        </Link>)}</div>}
         {(() => {
           // Manual 단권화 노트 매칭이 있을 때만 drawer 활성화 (full HTML 필요).
           // auto guide 매칭이거나 매칭 0이면 기존 링크형 카드 fallback.
@@ -183,7 +199,9 @@ export default async function CbtQuestionPage({ params }: PageProps) {
             const topicsFull = relatedNotes
               .map((rn) => getCivilTopic(civilNote.slug, rn.sectionId))
               .filter((t): t is NonNullable<typeof t> => t != null);
-            const noteContents: NoteContent[] = topicsFull.map((t) => ({
+            const noteContents: NoteContent[] = linked.length ? linked.map((t,i)=>({
+              ...relatedNotes[i], content:t.html,
+            })) : topicsFull.map((t) => ({
               id: `${civilNote.slug}-${t.topicId}`,
               title: t.title,
               eraLabel: `${civilNote.subject}${t.freq > 0 ? ` · 출제 ${t.freq}회` : ""}`,
