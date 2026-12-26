@@ -4,6 +4,7 @@
  */
 import type { CbtQuestion, CbtExamMeta } from "./cbt-data";
 import type { Question, Exam, Era, Category } from "./types";
+import {nationalArchiveExplanations} from "./national-study-examples";
 
 /**
  * 문자열 hash → 32-bit positive integer (questionId 안정적 부여).
@@ -32,6 +33,9 @@ function extractExamNumber(label: string, examId: string): number {
 }
 
 export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Question {
+  const nationalId=/^((?:g3|w9)\d{8})-\d+$/.exec(q.question_id)?.[1];
+  const reviewed=nationalId?nationalArchiveExplanations[nationalId+":"+q.number]:undefined;
+  const corrected=reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
   // CBT는 4지선다도 있고 5지선다도 있음. 한능검 type은 5-tuple 강제.
   // 빈 문자열로 패딩해서 type 만족.
   const choiceTexts = q.choices.map((c) => c.text || "");
@@ -57,14 +61,15 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     correctAnswer: q.correct_answer,
     passage: q.originalText,
     fullQuestionImage: !!q.originalText,
-    choiceReasons: q.choiceReasons,
+    choiceReasons: corrected??q.choiceReasons,
     answerSource: q.answerSource,
     choiceCount: q.choices.length,
     points: q.originalText ? 5 : 2,
     era: "근대" as Era, // CBT에는 없음 (UI에 표시되어도 의미 없으므로 dummy)
     category: "정치" as Category, // dummy
     difficulty: 2,
-    explanation: q.explanation && !/^\s*\d+\s*$/.test(q.explanation) ? q.explanation : undefined,
+    explanation: corrected?corrected.map((reason,i)=>"①②③④"[i]+" "+reason).join("\n"):
+      q.explanation && !/^\s*\d+\s*$/.test(q.explanation) ? q.explanation : undefined,
   };
 }
 

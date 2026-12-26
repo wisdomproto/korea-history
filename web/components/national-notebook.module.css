@@ -65,6 +65,10 @@
 .numbers button[data-state=true]{background:#dcf9ef;color:#006744}
 .numbers button[data-state=false]{background:#ffede9;color:#9e3721}
 .numbers button[aria-current=step]{background:var(--accent);color:white}
+.numberPager{display:flex;align-items:center;gap:8px;margin-top:12px;color:#615c78}
+.numberPager button{border:1px solid var(--line);border-radius:8px;padding:5px 10px;min-height:34px;background:white;color:var(--accent)}
+.numberPager button:disabled{opacity:.45}
+.numberPager+.numbers{margin-top:8px}
 .challenge{text-align:center;padding:24px 4% 10px}
 .challenge>svg{width:100px;margin:auto}
 .challenge h3{font-size:clamp(19px,2vw,24px);font-weight:750;margin:14px auto 26px;max-width:560px;line-height:1.7}
@@ -135,3 +139,21 @@
 .caseStudy b{color:#6036bf}
 .concepts .caseStudy p{font-size:1rem}
 .drill summary{font-weight:700;color:var(--accent);margin-top:10px;cursor:pointer}
+.studyDivider{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:2px solid var(--line);margin:28px 0 10px;padding-top:20px}
+.sourceList{border:1px solid var(--line);border-radius:12px;background:#faf9fe;padding:14px;margin:18px 0}
+.sourceList summary{font-weight:750;cursor:pointer;color:var(--accent)}
+.sourceList a{display:block;color:var(--accent);padding:6px 0;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.body table{border-collapse:collapse;max-width:100%}
+.body h3{border-bottom:1px solid var(--line);padding-bottom:8px}
+.body :global(.footnote){font-size:13px;color:#605e80;padding-top:8px;border-top:1px solid var(--line)}
+.textbookExamples{margin:28px 0;padding-top:18px;border-top:2px solid var(--line);display:grid;gap:16px;scroll-margin-top:180px}
+.exampleJump{white-space:nowrap;background:var(--soft);border-radius:9px;padding:8px 12px}
+.textbookExamples>h2{margin:0;color:var(--accent)}
+.exampleCard{border:1px solid var(--line);border-radius:16px;background:#faf9fe;padding:20px;min-width:0}
+.exampleTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exampleTabs button{display:grid;gap:3px;min-width:0;border:1px solid var(--line);border-radius:12px;background:white;text-align:left;padding:12px 15px;overflow-wrap:anywhere}
+.exampleTabs button b{color:#38277c}
+.exampleTabs button small{color:#625b7b;font-size:.8rem}
+.exampleTabs button[aria-pressed=true]{background:var(--soft);border-color:var(--accent)}
+.exampleCard>.row:last-child{margin-top:12px}
+@media(max-width:520px){.exampleCard{padding:8px}.exampleTabs button{padding:10px}}

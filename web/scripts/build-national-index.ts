@@ -1,6 +1,8 @@
 import {studyCases} from "../lib/study-case";
 import {contrasts} from "../lib/national-concepts";
 import {koreanWorkbook} from "../lib/korean-workbook";
+import {supplements,isSpellingError} from "../lib/national-study-supplements";
+import {passageReviews} from "../lib/national-passage-reviews";
 import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
@@ -37,9 +39,19 @@ for(const [id,rows] of Object.entries(archive)){
   if(exam.exam_id!==id||exam.questions.length!==rows.length)throw Error(id);
   for(const [num,,,title] of rows){
     const q=exam.questions.find(q=>q.number===num)!;
-    const parts=[[q.text],(q.images??[]).map(ocr),...[1,2,3,4].map(n=>{
+    const checked=passageReviews[id+":"+num];
+    const parts=[[q.text],[...(q.images??[]).map(ocr),...(checked?[checked.cue]:[])],...[1,2,3,4].map(n=>{
       const c=q.choices.find(c=>c.number===n)!;
-      return [c.text??"",...(c.images??[]).map(ocr)];
+      let choice=c.text??"";
+      if(id==="w920170408"&&num===12){
+        choice=choice.replace("totake overhis","to take over his").replace("can'ttake onany","can't take on any")
+          .replace("couldn'ttake offbecause","couldn't take off because").replace("totake aftermy","to take after my");
+      }
+      if(id==="w920050424"&&num===4){
+        choice=choice.replace("intoeffectnext","into effect next").replace("incidenteffecteda","incident effected a")
+          .replace("notaffectmy","not affect my").replace("badaffecton","bad affect on");
+      }
+      return [choice,...(c.images??[]).map(ocr)];
     })];
     add(id,num as number,parts,String(title).startsWith("공통 지문 누락"));
   }
@@ -107,10 +119,85 @@ for(const [code,note] of Object.entries(subjects)){
  }
 }
 
+// Link the additional textbook vocabulary against original question fields.
+// A definition does not itself count as an occurrence. Keep short, ambiguous
+// terms within their primary unit and preserve all actual occurrence masks.
+const escapePattern=(value:string)=>value.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+const irregularEnglish:Record<string,string>={
+  spend:"(?:spend|spends|spent|spending)",hide:"(?:hide|hides|hid|hidden|hiding)",
+  "get on":"(?:get|gets|got|gotten|getting)\\s+on",
+  "make up":"(?:make|makes|made|making)\\s+up",
+  "make over":"(?:make|makes|made|making)\\s+over",
+  "take a stand on":"(?:take|takes|took|taken|taking)\\s+a\\s+stand\\s+on",
+  abhor:"abhor(?:red|ring|s)?",revere:"rever(?:e|ed|es|ing)",deceive:"deceiv(?:e|ed|es|ing)",
+  conceive:"conceiv(?:e|ed|es|ing)",acknowledge:"acknowledg(?:e|ed|es|ing)",
+  aggravate:"aggravat(?:e|ed|es|ing)",facilitate:"facilitat(?:e|ed|es|ing)",
+  appreciate:"appreciat(?:e|ed|es|ing)",meditate:"meditat(?:e|ed|es|ing)",
+  enhance:"enhanc(?:e|ed|es|ing)",substitute:"substitut(?:e|ed|es|ing)",
+  generate:"generat(?:e|ed|es|ing)",
+  "take over":"(?:take|takes|took|taken|taking)\\s+over",
+  "take after":"(?:take|takes|took|taken|taking)\\s+after",
+  "take on":"(?:take|takes|took|taken|taking)\\s+on",
+  "take off":"(?:take|takes|took|taken|taking)\\s+off",
+  "hit upon":"(?:hit|hits|hitting)\\s+upon",
+  "lose track of":"(?:lose|loses|lost|losing)\\s+track\\s+of",
+  "make a point of":"(?:make|makes|made|making)\\s+a\\s+point\\s+of",
+  "take advantage of":"(?:take|takes|took|taken|taking)\\s+advantage\\s+of",
+  "make up for":"(?:make|makes|made|making)\\s+up\\s+for",
+  "make out":"(?:make|makes|made|making)\\s+out",
+  "lag behind":"(?:lag|lags|lagged|lagging)\\s+behind",
+  "catch up":"(?:catch|catches|caught|catching)\\s+up",
+};
+for(const [code,note] of Object.entries(subjects)){
+  for(const [unit,chapter] of Object.entries(supplements[note])){
+    for(const [a,x,b,y] of chapter.pairs){
+      for(const [answer,definition,other,otherDefinition] of [[a,x,b,y],[b,y,a,x]]){
+        const canonical=answer.replace(/\s*\([\u3400-\u9fff]+\)$/u,"");
+        const key=hash(code+":"+canonical);
+        if(answer===other||definition.includes(answer)||isSpellingError(note,unit,definition))continue;
+        // Homographs must be distinguished in context, not counted under both meanings.
+        if(a.replace(/\s*\([\u3400-\u9fff]+\)$/u,"")===b.replace(/\s*\([\u3400-\u9fff]+\)$/u,"")&&a!==b)continue;
+        const aliases=[canonical,...(answer.match(/\(([\u3400-\u9fff]+)\)$/u)?.slice(1)??[])];
+        if(isSpellingError(note,unit,otherDefinition))aliases.push(other);
+        const re=new RegExp(aliases.map(v=>escapePattern(clean(v))).join("|"),"i");
+        const english=code==="w9"&&/^[a-z][a-z .]+$/i.test(answer);
+        const vocabulary=english&&unit==="vocabulary";
+        const wordPattern=english?(irregularEnglish[answer]??escapePattern(answer).replace(/ /g,"\\s+")+
+          (vocabulary&&!answer.includes(" ")?(answer.endsWith("e")?"(?:s|d)?":"(?:s|ed|ing)?"):"")):undefined;
+        const word=wordPattern?new RegExp("\\b(?:"+wordPattern+")\\b","i"):undefined;
+        if(seen.has(key)){
+          const existing=bank.find(item=>item.c.key===key);
+          if(existing&&aliases.length>1)existing.re=new RegExp("(?:"+existing.re.source+")|(?:"+re.source+")","i");
+          if(existing?.word&&word&&vocabulary)existing.word=new RegExp("(?:"+existing.word.source+")|(?:"+word.source+")","i");
+          continue;
+        }
+        const prompt=definition+" → ___";
+        const specialized=(code==="cy"||code==="cz")&&
+          (/^[가-힣 ]{4,}$/.test(canonical)&&canonical.replace(/ /g,"").length>=4||/^[GC]2[CBGE]$/.test(canonical));
+        const scope=vocabulary||aliases.length>1||specialized?"all":"unit";
+        bank.push({code,word,c:{key,unit,answer,prompt,other,refs:[]},re,scope});
+        seen.add(key);
+      }
+    }
+  }
+}
+
 const audit=["과목\t회차ID\t경로번호\t인쇄번호\t유형\t개념\t발문·지문·선지"];
+const fieldAudit=["회차ID\t경로번호\t단원\t발문\t지문\t①\t②\t③\t④\t누락"];
+const fieldReview=["회차ID\t경로번호\t단원\t항목\t발문\t원문 또는 OCR"];
+const fieldCounts:Record<string,{matched:number;structural:number;unmatched:number;absent:number}>={};
+const tsv=(value:string)=>value.replace(/\s+/g," ").trim();
+function isStructuralOption(text:string,stem:string){
+  const value=text.normalize("NFKC").trim();
+  return /^[\sㄱ-ㅎ㉠-㉻①-⑳,ㆍ·－→-]+$/.test(text)||
+    /^(?:\(?[가-라]\)?\s*[-－→,]\s*)+\(?[가-라]\)?$/.test(value)||
+    /^(?:[OX○×⭕❌]\s*[,ㆍ·-]?\s*)+$/i.test(value)||
+    (/몇\s*개|개수/.test(stem)&&/^\d+\s*개$/.test(value));
+}
 for(const q of questions){
  const part=q.parts.map(p=>p.map(clean));
  const found=[];
+ const fieldConcepts=Array.from({length:6},()=>new Set<string>());
  for(const {code,c,re,scope,word} of bank){
    if(!q.id.startsWith(code))continue;
    const primary=q.unit===c.unit;
@@ -122,11 +209,23 @@ for(const q of questions){
    }
    if(mask){
      c.refs.push([q.id,q.num,mask]);found.push(c.answer);
+     for(let i=0;i<6;i++)if(mask&(1<<i))fieldConcepts[i].add(c.answer);
      const row=(archive as Record<string,unknown[][]>)[q.id]?.find(r=>r[0]===q.num);
      audit.push([{g3:"국어",w9:"영어",cy:"행정법총론",cz:"행정학개론"}[code as "g3"|"w9"|"cy"|"cz"],q.id,q.num,row?.[1]??q.num,c.unit,c.answer,["발문","지문","①","②","③","④"].filter((_,i)=>mask&(1<<i)).join(" ")].join("\t"));
    }
  }
- if(!found.length||q.missing)review.push([q.id,q.num,q.unit,q.missing?"지문 누락":"미분류",q.parts[0][0].replace(/\s+/g," ").slice(0,62),q.parts.slice(2).map(p=>p[0].replace(/\s+/g," ").slice(0,14)).join(" / ")].join("\t"));
+ const checked=passageReviews[q.id+":"+q.num];
+ const counts=fieldCounts[subjects[q.id.slice(0,2)]]??={matched:0,structural:0,unmatched:0,absent:0};
+ fieldAudit.push([q.id,q.num,q.unit,...fieldConcepts.map((names,i)=>{
+   const text=q.parts[i].join(" ").trim();
+   if(!text){counts.absent++;return "자료 없음"}
+   if(i>=2&&isStructuralOption(text,q.parts[0].join(" "))){counts.structural++;return "보기 조합"}
+   if(names.size){counts.matched++;return [...names].join(" / ")}
+   counts.unmatched++;
+   fieldReview.push([q.id,q.num,q.unit,["발문","지문","①","②","③","④"][i],tsv(q.parts[0].join(" ")),tsv(text)].join("\t"));
+   return "검토 필요";
+ }),q.missing?(checked?"원문 누락 · 외부 자료 대조":"공통 지문 누락"):""].join("\t"));
+ if(!found.length||q.missing)review.push([q.id,q.num,q.unit,q.missing?(checked?"원문 누락 · 외부 자료 대조":"지문 누락"):"미분류",q.parts[0][0].replace(/\s+/g," ").slice(0,62),q.parts.slice(2).map(p=>p[0].replace(/\s+/g," ").slice(0,14)).join(" / ")].join("\t"));
 }
 for(const {code,c} of bank){
  if(!c.refs.length)continue;
@@ -141,5 +240,8 @@ for(const [code,subject] of Object.entries(subjects)){
 console.log(questions.length,images,bank.length);
 fs.writeFileSync(path.join(input,"review.tsv"),review.join("\n"));
 fs.writeFileSync(path.join(input,"evidence.tsv"),"\uFEFF"+audit.join("\n"));
+fs.writeFileSync(path.join(input,"field-evidence.tsv"),"\uFEFF"+fieldAudit.join("\n"));
+fs.writeFileSync(path.join(input,"field-review.tsv"),"\uFEFF"+fieldReview.join("\n"));
+fs.writeFileSync(path.join(input,"field-coverage.json"),JSON.stringify(fieldCounts,null,2)+"\n");
 if(review.some(r=>r.includes("\t미분류\t")))throw Error("review.tsv 미분류 확인 필요");
 fs.writeFileSync("lib/national-index.json","{\n"+Object.entries(results).map(([s,v])=>"  "+JSON.stringify(s)+": [\n"+v.map(c=>"    "+JSON.stringify(c)).join(",\n")+"\n  ]").join(",\n")+"\n}\n");

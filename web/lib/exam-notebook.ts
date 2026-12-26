@@ -2,6 +2,10 @@ import {practice} from "./exam-drills";
 import {studyCases} from "./study-case";
 import raw from "./national-index.json";
 import {buildCourse} from "./national-course";
+import {studyChapters,unitStudySources,lawCaseNotes} from "./national-textbook";
+import {supplements,isSpellingError} from "./national-study-supplements";
+import {studyExamples} from "./national-study-examples";
+import {createHash} from "node:crypto";
 
 export type Concept={
   key:string;unit:string;answer:string;prompt:string;other:string;
@@ -18,7 +22,7 @@ export function examNotebook(slug:string,note:string){
     u.questions.forEach((p,j)=>lookup.set(p.id+":"+p.question.questionNumber,[i,j]));
     u.archive.forEach((p,j)=>{if(!p.secondary)lookup.set(p.id+":"+p.number,[i,j+u.questions.length]);});
   });
-  return {...header,units:units.map(({topicId,title,questions,archive,pairs})=>{
+  return {...header,units:units.map(({topicId,title,html,questions,archive,pairs})=>{
     const used=new Set(data[note].filter(c=>c.unit===topicId).map(c=>c.prompt.replace(/ → ___$/,"")));
     const concepts=data[note].filter(c=>c.unit===topicId)
       .sort((a,b)=>b.refs.length-a.refs.length||a.answer.localeCompare(b.answer,"ko"))
@@ -45,7 +49,67 @@ export function examNotebook(slug:string,note:string){
     const sample=normalized(lesson.title+lesson.example+lesson.why);
     const anchor=concepts.find(c=>sample.includes(normalized(c.answer)));
     const application=anchor?{title:lesson.title,example:lesson.example,why:lesson.why,key:anchor.key}:null;
-    return {topicId,title,questions,archive,concepts,application};
+    const chapter=studyChapters[note]?.[topicId];
+    const supplement=supplements[note]?.[topicId];
+    if(!supplement)throw Error("기본 이론 보강 누락 "+note+"/"+topicId);
+    // Earlier source notes include embedded problem sets and provisional frequency
+    // labels. Keep that material in its dedicated training view.
+    const blocks=note==="admin-law"?["exam-box","ox-quiz","case-box","trap-box"]:["exam-box","ox-quiz"];
+    let reference=html;
+    for(const block of blocks){
+      const opening=new RegExp('<div[^>]*class="[^"]*\\b'+block+'\\b[^"]*"[^>]*>','g');
+      for(let match=opening.exec(reference);match;match=opening.exec(reference)){
+        const tags=/<\/?div\b[^>]*>/g;tags.lastIndex=opening.lastIndex;
+        let depth=1,end=opening.lastIndex;
+        for(let tag=tags.exec(reference);tag;tag=tags.exec(reference)){
+          depth+=tag[0].startsWith("</")?-1:1;
+          if(!depth){end=tags.lastIndex;break;}
+        }
+        if(depth)break;
+        reference=reference.slice(0,match.index)+reference.slice(end);
+        opening.lastIndex=match.index;
+      }
+    }
+    const escapeHtml=(value:string)=>value.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]!));
+    const rows=new Map<string,string>();
+    for(const [a,x,b,y] of supplement.pairs){
+      for(const [term,definition] of [[a,x],[b,y]]){
+        if(!rows.has(term))rows.set(term,definition);
+      }
+    }
+    const comparisons=Array.from(rows,([term,definition])=>`<tr><th scope="row">${escapeHtml(term)}</th><td>${escapeHtml(definition)}</td></tr>`);
+    const tables=[];
+    for(let i=0;i<comparisons.length;i+=24){
+      tables.push(`<table><thead><tr><th>개념</th><th>의미와 판단 기준</th></tr></thead><tbody>${comparisons.slice(i,i+24).join("")}</tbody></table>`);
+    }
+    const overview=`<h3>단원의 흐름과 판단 기준</h3><p>${escapeHtml(supplement.overview)}</p>`;
+    const cases=note==="admin-law"?lawCaseNotes[topicId]??[]:[];
+    const precedentHtml=cases.length?"<h3>판례로 이해하는 법리</h3>"+cases.map(c=>
+      `<h4>${escapeHtml(c.title)}</h4><p>${escapeHtml(c.body)} <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer">판례 원문 ↗</a></p>`).join(""):"";
+    const examples=(studyExamples[note]?.[topicId]??[]).map(([id,number,label])=>{
+      const coord=lookup.get(id+":"+number);
+      if(!coord)throw Error("대표 기출을 찾을 수 없음 "+id+":"+number);
+      const [i,n]=coord;
+      const dest=units[i],latest=dest.questions[n],old=dest.archive[n-dest.questions.length];
+      return {id,number,label,unitIndex:i,questionIndex:n,year:id.slice(2,6),printed:latest?.question.questionNumber??old.printed};
+    });
+    const textbook={html:overview+(chapter?.html??reference),comparisonHtml:"<h3>개념과 비교 정리</h3>"+tables.join("")+precedentHtml,sources:unitStudySources(note,topicId),reviewed:!!chapter,examples};
+    // Retain all reviewed practice pairs, even when their wording does not
+    // literally occur in a paper. A practice prompt never invents a citation.
+    const drills=[];
+    const prompts=new Set(concepts.flatMap(c=>[c,...c.examples].map(p=>p.prompt.replace(/\s+→ ___$/,""))));
+    for(const [a,x,b,y] of [...supplement.pairs,...pairs]){
+      for(const [answer,cue,other,otherCue] of [[a,x,b,y],[b,y,a,x]]){
+        const prompt=cue.includes("___")||cue.endsWith("?")?cue:cue+" → ___";
+        const signature=prompt.replace(/\s+→ ___$/,"");
+        if(answer===other||cue.toLowerCase().includes(answer.toLowerCase())||prompts.has(signature)||isSpellingError(note,topicId,cue))continue;
+        prompts.add(signature);
+        const key="study-"+createHash("sha256").update([note,topicId,answer,prompt].join("\n")).digest("hex").slice(0,16);
+        const link=concepts.find(c=>c.answer===answer);
+        drills.push({key,answer,prompt,other,why:other+" — "+otherCue.replace("___",other),count:link?.citations.length??null});
+      }
+    }
+    return {topicId,title,questions,archive,concepts,application,textbook,drills};
   })};
 }
 export type Notebook=NonNullable<ReturnType<typeof examNotebook>>;

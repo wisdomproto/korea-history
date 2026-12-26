@@ -12,6 +12,9 @@ for(const [slug,note] of Object.entries({"국어":"korean","영어":"english","�
   let drills=0;
   for(const u of units){
    assert.ok(u.concepts.length);
+   assert.ok(u.textbook.html.includes("단원의 흐름과 판단 기준"),u.topicId);
+   assert.ok(u.textbook.comparisonHtml.includes("개념과 비교 정리"),u.topicId);
+   assert.ok(u.textbook.sources.length,u.topicId);
    const cues=new Set<string>();
    for(const c of u.concepts){
     assert.ok(c.citations.length);
@@ -29,6 +32,27 @@ for(const [slug,note] of Object.entries({"국어":"korean","영어":"english","�
       assert.ok(q||a.printed>0);assert.ok(mask>0&&mask<=63);
       assert.ok(!pairs.has(id));pairs.add(id);
       questions.add(id);
+    }
+   }
+   const drillKeys=new Set<string>();
+   for(const p of u.drills){
+    assert.ok(!drillKeys.has(p.key),p.key);drillKeys.add(p.key);
+    assert.notEqual(p.answer,p.other);
+    assert.ok(!p.prompt.toLowerCase().includes(p.answer.toLowerCase()),p.answer+" "+p.prompt);
+    assert.ok(!cues.has(p.prompt),u.topicId+" "+p.prompt);
+    cues.add(p.prompt);
+    assert.ok(p.count===null||p.count>0);
+    drills++;
+   }
+   assert.ok(cues.size>=15,u.topicId+" 빈칸 수");
+   if(note==="korean"||note==="english"){
+    assert.ok(u.textbook.examples.length>=2,u.topicId+" 적용 예시");
+    for(const example of u.textbook.examples){
+     const dest=units[example.unitIndex],q=dest.questions[example.questionIndex],a=dest.archive[example.questionIndex-dest.questions.length];
+     assert.equal(q?.id??a.id,example.id);
+     assert.equal(q?.question.questionNumber??a.number,example.number);
+     assert.equal(q?.question.questionNumber??a.printed,example.printed);
+     if(q)assert.equal(q.question.choiceReasons?.length,4,example.id+":"+example.number);
     }
    }
   }
