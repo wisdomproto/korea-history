@@ -4,6 +4,7 @@ import raw from "./national-index.json";
 import {buildCourse} from "./national-course";
 import {studyChapters,unitStudySources,lawCaseNotes} from "./national-textbook";
 import {supplements,isSpellingError} from "./national-study-supplements";
+import {reviewNationalBody} from "./national-body-review";
 import {studyExamples} from "./national-study-examples";
 import {createHash} from "node:crypto";
 
@@ -125,8 +126,8 @@ export function examNotebook(slug:string,note:string){
     }
     // Earlier source notes include embedded problem sets and provisional frequency
     // labels. Keep that material in its dedicated training view.
-    const blocks=note==="admin-law"?["exam-box","ox-quiz","case-box","trap-box"]:["exam-box","ox-quiz"];
-    let reference=html;
+    const blocks=note==="admin-law"?["exam-box","ox-quiz","case-box","trap-box"]:note==="admin-pa"?["exam-box","ox-quiz","tldr-box","trap-box"]:["exam-box","ox-quiz"];
+    let reference=note==="admin-law"?html.replace('<div class="case-box">','<div class="tldr-box">'):html;
     for(const block of blocks){
       const opening=new RegExp('<div[^>]*class="[^"]*\\b'+block+'\\b[^"]*"[^>]*>','g');
       for(let match=opening.exec(reference);match;match=opening.exec(reference)){
@@ -164,7 +165,7 @@ export function examNotebook(slug:string,note:string){
       const dest=units[i],latest=dest.questions[n],old=dest.archive[n-dest.questions.length];
       return {id,number,label,unitIndex:i,questionIndex:n,year:id.slice(2,6),printed:latest?.question.questionNumber??old.printed};
     });
-    const textbook={html:overview+(chapter?.html??reference),comparisonHtml:"<h3>개념과 비교 정리</h3>"+tables.join("")+precedentHtml,sources:unitStudySources(note,topicId),reviewed:!!chapter,examples};
+    const textbook={html:overview+reviewNationalBody(note,topicId,chapter?.html??reference),comparisonHtml:"<h3>개념과 비교 정리</h3>"+tables.join("")+precedentHtml,sources:unitStudySources(note,topicId),reviewed:!!chapter,examples};
     // Retain all reviewed practice pairs, even when their wording does not
     // literally occur in a paper. A practice prompt never invents a citation.
     const drills=[];

@@ -122,3 +122,39 @@ test("독해 지문에서 익힐 일반 영어 어휘는 어휘 단원에서 원
  const question=dest.questions[n]??dest.archive[n-dest.questions.length];
  assert.equal(question.id,"w920150418");
 });
+
+test("전체 요약 본문은 오래된 설명과 무관한 암기 내용을 제거하고 핵심 이론을 유지한다",()=>{
+ const all=[ ["국어","korean"], ["영어","english"], ["행정법","admin-law"], ["행정학","admin-pa"] ].map(([slug,note])=>examNotebook(slug,note)!);
+ const units=all.flatMap(course=>course.units);
+ assert.equal(units.length,59);
+ for(const unit of units){
+  const body=unit.textbook.html.replace(/<[^>]*>/g,"");
+  assert.ok(body.length>150,unit.topicId);
+  assert.ok(!/10년 \d+회 출제|외우면 30%는 보장|관련 빈출 키워드 인덱스/.test(body),unit.topicId);
+ }
+ const examples:[number,string,string,string][]=[
+  [0,"spelling","카메라(X)","곳간·셋방·숫자·찻간·툇간·횟수"],
+  [0,"history-language","1997 유네스코 세계기록유산","28자"],
+  [0,"literature-modern","주요 시인:","서술자"],
+  [1,"vocabulary","9급 핵심 빈출 어휘 100선","접두사"],
+  [1,"reading-main","두괄식이 80% 이상","중간이나 끝"],
+  [1,"practical","2022년 이후 대부분 폐지","요청"],
+  [2,"t7","①·③의 기간은 불변기간","제2항의 불가항력 구제기간"],
+  [2,"t13","위헌 시비도 봉쇄","위자료를 청구할 수 있다"],
+  [2,"t14","30일 내 납부","의견제출 기한 내 자진납부"],
+  [2,"t18","기존 사실관계로 진행 중인 절차에는 종전 법령 적용 원칙","중대한 과실 없이"],
+  [2,"t23","위원회 결정은 재판상 화해 효력","조정서가 작성되면"],
+  [2,"reinforce","개인정보보호법 (2011 제정)","통고처분"],
+  [3,"t3","현금흐름표 — 일부 부처","네 가지 재무제표"],
+  [3,"t5","시·군·구 200명+","시·군·자치구 150명"],
+  [3,"t7","한국 50여 개","자산 2조원 이상"],
+  [3,"t10","3·5·5만원","음식물 5만원"],
+  [3,"t12","담배소비세·지방교육세","조정교부금 등 자주재원"],
+  [3,"reinforce","행정정보공개제도","조직 구조와 조정"]
+ ];
+ for(const [subject,topic,obsolete,required] of examples){
+  const body=all[subject].units.find(u=>u.topicId===topic)!.textbook.html.replace(/<[^>]*>/g,"");
+  assert.ok(!body.includes(obsolete),topic+" "+obsolete);
+  assert.ok(body.includes(required),topic+" "+required);
+ }
+});
