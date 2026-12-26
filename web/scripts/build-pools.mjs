@@ -84,8 +84,32 @@ function build(stem, papers) {
   if (/물리|응용역학|구조역학|기계|건축구조|토목|전기|과학$/.test(stem))
     skills.push(...mechanics);
   if (stem.includes("한국사")) {
+    const specificTerms = new Set(
+      "8조법 사출도 서옥제 진대법 칠지도 장군총 천마총 우산국 정사암 화랑도 첨성대 외사정 9서당 5소경 10정 관료전 주자감 신라도 청해진 후백제 사심관 역분전 공음전 벽란도 양현고 철령위 과전법 사간원 신문고 계미자 주자소 호패법 자격루 측우기 북평관 유향소 경재소 직전법 홍문관 현량과 초충도 영정법 대동법 탕평비 속대전 균역법 한전론 장용영 세한도 척화비 운요호 별기군 영선사 보빙사 기기창 박문국 광혜원 제중원 집강소 단발령 경인선 경부선 만세보 경학사 중광단 권업회 삼림령 의민단 의열단 형평사 참의부 가갸날 근우회 국민부 미군정 진보당 호주제".split(
+        " ",
+      ),
+    );
+    const broadEvents = new Set(
+      "독립운동|만세 운동|신분 해방 운동|문자 보급 운동|1차 봉기|정부 수립|서울 점령|서울 재함락|휴전 회담|남북 정상 회담|초대 대통령|관찰사·수령|성종 즉위|문종 즉위|예종 즉위|인종 즉위|숙종 즉위|태종 즉위|무왕 즉위|성왕 즉위".split(
+        "|",
+      ),
+    );
     for (const [key, body] of read(".exam-sources/timeline.json")) {
-      const rx = new RegExp(key.split(" ").map(RegExp.escape).join("\\s*"));
+      // A person's name, place, or common noun alone does not establish that
+      // the question concerns the particular dated event in the atlas.
+      if (broadEvents.has(key)) continue;
+      if (
+        !specificTerms.has(key) &&
+        !/^(?=.{4,}$).*(?:전투|대첩|해전|조약|개혁|운동|정변|봉기|반란|사건|협약|회의|선언|조서|칙령|법령|설립|창립|창간|공포|즉위|폐지|반포|정복|건국|멸망|성립|수립|결성|회담|항쟁|참변|전쟁|함락|천도|설치|제정|시행|파견|헌법|협회|법|령)$/.test(
+          key,
+        )
+      )
+        continue;
+      const rx = new RegExp(
+        "(?:^|[^가-힣a-zA-Z0-9])" +
+          key.split(" ").map(RegExp.escape).join("\\s*") +
+          "(?=$|[^가-힣a-zA-Z0-9]|은|는|이|가|을|를|의|와|과|에|로|도|만)",
+      );
       skills.push([rx, key, body, key, ""]);
     }
   }
