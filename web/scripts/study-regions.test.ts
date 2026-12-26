@@ -4,6 +4,16 @@ import {studyRegions,mapRivers,studyNetwork} from "../lib/study-regions";
 
 const shape = (year:number, name:string) => studyRegions(year)?.features.find(b=>b.name===name)?.d;
 
+test("early state comparison maps show the four northern states and the three Han areas",()=>{
+  for(const year of [-37,1,3]){
+    const features=studyRegions(year)!.features;
+    assert.deepEqual(features.map(b=>b.name),["부여","고구려","옥저","동예","마한","진한","변한"]);
+    assert.equal(new Set(features.map(b=>b.color)).size,7);
+    for(const feature of features) assert.match(feature.d,/^M[\d.,]+(L[\d.,]+)+Z$/);
+  }
+  assert.equal(shape(100,"옥저"),undefined);
+});
+
 test("territorial changes follow the selected year",()=>{
   assert.notEqual(shape(474,"백제"),shape(475,"백제"));
   assert.notEqual(shape(552,"신라"),shape(553,"신라"));

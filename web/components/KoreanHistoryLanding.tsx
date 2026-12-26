@@ -8,6 +8,7 @@ import { HomeIcon } from "./HomeIcons";
 import RecentHistory from "./RecentHistory";
 
 const shortcuts = [
+  ["play","사료 이미지 맞히기","사진을 보고 유물·유적 맞히기","/study/image-quiz"],
   ["quiz","맞춤형 학습","시대와 유형 선택","/study/custom"],
   ["pencil","빈칸 도전","삼국시대 왕 업적","/notes/s1-04?view=board"],
   ["book","오답노트","틀린 문제 다시 풀기","/wrong-answers"],

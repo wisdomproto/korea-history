@@ -136,6 +136,9 @@ export default function NotesHome({ notes, grouped }: Props) {
         <StudyLink href={mapLink} eventId={selectedEvent?.id} className="ml-auto py-2 px-2 text-sm font-bold text-teal-800 hover:underline">전체 연대표 · 역사 지도 →</StudyLink>
       </div>
       {!search && <SourceGallery mode="all" />}
+      {!search && <Link href="/study/image-quiz" className="mb-4 flex items-center justify-between gap-3 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 font-bold text-blue-800 hover:bg-blue-100">
+        <span>🎮 사료 이미지 맞히기</span><span aria-hidden="true">→</span>
+      </Link>}
       {!search && section === "all" && <Link href={imjinHref("hansan", true)}
         className="relative mb-6 flex min-h-32 items-center justify-between gap-3 overflow-hidden rounded-2xl bg-[#143e38] px-5 py-5 text-white sm:px-7">
         <span aria-hidden="true" className="absolute inset-0" style={{background: "linear-gradient(95deg,#123c36 8%,rgba(19,61,54,.94) 32%,rgba(19,61,54,.26) 90%),url(/history-map/east-asia-relief.webp) 54% 75% / 145% auto"}}/>

@@ -40,6 +40,7 @@ export default function HomePage() {
               <Link href="/exam"><HomeIcon name="quiz"/>회차별 기출</Link>
               <Link href="/notes"><HomeIcon name="note"/>요약노트</Link>
               <Link href="/notes/atlas"><HomeIcon name="map"/>역사 지도</Link>
+              <Link href="/study/image-quiz"><HomeIcon name="play"/>사료 이미지 퀴즈</Link>
             </div>
           </section>
           <section>

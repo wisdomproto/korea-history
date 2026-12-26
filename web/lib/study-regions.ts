@@ -27,6 +27,42 @@ const east:Point[] = [[129.9,39.2],[130,37.7],[129.9,35.3]];
 const united = () => area("통일 신라","#e3ac43",[128.15,36.35],
   [[124.8,38.8],[125.8,39.03],[126.6,38.89],[127.46,39.19],[128.1,39.15]],east,south);
 
+// The early-state lesson uses representative settlement areas around the
+// Songhua River, Yalu River and east coast, as described in Korean history
+// textbooks (국사편찬위원회 우리역사넷, 여러 나라의 성장).
+// https://contents.history.go.kr/eh_kk/teach/notebook/data/05_d01_1.htm
+// https://contents.history.go.kr/data/pdf/eh/eh_r0045_0010.pdf#page=2
+// The outlines are teaching approximations, especially for Okjeo and Dongye.
+export function earlyStateEra(year:number) {
+  return year >= -37 && year < 100;
+}
+
+function earlyStates(year:number):Diagram {
+  const coastDivide:Point[] = [[127.05,39.57],[127.49,39.55],[128.5,39.55]];
+  const upperEast:Point[] = [[128.4,41.32],[128.9,41.86],[129.55,42.25],[130.35,42.52],[131.35,42.4]];
+  // The three Han groupings share illustrative boundaries along the western
+  // and southeastern settlement regions. These are not surveyed borders.
+  const mahanEast:Point[] = [[127.83,37.35],[127.7,36.8],[127.72,36.38],[127.84,35.93],[127.68,35.62],[127.74,34.8],[127.65,33.9]];
+  const jinByeon:Point[] = [mahanEast[3],[128.18,35.98],[128.42,35.78],[128.55,35.54],[128.83,35.45],[129.2,35.13],[129.9,35.3]];
+  const features = [
+    area("부여","#83a9dc",[126.65,44.23],
+      [[124.85,43.04],[124.4,44.08],[125.25,45.05],[126.55,45.4],[128.15,45.0],[129.12,44.28],[128.8,43.35],[127.4,42.65],[126.03,42.75]]),
+    area("고구려","#de7661",[126.43,41.38],
+      [[124.8,41.4],[126,42.35],[127.45,42.38],[128.4,41.32],[127.53,40.33],[125.65,40.48]]),
+    area("옥저","#71b7a7",[129.0,41.25],
+      [coastDivide[0],[127.32,40.13],[127.72,40.71]],upperEast,[[130.95,41.25],[129.32,40.15]],back(coastDivide)),
+    area("동예","#b697da",[128.4,38.65],
+      coastDivide,[[130.04,38.0],[129.85,37.0],[128.3,37.25],[127.88,38.05],[127.49,38.9]]),
+    area("마한","#e3ac43",[126.75,35.85],
+      [[125.35,37.45],[126.35,37.55],[127.18,37.51]],mahanEast,[[125.25,33.9]]),
+    area("진한","#d998b1",[129.0,36.22],
+      [[128.3,37.02],[129.75,37.06]],back(jinByeon),back(mahanEast.slice(0,4))),
+    area("변한","#91bd67",[128.45,35.19],
+      jinByeon,[[129.2,34.15],[127.65,33.9]],back(mahanEast.slice(3))),
+  ];
+  return draw(year,"여러 나라의 성장 · 대략적인 분포 지역",features);
+}
+
 function kingdoms(year:number):Diagram {
   const early = year < 313;
   const lost = year >= 475 && year < 551;
@@ -129,6 +165,7 @@ function provinces(year:number):Diagram {
 }
 
 export function studyNetwork(year:number): Diagram | undefined {
+  if(earlyStateEra(year)) return earlyStates(year);
   if(year>=-57 && year<676) return kingdoms(year);
   if(year>=676 && year<926) return balhae(year);
   if(year>=926 && year<936) return draw(year,"후삼국",laterKingdoms(year));

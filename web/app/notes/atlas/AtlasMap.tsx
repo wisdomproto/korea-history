@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Geography, SiteDialog } from "./Geography";
 import { landmarksAt, type SiteKind, type MapSite } from "@/lib/atlas-landmarks";
-import { studyRegions, type Snapshot } from "@/lib/study-regions";
+import { earlyStateEra, studyRegions, type Snapshot } from "@/lib/study-regions";
 import { createPortal } from "react-dom";
 import type { HistoryEvent, HistoryPlace, HistoryTopic } from "@/lib/history-events";
 import { eventDate, formatHistoryYear } from "@/lib/history-events";
@@ -75,8 +75,8 @@ function Movement({origin, target, scale}: {origin:HistoryPlace; target:HistoryP
     <text y="-28" textAnchor="middle" fontSize="32" fontWeight="800" fill="#fffdea" stroke="#263b30" strokeWidth="9" paintOrder="stroke">{origin.label}</text>
   </g>;
 }
-interface Props {phase?:number;battle?:Battle;year:number;event?:HistoryEvent;events:HistoryEvent[];unitTitle:string;onSelect:(event:HistoryEvent)=>void;kingLesson?:boolean;lesson?:boolean}
-export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onSelect,kingLesson}:Props){
+interface Props {phase?:number;battle?:Battle;year:number;event?:HistoryEvent;events:HistoryEvent[];unitTitle:string;onSelect:(event:HistoryEvent)=>void;kingLesson?:boolean;lesson?:boolean;embedded?:boolean}
+export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onSelect,kingLesson,embedded}:Props){
   const [view,setView]=useState<View>(EAST_ASIA); const [snapshots,setSnapshots]=useState<Snapshot[]>([]); const [loadingBoundaries,setLoadingBoundaries]=useState(true); const [pinned,setPinned]=useState(false); const [borders,setBorders]=useState(true); const [cities,setCities]=useState(true); const [territory,setTerritory]=useState<string|null>(null); const [mapExpanded,setMapExpanded]=useState(false); const [mapMode,setMapMode]=useState<"terrain"|"flat">("flat");
   const svg=useRef<SVGSVGElement>(null);const drag=useRef<{x:number;y:number;view:View}|null>(null);
   useEffect(()=>{let cancelled=false;fetch("/history-map/historical-boundaries.json").then(r=>{if(!r.ok)throw Error();return r.json();}).then((data:{snapshots:Snapshot[]})=>{if(!cancelled)setSnapshots(data.snapshots);}).catch(()=>{}).finally(()=>{if(!cancelled)setLoadingBoundaries(false);});return()=>{cancelled=true;};},[]);
@@ -130,6 +130,16 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
     setCatalog(false);
     if (pinned) return;
     if(battle&&size[0]&&size[1]){setView(bounded(battleView(battle,size[0],size[1])));return;}
+    if(earlyStateEra(year)){
+      if(event?.id==="n102-1-4"){
+        // Focus the southern peninsula so the three smaller Han areas remain
+        // readable together on both portrait and landscape screens.
+        const height=550, width=Math.min(W,height*size[0]/Math.max(size[1],1));
+        const [x,y]=mapProject({lon:127.6,lat:35.85});
+        setView(bounded({x:x-width/2,y:y-height/2,width,height}));
+      }else setView({x:0,y:55,width:W,height:1470});
+      return;
+    }
     if(year>=698 && year<926 && (!visibleSite || onMap(visibleSite) && visibleSite.lat>=33)){
       setView({x:0,y:0,width:W,height:1470});
       return;
@@ -170,7 +180,12 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
   // Reserve names in screen space before adding cities, pins and terrain.
   const regionLabels: {name:string;x:number;y:number;font:number;half:number}[]=[];
   if(showBorders)for(const b of snapshot?.features??[]){
-    const [x,y]=labelPosition(b.label);
+    const early = earlyStateEra(year);
+    // The selected early state's place marker already names it. Keep the
+    // remaining state labels in their own areas instead of shifting them
+    // into a neighboring territory to avoid the marker.
+    if(early && visibleSite?.label.startsWith(b.name+" ·"))continue;
+    const [x,y]=early ? b.label : labelPosition(b.label);
     const font=unit*(diagram ? (year>=936 ? 17 : 21) : b.name.length>10?13:19);
     const half=(b.name.length*.55+.15)*font;
     if(x-half<frame.x||x+half>frame.x+frame.width||y-font<frame.y||y>frame.y+frame.height-unit*43)continue;
@@ -233,7 +248,7 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
           <button onClick={()=>changeMode("terrain")} aria-pressed={!flat}>실제 지형</button>
         </div>
         <button onClick={()=>setPinned(p=>!p)} aria-pressed={pinned} title="사건을 바꿔도 현재 지도 위치와 배율을 유지합니다">{pinned?"고정 해제":"지도 고정"}</button>
-        <button onClick={()=>setMapExpanded(p=>!p)} aria-label={mapExpanded?"큰 지도 닫기":"지도 크게 보기"}>{mapExpanded?"닫기":"⛶"}</button>
+        {!embedded&&<button onClick={()=>setMapExpanded(p=>!p)} aria-label={mapExpanded?"큰 지도 닫기":"지도 크게 보기"}>{mapExpanded?"닫기":"⛶"}</button>}
       </div>
     </div>
     <div className={`${styles.mapWrap} ${flat ? styles.strategyMapWrap : ""}`}>
@@ -268,7 +283,7 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
       <div className={styles.mapAttribution}>Mapzen{layers.rivers && " · Natural Earth"}{!diagram && snapshot && " · Historical Basemaps"}</div>
     </div>
     <div className={styles.legend}>
-      <div hidden={!!battle} className={styles.boundaryCaption}>{!borders?"경계 숨김":diagram?.caption ?? (loadingBoundaries?"경계 자료 읽는 중":snapshot?formatHistoryYear(snapshot.year)+" 경계 자료":"경계 자료 미수록")}<small>{diagram ? "지형 기반 추정 경계" : "시기별 참고 지도"}</small></div>
+      <div hidden={!!battle} className={styles.boundaryCaption}>{!borders?"경계 숨김":diagram?.caption ?? (loadingBoundaries?"경계 자료 읽는 중":snapshot?formatHistoryYear(snapshot.year)+" 경계 자료":"경계 자료 미수록")}<small>{earlyStateEra(year) ? "학습용 추정 영역" : diagram ? "지형 기반 추정 경계" : "시기별 참고 지도"}</small></div>
       {layers.sites&&allSites.length>0&&<button className={styles.siteList} onClick={()=>setCatalog(true)} aria-haspopup="dialog">{category??"유적"} {visibleSites.length}곳 · 필터 ▾</button>}{layers.sites&&(category||matchedOnly)&&<button onClick={()=>{setCategory(null);setMatchedOnly(false)}}>필터 해제 ×</button>}{snapshot&&showBorders?snapshot.features.map(b=><button key={b.name} aria-pressed={territory===b.name} onClick={()=>setTerritory(t=>t===b.name?null:b.name)}><i style={{background:b.color}}/>{b.name}</button>):<span>{!borders?"경계 표시를 다시 켤 수 있습니다.":loadingBoundaries?"경계 자료를 불러오는 중입니다.":"이 연도의 검증된 경계 자료가 없습니다."}</span>}{origin&&<span>화살표는 이동 방향을 나타냅니다.</span>}{war&&<><span><i style={{background:"#eb7857"}}/>일본군 진격</span><span><i style={{background:"#91e6b7"}}/>의병 활동</span><span><i style={{background:"#ffe0a1"}}/>조정 피란</span></>}</div>
     {(catalog||!!picked.length) && <SiteDialog items={catalog?allSites:picked} year={year} close={closeSites} focus={focusSite} category={category} changeCategory={setCategory} matchedOnly={matchedOnly} setMatchedOnly={setMatchedOnly} catalog={catalog}/> }
   </section>;

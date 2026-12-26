@@ -122,6 +122,18 @@ const after: Record<string,string> = {
   gwangju: "n606-1929", liberation: "n701-1945-1", election: "n704-1948-4",
   april: "n707-1960", may: "n711-1980-1", june: "n712-1987-2",
 };
+// These sites represent the areas associated with the early states. The
+// historical state name is needed on the map alongside the modern locator.
+const earlyStatePlaceLabels: Record<string, string> = {
+  "n102-1": "부여 · 쑹화강 유역",
+  "goguryeo": "고구려 · 졸본 일대",
+  "n102-1-1": "고구려 · 국내성(지안)",
+  "n102-3": "고구려 · 국내성(지안)",
+  "n102-1-2": "옥저 · 함흥 일대",
+  "n102-1-3": "동예 · 강원 북부 해안",
+  "n102-1-4": "마한 · 익산 일대",
+  "n102-250": "변한·금관가야 · 김해",
+};
 function combineEvents() {
   const result = featured.filter(e => !after[e.id]);
   const insert = new Map(featured.map(e => [after[e.id], e]));
@@ -132,7 +144,9 @@ function combineEvents() {
     const next = insert.get(id);
     if (next) result.push(next);
   }
-  return result.sort((a,b) => a.year-b.year);
+  return result.map(event => event.place && earlyStatePlaceLabels[event.id]
+    ? {...event, place: {...event.place, label: earlyStatePlaceLabels[event.id]}}
+    : event).sort((a,b) => a.year-b.year);
 }
 export const HISTORY_EVENTS = combineEvents();
 export function eventDate(event: HistoryEvent) { return event.dateLabel ?? formatHistoryYear(event.year); }
