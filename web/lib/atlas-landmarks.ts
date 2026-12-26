@@ -15,15 +15,15 @@ export interface Landmark {
 }
 // Coordinates mark the original site or complex, not necessarily the current object.
 const originals:Landmark[] = [
-  {name:"광개토왕릉비",kind:"비석",start:414,lon:126.215,lat:41.145,date:"414년 건립",place:"지안 · 국내성 동북쪽",info:"장수왕이 아버지 광개토왕의 업적을 기려 세웠다. 신라에 군사를 보낸 기록도 남아 있다.",article:"E0005058",image:["s1-04","s1-04-0"]},
+  {name:"광개토왕릉비",kind:"비석",start:414,lon:126.215,lat:41.145,date:"414년 건립",place:"지안 · 국내성 동북쪽",info:"장수왕이 아버지 광개토왕의 업적을 기려 세웠다. 신라에 군사를 보낸 기록도 남아 있다.",article:"E0005058",image:["s1-04","plate-20"]},
   {name:"충주 고구려비",kind:"비석",start:480,lon:127.855,lat:37.028,date:"5세기 추정 · 연대 논쟁",place:"충주 · 중앙탑면",info:"고구려와 신라의 관계를 보여 주는 비석이다. 정확한 건립 연도는 밝혀지지 않아 노트의 대표 연도인 480년부터 표시한다.",article:"E0053885"},
   {name:"황룡사",kind:"사찰",start:553,lon:129.234,lat:35.838,date:"553년 착공",place:"경주 · 월성 동쪽",info:"진흥왕 때 궁궐을 지으려던 자리에 절을 짓기 시작했다.",article:"E0065126"},
   {name:"북한산 진흥왕 순수비",kind:"비석",start:555,lon:126.971,lat:37.629,date:"6세기 중반 추정",place:"서울 · 북한산 비봉",info:"신라의 한강 유역 진출을 보여 준다. 정확한 건립 연도에는 이견이 있어 노트의 대표 연도인 555년부터 표시한다.",article:"E0024796"},
   {name:"창녕 진흥왕 척경비",kind:"비석",start:561,lon:128.503,lat:35.541,date:"561년 건립",place:"창녕 · 교상리 일대",info:"신라가 가야 지역으로 세력을 넓힌 사실을 보여 준다. 비문에 왕을 수행한 사람들의 관등과 직책이 기록돼 있다.",article:"E0055364"},
-  {name:"미륵사 석탑",kind:"사찰",start:639,lon:127.031,lat:36.012,date:"639년 사리 봉안",place:"익산 · 미륵사지",info:"서탑에서 나온 금제 사리봉영기에 백제 왕후가 사리를 봉안한 사실이 기록돼 있다. 이 연도는 절의 창건 연도와 구분한다.",article:"E0076920",image:["s1-12","s1-12-5"]},
-  {name:"부석사",kind:"사찰",start:676,lon:128.688,lat:36.998,date:"676년 창건",place:"영주 · 봉황산",info:"의상이 창건한 화엄종 사찰이다. 고려 시대 주심포 건축인 무량수전으로도 알려져 있다.",article:"E0024299",image:["s1-13","s1-13-1"]},
-  {name:"불국사",kind:"사찰",start:751,lon:129.332,lat:35.79,date:"751년 중창 시작 전승",place:"경주 · 토함산",info:"『삼국유사』는 경덕왕 때 김대성이 불국사를 지었다고 전한다. 대웅전 앞의 다보탑과 석가탑을 비교해 보자.",article:"E0024933",image:["s1-12","57020-3","seokguram"]},
-  {name:"해인사",kind:"사찰",start:802,lon:128.098,lat:35.802,date:"802년 창건 전승",place:"합천 · 가야산",info:"신라 애장왕 때 순응과 이정이 세웠다고 전한다. 고려대장경판을 보관하는 장경판전으로 유명하다.",article:"E0000277",image:["s2-11","s2-11-4"]},
+  {name:"미륵사 석탑",kind:"사찰",start:639,lon:127.031,lat:36.012,date:"639년 사리 봉안",place:"익산 · 미륵사지",info:"서탑에서 나온 금제 사리봉영기에 백제 왕후가 사리를 봉안한 사실이 기록돼 있다. 이 연도는 절의 창건 연도와 구분한다.",article:"E0076920",image:["s1-12","plate-43"]},
+  {name:"부석사",kind:"사찰",start:676,lon:128.688,lat:36.998,date:"676년 창건",place:"영주 · 봉황산",info:"의상이 창건한 화엄종 사찰이다. 고려 시대 주심포 건축인 무량수전으로도 알려져 있다.",article:"E0024299",image:["s2-11","plate-80"]},
+  {name:"불국사",kind:"사찰",start:751,lon:129.332,lat:35.79,date:"751년 중창 시작 전승",place:"경주 · 토함산",info:"『삼국유사』는 경덕왕 때 김대성이 불국사를 지었다고 전한다. 대웅전 앞의 다보탑과 석가탑을 비교해 보자.",article:"E0024933",image:["s1-12","plate-47","seokguram"]},
+  {name:"해인사",kind:"사찰",start:802,lon:128.098,lat:35.802,date:"802년 창건 전승",place:"합천 · 가야산",info:"신라 애장왕 때 순응과 이정이 세웠다고 전한다. 고려대장경판을 보관하는 장경판전으로 유명하다.",article:"E0000277",image:["s2-11","plate-84"]},
   {name:"백운동서원",kind:"서원",start:1543,lon:128.58,lat:36.926,date:"1543년 설립",place:"영주 · 순흥",info:"풍기 군수 주세붕이 안향을 기리기 위해 세운 서원이다.",article:"E0067203",image:["s3-07","heritage-sosu-seowon"]},
   {name:"남계서원",kind:"서원",start:1552,lon:127.777,lat:35.527,date:"1552년 설립",place:"함양 · 수동면",info:"정여창의 학문과 덕행을 기리기 위해 지역 유림이 세웠다.",article:"E0062183"},
   {name:"옥산서원",kind:"서원",start:1572,lon:129.16,lat:36.011,date:"1572년 설립",place:"경주 · 안강읍",info:"이언적을 기리기 위해 세운 서원이다. 인근 독락당과 함께 이언적의 자취를 볼 수 있다.",article:"E0038725"},
@@ -31,17 +31,26 @@ const originals:Landmark[] = [
   {name:"탕평비",kind:"비석",start:1742,lon:126.996,lat:37.584,date:"1742년 건립",place:"서울 · 성균관",info:"영조가 붕당의 폐단을 경계하고 탕평의 뜻을 유생에게 알리기 위해 세웠다.",article:"E0058858"}
 ];
 
-const embedded:Record<string,string>={
-  백두산정계비:"s5-04-1",
-  상하이임시정부청사:"s6-04-0",상경용천부:"s1-12-0",강화고인돌:"s1-01-1",첨성대:"s1-04-1",지산동고분군:"s1-04-3",감은사지:"s1-07-0",
-  쌍봉사:"s1-12-2",월정사:"s1-12-3",경천사지십층석탑:"s1-12-4",관촉사:"s1-13-2",
-  경복궁:"s3-01-0",독립문:"s5-04-0","국립5·18민주묘지":"s7-11-0"
+const embedded: Record<string, Landmark["image"]> = {
+  백두산정계비: ["s5-04","s5-04-1"],
+  상하이임시정부청사: ["s6-04","s6-04-0"],
+  상경용천부: ["s1-09","heritage-balhae-capital"],
+  강화고인돌: ["s1-01","plate-8"],
+  첨성대: ["s1-04","plate-21"],
+  지산동고분군: ["s1-05","heritage-jisan-tombs"],
+  감은사지: ["s1-07","plate-30"],
+  쌍봉사: ["s1-12","plate-51"],
+  월정사: ["s1-12","plate-52"],
+  경천사지십층석탑: ["s1-12","plate-53"],
+  관촉사: ["s1-13","plate-58"],
+  경복궁: ["s3-01","plate-88"],
+  독립문: ["s5-04","plate-120"],
+  "국립5·18민주묘지": ["s7-11","plate-156"],
 };
 const normalize=(s:string)=>s.replace(/\s/g,"");
 const sites=register.map(entry=>{
   const original=originals.find(o=>normalize(o.name)===entry.name);
-  const key=embedded[entry.name];
-  const image:Landmark["image"]=original?.image??(key?[key.slice(0,key.lastIndexOf("-")),key]:undefined);
+  const image = original?.image ?? embedded[entry.name];
   const item:Landmark=original??{
     ...entry,kind:entry.kind as SiteKind,image,article:entry.ref.startsWith("E")?entry.ref.split("-")[0]:"",info:"",
     date:(entry.start<0?"기원전 "+(-entry.start):entry.start)+"년경부터 표시 · 학습용 기준"

@@ -1,11 +1,13 @@
 import { comparable } from "./note-passages";
 import type { HistoryEvent } from "./history-events";
 import type { StudySource } from "./source-types";
+import { reviewedSourcePhotos } from "./reviewed-source-photos";
 
 const licenses = {
   "KOGL Type 1": ["공공누리 제1유형", "https://www.kogl.or.kr/info/licenseType1.do"],
   "Public domain": ["퍼블릭 도메인", "https://creativecommons.org/publicdomain/mark/1.0/"],
   "CC0": ["CC0", "https://creativecommons.org/publicdomain/zero/1.0/"],
+  "CC BY 2.0": ["CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/"],
   "CC BY 4.0": ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   "CC BY-SA 2.0": ["CC BY-SA 2.0", "https://creativecommons.org/licenses/by-sa/2.0/"],
   "CC BY-SA 3.0": ["CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0/"],
@@ -128,6 +130,24 @@ const photos: HeritagePhoto[] = [
     terms: ["철기","세형 동검"],
     file: "Slender bronze dagger in Korea in 2004.jpg",
     credit: "AsPJT", license: "CC0",
+  },
+  {
+    slug: "gaya-iron-ingots", kind: "artifact", title: "덩이쇠(철정)",
+    caption: "가야 · 국립중앙박물관 전시",
+    detail: "가운데가 잘록하고 양쪽 끝이 넓은 철판입니다. 변한과 가야의 철 생산, 화폐처럼 사용한 철, 낙랑·왜와의 교역을 연결해 기억하세요. 사진은 가야 유물입니다.",
+    notes: ["s1-02"], events: ["n102-250"],
+    terms: ["삼한","변한","덩이쇠","철 교역"], matches: [62003,79004],
+    file: "Gaya Confederacy Iron (17377792973).jpg",
+    credit: "Gary Todd · 국립중앙박물관 전시 촬영", license: "CC0",
+  },
+  {
+    slug: "wunu-mountain", kind: "site", title: "오녀산성 원경",
+    caption: "고구려 초기 · 중국 랴오닝성 환런",
+    detail: "산 위의 평탄한 정상과 깎아지른 절벽을 살펴보세요. 졸본에 세워진 고구려 초기 산성으로 추정되며, 이후 국내성으로 천도했습니다.",
+    notes: ["s1-02"], events: ["n102-1-1","n102-3"],
+    terms: ["고구려","졸본","오녀산성"], matches: [55003],
+    file: "五女山远景.jpg",
+    credit: "Ndpy007", license: "CC BY-SA 3.0",
   },
   {
     slug: "samguk-yusa", kind: "record", title: "삼국유사 권1~2",
@@ -544,6 +564,62 @@ const photos: HeritagePhoto[] = [
     credit: "서울특별시청", license: "KOGL Type 1",
   },
   {
+    slug: "jeon-bongjun", kind: "archive", title: "압송되는 전봉준",
+    caption: "1895년 · 동학 농민 운동 이후",
+    detail: "순창에서 체포된 전봉준이 재판을 받기 위해 압송되는 당시의 사진이다. 우금치 전투 이후의 일을 떠올리자.",
+    notes: ["s5-03"], terms: ["전봉준","동학 농민 운동","우금치 전투"], events: ["n503-1894-7"],
+    file: "Jeon Bong-jun under arrest (27 February 1895).jpg",
+    credit: "Murakami Tenshin (村上天眞)", license: "Public domain",
+  },
+  {
+    slug: "hwangudan-postcard", kind: "archive", title: "환구단 황궁우",
+    caption: "1914년 사진 엽서 · 국립고궁박물관 소장",
+    detail: "고종의 황제 즉위와 대한제국 수립을 떠올리게 하는 환구단의 황궁우이다. 사진은 환구단 본단이 철거된 이후의 모습이다.",
+    notes: ["s5-04"], events: ["empire"], terms: ["대한제국 수립","광무개혁","환구단","황궁우"], matches: [49032,65033],
+    file: "환구단 황궁우 사진 엽서 (cropped).jpg",
+    credit: "국립고궁박물관", license: "Public domain",
+  },
+  {
+    slug: "rain-gauge", kind: "artifact", title: "공주 충청감영 측우기",
+    caption: "조선 · 1837년 제작된 현존 측우기",
+    detail: "비의 양을 측정하는 원통형 기구이다. 세종 때 측우기 제도가 처음 시행되었으며, 사진 속 유물은 조선 후기 제작품이다.",
+    notes: ["s3-02","s3-15"], terms: ["세종","측우기"], events: ["n302-1441"],
+    file: "공주 충청감영 측우기.jpg",
+    credit: "문화재청", license: "KOGL Type 1",
+  },
+  {
+    slug: "election-1948", kind: "archive", title: "5·10 총선거 투표 모습",
+    caption: "1948년 5월 10일 · 국회기록보존소 소장",
+    detail: "제헌 국회 의원을 뽑기 위해 투표하는 유권자들의 모습이다. 총선거 이후 제헌 국회가 개원하고 헌법이 제정되었다.",
+    notes: ["s7-04","s7-05"], terms: ["5·10 총선거","제헌 국회"], events: ["election"],
+    file: "1948SKelection.jpg",
+    credit: "미군정(USAMGIK) · 국회기록보존소", license: "Public domain",
+  },
+  {
+    slug: "inchon-landing", kind: "archive", title: "인천 상륙 작전",
+    caption: "1950년 9월 15일 · 미 해병대 기록 사진",
+    detail: "상륙한 미 해병대가 사다리로 해안 방벽을 넘는 모습이다. 인천 상륙 작전의 성공 후 서울을 수복했다.",
+    notes: ["s7-06"], terms: ["인천 상륙 작전","서울 수복"], events: ["n706-1950-4","n706-1950-5"],
+    file: "Marines Landing at Inchon, Korea, 15 September 1950 (6185783412).jpg",
+    credit: "USMC Archives", license: "CC BY 2.0",
+  },
+  {
+    slug: "hungnam-evacuation", kind: "archive", title: "흥남 철수 작전의 피란민",
+    caption: "1950년 12월 · 메러디스 빅토리호",
+    detail: "중국군이 참전한 뒤 흥남에서 철수하는 과정에서 피란민들이 선박에 승선한 모습이다.",
+    notes: ["s7-06"], terms: ["흥남 철수 작전","중국군 참전"], events: ["n706-1950-9"],
+    file: "Korean refugees aboard SS Meredith Victory in December 1950 (NH 95597).jpg",
+    credit: "미 해군 역사유산사령부(NHHC)", license: "Public domain",
+  },
+  {
+    slug: "armistice-1953", kind: "archive", title: "판문점 정전 협정 조인",
+    caption: "1953년 7월 27일 · 미국 국방부 기록 사진",
+    detail: "유엔군 대표 해리슨과 북한군·중국군 대표 남일이 정전 협정에 서명하는 모습이다.",
+    notes: ["s7-06","s7-14"], terms: ["정전 협정","판문점"], events: ["n706-1953"],
+    file: "Korean War armistice agreement 1953.jpg",
+    credit: "미 해군 F. Kazukaitis", license: "Public domain",
+  },
+  {
     slug: "joint-declaration", kind: "record", title: "6·15 남북 공동 선언문",
     caption: "2000년 · 파주 통일전망대 전시",
     detail: "문서 아래 두 사람의 서명을 찾아보세요. 첫 남북 정상 회담에서 김대중과 김정일이 합의한 선언입니다.",
@@ -560,7 +636,7 @@ export function heritageSources(
   group?: string,
 ): StudySource[] {
   const card = group && comparable(group);
-  return photos.flatMap((photo): StudySource[] => {
+  const primary = photos.flatMap((photo): StudySource[] => {
     const units = photo.notes.flatMap(id => labels.get(id) ?? []);
     if (!units.length) return [];
     // A card can be narrower than an event (e.g. Amsa-dong vs. the Neolithic).
@@ -578,4 +654,5 @@ export function heritageSources(
       },
     }];
   });
+  return [...primary, ...reviewedSourcePhotos(labels, event, group)];
 }

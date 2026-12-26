@@ -10,6 +10,11 @@ export const sourceKinds = {
   paper: "문제 전체",
 } as const;
 export type SourceKind = keyof typeof sourceKinds;
+export interface ImageAppearance {
+  questionId: number;
+  choice?: number;
+  sameType?: boolean;
+}
 export interface StudySource {
   key: string;
   src: string;
@@ -22,6 +27,7 @@ export interface StudySource {
   keywords?: string;
   related?: boolean;
   matches?: number[];
+  imageAppearances?: ImageAppearance[];
   photo?: {
     detail: string;
     credit: string;
@@ -32,10 +38,10 @@ export interface StudySource {
   units?: { id: string; title: string }[];
 }
 
-// Exam scans can contain illustrations, but are not historical sources as a whole.
+// Summary-note illustrations and full exam scans are reference material, not source-gallery photos.
 export function isVisualSource(item: StudySource) {
   if (item.kind === "choice") return !item.related;
-  return !isExamScan(item);
+  return item.kind !== "note" && !isExamScan(item);
 }
 
 export function isExamScan(item: StudySource) {
@@ -55,4 +61,12 @@ export function sourceSelection(items: StudySource[], papers: boolean, includeRe
 
 export function examLabel(id: number) {
   return Math.floor(id / 1000) + "회 " + (id % 1000) + "번";
+}
+
+export function imageAppearanceLabel(appearance: ImageAppearance) {
+  return examLabel(appearance.questionId) + " · " + (appearance.choice ? "그림 선지 " + appearance.choice : "지문 이미지");
+}
+
+export function canOpenSourceQuestion(item: StudySource, id: number) {
+  return item.questionId === id || !!item.matches?.includes(id) || !!item.imageAppearances?.some(a => a.questionId === id);
 }

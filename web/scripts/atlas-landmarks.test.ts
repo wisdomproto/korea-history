@@ -45,12 +45,18 @@ test("landmark catalog has unique references, map coordinates and credited photo
     }
   }
 });
-test("every linked image resolves to a visual source",()=>{
+test("Every linked atlas image is a credited visual source or an explicit note reference",()=>{
   const linked=landmarksAt(2026).flatMap(s=>s.image?[s.image]:[]);
   assert.ok(linked.length>=6);
   for(const [note,key,event] of linked){
     const item=getStudySources(note,event).find(i=>i.key===key);
-    assert.ok(item && isVisualSource(item),key);
+    assert.ok(item, key);
+    if (item.kind === "note") {
+      assert.ok(["s5-04-1", "s6-04-0"].includes(key), key);
+      assert.ok(!isVisualSource(item), key);
+    } else {
+      assert.ok(isVisualSource(item) && item.photo, key);
+    }
   }
 });
 test("river confluence and named ridge geometry",()=>{

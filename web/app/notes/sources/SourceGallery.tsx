@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import PassageViewer from "@/components/PassageViewer";
 import QuestionWithTracking from "@/components/QuestionWithTracking";
-import { examLabel, isExamScan, isVisualSource, sourceKinds, sourceSelection, type SourceKind, type StudySource } from "@/lib/source-types";
+import { canOpenSourceQuestion, examLabel, imageAppearanceLabel, isExamScan, isVisualSource, sourceKinds, sourceSelection, type SourceKind, type StudySource } from "@/lib/source-types";
 import type { Exam, Question } from "@/lib/types";
 import { originalPaper } from "@/lib/exam-choice-sources";
 import { atlasHref, backToNote } from "@/lib/atlas-navigation";
@@ -62,6 +62,7 @@ function Picture({item, items, select}: {item: StudySource; items: StudySource[]
   const original = item.questionId && originalPaper(item.questionId);
   const group = item.questionId ? items.filter(i => i.questionId === item.questionId) : [];
   const comparisons = object && item.matches ? item.matches.flatMap(id => items.filter(i => i.key === String(id))) : [];
+  const relatedQuestions = item.matches?.filter(id => !item.imageAppearances?.some(a => a.questionId === id));
   const [choice, setChoice] = useState(0);
   const exam = comparisons[choice];
   const photo = (i: StudySource) => <button className={styles.image} aria-label={i.title + " 확대"} onClick={() => show("zoom", i.key)}>
@@ -79,15 +80,25 @@ function Picture({item, items, select}: {item: StudySource; items: StudySource[]
         {item.photo ? <>
           <strong>{item.caption}</strong>
           <p>{item.photo.detail}</p>
-          {item.matches?.map(id => <button key={id} className={styles.primary} onClick={() => show("solve", String(id))}>
-            {examLabel(id)} 풀기 →
-          </button>)}
         </> : object ? <>
           <strong>{object.prompt}</strong>
           <p>{object.detail}</p>
           <p className={styles.caution}>{object.caution}</p>
           <a href={object.info} target="_blank" rel="noreferrer">관련 기관 해설 ↗</a>
         </> : <p>{item.caption}</p>}
+        {!!item.imageAppearances?.length && <section className={styles.appearances}>
+          <h3>실제 이미지 출제</h3>
+          {item.imageAppearances.map(appearance => <button key={`${appearance.questionId}-${appearance.choice ?? 0}`} className={styles.appearanceLink} onClick={() => show("solve", String(appearance.questionId))}>
+            <span>{imageAppearanceLabel(appearance)}{appearance.sameType && <small>같은 유형·유적</small>}</span>
+            <span aria-hidden="true">→</span>
+          </button>)}
+        </section>}
+        {item.photo && !!relatedQuestions?.length && <section className={styles.appearances}>
+          <h3>관련 기출</h3>
+          {relatedQuestions.map(id => <button key={id} className={styles.appearanceLink} onClick={() => show("solve", String(id))}>
+            {examLabel(id)} 풀기 <span aria-hidden="true">→</span>
+          </button>)}
+        </section>}
         {group.length > 1 && <div className={styles.group} aria-label="같은 문제의 자료">
           {group.map(i => <button key={i.key} aria-pressed={i.key===item.key} onClick={() => select(i.key)}>
             <img src={i.src} alt="" />{i.choice ? "선택지 " + i.choice : "지문"}
@@ -145,10 +156,10 @@ function Gallery({items:scoped, title, note, group, wait, mode, event}: Props & 
   const [papers, setPapers] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const detail = useRef<HTMLDivElement>(null);
-  const selected = items?.find(i => i.key === params.get("picture"));
-  const zoom = items?.find(i => i.key === params.get("zoom"));
+  const selected = items?.find(i => i.key === params.get("picture") && i.kind !== "note");
+  const zoom = items?.find(i => i.key === params.get("zoom") && i.kind !== "note");
   const solve = Number(params.get("solve"));
-  const solving = !!selected && !!solve && (selected.questionId === solve || selected.matches?.includes(solve));
+  const solving = !!selected && !!solve && canOpenSourceQuestion(selected, solve);
   const panel = solving ? "solve" : selected ? "picture" : "gallery";
   const close = () => dismiss(panel);
   const {available, hasRelated, fallback} = sourceSelection(items ?? [], papers, library || wholeUnit || (!focused && note!==IMJIN_NOTE));
@@ -159,7 +170,7 @@ function Gallery({items:scoped, title, note, group, wait, mode, event}: Props & 
   const compact = (s:string) => s.toLowerCase().replace(/\s+/g,"");
   const search = compact(query);
   const results = available.filter(i => !search ||
-    compact([i.title, i.caption, i.keywords, i.photo?.detail, i.questionId, i.units?.map(n=>n.title).join(" "), sourceKinds[i.kind]].join(" ")).includes(search));
+    compact([i.title, i.caption, i.keywords, i.photo?.detail, i.questionId, i.imageAppearances?.map(imageAppearanceLabel).join(" "), i.units?.map(n=>n.title).join(" "), sourceKinds[i.kind]].join(" ")).includes(search));
   const filtered = results.filter(i => kind==="all" || i.kind===kind);
   const pos = filtered.findIndex(i => i.key===selected?.key);
   const choose = (key:string) => show("picture", key, !!selected);
@@ -203,6 +214,7 @@ function Gallery({items:scoped, title, note, group, wait, mode, event}: Props & 
           <img src={preview(item)} loading="lazy" alt="" />
           <span><small>{sourceKinds[item.kind]}</small><strong>{item.title}</strong>
             {(!inline || item.kind!=="note") && <span>{item.caption}</span>}
+            {!!item.imageAppearances?.length && <small className={styles.appearanceBadge}>이미지 출제 · {examLabel(item.imageAppearances[0].questionId)}{new Set(item.imageAppearances.map(a => a.questionId)).size > 1 ? ` 외 ${new Set(item.imageAppearances.map(a => a.questionId)).size - 1}문항` : ""}</small>}
           </span>
         </button>)}
       </div> : <p className={styles.hint}>{available.length ? "검색 조건에 맞는 자료가 없습니다." : "아직 등록된 자료가 없습니다."}</p>}

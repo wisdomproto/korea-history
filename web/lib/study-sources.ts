@@ -16,6 +16,7 @@ import { withLessonArchive } from "./lesson-archive";
 import { lessonLinks, withEvidence } from "./lesson-links";
 import { comparable } from "./note-passages";
 import { heritageSources } from "./heritage-photos";
+import { withImageAppearances } from "./source-image-appearances";
 
 export function noteImages(note: Note) {
   return [...note.content.matchAll(/<img\b[^>]*>/gi)].flatMap(([tag], index) => {
@@ -48,7 +49,10 @@ export function getStudySources(noteId?: string, eventId?: string, group?:string
   const topics = new Map<number, NonNullable<StudySource["units"]>>();
   const fallback = new Map<number, NonNullable<StudySource["units"]>>();
   const labels = new Map(notes.map(n => [n.id, {id:n.id, title:n.title.replace(/\uFE0F/g,"").trim()}]));
-  const photos = heritageSources(labels, event, group);
+  const exams = getAllExams();
+  const questionExams = noteId ? withLessonArchive(exams) : exams;
+  const questions = new Map(questionExams.flatMap(exam => exam.questions.map(q => [q.id, q] as const)));
+  const photos = heritageSources(labels, event, group).map(item => withImageAppearances(item, questions));
   const rank = new Map(notes.map(n => [n.id, noteRanker(n)]));
   for (const note of notes) {
     const label = labels.get(note.id)!;
@@ -100,8 +104,7 @@ export function getStudySources(noteId?: string, eventId?: string, group?:string
   const imjinMatches = unit && event && !group
     ? new Set(lessonLinks(getLesson(notes[0]).links, {event:event.id}).map(l=>l.id))
     : undefined;
-  const exams = getAllExams();
-  for (const { questions } of noteId ? withLessonArchive(exams) : exams) {
+  for (const { questions } of questionExams) {
     for (const q of questions) {
       const id = q.id;
       const hint = imjinSources[id];
@@ -133,8 +136,9 @@ export function getStudySources(noteId?: string, eventId?: string, group?:string
   if (noteId) images.sort((a,b) => a.priority - b.priority);
   for (const {item} of images) push(item);
   const catalog = [...entries.values()].map(i => {
-    const label = i.noteId && labels.get(i.noteId);
-    return label ? {...i, units:[label]} : i;
+    const item = i.kind === "object" ? withImageAppearances(i, questions) : i;
+    const label = item.noteId && labels.get(item.noteId);
+    return label ? {...item, units:[label]} : item;
   });
   if (noteId && noteId !== KINGS_NOTE && (group || (!unit && event))) {
     const {topics,links}=getLesson(notes[0]);

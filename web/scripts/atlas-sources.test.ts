@@ -173,17 +173,16 @@ test("Source photos have local files, attribution and valid practice links", () 
   const photos = getStudySources().filter(i => i.photo);
   assert.ok(photos.length > 0);
   for (const item of photos) {
-    assert.match(item.src, /^\/heritage\/[a-z0-9-]+\.jpg$/);
+    assert.match(item.src, /^(?:\/heritage\/[a-z0-9-]+\.jpg|\/history-plates\/\d+\.webp)$/);
     assert.ok(statSync("public" + item.src).size > 0, item.key);
     assert.ok(item.photo!.credit && item.photo!.detail && item.photo!.license);
-    assert.match(item.photo!.source, /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
+    assert.match(item.photo!.source, /^https:\/\/(?:commons\.wikimedia\.org\/wiki\/File:|www\.heritage\.go\.kr\/heri\/cul\/culSelectDetail\.do|ko\.wikipedia\.org\/wiki\/)/);
     assert.match(item.photo!.licenseUrl, /^https:\/\//);
     for (const id of item.matches ?? []) assert.ok(exams.some(q => q.id === id), String(id));
   }
   for (const unit of units) {
     const visuals = sourceSelection(getStudySources(unit.id), false, false).available;
-    assert.ok(visuals.some(i => !i.questionId), unit.id);
-    assert.ok(visuals.every(i => !["passage", "paper"].includes(i.kind)), unit.id);
+    assert.ok(visuals.every(i => !["note", "passage", "paper"].includes(i.kind)), unit.id);
   }
 });
 
@@ -284,4 +283,76 @@ test("Exam-to-note links and the displayed note counts use the same available qu
   assert.ok(getStudyNote("s1-13")!.relatedQuestionIds.includes(60010));
   assert.ok(refs[60010].some(n => n.id === "s1-13"));
   assert.ok(refs[74021].some(n => n.id === "s3-08"));
+});
+
+test("Early states show the two reviewed photos and no summary-note images", () => {
+  const selected = sourceSelection(getStudySources("s1-02"), false, true).available;
+  assert.deepEqual(selected.map(i => i.key), ["heritage-gaya-iron-ingots", "heritage-wunu-mountain"]);
+  for (const [event, group, slug] of [
+    ["n102-250", "변한", "gaya-iron-ingots"],
+    ["n102-1-1", "고구려", "wunu-mountain"],
+  ]) {
+    const items = sourceSelection(getStudySources("s1-02", event, group), false, false).available;
+    assert.deepEqual(items.map(i => i.key), ["heritage-" + slug]);
+  }
+});
+
+test("Reviewed visual materials cover image-heavy and previously sparse units", () => {
+  const expected: Record<string, string[]> = {
+    "s1-04": ["plate-16", "plate-17", "plate-20", "plate-21", "heritage-bukhansan-stele"],
+    "s1-05": ["plate-26", "plate-27", "heritage-daeseong-tombs"],
+    "s1-09": ["plate-31", "plate-50", "heritage-balhae-capital"],
+    "s1-11": ["plate-39", "heritage-general-tomb"],
+    "s1-12": ["plate-43", "plate-47", "plate-53"],
+    "s1-13": ["plate-55", "plate-56", "heritage-seokguram"],
+    "s2-11": ["plate-168", "plate-80", "plate-166"],
+    "s3-15": ["plate-97", "plate-100", "heritage-rain-gauge"],
+    "s4-05": ["plate-111", "plate-112", "plate-116"],
+    "s5-03": ["heritage-jeon-bongjun", "heritage-ugeumchi"],
+    "s5-04": ["plate-120", "heritage-hwangudan-postcard", "heritage-russian-legation"],
+    "s5-05": ["plate-126", "heritage-jejoongwon", "heritage-paichai-school"],
+    "s6-10": ["plate-138", "plate-139"],
+    "s7-16": ["plate-87", "heritage-suwon-hwaseong", "heritage-seokguram"],
+  };
+  for (const [id, keys] of Object.entries(expected)) {
+    const visuals = sourceSelection(getStudySources(id), false, true).available;
+    for (const key of keys) {
+      const item = visuals.find(i => i.key === key);
+      assert.ok(item?.photo, id + " " + key);
+      assert.ok(!item.photo.license.includes("AI") && !item.photo.license.includes("자체 도식"));
+    }
+  }
+  const scoped = sourceSelection(getStudySources("s1-13", "n113-650", "서산 마애삼존불"), false, false);
+  assert.ok(scoped.available.some(i => i.key === "plate-38" && !i.related));
+  assert.ok(!scoped.available.some(i => i.key === "plate-55"));
+});
+
+test("Reviewed image appearances link directly to the illustrated question and position", async () => {
+  const sources = getStudySources();
+  const source = (key: string) => sources.find(item => item.key === key)!;
+  const shows = (key: string, id: number, choice?: number) =>
+    source(key).imageAppearances?.some(a => a.questionId === id && a.choice === choice) ?? false;
+  assert.ok(shows("plate-16", 81006, 3));
+  assert.ok(shows("plate-16", 76004, 3));
+  assert.ok(shows("plate-53", 72017));
+  assert.ok(shows("plate-78", 80013));
+  assert.ok(shows("plate-30", 43010, 1));
+  assert.ok(!shows("plate-46", 43010, 1));
+  assert.ok(shows("heritage-seokguram", 68010, 5));
+  assert.ok(!shows("heritage-seokguram", 68010, 4));
+  assert.ok(!shows("heritage-anti-appeasement-stele", 81028));
+  assert.ok(!source("heritage-paichai-school").imageAppearances?.some(a => a.questionId === 49039));
+  assert.equal(source("heritage-daeseong-tombs").imageAppearances?.find(a => a.questionId === 79004)?.sameType, true);
+  const byId = new Map(exams.map(q => [q.id,q]));
+  for (const item of sources) {
+    for (const appearance of item.imageAppearances ?? []) {
+      const q = byId.get(appearance.questionId);
+      assert.ok(q, item.key);
+      assert.ok(appearance.choice ? q.choiceImages?.[appearance.choice-1] || q.fullQuestionImage && q.imageUrl : q.imageUrl, item.key);
+      assert.equal(api("question=" + appearance.questionId).status, 200);
+    }
+  }
+  const scoped = await api("note=s1-04").json() as StudySource[];
+  assert.ok(scoped.find(item => item.key === "plate-16")?.imageAppearances?.some(a => a.questionId === 81006));
+  assert.equal((await api("note=s1-04&question=81006").json()).question.id, 81006);
 });

@@ -113,7 +113,7 @@ function Illustration({image}:{image:NonNullable<MapSite["image"]>}){
   if(!item)return null;
   return <figure>
     <img src={item.src} alt={item.title}/>
-    <figcaption>{key==="s5-04-1"?"백두산 정계비 사진과 간도 지도":item.title} · {item.questionId?item.caption:"관련 사료"}
+    <figcaption>{key==="s5-04-1"?"백두산 정계비 사진과 간도 지도":item.title} · {item.questionId?item.caption:item.kind==="note"?"요약노트 참고 이미지":"관련 사료"}
       {item.photo&&<> · <a href={item.photo.source} target="_blank" rel="noreferrer">{item.photo.credit}</a> · <a href={item.photo.licenseUrl} target="_blank" rel="noreferrer">{item.photo.license}</a></>}
     </figcaption>
   </figure>;
