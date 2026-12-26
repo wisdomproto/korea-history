@@ -119,3 +119,19 @@
 .body table{font-size:14px}
 .body td,.body th{padding:7px}
 }
+.concepts{display:grid;gap:14px;margin:18px 0}
+.concepts section{padding:18px;border:1px solid var(--line);border-radius:16px;background:white;box-shadow:var(--shadow)}
+.concepts h3{font-size:1.18rem;font-weight:800;margin:0}
+.concepts .row button{background:var(--soft);border-radius:20px;color:var(--accent);padding:6px 13px;font-size:14px}
+.concepts p{font-size:1.05rem;line-height:1.85;margin:8px 0 0}
+.concepts p strong{background:linear-gradient(transparent 60%,#ffe59b 60%)}
+.concepts p.application{font-size:.96rem;color:#514c70;border-left:3px solid #cabdf2;padding-left:10px}
+.refs{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap;max-height:280px;overflow:auto}
+.refs button{border:1px solid #dad2f4;border-radius:10px;padding:9px 12px;background:#f8f7ff;text-align:left}
+.refs button:hover{background:var(--soft)}
+.refs small{margin-left:5px;color:var(--accent)}
+@media(max-width:520px){.concepts section{padding:12px}.concepts .row{flex-wrap:wrap}.concepts h3{font-size:1.06rem}}
+.caseStudy{padding:15px 18px;margin-top:14px;border-radius:12px;background:#f6f5ff}
+.caseStudy b{color:#6036bf}
+.concepts .caseStudy p{font-size:1rem}
+.drill summary{font-weight:700;color:var(--accent);margin-top:10px;cursor:pointer}

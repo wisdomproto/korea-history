@@ -1,10 +1,10 @@
 "use client";
 
-import {memo,useEffect,useState,useRef} from "react";
+import {useEffect,useState,useRef} from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import {HomeIcon,NotebookBuddy} from "./HomeIcons";
-import type {Course} from "@/lib/national-course";
+import type {Notebook as Course} from "@/lib/exam-notebook";
 import s from "./national-notebook.module.css";
 
 const Practice=dynamic(()=>import("./QuestionWithTracking"),{loading:()=> <p>문제를 불러오는 중…</p>});
@@ -37,14 +37,42 @@ function OlderPractice({id,num}:{id:string;num:number}){
     <Practice embedded {...loaded} hideRelatedNotes hideYouTubeInCard/></>;
 }
 type Results=Record<string,boolean>;
-const Summary=memo(function Summary({html}:{html:string}){
-  return <div className={s.body} dangerouslySetInnerHTML={{__html:html}}/>;
-});
 const number=(i:number)=>String(i+1).padStart(2,"0");
-const cards=(unit:Unit)=>unit.pairs.flatMap(([a,first,b,second],i)=>[
-  {key:unit.topicId+"-"+i+"a",answer:a,prompt:first,other:b,why:second},
-  {key:unit.topicId+"-"+i+"b",answer:b,prompt:second,other:a,why:first}
-]);
+const cards=(unit:Unit)=>unit.concepts.flatMap(c=>[c,...c.examples].map((p,i)=>({
+  key:c.key+"-"+i,answer:p.answer,prompt:p.prompt,other:p.other,
+  why:c.prompt.replace("___",c.answer),concept:c.answer,count:c.citations.length
+})));
+function ConceptList({unit,units,open,brief=false}:{unit:Unit;units:Unit[];open:(i:number,n:number)=>void;brief?:boolean}){
+  const [active,setActive]=useState("");
+  const list=brief?unit.concepts.slice(0,5):unit.concepts;
+  return <div className={s.concepts}>
+    {list.map(c=>{
+      const expanded=active===c.key;
+      const [a,b]=c.prompt.split("___");
+      return <section key={c.key} id={"concept-"+c.key}>
+        <div className={s.row}><h3>{c.answer}</h3>
+          <button aria-expanded={expanded} onClick={()=>setActive(expanded?"":c.key)}>
+            {c.citations.length}문항 출제 {expanded?"⌃":"⌄"}
+          </button>
+        </div>
+        <p>{a}<strong>{c.answer}</strong>{b}</p>
+        {!brief&&c.examples.length>0&&<details className={s.drill}><summary>적용 예시 {c.examples.length}개</summary>{c.examples.map((p,i)=><p key={i} className={s.application}>적용　{p.prompt.includes("___")?p.prompt.replace("___",p.answer):p.prompt+" → "+p.answer}</p>)}</details>}
+        {!brief&&unit.application?.key===c.key&&<aside className={s.caseStudy}>
+          <b>{unit.application.title}</b><p>{unit.application.example}</p><p>{unit.application.why}</p>
+        </aside>}
+        {expanded&&<div className={s.refs}>
+          {c.citations.map(([i,n,mask])=>{
+            const u=units[i],q=u.questions[n],old=u.archive[n-u.questions.length];
+            const year=q?q.exam.examDate.slice(0,4):old.year;
+            const label=["발문","지문","①","②","③","④"].filter((_,j)=>mask&(1<<j)).join(" ");
+            return <button key={i+"-"+n} onClick={()=>open(i,n)}>
+              {year}년 {q?q.question.questionNumber:old.printed}번 <small>{label}</small> ↗</button>;
+          })}
+        </div>}
+      </section>
+    })}
+  </div>
+}
 function mix<T>(items:T[]){
   const batch=items.slice();
   for(let i=batch.length-1;i>0;i--){
@@ -101,7 +129,7 @@ function Challenge({unit,results,save,advance,last}:{
         data-state={results[c.key]} onClick={()=>select(i)}>{i+1}{results[c.key]===true?" ✓":results[c.key]===false?" ×":""}</button>)}
     </nav>
     {card ? <div className={s.challenge} key={card.key}>
-      <small>빈칸 {index+1} / {queue.length}</small>
+      <small>빈칸 {index+1} / {queue.length} · 관련 기출 {card.count}문항</small>
       <h3>{card.prompt.includes("___") ? card.prompt.split("___").map((t,i)=><span key={i}>{i===1&&<mark>{solved||revealed?card.answer:"?"}</mark>}{t}</span>) : <>{card.prompt}<br/><mark>{solved||revealed?card.answer:"?"}</mark></>}</h3>
       {!self ? <div className={s.duo}>{(swap?[card.other,card.answer]:[card.answer,card.other]).map((opt,i)=>
         <button key={opt} disabled={solved} data-verdict={solved?(opt===card.answer?"yes":!attempt?"no":""):undefined}
@@ -110,7 +138,8 @@ function Challenge({unit,results,save,advance,last}:{
       : <button className={s.primary} onClick={()=>show(true)}>정답 확인</button>)}
       {solved && <div aria-live="polite" className={s.feedback}>
         <strong>{attempt?"정답이에요!":"다시 짚어볼게요."}　{card.answer}</strong>
-        <p>{card.other} → {card.why.replace("___",card.other)}</p>
+        <p>{card.prompt.includes("___")?card.prompt.replace("___",card.answer):card.prompt+" → "+card.answer}</p>
+        {card.answer!==card.concept&&<p>{card.why}</p>}
         <button className={s.primary} onClick={()=>select(pending)}>{pending<0?"결과 보기":"다음 빈칸 →"}</button>
       </div>}
     </div> : <div className={s.challenge}>
@@ -131,7 +160,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
   const [query,filter]=useState("");
   const [results,setResults]=useState<Results>({});
   const [ready,init]=useState(false);
-  const storage="gcnote:general:v1:"+slug;
+  const storage="gcnote:general:concepts:v1:"+slug;
   const current=useRef<HTMLButtonElement>(null);
   const area=useRef<HTMLDivElement>(null);
   const unit=units[idx];
@@ -139,12 +168,17 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
   const [limit,more]=useState(8);
   const papers=papersFor(unit);
   const paper=papers[q];
+  const related=view==="quiz"&&paper?units.flatMap((u,i)=>u.concepts.flatMap(c=>
+    c.citations.some(([j,k])=>{
+      const dest=units[j],item=dest.questions[k],old=dest.archive[k-dest.questions.length];
+      return item?item.id===paper.id&&item.question.questionNumber===paper.number:old.id===paper.id&&old.number===paper.number;
+    })?[{i,c}]:[])):[];
   const years=Array.from(new Set(papers.map(p=>p.year)));
   const available=papers.map((p,i)=>({...p,i})).filter(p=>!year||p.year===year);
   const pos=available.findIndex(p=>p.i===q);
-  const featured=unit.questions.findIndex(p=>p.hint);
-  const example=unit.questions[featured];
+
   const allCards=units.flatMap(cards);
+  const conceptCount=units.reduce((sum,u)=>sum+u.concepts.length,0);
   const total=course.count;
   useEffect(()=>{
     try{
@@ -175,7 +209,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
     setResults(r);
     try {localStorage.setItem(storage,JSON.stringify(r))} catch {}
   }
-  function go(i:number,v:View=view,n=i===idx?q:0,selectedYear=year){
+  function go(i:number,v:View=view,n=i===idx?q:0,selectedYear=year,push=false){
     const chosen=i===idx && selectedYear===papers[n]?.year?selectedYear:"";
     if(chosen!==year||i!==idx){setYear(chosen);more(8)}
     setIdx(i);setView(v);setQ(n);
@@ -184,11 +218,12 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
     url.searchParams.set("view",v);
     if(chosen)url.searchParams.set("year",chosen);else url.searchParams.delete("year");
     if(n) url.searchParams.set("q",String(n)); else url.searchParams.delete("q");
-    window.history[i===idx?"replaceState":"pushState"](null,"",url);
+    window.history[!push&&i===idx?"replaceState":"pushState"](null,"",url);
     if(area.current && area.current.getBoundingClientRect().top<68) area.current.scrollIntoView({block:"start"});
   }
+  const open=(i:number,n:number)=>go(i,"quiz",n,"",true);
   const visible=units.map((u,i)=>({...u,i})).filter(u=>
-    [u.title,...u.pairs.flat(),...papersFor(u).map(p=>p.topic)].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+    [u.title,...u.concepts.flatMap(c=>[c.answer,c.prompt]),...papersFor(u).map(p=>p.topic)].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
   const yearFilter=<select aria-label="기출 연도" value={year} onChange={e=>{
     const value=e.target.value;
     go(idx,view,Math.max(0,papers.findIndex(p=>p.year===value)),value);
@@ -199,7 +234,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
       <h1>{subject} 요약노트</h1>
       <div className={s.subjects}>{["국어","영어","행정법","행정학"].map((name,i)=>
         <Link key={name} prefetch={false} aria-current={name===slug?"page":undefined} href={base+"/"+name+"/notes"}>{["국어","영어","행정법총론","행정학개론"][i]}</Link>)}</div></div>
-      <div className={s.stats}><NotebookBuddy theme="civil"/><div>빈칸 정복 <b>{allCards.filter(c=>results[c.key]===true).length} / {allCards.length}</b><br/>{course.firstYear}~2026 기출 <b>{total}문항</b></div></div>
+      <div className={s.stats}><NotebookBuddy theme="civil"/><div>기출 개념 <b>{conceptCount}개</b> · 빈칸 <b>{allCards.filter(c=>results[c.key]===true).length} / {allCards.length}</b><br/>{course.firstYear}~2026 기출 <b>{total}문항</b></div></div>
     </div>
     <div className={s.layout} ref={area}>
       <aside className={s.toc}>
@@ -208,7 +243,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
         <nav aria-label="단원 목록">{visible.map(u=><button key={u.topicId} ref={u.i===idx?current:null} aria-current={u.i===idx?"step":undefined} onClick={()=>go(u.i)}>
           <small>{number(u.i)}</small><span>{u.title}</span><small>{view==="blank"?cards(u).filter(c=>results[c.key]===true).length+"/"+cards(u).length:papersFor(u).length||""}</small>
         </button>)}{!visible.length&&<p>검색 결과가 없어요.</p>}</nav>
-        <small>{view==="blank"?"빈칸 정답 수 / 전체":"숫자는 연결 기출 수"}</small>
+        <small>{view==="blank"?"빈칸 정답 수 / 전체":"숫자는 단원 분류 문항 수"}</small>
       </aside>
       <div className={s.study}>
         <header className={s.head}>
@@ -224,25 +259,19 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
         </header>
         {view==="core"&&<>
           <section className={s.panel}>
-            <div className={s.row}><h2>헷갈리는 개념 비교</h2><small>빈칸 {cards(unit).length}개</small></div>
-            {unit.pairs.map(([a,x,b,y],i)=><div key={i} className={s.compare}>
-              <div><b>{a}</b><p>{x.replace("___",a)}</p></div>
-              <div><b>{b}</b><p>{y.replace("___",b)}</p></div>
-            </div>)}
-            {example&&<div className={s.hint}>
-              <button onClick={()=>go(idx,"quiz",featured)}>{example.exam.examDate.slice(0,4)}년 국가직 {example.question.questionNumber}번 · {example.topic} 풀기 →</button>
-              <p>{example.hint}</p>
-            </div>}
+            <div className={s.row}><h2>빈출 개념 먼저 보기</h2><small>빈칸 {cards(unit).length}개</small></div>
+            <small>지문과 선지에 반복된 개념은 한 문항으로 셉니다. 횟수를 누르면 기출을 열 수 있어요.</small>
+            <ConceptList key={unit.topicId} unit={unit} units={units} open={open} brief/>
             <div className={s.row}><button onClick={()=>go(idx,"summary")}>전체 요약 읽기 →</button><button className={s.primary} onClick={()=>go(idx,"blank")}>빈칸 도전 →</button></div>
           </section>
         </>}
         {view==="blank"&&ready&&<Challenge key={unit.topicId} unit={unit} results={results} save={save} last={idx===units.length-1} advance={()=>go(idx+1)}/>}
-        <div hidden={view!=="summary"}>
-          {units.map((u,i)=><article key={u.topicId} className={s.panel} hidden={i!==idx}>
-            <h2>{u.title}</h2><Summary html={u.html}/>
-            <button className={s.primary} onClick={()=>go(idx,"blank")}>빈칸으로 복습하기 →</button>
-          </article>)}
-        </div>
+        {view==="summary"&&<article className={s.panel}>
+          <div className={s.row}><h2>{unit.title}</h2><b>기출 개념 {unit.concepts.length}개</b></div>
+          <small>발문·지문·선지에서 찾은 관련 문항 수입니다. 한 문항은 개념별 한 번만 집계합니다. 이미지 지문은 문자 인식 결과를 포함합니다.</small>
+          <ConceptList key={unit.topicId} unit={unit} units={units} open={open}/>
+          <button className={s.primary} onClick={()=>go(idx,"blank")}>빈칸으로 복습하기 →</button>
+        </article>}
         {view==="quiz"&&paper ? <div className={s.practice}>
           <div className={s.row}><strong>단원 기출 {available.length}문항</strong>{yearFilter}</div>
           <div className={s.row}>
@@ -255,10 +284,17 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
           {paper.topic.startsWith("공통 지문 누락") && <p>원본 데이터에 공통 지문이 빠져 있습니다.</p>}
           {unit.questions[q]?<Practice embedded key={unit.questions[q].question.id} exam={unit.questions[q].exam} question={unit.questions[q].question} hideRelatedNotes hideYouTubeInCard/>:
           <OlderPractice key={paper.id+"-"+paper.number} id={paper.id} num={paper.number}/>}
+          {related.length>0&&<details className={s.drill}>
+            <summary>이 문제의 출제 개념 {related.length}개</summary>
+            <div className={s.refs}>{related.map(({i,c})=><button key={c.key} onClick={()=>{
+              go(i,"summary",0,"",true);
+              requestAnimationFrame(()=>document.getElementById("concept-"+c.key)?.scrollIntoView({block:"center"}));
+            }}>{c.answer} · {c.citations.length}문항 ↗</button>)}</div>
+          </details>}
           <div className={s.row}><Link prefetch={false} href={base+"/"+slug+"/exam/"+paper.id+"/"+paper.number}>회차에서 보기 ↗</Link>
           {available[pos+1] && <button className={s.primary} onClick={()=>go(idx,"quiz",available[pos+1].i)}>다음 기출 →</button>}</div>
         </div> : view!=="blank" && <section className={s.panel}>
-          <div className={s.row}><h2>이 단원의 기출 {available.length}문항</h2>{yearFilter}<Link href={base+"/"+slug+"/exam"}>전체 회차 →</Link></div>
+          <div className={s.row}><h2>단원 분류 기출 {available.length}문항</h2>{yearFilter}<Link href={base+"/"+slug+"/exam"}>전체 회차 →</Link></div>
           {!papers.length&&<p>이 단원에 직접 연결한 문제가 없어요.</p>}
           {available.slice(0,limit).map(p=><button className={s.question} key={p.i} onClick={()=>go(idx,"quiz",p.i)}>
             <small>{p.year}년</small><b>{p.printed}번</b><span>{p.secondary&&<small>연관 개념 · </small>}{p.topic}</span>풀기 ›</button>)}

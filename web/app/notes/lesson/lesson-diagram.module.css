@@ -90,3 +90,5 @@
   .canvas[data-towers=true] .name{min-height:2.6em;display:grid;align-items:center}
   .canvas[data-towers=true] .block[data-kind=flow] .node+.node:before{top:45%}
 }
+
+.photo img{height:clamp(124px,15cqw,200px)}

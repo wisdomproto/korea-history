@@ -22,7 +22,8 @@ import {
 import CivilNotesHome from "./CivilNotesHome";
 import CivilNoteCombined from "./CivilNoteCombined";
 import NationalNotebook from "@/components/NationalNotebook";
-import { buildCourse, generalAdmin } from "@/lib/national-course";
+import {examNotebook} from "@/lib/exam-notebook";
+import { generalAdmin } from "@/lib/national-course";
 import { civilNotesMeta } from "@/lib/civil-seo";
 
 // ISR: 통합 노트는 정적 콘텐츠 — force-dynamic 제거로 봇 크롤마다 재실행 방지.
@@ -72,7 +73,7 @@ export default async function PerSubjectNotes({ params }: PageProps) {
   const civilNoteMeta = getNoteForSubjectLabel(subject.label);
   if (civilNoteMeta) {
     if (exam.slug === generalAdmin) {
-      const course = buildCourse(subject.slug, civilNoteMeta.slug);
+      const course = examNotebook(subject.slug, civilNoteMeta.slug);
       if (course) return <NationalNotebook key={course.slug} course={course} base={exam.routes.main} />;
     }
     const topicsIndex = getNoteTopicsIndex(civilNoteMeta.slug);

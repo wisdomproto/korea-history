@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
+    "notes:collect": "tsx scripts/collect-national-sources.ts",
+    "notes:ocr": "powershell.exe -NoProfile -File scripts/national-ocr.ps1",
+    "notes:generate": "tsx scripts/build-national-index.ts",
+    "notes:test": "tsx --test scripts/exam-notebook.test.ts",
     "predev": "node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs",
     "dev": "next dev",
     "prebuild": "npx tsx scripts/fetch-data.ts && node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs && node scripts/build-question-topic-index.mjs",

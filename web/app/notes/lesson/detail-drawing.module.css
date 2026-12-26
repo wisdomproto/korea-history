@@ -138,3 +138,11 @@
 .drawing .item>.head:only-child{grid-column:1/-1}
 .drawing .item>.head:only-child .label{margin-inline:auto}
 .drawing .net .item .explain:only-child{grid-column:1/-1}
+
+@media screen{
+  .drawing[data-form=objects] .net .item:has(img) {grid-template-columns:1fr}
+  .drawing[data-form=objects] .net .item:has(img) .head button{width:100%}
+  .drawing[data-form=objects] .net .item:has(img) img,
+  .drawing[data-form=gallery] .net img{width:100%;height:clamp(205px,23cqw,340px)}
+  .drawing[data-form=gallery] .net{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(42%,280px)),1fr))}
+}

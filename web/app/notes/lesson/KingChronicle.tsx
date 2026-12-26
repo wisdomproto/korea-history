@@ -1,3 +1,4 @@
+import {platesFor,plateFor} from "./history-plates";
 import {evidence} from "./board-evidence";
 import {useState} from "react";
 import {countries,reigns} from "@/lib/king-study";
@@ -81,12 +82,13 @@ export const plates:Record<string,Record<string,string>>={
 };
 export function NotePlates({id,pages}:{id:string;pages:Page[]}){
   const [active,setActive]=useState<{src:string;label:string}>();
-  const items=evidence(id);
+  const pdf=platesFor(id);
+  const items=evidence(id).filter(item=>!plateFor(id,item.name));
   for(const p of pages.flatMap(page=>page.rows.flat(2))){
-    if(!p.image||!p.text||items.some(item=>item.src===p.image||item.name===p.text))continue;
+    if(!p.image||!p.text||plateFor(id,p.text)||items.some(item=>item.src===p.image||item.name===p.text))continue;
     items.push({name:p.text,text:plates[id]?.[p.text]??"",src:p.image,label:"요약노트",source:undefined});
   }
-  if(!items.length)return null;
+  if(!items.length&&!pdf.length)return null;
   // Sort mixed note/exam sources together, keeping contemporaries adjacent.
   const eras=["구석기","신석기","청동기","철기","삼국","고구려","백제","신라","통일 신라","발해","신라 말","고려","조선"];
   function era(text:string){
@@ -94,10 +96,17 @@ export function NotePlates({id,pages}:{id:string;pages:Page[]}){
     return rank<0?eras.length:rank;
   }
   if(["s1-01","s1-12","s1-13"].includes(id))items.sort((a,b)=>era(a.text)-era(b.text));
-  const columns=items.length>6?Math.ceil(items.length/Math.ceil(items.length/5)):items.length;
   return <section className={s.plates}>
     <h4>사진으로 구별하기 <small>사진을 눌러 확대</small></h4>
-    <div style={{gridTemplateColumns:`repeat(${columns}, minmax(0,1fr))`}}>
+    <div>
+      {pdf.map(({index,name,text,src,author,license,url,terms,exam})=><figure key={index}>
+        <button onClick={()=>setActive({src,label:name})}>
+          <img loading="lazy" decoding="async" src={src} alt={name}/>
+          <strong>{name}</strong>{text&&<span>{text}</span>}
+        </button>
+        <figcaption>{exam&&<b>{exam} · </b>}{url?<a href={url} target="_blank" rel="noreferrer">{author}</a>:author}
+          {" · "}{terms?<a href={terms} target="_blank" rel="noreferrer">{license}</a>:license}{url&&" · 웹용 변환"}</figcaption>
+      </figure>)}
       {items.map(({name,text,src,label,source})=><figure key={name}>
         <button onClick={()=>setActive({src,label:name})}>
           <img src={src} loading="lazy" alt={name}/><strong>{name}</strong>{text&&<span>{text}</span>}

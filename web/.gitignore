@@ -11,3 +11,5 @@ data/civil-notes-auto/
 # 9급 manual 단권화 노트 — `docs/{slug}-summary-note.html`이 source.
 # prebuild의 sync-civil-notes.mjs + sync-civil-topics.mjs로 매 빌드 시 재생성.
 data/civil-notes/
+
+.exam-sources/

@@ -77,7 +77,7 @@ export default function LessonPractice({ current, practice, atlas, onRead }: Pro
       <h3>유물·기록 사진</h3>
       <div>
         {materialIds.map(id => <button key={id} onClick={() => showMaterial(id)} aria-haspopup="dialog">
-          <img src={"/imjin/" + id + "-thumb.webp"} alt="" />
+          <img loading="lazy" src={"/imjin/" + id + (atlas ? "-thumb.webp" : ".jpg")} alt={materials[id].alt} />
           <span>{materials[id].title}</span>
         </button>)}
       </div>

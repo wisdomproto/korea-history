@@ -1,3 +1,4 @@
+import {plateFor} from "./history-plates";
 import {Fragment,useState} from "react";
 import PassageViewer from "@/components/PassageViewer";
 import type {Page,Piece} from "./board-pages";
@@ -12,8 +13,8 @@ export default function BoardDetail({showRoute,id,sheet,page,pages,index,quiz,lo
   const [image,setImage]=useState<Piece>();
   function token(piece:Piece,key:number){
     const {text,blank,href}=piece;
-    if(piece.image)return <button className={css.picture} key={key} onClick={()=>setImage(piece)}>
-      <img src={piece.image} alt={text||"사료 확대"}/>{text}</button>;
+    if(piece.image){const src=plateFor(id,text)?.src??piece.image;return <button className={css.picture} key={key} onClick={()=>setImage({...piece,image:src})}>
+      <img loading="lazy" src={src} alt={text||"사료 확대"}/>{text}</button>;}
     if(href)return <a key={key} href={href}>{text}</a>;
     if(quiz&&blank!==undefined&&!locked(blank)){
       const open=shown.includes(blank);

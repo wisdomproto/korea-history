@@ -412,3 +412,7 @@
   .crumbs:has(.backExam) > strong, .crumbs:has(.backExam) > span { display: none; }
   .side, .article { padding: 15px; }
 }
+
+.practiceGroup .sources > div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px}
+.practiceGroup .sources button {flex-direction:column;padding:10px;align-items:stretch;font-size:15px;text-align:center;cursor:zoom-in}
+.practiceGroup .sources img {width:100%;height:clamp(180px,19vw,270px);object-fit:contain}
