@@ -1,0 +1,25 @@
+import index from "./pool-index.json";
+
+type Meta = (typeof index)[keyof typeof index];
+export function poolFor(stem?: string): Meta | undefined {
+  const found = stem && (index as Record<string, Meta>)[stem];
+  return found && found.cards ? found : undefined;
+}
+
+export type PoolNote = [
+  body: string,
+  answer: string,
+  other: string,
+  paper: number,
+  number: number,
+  picture: string,
+  imageKind?: "choice",
+];
+export type PoolRef = [paper: number, number: number, mask: number];
+export type PoolData = {
+  stem: string;
+  dates: [string, string][];
+  meta: Omit<Meta, "id">;
+  concepts: [string, PoolNote[], PoolRef[]][];
+  unlinked: [number, number][];
+};

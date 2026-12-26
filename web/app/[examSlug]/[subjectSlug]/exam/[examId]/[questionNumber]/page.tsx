@@ -1,3 +1,5 @@
+import {archiveStem} from "@/lib/pool-stem";
+import {poolFor} from "@/lib/pool-notes";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Metadata } from "next";
@@ -30,6 +32,7 @@ import { breadcrumbJsonLd } from "@/lib/seo";
 export const revalidate = 86400;
 
 interface PageProps {
+  searchParams:Promise<{fromPool?:string}>;
   params: Promise<{
     examSlug: string;
     subjectSlug: string;
@@ -55,7 +58,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return meta;
 }
 
-export default async function CbtQuestionPage({ params }: PageProps) {
+export default async function CbtQuestionPage({ params,searchParams }: PageProps) {
   const { examSlug, subjectSlug, examId, questionNumber } = await params;
   const exam = getExamTypeBySlug(decodeURIComponent(examSlug));
   const subject = getSubjectBySlug(decodeURIComponent(subjectSlug));
@@ -63,13 +66,13 @@ export default async function CbtQuestionPage({ params }: PageProps) {
 
   // 한국사 통합: 한능검 회차 목록으로 redirect (문제 매핑은 불가)
   if (isHistorySubject(subject.id) && exam.id !== "korean-history") {
-    redirect(HISTORY_ROUTES.exam);
+    if ((await searchParams).fromPool!=="1") redirect(HISTORY_ROUTES.exam);
   }
 
   const ref =
     exam.subjects.required.find((r) => r.subjectId === subject.id) ??
     exam.subjects.selectable?.find((r) => r.subjectId === subject.id);
-  const stem = ref?.stem ?? subject.questionPool?.stem;
+  const stem = archiveStem(exam.slug,subject.id,ref?.stem ?? subject.questionPool?.stem);
   if (!stem) notFound();
 
   const [manifest, examData] = await Promise.all([
@@ -187,6 +190,11 @@ export default async function CbtQuestionPage({ params }: PageProps) {
           </Link>
         </div>
 
+        {exam.slug!==generalAdmin && poolFor(stem) && <Link prefetch={false}
+          href={exam.routes.main+"/"+subject.slug+"/notes?view=archive&paper="+encodeURIComponent(examId)+"&no="+qNum}
+          className="mb-4 inline-block rounded-xl bg-violet-50 p-3 text-sm font-bold text-violet-800">
+          이 문항의 개념 찾기 · 빈칸 도전 →
+        </Link>}
         {old && old[3].startsWith("공통 지문 누락") && <p>원본 데이터에 공통 지문이 빠져 있습니다.</p>}
         {linked.length>0 && <div className="mb-4 flex flex-wrap gap-2">{relatedNotes.map(n=><Link key={n.id} prefetch={false} className="rounded-xl bg-violet-50 p-3 text-sm font-bold text-violet-800" href={n.href}>
           관련 요약노트 · {n.title} →
@@ -238,7 +246,7 @@ export default async function CbtQuestionPage({ params }: PageProps) {
         <nav className="mt-8 flex items-center justify-between gap-2">
           {prev ? (
             <Link
-              href={`${baseUrl}/${prev}`}
+              href={baseUrl+"/"+prev+(isHistorySubject(subject.id)?"?fromPool=1":"")}
               className="rounded-full border border-[var(--gc-hairline)] bg-white px-4 py-2 text-sm font-bold text-[var(--gc-ink)] hover:border-[var(--gc-amber)]"
             >
               ← {prev}번
@@ -249,12 +257,12 @@ export default async function CbtQuestionPage({ params }: PageProps) {
           <details className="relative">
             <summary className="cursor-pointer rounded-full bg-[var(--gc-ink)] text-white px-4 py-2 text-sm font-bold">문제 목록</summary>
             <div className="absolute bottom-full left-1/2 mb-2 grid w-64 -translate-x-1/2 grid-cols-5 gap-1 rounded-xl border border-stone-200 bg-white p-2 shadow-xl max-h-60 overflow-auto">
-              {examData.questions.map(({number}) => <Link key={number} prefetch={false} href={`${baseUrl}/${number}`} aria-current={qNum === number ? "page" : undefined} className="rounded-md p-2 text-center hover:bg-stone-100 aria-[current=page]:bg-teal-800 aria-[current=page]:text-white">{number}</Link>)}
+              {examData.questions.map(({number}) => <Link key={number} prefetch={false} href={baseUrl+"/"+number+(isHistorySubject(subject.id)?"?fromPool=1":"")} aria-current={qNum === number ? "page" : undefined} className="rounded-md p-2 text-center hover:bg-stone-100 aria-[current=page]:bg-teal-800 aria-[current=page]:text-white">{number}</Link>)}
             </div>
           </details>
           {next ? (
             <Link
-              href={`${baseUrl}/${next}`}
+              href={baseUrl+"/"+next+(isHistorySubject(subject.id)?"?fromPool=1":"")}
               className="rounded-full bg-[var(--gc-amber)] text-white px-4 py-2 text-sm font-bold hover:opacity-90"
             >
               {next}번 →

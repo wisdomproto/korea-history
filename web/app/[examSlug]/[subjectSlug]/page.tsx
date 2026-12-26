@@ -1,3 +1,4 @@
+import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -109,6 +110,7 @@ export default async function SubjectLanding({ params }: PageProps) {
   const autoTopics = autoMeta ? await getAutoTopics(stem) : [];
 
   const hasNotes =
+    Boolean(ref && poolFor(stem)) ||
     (subject.id === "korean-history" && subject.notePool) ||
     Boolean(civilNote) ||
     Boolean(autoMeta && autoTopics.length > 0);
@@ -155,7 +157,7 @@ export default async function SubjectLanding({ params }: PageProps) {
         />
         <CtaCard
           href={`${baseUrl}/notes`}
-          label={civilNote ? "요약노트" : autoMeta ? "학습가이드" : "요약노트"}
+          label={civilNote || poolFor(stem) ? "요약노트" : autoMeta ? "학습가이드" : "요약노트"}
           icon="📚"
           available={!!hasNotes}
           unavailableLabel="준비중"

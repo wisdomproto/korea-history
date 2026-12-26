@@ -1,3 +1,4 @@
+import {archiveStem} from "@/lib/pool-stem";
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
@@ -22,6 +23,8 @@ import {
 import CivilNotesHome from "./CivilNotesHome";
 import CivilNoteCombined from "./CivilNoteCombined";
 import NationalNotebook from "@/components/NationalNotebook";
+import PoolNotebook from "@/components/PoolNotebook";
+import {poolFor} from "@/lib/pool-notes";
 import {examNotebook} from "@/lib/exam-notebook";
 import { generalAdmin } from "@/lib/national-course";
 import { civilNotesMeta } from "@/lib/civil-seo";
@@ -31,6 +34,7 @@ export const revalidate = 86400;
 
 interface PageProps {
   params: Promise<{ examSlug: string; subjectSlug: string }>;
+  searchParams: Promise<{view?:string}>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -46,12 +50,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   // 색인 가능 = 수동 단권화 노트(23과목) 또는 한능검만. 자동 가이드(656 stem)는
   // 키워드 스텁뿐이라 noindex (civilNotesMeta가 hasContent=false면 noindex,follow).
   const civilNote = getNoteForSubjectLabel(subject.label);
-  const hasContent = subject.id === "korean-history" || Boolean(civilNote);
+  const ref = [...exam.subjects.required,...exam.subjects.selectable??[]].find(r=>r.subjectId===subject.id);
+  const hasContent = subject.id === "korean-history" || Boolean(civilNote || (ref && poolFor(ref.stem??subject.questionPool?.stem)));
 
   return civilNotesMeta(exam, subject, hasContent);
 }
 
-export default async function PerSubjectNotes({ params }: PageProps) {
+export default async function PerSubjectNotes({ params, searchParams }: PageProps) {
   const { examSlug, subjectSlug } = await params;
   const exam = getExamTypeBySlug(decodeURIComponent(examSlug));
   const subject = getSubjectBySlug(decodeURIComponent(subjectSlug));
@@ -59,11 +64,12 @@ export default async function PerSubjectNotes({ params }: PageProps) {
 
   // 한국사 통합: 한능검 87개 시대별 요약노트 인덱스로 redirect
   if (isHistorySubject(subject.id) && exam.id !== "korean-history") {
-    redirect(HISTORY_ROUTES.notes);
+    const archiveRef=[...exam.subjects.required,...exam.subjects.selectable??[]].find(r=>r.subjectId===subject.id);
+    if(!poolFor(archiveStem(exam.slug,subject.id,archiveRef?.stem))||(await searchParams).view!=="archive") redirect(HISTORY_ROUTES.notes);
   }
 
   // 한능검 한국사만 노트 LIVE — legacy NotesHome 재사용
-  if (subject.id === "korean-history" && subject.notePool) {
+  if (exam.id === "korean-history" && subject.id === "korean-history" && subject.notePool) {
     const notes = getNotesIndex();
     const grouped = getNotesGroupedBySection();
     return <NotesHome notes={notes} grouped={grouped} />;
@@ -71,11 +77,19 @@ export default async function PerSubjectNotes({ params }: PageProps) {
 
   // 9급/자격증 본문 단권화 매칭 — 모든 단원 통합 accordion (한능검 NoteContent 패턴)
   const civilNoteMeta = getNoteForSubjectLabel(subject.label);
-  if (civilNoteMeta) {
-    if (exam.slug === generalAdmin) {
+  const ref = [...exam.subjects.required,...exam.subjects.selectable??[]].find(r=>r.subjectId===subject.id);
+  const stem = archiveStem(exam.slug,subject.id,ref?.stem ?? subject.questionPool?.stem);
+  const pool = ref && poolFor(stem);
+  if (civilNoteMeta && exam.slug===generalAdmin) {
       const course = examNotebook(subject.slug, civilNoteMeta.slug);
       if (course) return <NationalNotebook key={course.slug} course={course} base={exam.routes.main} />;
-    }
+  }
+  if (pool && stem && (!civilNoteMeta || (await searchParams).view!=="reference")) {
+    return <PoolNotebook key={stem} stem={stem} id={pool.id} title={subject.label} exam={exam.shortLabel} history={isHistorySubject(subject.id)}
+      base={exam.routes.main+"/"+subject.slug} reference={!!civilNoteMeta}
+      cdn={process.env.R2_PUBLIC_URL||"https://pub-777d764118c647a2a715fb0b17072419.r2.dev"} />;
+  }
+  if (civilNoteMeta) {
     const topicsIndex = getNoteTopicsIndex(civilNoteMeta.slug);
     // 각 단원 본문 HTML 로드 (sync, fs.readFileSync — 단원 13개 내외라 비용 무시 가능)
     const topicsFull = topicsIndex
@@ -110,10 +124,6 @@ export default async function PerSubjectNotes({ params }: PageProps) {
   }
 
   // 자동 가이드 (730 stem 자동 분류)
-  const ref =
-    exam.subjects.required.find((r) => r.subjectId === subject.id) ??
-    exam.subjects.selectable?.find((r) => r.subjectId === subject.id);
-  const stem = ref?.stem ?? subject.questionPool?.stem;
   const autoMeta = stem ? await getAutoMeta(stem) : null;
   if (autoMeta && stem) {
     const autoTopics = await getAutoTopics(stem);

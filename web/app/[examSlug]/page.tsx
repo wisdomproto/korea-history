@@ -1,3 +1,4 @@
+import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
 import { HomeIcon } from "@/components/HomeIcons";
 import { getNoteTopicsIndex } from "@/lib/civil-notes";
@@ -193,7 +194,7 @@ function ExamHero({
     if (exam.id==="civil-9-national") actions.push({label:"일반행정 기출",href:"/9급-국가직-일반행정",icon:"quiz"});
   } else if (single && url) {
     actions.push({label:"회차별 기출",href:url+"/exam",icon:"quiz"});
-    if (getNoteForSubjectLabel(single.subject.label)) actions.push({label:"요약노트",href:url+"/notes",icon:"note"});
+    if (poolFor(single.stem??single.subject.questionPool?.stem) || getNoteForSubjectLabel(single.subject.label)) actions.push({label:"요약노트",href:url+"/notes",icon:"note"});
     actions.push({label:"오답노트",href:url+"/wrong-answers",icon:"pencil"});
   } else if (subjects.length) {
     actions.push({label:exam.id==="civil-9n-haengjeong"?"최신 기출":"과목 선택",href:exam.id==="civil-9n-haengjeong"?"#national-practice":"#exam-subjects",icon:"quiz"});

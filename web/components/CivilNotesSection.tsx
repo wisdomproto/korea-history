@@ -1,4 +1,6 @@
 import Link from "next/link";
+import PoolDirectory from "./PoolDirectory";
+import {directoryFor} from "@/lib/pool-directory";
 import { getCivilNoteIndex, getNoteTopicsIndex } from "@/lib/civil-notes";
 import styles from "@/app/home.module.css";
 
@@ -14,7 +16,7 @@ export default function CivilNotesSection({directory = false}: {directory?: bool
     {directory ? <>
       <Link className={styles.back} href="/">← 기출노트 홈</Link>
       <h1>공무원 요약노트</h1>
-      <p>일반행정 4과목의 핵심 개념을 빈칸으로 복습하고, 같은 단원에 나온 국가직 기출을 풀어보세요.</p>
+      <p>국가직·지방직·경찰·소방 기출에서 찾은 개념을 빈칸으로 복습하고 관련 문제를 풀어보세요.</p>
     </> : null}
     <div className={styles.line}>
       <h2>{directory ? "9급 국가직 일반행정" : "공무원 요약노트"}</h2>
@@ -39,8 +41,10 @@ export default function CivilNotesSection({directory = false}: {directory?: bool
         </article>;
       })}
     </div>
+    {directory && <PoolDirectory entries={directoryFor(true)}/>}
+    {directory && <Link href="/certificates">자격증 요약노트 · 빈칸 도전 →</Link>}
     {directory && [true,false].map(isCivil=><section key={String(isCivil)}>
-      <h2 className={styles.line}>{isCivil ? "다른 공무원 과목" : "자격증 요약노트"}</h2>
+      <h2 className={styles.line}>{isCivil ? "공무원 단원별 참고 자료" : "자격증 단원별 참고 자료"}</h2>
       <div className={styles.subjects}>
         {remaining.filter(n=>civil.has(n.slug)===isCivil).map(n=><Link className={styles.noteLink} href={`/civil-notes/${n.slug}`} key={n.slug} prefetch={false}>
           <strong>{n.subject}</strong><small>{n.topics}단원</small>
