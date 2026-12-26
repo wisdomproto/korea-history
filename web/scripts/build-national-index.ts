@@ -3,6 +3,7 @@ import {contrasts} from "../lib/national-concepts";
 import {koreanWorkbook} from "../lib/korean-workbook";
 import {supplements,isSpellingError} from "../lib/national-study-supplements";
 import {passageReviews} from "../lib/national-passage-reviews";
+import {optionReviewLinks} from "../lib/national-option-review-links";
 import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
@@ -196,14 +197,15 @@ function isStructuralOption(text:string,stem:string){
 }
 for(const q of questions){
  const part=q.parts.map(p=>p.map(clean));
+ const reviewedLinks=new Map(optionReviewLinks[q.id+":"+q.num]??[]);
  const found=[];
  const fieldConcepts=Array.from({length:6},()=>new Set<string>());
  for(const {code,c,re,scope,word} of bank){
    if(!q.id.startsWith(code))continue;
    const primary=q.unit===c.unit;
-   if(scope==="unit"&&!primary)continue;
-   let mask=0;
-   for(let i=0;i<part.length;i++){
+   let mask=reviewedLinks.get(c.answer)??0;
+   reviewedLinks.delete(c.answer);
+   for(let i=0;i<part.length&&(scope!=="unit"||primary);i++){
      if(scope==="stem"&&i!==0)continue;
      if(word?q.parts[i].some(s=>word.test(s)):part[i].some(s=>re.test(s)))mask|=1<<i;
    }
@@ -214,6 +216,7 @@ for(const q of questions){
      audit.push([{g3:"국어",w9:"영어",cy:"행정법총론",cz:"행정학개론"}[code as "g3"|"w9"|"cy"|"cz"],q.id,q.num,row?.[1]??q.num,c.unit,c.answer,["발문","지문","①","②","③","④"].filter((_,i)=>mask&(1<<i)).join(" ")].join("\t"));
    }
  }
+ if(reviewedLinks.size)throw Error("검수 개념 연결 누락: "+q.id+":"+q.num+" "+[...reviewedLinks.keys()].join(", "));
  const checked=passageReviews[q.id+":"+q.num];
  const counts=fieldCounts[subjects[q.id.slice(0,2)]]??={matched:0,structural:0,unmatched:0,absent:0};
  fieldAudit.push([q.id,q.num,q.unit,...fieldConcepts.map((names,i)=>{
