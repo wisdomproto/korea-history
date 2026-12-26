@@ -41,6 +41,12 @@ fs.writeFileSync(
     ),
   ),
 );
+fs.writeFileSync(
+  ".exam-sources/civil-history-events.json",
+  JSON.stringify(HISTORY_EVENTS.map(e => ({
+    id:e.id, title:e.title, summary:e.summary, date:eventDate(e), keywords:e.keywords,
+  }))),
+);
 fs.writeFileSync(root + "/index.json", JSON.stringify([...stems]));
 const failures: string[] = [];
 async function worker(list: string[]) {

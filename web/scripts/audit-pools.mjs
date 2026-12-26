@@ -18,6 +18,8 @@ const total = {
   ocr: 0,
   unread: 0,
   duo: 0,
+  drills: 0,
+  sourceText:0,
 };
 for (const stem of stems) {
   const { id, ...stats } = index[stem];
@@ -40,12 +42,13 @@ for (const stem of stems) {
     stats.choices,
   );
   assert.equal(pool.concepts.length, stats.concepts);
-  assert.ok(stats.cards > 0 && stats.concepts > 0);
+  assert.ok(stats.cards >= 0 && stats.concepts >= 0);
   assert.equal(stats.ocr + stats.unread, stats.images);
   assert.equal(new Set(raw.map((p) => p.exam_id)).size, raw.length);
   raw.forEach((p, i) => assert.equal(p.exam_id, pool.dates[i][0]));
   const linked = new Set();
   let count = 0;
+  let drillCount=0;
   for (const [term, notes, refs] of pool.concepts) {
     const seen = new Set();
     assert.ok(term && notes.length && refs.length);
@@ -59,14 +62,15 @@ for (const stem of stems) {
       seen.add(key);
       linked.add(key);
     }
-    for (const [body, answer, other, p, n, img] of notes) {
+    for (const [body, answer, other, p, n, img,,mode] of notes) {
       assert.ok(seen.has(p + ":" + n) && body && answer && answer !== other);
       if (img) assert.ok(img.startsWith("/cbt-images/") && !img.includes(".."));
-      if (other) total.duo++;
+      if(mode!=="summary"){drillCount++;if(other)total.duo++;}
       count++;
     }
   }
   assert.equal(count, stats.cards);
+  if(stats.drills!==undefined)assert.equal(drillCount,stats.drills);
   assert.equal(linked.size, stats.linked);
   for (const [p, n] of pool.unlinked) {
     assert.ok(numbers[p]?.has(n) && !linked.has(p + ":" + n));

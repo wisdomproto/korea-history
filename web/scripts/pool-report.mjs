@@ -1,11 +1,36 @@
 import fs from "node:fs";
 import { reviewed } from "./reviewed-pools.mjs";
+import { civilVisualReviewed } from "./civil-visual-reviewed.mjs";
+import { civilHistoryDirect } from "./civil-history-direct.mjs";
+import { civilForestryDirect } from "./civil-forestry-review.mjs";
+import { civilEducationDirect } from "./civil-education-review.mjs";
+import { civilSocialDirect } from "./civil-social-review.mjs";
+import { civilLibraryDirect } from "./civil-library-review.mjs";
+import { civilAdminDirect } from "./civil-admin-review.mjs";
+import { civilFinanceDirect } from "./civil-finance-review.mjs";
+import { civilCustomsDirect } from "./civil-customs-review.mjs";
+import { civilMiscDirect } from "./civil-misc-review.mjs";
+import { civilPublicLawDirect } from "./civil-public-law-review.mjs";
+import { civilPoliceDirect } from "./civil-police-review.mjs";
+import { civilFireExtraDirect } from "./civil-fire-extra.mjs";
+import { civilCriminalProcedureExtraDirect, civilCriminalProcedureExtraVisual } from "./civil-criminal-procedure-extra.mjs";
+import { civilWelfareExtraDirect, civilWelfareExtraVisual } from "./civil-welfare-extra.mjs";
+import { civilInvestigationExtraDirect, civilInvestigationExtraVisual } from "./civil-investigation-extra.mjs";
+import { civilTaxScienceDirect, civilTaxScienceVisual } from "./civil-tax-science-review.mjs";
+import { civilHistoryVisual } from "./civil-history-visual.mjs";
+import { civilLanguageVisual } from "./civil-language-visual.mjs";
+import { civilLanguageDirect } from "./civil-language-review.mjs";
+import * as engineering from "./civil-engineering-review.mjs";
+import * as science from "./civil-science-review.mjs";
+import * as lawSocial from "./civil-law-social-review.mjs";
 const pools = JSON.parse(fs.readFileSync("lib/pool-index.json", "utf8"));
 const totals = JSON.parse(
   fs.readFileSync(".exam-sources/pool-audit.json", "utf8"),
 );
 const count = (x) => x.toLocaleString("ko-KR");
-const checked = Object.entries(reviewed).map(([exam, rows]) => ({
+const allReviewed = {...reviewed};
+for (const source of [civilVisualReviewed,civilHistoryVisual,civilHistoryDirect,civilForestryDirect,civilEducationDirect,civilSocialDirect,civilLibraryDirect,civilAdminDirect,civilFinanceDirect,civilCustomsDirect,civilMiscDirect,civilPublicLawDirect,civilPoliceDirect,civilFireExtraDirect,civilCriminalProcedureExtraDirect,civilCriminalProcedureExtraVisual,civilWelfareExtraDirect,civilWelfareExtraVisual,civilInvestigationExtraDirect,civilInvestigationExtraVisual,civilTaxScienceDirect,civilTaxScienceVisual,civilLanguageVisual,civilLanguageDirect,engineering.civilEngineeringVisual,engineering.civilEngineeringDirect,science.civilScienceVisual,science.civilScienceDirect,lawSocial.civilLawSocialVisual,lawSocial.civilLawSocialDirect]) for (const [id,rows] of Object.entries(source??{})) allReviewed[id]=[...(allReviewed[id]??[]),...rows];
+const checked = Object.entries(allReviewed).map(([exam, rows]) => ({
   exam,
   numbers: [...new Set(rows.map((row) => row[0]))].sort((a, b) => a - b),
   cards: rows.length,
@@ -32,7 +57,7 @@ const lines = [
   "",
   "직접 검토한 문항 " +
     count(checkedCount) +
-    "개. 아래 회차에서 기록된 번호의 원본 이미지와 선지를 읽고 학습 내용을 작성했다.",
+    "개. 아래 회차에서 기록된 번호의 원본 지문·선지 및 필요한 이미지를 확인하고 학습 내용을 작성했다.",
   "",
   "| 회차 ID | 검토 문항 번호 | 작성한 암기 항목 |",
   "|---|---|---:|",
@@ -63,8 +88,8 @@ const lines = [
     "개",
   "- 개념 " +
     count(totals.concepts) +
-    "개, 빈칸 " +
-    count(totals.cards) +
+    "개, 요약 문장 " + count(totals.cards) + "개, 빈칸 " +
+    count(totals.drills ?? totals.cards) +
     "개, 그중 2지선다 " +
     count(totals.duo) +
     "개",

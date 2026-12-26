@@ -74,7 +74,7 @@ export default function PoolNotebook(props: Props) {
             {pool.dates.at(-1)?.[1].slice(0, 4)}–{pool.dates[0][1].slice(0, 4)}
             년 · {pool.meta.rounds}회 · 개념{" "}
             {pool.concepts.length.toLocaleString()}개 · 빈칸{" "}
-            {pool.meta.cards.toLocaleString()}개
+            {(pool.meta.drills ?? pool.meta.cards).toLocaleString()}개
           </p>
         )}
       </header>
@@ -134,7 +134,7 @@ function Book({
   const cards = useMemo(
     () =>
       list.flatMap(([name, notes]) =>
-        notes.map((note) => ({
+        notes.filter(note=>note[7]!=="summary").map((note) => ({
           name,
           note,
           key: JSON.stringify([name, note[3], note[4], note[0]]),
@@ -207,6 +207,7 @@ function Book({
     if (!cur) return <p>해당하는 빈칸이 없습니다.</p>;
     const { name, note } = cur;
     const [body, answer, other, p, n] = note;
+    const comparison = note[7] === "comparison";
     const has = body.includes(answer);
     const duo = !!other;
     const options = (p + n + cursor) % 2 ? [answer, other] : [other, answer];
@@ -230,11 +231,11 @@ function Book({
         </div>
         <progress max={deck.length} value={cursor + 1} />
         {!duo && has && name !== answer && <strong>{name}</strong>}
-        {note[6] !== "choice" && pic(note)}
+        {!note[6] && pic(note)}
         <h2>
-          {has ? body.replaceAll(answer, "〔　　 〕") : body + " → 〔　　 〕"}
+          {comparison ? name + "에 대한 옳은 설명은?" : has ? body.replaceAll(answer, "〔　　 〕") : body + " → 〔　　 〕"}
         </h2>
-        <div className={styles.options}>
+        <div className={styles.options} data-comparison={comparison || undefined}>
           {duo ? (
             options.map((o) => (
               <button
@@ -266,7 +267,7 @@ function Book({
             <p>
               {name} · {link(p, n)}
             </p>
-            {note[6] === "choice" && pic(note)}
+            {note[6] && pic(note)}
             {!duo && (
               <div className={styles.options}>
                 {[false, true].map((ok) => (
@@ -338,7 +339,7 @@ function Book({
           </button>
         ))}
         {reference && (
-          <a href={base + "/notes?view=reference"}>기존 단원별 해설 ↗</a>
+          <a href={base + "/notes?view=reference"}>단원별 기본 이론 ↗</a>
         )}
       </nav>
       <p className={styles.caption}>
@@ -348,9 +349,9 @@ function Book({
         {pool.meta.unread > 0
           ? "이미지 " +
             pool.meta.unread.toLocaleString() +
-            "건은 문자 판독에서 제외했습니다. "
+            "건은 문자 자료만으로 확인하기 어려워 원본 문제와 함께 확인하세요. "
           : ""}
-        기출 당시 정답 기준으로 자동 정리한 자료입니다. 법령·기준은 시험 연도를
+        기출 당시 정답과 학습 범위를 기준으로 정리했습니다. 법령·기준은 시험 연도를
         확인하세요.
       </p>
       {mode === "기출 목록" ? (
@@ -462,7 +463,7 @@ function Book({
                     <article key={name}>
                       <div className={styles.row}>
                         <h2>{name}</h2>
-                        <strong>{rows.length}문항 출제</strong>
+                        <strong>관련 기출 {rows.length}문항</strong>
                       </div>
                       {notes.slice(0, 2).map(fact)}
                       {notes.length > 2 && (
@@ -474,7 +475,7 @@ function Book({
                         </details>
                       )}
                       {refs(rows)}
-                      <button
+                      {cards.some(c=>c.name===name)&&<button
                         onClick={() => {
                           reset();
                           move(cards.findIndex((c) => c.name === name));
@@ -483,7 +484,7 @@ function Book({
                         }}
                       >
                         이 개념 빈칸 풀기 →
-                      </button>
+                      </button>}
                     </article>
                   );
                 })}

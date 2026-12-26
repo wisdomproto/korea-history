@@ -13,13 +13,14 @@ export type PoolNote = [
   paper: number,
   number: number,
   picture: string,
-  imageKind?: "choice",
+  imageKind?: "choice" | "reference" | null,
+  learningMode?: "summary" | "comparison",
 ];
 export type PoolRef = [paper: number, number: number, mask: number];
 export type PoolData = {
   stem: string;
   dates: [string, string][];
-  meta: Omit<Meta, "id">;
+  meta: Omit<Meta, "id"> & {drills?: number};
   concepts: [string, PoolNote[], PoolRef[]][];
   unlinked: [number, number][];
 };

@@ -1,4 +1,6 @@
 import fs from "node:fs";
+import { reviewPoolStudy } from "./pool-study-review.mjs";
+import { studyUnit } from "../lib/national-study-policy.ts";
 import { reviewed } from "./reviewed-pools.mjs";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";
@@ -122,7 +124,8 @@ function build(stem, papers) {
         : /영어(?:구)?$/.test(stem)
           ? "english"
           : "";
-  for (const { answer, other, prompt } of national[subject] || []) {
+  for (const { unit, answer, other, prompt } of national[subject] || []) {
+    if (!studyUnit(subject,unit,answer,other)) continue;
     if (!prompt.includes("___") || answer.length < 2) continue;
     const termRx = new RegExp(
       "(?:^|[^가-힣a-zA-Z])" +
@@ -489,7 +492,8 @@ for (const stem of read(root + "index.json")) {
     continue;
   const file = root + stem + ".json";
   if (!fs.existsSync(file)) continue;
-  const data = build(stem, read(file));
+  const papers=read(file);
+  const {pool:data}=reviewPoolStudy(build(stem,papers),papers);
   const dest = hash(stem);
   const bytes = gzipSync(JSON.stringify(data), { level: 6 });
   fs.writeFileSync(out + dest + ".gz.part", bytes);

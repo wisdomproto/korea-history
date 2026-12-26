@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
   getCivilNote,
+  getCivilTopic,
   getAllCivilNoteSlugs,
   getCivilNoteIndex,
   getNoteTopicsIndex,
@@ -23,7 +24,7 @@ export async function generateMetadata(
   if (!note) return { title: "노트 없음 | 기출노트" };
 
   const title = `${note.subject} 자동 단권화 — ${note.topics.length}단원 무료 요약노트 | 9급 공무원`;
-  const description = `${note.examLabel} ${note.subject} 자동 단권화. ${note.topics.length}단원 / 빈출 주제 100% 커버. 200문제 시드 분석. ${note.keywords.slice(0, 8).join(" · ")}`;
+  const description = `${note.examLabel} ${note.subject} 자동 단권화. ${note.topics.length}단원 기본 이론 정리. ${note.keywords.slice(0, 8).join(" · ")}`;
   const url = `https://gcnote.co.kr/civil-notes/${note.slug}`;
 
   return {
@@ -60,7 +61,7 @@ export default async function CivilNotePage({
     "@context": "https://schema.org",
     "@type": "Article",
     headline: `${note.subject} 자동 단권화 — ${note.topics.length}단원 무료 요약노트`,
-    description: `${note.examLabel} ${note.subject} 자동 단권화. ${note.topics.length}단원 / 빈출 주제 100% 커버.`,
+    description: `${note.examLabel} ${note.subject} 자동 단권화. ${note.topics.length}단원 기본 이론 정리.`,
     inLanguage: "ko",
     learningResourceType: "요약노트",
     educationalLevel: "9급 공무원 시험",
@@ -169,7 +170,7 @@ export default async function CivilNotePage({
       `}</style>
 
       {/* 본문 — 원본 HTML 그대로 인젝트 */}
-      <div dangerouslySetInnerHTML={{ __html: note.body }} />
+      <div className="container">{getNoteTopicsIndex(slug).map(t => <section className="topic" key={t.topicId} id={t.topicId} dangerouslySetInnerHTML={{__html: getCivilTopic(slug,t.topicId)?.html ?? ""}} />)}</div>
 
       {/* 다른 과목 추천 */}
       <section

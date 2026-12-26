@@ -1,3 +1,4 @@
+import {reviewCivilReference, reviewCivilReferenceKeywords} from "./civil-reference-review";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -73,13 +74,14 @@ export interface CivilAllTopicEntry {
 export function getNoteTopicsIndex(noteSlug: string): CivilTopicIndexItem[] {
   const p = path.join(DATA_DIR, noteSlug, "topics-index.json");
   if (!fs.existsSync(p)) return [];
-  return JSON.parse(fs.readFileSync(p, "utf-8"));
+  return (JSON.parse(fs.readFileSync(p, "utf-8")) as CivilTopicIndexItem[]).map(t => ({...t, freq:0, keywords:reviewCivilReferenceKeywords(noteSlug, t.topicId, t.keywords)}));
 }
 
-export function getCivilTopic(noteSlug: string, topicId: string): CivilTopicFull | null {
+export function getCivilTopic(noteSlug: string, topicId: string, raw = false): CivilTopicFull | null {
   const p = path.join(DATA_DIR, noteSlug, "topics", `${topicId}.json`);
   if (!fs.existsSync(p)) return null;
-  return JSON.parse(fs.readFileSync(p, "utf-8"));
+  const topic: CivilTopicFull = JSON.parse(fs.readFileSync(p, "utf-8"));
+  return raw ? topic : {...topic, freq:0, keywords: reviewCivilReferenceKeywords(noteSlug, topicId, topic.keywords), html: reviewCivilReference(noteSlug, topicId, topic.html)};
 }
 
 export function getAllTopicParams(): Array<{ slug: string; topicId: string }> {
@@ -97,7 +99,7 @@ export function getAllTopicsIndex(): CivilAllTopicEntry[] {
   if (cachedAllTopics) return cachedAllTopics;
   const p = path.join(DATA_DIR, "all-topics-index.json");
   if (!fs.existsSync(p)) return [];
-  cachedAllTopics = JSON.parse(fs.readFileSync(p, "utf-8"));
+  cachedAllTopics = (JSON.parse(fs.readFileSync(p, "utf-8")) as CivilAllTopicEntry[]).map(t => ({...t, keywords:reviewCivilReferenceKeywords(t.noteSlug,t.topicId,t.keywords)}));
   return cachedAllTopics!;
 }
 
@@ -167,7 +169,7 @@ export function getNotesForSubjects(subjectLabels: string[]): CivilNoteIndexItem
  * QuestionCard의 relatedNotes prop으로 직접 사용 가능한 형태.
  *
  * 매칭 점수: 단원 keywords와 question/choices text 부분문자열 교집합 수.
- * 매칭 0이어도 노트의 첫 단원(가장 빈출 또는 ord 1) fallback.
+ * 일치하는 학습 키워드가 없으면 링크를 생성하지 않는다.
  */
 export interface RelatedTopicLink {
   id: string;
@@ -203,7 +205,7 @@ export function getRelatedTopicsForQuestion(
   // 매칭 0이면 가장 빈출 단원 fallback (전체 단원 정렬)
   let result: CivilTopicIndexItem[];
   if (scored.length === 0) {
-    result = [...topics].sort((a, b) => b.freq - a.freq).slice(0, 1);
+    result = [];
   } else {
     result = scored.slice(0, limit).map((s) => s.topic);
   }
@@ -289,6 +291,7 @@ export function getRelatedTopicsForQuestionFromIndex(
   const topicById = new Map(topics.map((t) => [t.topicId, t]));
 
   return entries
+    .filter(e => !e.isFallback && e.score > 0)
     .map((e) => {
       const t = topicById.get(e.topicId);
       if (!t) return null;

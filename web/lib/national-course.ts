@@ -41,7 +41,7 @@ function sourceTopic(note:string,id:string) {
     html:"<h3>통제하는 기관은 어디에 속하는가?</h3><p>행정부를 기준으로 기관의 소속을 먼저 본다. 같은 행정부 안의 상급 기관 감독이나 자체 감사는 내부통제다. 국회의 국정감사, 법원의 사법심사, 시민과 언론의 감시는 외부통제다.</p><h3>독립성과 소속 구분</h3><p>직무상 독립적으로 활동한다는 설명만으로 외부통제라고 판단하지 않는다. 정부 조직 안에 속하는지부터 확인한다.</p>"
   };
   if(note==="korean" && id==="logic") return logic;
-  const t=getCivilTopic(note,id);
+  const t=getCivilTopic(note,id,true);
   if(!t) return null;
   return {topicId:id,title:t.title.replace(/^\d+\.\s*/,"").replace(/\s*출제.*$/,"").replace(/\s*현대문학 통합$/,"").replace("빈출 누락 개념 (검증 후)","실효성 확보 수단").replace("빈출 누락 개념","예산과 조직"),
     html:t.html.replace(/\r\n/g,"\n").replace(/<div class="topic-head">[\s\S]*?<\/div>\s*<\/div>/,"").replace(/<h2[^>]*>[\s\S]*?<\/h2>/g,"")

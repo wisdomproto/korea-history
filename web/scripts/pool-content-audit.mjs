@@ -14,6 +14,7 @@ const stats = {
   imageWrong: 0,
   missingImage: 0,
   sourceChoiceMissing: 0,
+  comparisonWrong: 0,
 };
 const problems = [];
 for (const [stem, meta] of Object.entries(idx)) {
@@ -25,7 +26,7 @@ for (const [stem, meta] of Object.entries(idx)) {
   );
   for (const [concept, notes, refs] of pool.concepts) {
     const masks = new Map(refs.map(([p, n, m]) => [p + ":" + n, m]));
-    for (const [body, answer, other, p, n, img, imageKind] of notes) {
+    for (const [body, answer, other, p, n, img, imageKind, mode] of notes) {
       stats.cards++;
       const q = source[p].get(n);
       const flag = (category) => {
@@ -60,6 +61,13 @@ for (const [stem, meta] of Object.entries(idx)) {
         )
           flag("sourceChoiceMissing");
       } else if (img && !q.images?.some(matchesImage)) flag("missingImage");
+      if(mode==="comparison"){
+        const good=q.choices.filter(c=>tidy(c.text)===tidy(answer));
+        const bad=q.choices.filter(c=>tidy(c.text)===tidy(other));
+        const neg=negative.test(tidy(q.text));
+        if(good.length!==1||bad.length!==1||good[0].is_correct===neg||bad[0].is_correct!==neg||tidy(body)!==tidy(answer))flag("comparisonWrong");
+        else if(!(masks.get(p+":"+n)&(1<<(good[0].number+1)))||!(masks.get(p+":"+n)&(1<<(bad[0].number+1))))flag("sourceChoiceMissing");
+      }
       const matching = q.choices.filter((c) => tidy(c.text) === tidy(body));
       if (matching.length) {
         stats.exact++;
@@ -71,7 +79,7 @@ for (const [stem, meta] of Object.entries(idx)) {
             flag("sourceChoiceMissing");
         }
       }
-      if (img && other) {
+      if (img && other && imageKind !== "reference") {
         stats.imageOptions++;
         if (
           !q.choices.some(
@@ -93,4 +101,4 @@ fs.writeFileSync(
   JSON.stringify(result, null, 2),
 );
 console.log(JSON.stringify(stats));
-if (stats.wrong || stats.imageWrong || stats.missingImage) process.exitCode = 1;
+if (stats.wrong || stats.imageWrong || stats.missingImage || stats.comparisonWrong) process.exitCode = 1;
