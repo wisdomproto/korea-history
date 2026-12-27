@@ -7,6 +7,7 @@ import type { Question, Exam, Era, Category } from "./types";
 import {nationalArchiveExplanations} from "./national-study-examples";
 import civilKoreanReviews from "./civil-korean-reviewed-explanations.json";
 import civilEnglishReviews from "./civil-english-reviewed-explanations.json";
+import civilAdminLawReviews from "./civil-admin-law-reviewed-explanations.json";
 import nationalKoreanReviews from "./national-korean-question-reviews.json";
 
 /**
@@ -38,7 +39,8 @@ function extractExamNumber(label: string, examId: string): number {
 export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Question {
   const nationalId=/^((?:g3|w9)\d{8})-\d+$/.exec(q.question_id)?.[1];
   const reviewed=nationalId?nationalArchiveExplanations[nationalId+":"+q.number]:undefined;
-  const corrected=reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
+  const lawReview=(civilAdminLawReviews as Record<string,{answer:number;reasons:string[]}>)[q.question_id];
+  const corrected=lawReview?.answer===q.correct_answer?lawReview.reasons:reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
   const koreanReview=(civilKoreanReviews as Record<string,string>)[q.question_id]
     ?? (nationalKoreanReviews as Record<string,{summary:string}>)[nationalId+":"+q.number]?.summary;
   const englishReview=(civilEnglishReviews as Record<string,string>)[q.question_id];

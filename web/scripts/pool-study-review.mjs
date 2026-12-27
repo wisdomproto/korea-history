@@ -22,6 +22,7 @@ import { civilEducationDirect } from './civil-education-review.mjs';
 import { civilSocialDirect } from './civil-social-review.mjs';
 import { civilLibraryDirect } from './civil-library-review.mjs';
 import { civilAdminDirect } from './civil-admin-review.mjs';
+import { administrativeLawTopic, civilAdminLawDirect, civilAdminLawReasons } from './civil-admin-law-review.mjs';
 import { civilFinanceDirect } from './civil-finance-review.mjs';
 import { civilCustomsDirect } from './civil-customs-review.mjs';
 import { civilMiscDirect } from './civil-misc-review.mjs';
@@ -35,7 +36,7 @@ import { civilTaxScienceDirect, civilTaxScienceVisual } from './civil-tax-scienc
 import { civilLanguageVisual } from './civil-language-visual.mjs';
 import { shareReadingSkill } from './civil-reading-skills.mjs';
 export const visualReviewedRows = id => [...(civilVisualReviewed[id]??[]), ...(civilHistoryVisual[id]??[]), ...(civilTaxScienceVisual[id]??[]), ...(civilInvestigationExtraVisual[id]??[]), ...(civilWelfareExtraVisual[id]??[]), ...(civilCriminalProcedureExtraVisual[id]??[]), ...shareReadingSkill(id,civilLanguageVisual[id]??[]), ...(engineering.civilEngineeringVisual?.[id]??[]), ...(science.civilScienceVisual?.[id]??[]), ...(lawSocial.civilLawSocialVisual?.[id]??[])];
-export const directReviewedRows = id => [...shareReadingSkill(id,civilLanguageDirect[id]??[]), ...(civilHistoryDirect[id]??[]), ...(civilForestryDirect[id]??[]), ...(civilEducationDirect[id]??[]), ...(civilSocialDirect[id]??[]), ...(civilLibraryDirect[id]??[]), ...(civilAdminDirect[id]??[]), ...(civilFinanceDirect[id]??[]), ...(civilCustomsDirect[id]??[]), ...(civilMiscDirect[id]??[]), ...(civilPublicLawDirect[id]??[]), ...(civilPoliceDirect[id]??[]), ...(civilFireExtraDirect[id]??[]), ...(civilCriminalProcedureExtraDirect[id]??[]), ...(civilWelfareExtraDirect[id]??[]), ...(civilInvestigationExtraDirect[id]??[]), ...(civilTaxScienceDirect[id]??[]), ...(engineering.civilEngineeringDirect?.[id]??[]), ...(science.civilScienceDirect?.[id]??[]), ...(lawSocial.civilLawSocialDirect?.[id]??[])];
+export const directReviewedRows = id => [...shareReadingSkill(id,civilLanguageDirect[id]??[]), ...(civilHistoryDirect[id]??[]), ...(civilForestryDirect[id]??[]), ...(civilEducationDirect[id]??[]), ...(civilSocialDirect[id]??[]), ...(civilLibraryDirect[id]??[]), ...(civilAdminDirect[id]??[]), ...(civilAdminLawDirect[id]??[]), ...(civilFinanceDirect[id]??[]), ...(civilCustomsDirect[id]??[]), ...(civilMiscDirect[id]??[]), ...(civilPublicLawDirect[id]??[]), ...(civilPoliceDirect[id]??[]), ...(civilFireExtraDirect[id]??[]), ...(civilCriminalProcedureExtraDirect[id]??[]), ...(civilWelfareExtraDirect[id]??[]), ...(civilInvestigationExtraDirect[id]??[]), ...(civilTaxScienceDirect[id]??[]), ...(engineering.civilEngineeringDirect?.[id]??[]), ...(science.civilScienceDirect?.[id]??[]), ...(lawSocial.civilLawSocialDirect?.[id]??[])];
 const reviewedRows = id => [...(reviewed[id]??[]), ...visualReviewedRows(id), ...directReviewedRows(id)];
 import fs from 'node:fs';
 
@@ -287,6 +288,10 @@ function focusedFacts(stem,q){
 
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
 
+  if(addConcepts&&/행정법총론(?:구)?$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>civilAdminLawReasons[`${paper.exam_id}:${q.number}`]))){
+    return reviewAdministrativeLawPool(pool,papers);
+  }
+
   const maps=papers.map(p=>new Map(p.questions.map(q=>[q.number,q])));
   const stats={checked:0,drill:0,summary:0,added:0,removed:0,reasons:{}};
   const groups=new Map();
@@ -461,4 +466,46 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
   const priorSourceText=pool.meta.sourceText??0;
   const meta={...pool.meta,ocr:(pool.meta.ocr??0)+sourceText-priorSourceText,unread:(pool.meta.unread??0)-sourceText+priorSourceText,sourceText,concepts:concepts.length,cards:concepts.reduce((n,c)=>n+c[1].length,0),drills:concepts.reduce((n,c)=>n+c[1].filter(n=>n[7]!=='summary').length,0),linked:linked.size};
   return {pool:{...pool,meta,concepts,unlinked},stats};
+}
+
+function reviewAdministrativeLawPool(pool,papers){
+  const groups=new Map();
+  const stats={checked:pool.concepts.reduce((sum,[,notes])=>sum+notes.length,0),drill:0,summary:0,added:0,removed:0,reasons:{}};
+  const links=new Set();
+  for(const [p,paper] of papers.entries()){
+    const byNumber=new Map();
+    for(const row of civilAdminLawDirect[paper.exam_id]){
+      const rows=byNumber.get(row[0])??[];
+      rows.push(row);byNumber.set(row[0],rows);
+    }
+    for(const q of paper.questions){
+      for(const [,bits,name,body,answer,other,mode] of byNumber.get(q.number)??[]){
+        const summary=mode==='summary';
+        if(!summary&&(temporal(pool.stem,name,body)||!answer||!other||literalCount(body,answer)!==1))continue;
+        const topic=administrativeLawTopic(name,body);
+        const groupKey=key(topic);
+        let group=groups.get(groupKey);
+        if(!group){group={name:topic,notes:new Map(),refs:new Map()};groups.set(groupKey,group);}
+        const sig=signature(body,answer,other);
+        if(!group.notes.has(sig)){
+          const note=[body,answer,other,p,q.number,''];
+          if(summary)note[7]='summary';
+          group.notes.set(sig,note);
+          stats[summary?'summary':'drill']++;
+        }
+        const refKey=`${p}:${q.number}`;
+        const mask=bits.reduce((value,bit)=>value|(1<<bit),group.refs.get(refKey)?.[2]??0);
+        group.refs.set(refKey,[p,q.number,mask]);links.add(refKey);
+      }
+    }
+  }
+  const concepts=[...groups.values()].map(group=>[group.name,[...group.notes.values()],[...group.refs.values()]]).sort((a,b)=>b[2].length-a[2].length||a[0].localeCompare(b[0],'ko'));
+  const unlinked=papers.flatMap((paper,p)=>paper.questions.filter(q=>!links.has(`${p}:${q.number}`)).map(q=>[p,q.number]));
+  if(unlinked.length)throw Error(`Reviewed administrative-law questions without concepts: ${pool.stem}`);
+  const previousSignatures=new Set(pool.concepts.flatMap(([name,notes])=>notes.map(note=>`${key(name)}:${signature(note[0],note[1],note[2])}`)));
+  const currentSignatures=new Set(concepts.flatMap(([name,notes])=>notes.map(note=>`${key(name)}:${signature(note[0],note[1],note[2])}`)));
+  stats.added=[...currentSignatures].filter(sig=>!previousSignatures.has(sig)).length;
+  stats.removed=[...previousSignatures].filter(sig=>!currentSignatures.has(sig)).length;
+  const meta={...pool.meta,concepts:concepts.length,cards:stats.drill+stats.summary,drills:stats.drill,linked:links.size};
+  return {pool:{...pool,concepts,unlinked,meta},stats};
 }
