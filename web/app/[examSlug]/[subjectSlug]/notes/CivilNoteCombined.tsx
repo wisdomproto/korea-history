@@ -24,6 +24,7 @@ interface Props {
   noteStyle: string;
   topics: TopicData[];
   meta: { totalTopics: number; chars: number; subtitle: string };
+  poolAvailable?:boolean;
 }
 
 const GROUP_COLORS = [
@@ -55,6 +56,7 @@ export default function CivilNoteCombined({
   noteStyle,
   topics,
   meta,
+  poolAvailable,
 }: Props) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [activeId, setActiveId] = useState<string | undefined>(topics[0]?.topicId);
@@ -172,7 +174,8 @@ export default function CivilNoteCombined({
 
 
       {/* Toolbar — 전체 펼치기/닫기 */}
-      <div className="flex items-center gap-2 mb-4 relative">
+      <div className="flex flex-wrap items-center gap-2 mb-4 relative">
+        {poolAvailable&&<a className="rounded-lg bg-violet-100 text-violet-800 px-4 py-2 font-bold text-sm" href={`${examMain}/${subjectSlug}/notes?view=summary`}>← 기출 요약·빈칸 도전</a>}
         <button
           onClick={expandAll}
           className="flex items-center gap-1.5 rounded-full bg-[var(--gc-amber)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--exam-dark)] transition-colors shadow-sm"

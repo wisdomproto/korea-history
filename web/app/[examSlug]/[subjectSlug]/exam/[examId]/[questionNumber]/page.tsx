@@ -109,7 +109,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
   if (linked.length && manual) {
     relatedNotes = linked.map(t=>({ id: manual.slug+"-"+t.topicId, title:t.title,
       eraLabel:subject.label,sectionId:t.topicId,
-      href:exam.routes.main+"/"+subject.slug+"/notes#topic-"+t.topicId }));
+      href:exam.routes.main+"/"+subject.slug+"/notes?view=summary#topic-"+t.topicId }));
   }
   if (relatedNotes.length === 0) {
     relatedNotes = getRelatedTopicsForQuestion(
@@ -191,7 +191,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
         </div>
 
         {exam.slug!==generalAdmin && poolFor(stem) && <Link prefetch={false}
-          href={exam.routes.main+"/"+subject.slug+"/notes?view=archive&paper="+encodeURIComponent(examId)+"&no="+qNum}
+          href={exam.routes.main+"/"+subject.slug+"/notes?view="+(isHistorySubject(subject.id)?"archive&mode=summary":"summary")+"&paper="+encodeURIComponent(examId)+"&no="+qNum}
           className="mb-4 inline-block rounded-xl bg-violet-50 p-3 text-sm font-bold text-violet-800">
           이 문항의 개념 찾기 · 빈칸 도전 →
         </Link>}

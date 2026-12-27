@@ -2,7 +2,7 @@ import {archiveStem} from "@/lib/pool-stem";
 import Link from "next/link";
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { getExamTypeBySlug, getSubjectBySlug } from "@/lib/exam-types";
+import { getExamTypeBySlug, getSubjectBySlug, getSubjectById } from "@/lib/exam-types";
 import {
   isHistorySubject,
   HISTORY_ROUTES,
@@ -86,7 +86,8 @@ export default async function PerSubjectNotes({ params, searchParams }: PageProp
   }
   if (pool && stem && (!civilNoteMeta || (await searchParams).view!=="reference")) {
     return <PoolNotebook key={stem} stem={stem} id={pool.id} title={subject.label} exam={exam.shortLabel} history={isHistorySubject(subject.id)}
-      base={exam.routes.main+"/"+subject.slug} reference={!!civilNoteMeta}
+      base={exam.routes.main+"/"+subject.slug} reference={!!civilNoteMeta} category={exam.category === "civil" ? "civil" : "cert"} examHome={exam.routes.main}
+      subjects={[...exam.subjects.required,...exam.subjects.selectable??[]].flatMap(r=>{const item=getSubjectById(r.subjectId);return item?[{label:item.label,href:exam.routes.main+"/"+item.slug+"/notes"}]:[]})}
       cdn={process.env.R2_PUBLIC_URL||"https://pub-777d764118c647a2a715fb0b17072419.r2.dev"} />;
   }
   if (civilNoteMeta) {
@@ -105,6 +106,7 @@ export default async function PerSubjectNotes({ params, searchParams }: PageProp
         subjectSlug={subject.slug}
         noteSlug={civilNoteMeta.slug}
         noteStyle={noteStyle}
+        poolAvailable={!!pool}
         topics={topicsFull.map((t) => ({
           topicId: t.topicId,
           ord: t.ord,
