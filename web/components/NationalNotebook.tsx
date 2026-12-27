@@ -3,7 +3,7 @@
 import {useEffect,useState,useRef} from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import {HomeIcon,NotebookBuddy} from "./HomeIcons";
+import {HomeIcon,NotebookBuddy,OutlineToggleIcon} from "./HomeIcons";
 import type {Notebook as Course} from "@/lib/exam-notebook";
 import {passageReviews} from "@/lib/national-passage-reviews";
 import s from "./national-notebook.module.css";
@@ -282,7 +282,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
       <div className={s.study}>
         <header className={s.head}>
           <div className={s.chapter}>
-            <button className={s.tocToggle} aria-controls="national-unit-toc" aria-expanded={tocOpen} aria-label={tocOpen?"단원 목차 접기":"단원 목차 펼치기"} onClick={()=>setTocOpen(open=>!open)}><span aria-hidden="true">☰</span> 목차</button>
+            <button className={s.tocToggle} aria-controls="national-unit-toc" aria-expanded={tocOpen} aria-label={tocOpen?"단원 목차 접기":"단원 목차 펼치기"} onClick={()=>setTocOpen(open=>!open)}><OutlineToggleIcon open={tocOpen}/><span>목차</span></button>
             <button aria-label="이전 단원" disabled={!idx} onClick={()=>go(idx-1)}>‹</button>
             <select value={idx} aria-label={subject+" 단원 선택"} onChange={e=>go(Number(e.target.value))}>{units.map((u,i)=>
               <option value={i} key={u.topicId}>{number(i)}. {u.title}</option>)}</select>

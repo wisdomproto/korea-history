@@ -3,9 +3,10 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { HomeIcon, NotebookBuddy } from "./HomeIcons";
+import { HomeIcon, NotebookBuddy, OutlineToggleIcon } from "./HomeIcons";
 import type { Exam, Question } from "@/lib/types";
 import shell from "./national-notebook.module.css";
+import { groupPoolConcepts } from "@/lib/pool-units";
 import type { PoolData, PoolNote, PoolRef } from "@/lib/pool-notes";
 import styles from "./pool.module.css";
 
@@ -103,10 +104,17 @@ function Book({
   const [mode, setMode] = useState<View>("core");
   const [tocOpen,setTocOpen] = useState(true);
   useEffect(()=>{setTocOpen(!window.matchMedia("(max-width:900px)").matches)},[]);
+  const grouped = category === "civil";
+  const units = useMemo(() => grouped ? groupPoolConcepts(pool) : pool.concepts.map(concept => ({
+    id:concept[0], title:concept[0], concepts:[concept], questions:concept[2].length,
+    drills:concept[1].filter(note=>note[7]!=="summary").length,
+  })),[pool,grouped]);
+  const unitByConcept = useMemo(()=>new Map(units.flatMap(unit=>unit.concepts.map(([name])=>[name,unit.id] as const))),[units]);
+  const [unitId,setUnitId] = useState(grouped?units[0]?.id??"":"");
   const [concept, setConcept] = useState("");
   const [quiz, setQuiz] = useState<[number,number] | null>(null);
   const [year, setYear] = useState("");
-  const [self, setSelf] = useState(false);
+  const [practiceMode,setPracticeMode] = useState<"all"|"duo"|"recall">(grouped?"all":"duo");
   const [numberPage,setNumberPage] = useState(0);
   const [query, setQuery] = useState("");
   const [origin, setOrigin] = useState(() => {
@@ -132,12 +140,18 @@ function Book({
       ([name, notes, refs]) =>
         (!origin || refs.some(([p, n]) => p === origin.p && n === origin.n)) &&
         (!s ||
-          [name, ...notes.map((n) => n[0])].some((t) =>
+          [name, units.find(unit=>unit.id===unitByConcept.get(name))?.title??"", ...notes.map((n) => n[0])].some((t) =>
             t.toLowerCase().replace(/\s/g, "").includes(s),
           )),
     );
-  }, [query, pool, origin]);
-  const list = useMemo(() => catalog.filter(([name]) => !concept || name === concept), [catalog, concept]);
+  }, [query, pool, origin, units, unitByConcept]);
+  const list = useMemo(() => {
+    const selected = catalog.filter(([name]) => !unitId || unitByConcept.get(name)===unitId);
+    if(mode==="summary"&&concept){const index=selected.findIndex(([name])=>name===concept);if(index>0)selected.unshift(...selected.splice(index,1));}
+    return selected;
+  }, [catalog, unitId, unitByConcept, mode, concept]);
+  const visibleUnits = useMemo(()=>{const matched=new Set(catalog.map(([name])=>unitByConcept.get(name)));return units.filter(unit=>matched.has(unit.id));},[units,catalog,unitByConcept]);
+  useEffect(()=>{if(query.trim()&&visibleUnits.length&&!visibleUnits.some(unit=>unit.id===unitId)){setUnitId(visibleUnits[0].id);setConcept("");}},[query,visibleUnits,unitId]);
   const cards = useMemo(
     () =>
       list.flatMap(([name, notes]) =>
@@ -151,7 +165,7 @@ function Book({
   );
   const [review, setReview] = useState<string[]>([]);
   const hasDuo=cards.some(c=>!!c.note[2]);
-  const active = !self&&hasDuo ? cards.filter((c) => !!c.note[2]) : cards;
+  const active = practiceMode==="duo"&&hasDuo ? cards.filter((c) => !!c.note[2]) : cards;
   const deck = onlyWrong
     ? active.filter((c) => review.includes(c.key))
     : active;
@@ -171,21 +185,45 @@ function Book({
     pick("");
     filterWrong(false);
   }
-  function change(view:View, name=concept, question: [number,number] | null = null) {
-    setMode(view); setConcept(name); setQuiz(question); reset();
-    if(name!==concept){setQuery("");setYear("");}
+  function change(view: View, name=concept, question: [number,number] | null=null, requestedUnit?:string) {
+    const nextUnit = requestedUnit ?? (name ? unitByConcept.get(name) ?? unitId : unitId);
+    setMode(view); setConcept(name); setUnitId(nextUnit); setQuiz(question); reset();
+    if(nextUnit !== unitId || name !== concept || requestedUnit!==undefined){setQuery("");setYear("");}
     if(question && year && !pool.dates[question[0]][1].startsWith(year))setYear("");
-    const url = new URL(location.href); url.searchParams.set(history?"mode":"view", view);
-    if(name && origin && !pool.concepts.find(([label])=>label===name)?.[2].some(([p,n])=>p===origin.p&&n===origin.n)){setOrigin(null);url.searchParams.delete("paper");url.searchParams.delete("no");}
-    if(name) url.searchParams.set("concept",name); else url.searchParams.delete("concept");
-    if(question){url.searchParams.set("quizPaper",pool.dates[question[0]][0]);url.searchParams.set("quizNo",String(question[1]));}else{url.searchParams.delete("quizPaper");url.searchParams.delete("quizNo");}
+    const url = new URL(location.href);
+    url.searchParams.set(history?"mode":"view", view);
+    if(origin && nextUnit && !units.find(unit=>unit.id===nextUnit)?.concepts.some(([, ,refs])=>refs.some(([p,n])=>p===origin.p&&n===origin.n))){
+      setOrigin(null);url.searchParams.delete("paper");url.searchParams.delete("no");
+    }
+    if(grouped)url.searchParams.set("unit",nextUnit||"all");else url.searchParams.delete("unit");
+    if(name)url.searchParams.set("concept",name);else url.searchParams.delete("concept");
+    if(!grouped&&nextUnit&&!name)url.searchParams.set("concept",nextUnit);
+    if(question){url.searchParams.set("quizPaper",pool.dates[question[0]][0]);url.searchParams.set("quizNo",String(question[1]));}
+    else{url.searchParams.delete("quizPaper");url.searchParams.delete("quizNo");}
     window.history.pushState(null,"",url);
     document.querySelector("[data-pool-study]")?.scrollIntoView({block:"start"});
   }
   useEffect(() => {
-    function restore(){const p=new URLSearchParams(location.search); const v=views.find(([id])=>id===p.get(history?"mode":"view"));setMode(v?.[0]??(p.has("paper")?"summary":"core"));setConcept(pool.concepts.some(([name])=>name===p.get("concept"))?p.get("concept")!:"");const source=pool.dates.findIndex(([id])=>id===p.get("paper"));const no=Number(p.get("no"));setOrigin(source>=0&&no>0?{p:source,n:no}:null);const paper=pool.dates.findIndex(([id])=>id===p.get("quizPaper"));const q=Number(p.get("quizNo"));setQuiz(paper>=0&&q>0?[paper,q]:null);setPage(0);move(0);pick("");filterWrong(false);setNumberPage(0);setQuery("");setYear("");}
-    restore(); window.addEventListener("popstate",restore); return ()=>window.removeEventListener("popstate",restore);
-  },[pool,history]);
+    function restore(){
+      const params=new URLSearchParams(location.search);
+      const view=views.find(([id])=>id===params.get(history?"mode":"view"));
+      const name=params.get("concept")??"";
+      const source=pool.dates.findIndex(([id])=>id===params.get("paper"));
+      const no=Number(params.get("no"));
+      const questionOrigin=source>=0&&no>0?{p:source,n:no}:null;
+      const requested=params.get("unit");
+
+      setMode(view?.[0]??(questionOrigin?"summary":"core"));
+      setConcept(unitByConcept.has(name)?name:"");
+      setUnitId(unitByConcept.get(name)??(requested==="all"||questionOrigin&&!requested?"":units.some(unit=>unit.id===requested)?requested!:(grouped?units[0]?.id??"":"")));
+      setOrigin(questionOrigin);
+      const paper=pool.dates.findIndex(([id])=>id===params.get("quizPaper"));
+      const number=Number(params.get("quizNo"));
+      setQuiz(paper>=0&&number>0?[paper,number]:null);
+      setPage(0);move(0);pick("");filterWrong(false);setNumberPage(0);setQuery("");setYear("");
+    }
+    restore();window.addEventListener("popstate",restore);return()=>window.removeEventListener("popstate",restore);
+  },[pool,history,units,unitByConcept,grouped]);
   function questionHref(p:number,n:number){return base+"/exam/"+pool.dates[p][0]+"/"+n+(history?"?fromPool=1":"");}
   function link(p: number, n: number, mask = 0, name=concept) {
     return (
@@ -226,7 +264,7 @@ function Book({
     const [body, answer, other, p, n] = note;
     const comparison = note[7] === "comparison";
     const has = body.includes(answer);
-    const duo = !self && !!other;
+    const duo = practiceMode!=="recall" && !!other;
     const options = (p + n + cursor) % 2 ? [answer, other] : [other, answer];
     return (
       <article className={`${styles.card} ${styles.challenge}`}>
@@ -317,7 +355,8 @@ function Book({
       </article>
     );
   }
-  const pages = Math.ceil(list.length / size);
+  const pageSize=grouped&&unitId?80:size;
+  const pages = Math.ceil(list.length / pageSize);
   const pagination = (
     <div className={styles.row}>
       <button
@@ -343,9 +382,15 @@ function Book({
       </button>
     </div>
   );
-  const selectedIndex = concept ? pool.concepts.findIndex(([name]) => name === concept) + 1 : 0;
-  const selectConcept = (index:number) => change(mode,index ? pool.concepts[index-1][0] : "");
-  const quizRows = Array.from(new Map(list.flatMap(([, ,rows])=>rows).map(([p,n])=>[`${p}:${n}`,[p,n] as [number,number]])).values()).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const selectedIndex = unitId ? units.findIndex(unit=>unit.id===unitId)+1 : 0;
+  const selectUnit = (index:number) => change(mode,"",null,index?units[index-1].id:"");
+  const unitTitle = units.find(unit=>unit.id===unitId)?.title??(grouped?"전체 단원":"전체 개념");
+  const unitCount = grouped?"단원":"개념";
+  const quizRows = useMemo(()=>{
+    const directlyReviewed=new Set(list.flatMap(([,notes])=>notes.map(note=>`${note[3]}:${note[4]}`)));
+    const rows=Array.from(new Map(list.flatMap(([, ,refs])=>refs).map(([p,n])=>[`${p}:${n}`,[p,n] as [number,number]])).values());
+    return rows.sort((a,b)=>Number(directlyReviewed.has(`${b[0]}:${b[1]}`))-Number(directlyReviewed.has(`${a[0]}:${a[1]}`))||a[0]-b[0]||a[1]-b[1]);
+  },[list]);
   const filteredQuiz = quizRows.filter(([p])=>!year||pool.dates[p][1].startsWith(year));
   const chosenQuiz = quiz ?? filteredQuiz[0];
   const quizIndex = chosenQuiz ? filteredQuiz.findIndex(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1]) : -1;
@@ -363,22 +408,26 @@ function Book({
       </div>
       <div className={shell.layout} data-toc-open={tocOpen}>
         <aside className={shell.toc} id="pool-concept-toc" hidden={!tocOpen}>
-          <strong>개념 목차 <small>{pool.concepts.length}</small></strong>
-          <input type="search" aria-label="개념 검색" placeholder="개념·핵심 문장 검색" value={query} onChange={e=>{setQuery(e.target.value);setConcept("");reset()}}/>
-          <nav aria-label="개념 목록">
-            <button aria-current={!concept?"step":undefined} onClick={()=>change(mode,"")}><small>≡</small><span>전체 개념</span><small>{catalog.length}</small></button>
-            {catalog.map(([name,,rows])=><button key={name} aria-current={concept===name?"step":undefined} onClick={()=>change(mode,name)}><small>·</small><span>{name}</span><small>{rows.length}</small></button>)}
+          <strong>{unitCount} 목차 <small>{units.length}</small></strong>
+          <input type="search" aria-label="단원과 개념 검색" placeholder="단원·개념 검색" value={query} onChange={e=>{setQuery(e.target.value);setConcept("");reset()}}/>
+          <nav aria-label={`${unitCount} 목록`}>
+            {visibleUnits.map(unit=>{
+              const index=units.indexOf(unit);
+              const correct=unit.concepts.reduce((sum,[name,notes])=>sum+notes.filter(note=>note[7]!=="summary"&&progress[JSON.stringify([name,note[3],note[4],note[0]])]===true).length,0);
+              return <button key={unit.id} aria-current={unitId===unit.id?"step":undefined} onClick={()=>selectUnit(index+1)}><small>{String(index+1).padStart(2,"0")}</small><span>{unit.title}</span><small>{mode==="blank"?`${correct}/${unit.drills}`:unit.questions}</small></button>;
+            })}
+            {!visibleUnits.length&&<p>검색 결과가 없어요.</p>}
           </nav>
-          <small>숫자는 관련 기출 문항 수</small>
+          <small>{mode==="blank"?"빈칸 정답 수 / 전체":"숫자는 관련 기출 문항 수"}</small>
         </aside>
         <div className={shell.study} data-pool-study>
           <header className={shell.head}>
             <div className={shell.chapter}>
-              <button className={shell.tocToggle} aria-controls="pool-concept-toc" aria-expanded={tocOpen} aria-label={tocOpen?"개념 목차 접기":"개념 목차 펼치기"} onClick={()=>setTocOpen(open=>!open)}><span aria-hidden="true">☰</span> 목차</button>
-              <button aria-label="이전 개념" disabled={selectedIndex===0} onClick={()=>selectConcept(selectedIndex-1)}>‹</button>
-              <select aria-label="개념 선택" value={selectedIndex} onChange={e=>selectConcept(Number(e.target.value))}><option value={0}>전체 개념</option>{pool.concepts.map(([name],i)=><option key={name} value={i+1}>{name}</option>)}</select>
-              <small>{selectedIndex||"전체"} / {pool.concepts.length}</small>
-              <button aria-label="다음 개념" disabled={selectedIndex>=pool.concepts.length} onClick={()=>selectConcept(selectedIndex+1)}>›</button>
+              <button className={shell.tocToggle} aria-controls="pool-concept-toc" aria-expanded={tocOpen} aria-label={tocOpen?`${unitCount} 목차 접기`:`${unitCount} 목차 펼치기`} onClick={()=>setTocOpen(open=>!open)}><OutlineToggleIcon open={tocOpen}/><span>목차</span></button>
+              <button aria-label={`이전 ${unitCount}`} disabled={selectedIndex<=1} onClick={()=>selectUnit(selectedIndex-1)}>‹</button>
+              <select aria-label={`${unitCount} 선택`} value={selectedIndex} onChange={e=>selectUnit(Number(e.target.value))}><option value={0}>전체 {unitCount}</option>{units.map((unit,i)=><option key={unit.id} value={i+1}>{String(i+1).padStart(2,"0")}. {unit.title}</option>)}</select>
+              <small>{selectedIndex||"전체"} / {units.length}</small>
+              <button aria-label={`다음 ${unitCount}`} disabled={selectedIndex>=units.length} onClick={()=>selectUnit(selectedIndex+1)}>›</button>
             </div>
             <nav aria-label="학습 모드">{views.map(([id,label,icon])=><button key={id} aria-pressed={mode===id} onClick={()=>change(id)}><HomeIcon name={icon}/>{label}</button>)}</nav>
           </header>
@@ -416,7 +465,7 @@ function Book({
               <button
                 onClick={() => {
                   setOrigin(null);
-                  setConcept(""); const url=new URL(location.href);url.searchParams.delete("paper");url.searchParams.delete("no");url.searchParams.delete("concept");window.history.pushState(null,"",url);
+                  setConcept(""); setUnitId(grouped?units[0]?.id??"":""); const url=new URL(location.href);url.searchParams.delete("paper");url.searchParams.delete("no");url.searchParams.delete("concept");url.searchParams.delete("unit");window.history.pushState(null,"",url);
                   setQuery("");
                   reset();
                 }}
@@ -441,7 +490,7 @@ function Book({
           {mode === "blank" ? (
             <>
               <div className={styles.row}>
-                <div className={shell.mode}>{["2지선다","직접 떠올리기"].map((label,i)=><button key={label} disabled={i===0&&!hasDuo} aria-pressed={i===0?!self&&hasDuo:self||!hasDuo} onClick={()=>{reset();setSelf(i===1)}}>{label}</button>)}</div>
+                <div className={shell.mode}>{([['all','전체 도전'],['duo','2지선다'],['recall','직접 떠올리기']] as const).map(([value,label])=><button key={value} disabled={value==="duo"&&!hasDuo} aria-pressed={practiceMode===value} onClick={()=>{reset();setPracticeMode(value)}}>{label}</button>)}</div>
                 <strong>
                   정답{" "}
                   {active.filter((c) => progress[c.key] === true).length} /{" "}
@@ -454,9 +503,10 @@ function Book({
             <p>일치하는 개념이 없습니다.</p>
           ) : (
             <>
+              {grouped&&<div className={styles.row}><strong>{unitTitle}</strong><small>{list.length}개 개념 · 빈칸 {cards.length}개</small></div>}
               {mode==="summary"&&pages>1&&pagination}
               {list
-                .slice(mode==="core"?0:page*size,mode==="core"?5:page*size+size)
+                .slice(mode==="core"?0:page*pageSize,mode==="core"?5:page*pageSize+pageSize)
                 .map(([name, notes, rows]) => {
                   const fact = (note: PoolNote, i: number) => (
                     <div className={styles.fact} key={i}>

@@ -11,6 +11,9 @@ export function HomeIcon({name}:{name:keyof typeof symbols}) {
   return <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" fill="none">{symbols[name]}</svg>;
 }
 
+export function OutlineToggleIcon({open}:{open:boolean}) {
+  return <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d={open?"m16 9-3 3 3 3":"m13 9 3 3-3 3"}/></svg>;
+}
 export type BuddyTheme = "history" | "civil" | "cert";
 export function NotebookBuddy({theme, mood}: {theme?: BuddyTheme; mood?: "win" | "retry"}) {
   const cover = theme === "civil" ? "#aa8cff" : theme === "cert" ? "#44dabe" : "#558aff";
