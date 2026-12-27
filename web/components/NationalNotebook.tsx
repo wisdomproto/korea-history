@@ -187,6 +187,8 @@ function Challenge({unit,results,save,advance,last}:{
 export default function NationalNotebook({course,base}:{course:Course;base:string}) {
   const {units,slug,subject}=course;
   const [idx,setIdx]=useState(0);
+  const [tocOpen,setTocOpen]=useState(true);
+  useEffect(()=>{setTocOpen(!window.matchMedia("(max-width:900px)").matches)},[]);
   const [view,setView]=useState<View>("core");
   const [q,setQ]=useState(0);
   const [query,filter]=useState("");
@@ -268,8 +270,8 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
         <Link key={name} prefetch={false} aria-current={name===slug?"page":undefined} href={base+"/"+name+"/notes"}>{["국어","영어","행정법총론","행정학개론"][i]}</Link>)}</div></div>
       <div className={s.stats}><NotebookBuddy theme="civil"/><div>기출 개념 <b>{conceptCount}개</b> · 빈칸 <b>{allCards.filter(c=>results[c.key]===true).length} / {allCards.length}</b><br/>{course.firstYear}~2026 기출 <b>{total}문항</b></div></div>
     </div>
-    <div className={s.layout} ref={area}>
-      <aside className={s.toc}>
+    <div className={s.layout} data-toc-open={tocOpen} ref={area}>
+      <aside className={s.toc} id="national-unit-toc" hidden={!tocOpen}>
         <strong>단원 목차 <small>{units.length}</small></strong>
         <input type="search" value={query} onChange={e=>filter(e.target.value)} aria-label="단원과 개념 검색" placeholder="단원·개념 검색"/>
         <nav aria-label="단원 목록">{visible.map(u=><button key={u.topicId} ref={u.i===idx?current:null} aria-current={u.i===idx?"step":undefined} onClick={()=>go(u.i)}>
@@ -280,6 +282,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
       <div className={s.study}>
         <header className={s.head}>
           <div className={s.chapter}>
+            <button className={s.tocToggle} aria-controls="national-unit-toc" aria-expanded={tocOpen} aria-label={tocOpen?"단원 목차 접기":"단원 목차 펼치기"} onClick={()=>setTocOpen(open=>!open)}><span aria-hidden="true">☰</span> 목차</button>
             <button aria-label="이전 단원" disabled={!idx} onClick={()=>go(idx-1)}>‹</button>
             <select value={idx} aria-label={subject+" 단원 선택"} onChange={e=>go(Number(e.target.value))}>{units.map((u,i)=>
               <option value={i} key={u.topicId}>{number(i)}. {u.title}</option>)}</select>

@@ -101,6 +101,8 @@ function Book({
   title, exam, examHome, subjects, category,
 }: Props & { pool: PoolData }) {
   const [mode, setMode] = useState<View>("core");
+  const [tocOpen,setTocOpen] = useState(true);
+  useEffect(()=>{setTocOpen(!window.matchMedia("(max-width:900px)").matches)},[]);
   const [concept, setConcept] = useState("");
   const [quiz, setQuiz] = useState<[number,number] | null>(null);
   const [year, setYear] = useState("");
@@ -359,8 +361,8 @@ function Book({
         </div>
         <div className={shell.stats}><NotebookBuddy theme={category}/><div>기출 개념 <b>{pool.concepts.length.toLocaleString()}개</b> · 빈칸 <b>{Object.values(progress).filter(Boolean).length} / {pool.meta.drills??pool.meta.cards}</b><br/>{pool.dates.at(-1)?.[1].slice(0,4)}~{pool.dates[0]?.[1].slice(0,4)} 기출 <b>{pool.meta.questions}문항</b></div></div>
       </div>
-      <div className={shell.layout}>
-        <aside className={shell.toc}>
+      <div className={shell.layout} data-toc-open={tocOpen}>
+        <aside className={shell.toc} id="pool-concept-toc" hidden={!tocOpen}>
           <strong>개념 목차 <small>{pool.concepts.length}</small></strong>
           <input type="search" aria-label="개념 검색" placeholder="개념·핵심 문장 검색" value={query} onChange={e=>{setQuery(e.target.value);setConcept("");reset()}}/>
           <nav aria-label="개념 목록">
@@ -372,6 +374,7 @@ function Book({
         <div className={shell.study} data-pool-study>
           <header className={shell.head}>
             <div className={shell.chapter}>
+              <button className={shell.tocToggle} aria-controls="pool-concept-toc" aria-expanded={tocOpen} aria-label={tocOpen?"개념 목차 접기":"개념 목차 펼치기"} onClick={()=>setTocOpen(open=>!open)}><span aria-hidden="true">☰</span> 목차</button>
               <button aria-label="이전 개념" disabled={selectedIndex===0} onClick={()=>selectConcept(selectedIndex-1)}>‹</button>
               <select aria-label="개념 선택" value={selectedIndex} onChange={e=>selectConcept(Number(e.target.value))}><option value={0}>전체 개념</option>{pool.concepts.map(([name],i)=><option key={name} value={i+1}>{name}</option>)}</select>
               <small>{selectedIndex||"전체"} / {pool.concepts.length}</small>
@@ -451,7 +454,7 @@ function Book({
             <p>일치하는 개념이 없습니다.</p>
           ) : (
             <>
-              {mode==="summary"&&pagination}
+              {mode==="summary"&&pages>1&&pagination}
               {list
                 .slice(mode==="core"?0:page*size,mode==="core"?5:page*size+size)
                 .map(([name, notes, rows]) => {
@@ -486,19 +489,10 @@ function Book({
                         </details>
                       )}
                       {refs(rows,name)}
-                      {cards.some(c=>c.name===name)&&<button
-                        onClick={() => {
-                          reset();
-                          change("blank",name);
-                          window.scrollTo(0, 0);
-                        }}
-                      >
-                        이 개념 빈칸 풀기 →
-                      </button>}
                     </article>
                   );
                 })}
-              {mode==="summary"?pagination:<div className={styles.row}><button onClick={()=>change("summary")}>전체 요약 읽기 →</button><button className={styles.action} onClick={()=>change("blank")}>빈칸 도전 →</button></div>}
+              {mode==="summary"?(pages>1?pagination:null):<div className={styles.row}><button onClick={()=>change("summary")}>전체 요약 읽기 →</button><button className={styles.action} onClick={()=>change("blank")}>빈칸 도전 →</button></div>}
             </>
           )}
         </>
