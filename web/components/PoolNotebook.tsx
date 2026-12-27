@@ -29,6 +29,7 @@ type Props = {
   examHome: string;
   subjects: { label:string; href:string }[];
   theory?: Record<string,{title:string;html:string;comparisonHtml:string}[]>;
+  legacyTopics?:Record<string,string>;
 };
 const size = 10;
 const Practice = dynamic(() => import("./QuestionWithTracking"), { loading: () => <p>문제를 불러오는 중…</p> });
@@ -106,7 +107,7 @@ function Book({
   id,
   reference,
   history,
-  title, exam, examHome, subjects, category, theory,
+  title, exam, examHome, subjects, category, theory,legacyTopics,
 }: Props & { pool: PoolData }) {
   const [mode, setMode] = useState<View>("core");
   const [tocOpen,setTocOpen] = useState(true);
@@ -239,15 +240,14 @@ function Book({
   useEffect(() => {
     function restore(){
       const params=new URLSearchParams(location.search);
-      const view=views.find(([id])=>id===params.get(history?"mode":"view"));
+      const view=views.find(([id])=>id===params.get(history?"mode":"view"))??(common&&params.get("view")==="reference"?views.find(([id])=>id==="summary"):undefined);
       const name=params.get("concept")??"";
       const source=pool.dates.findIndex(([id])=>id===params.get("paper"));
       const no=Number(params.get("no"));
       const questionOrigin=source>=0&&no>0?{p:source,n:no}:null;
       const requested=params.get("unit");
       const oldTopic=location.hash.replace(/^#topic-/,"");
-      const oldUnits:Record<string,string>=pool.stem.startsWith("국어")?{"reading-modern":"u1",logic:"u1",vocabulary:"u2",grammar:"u3",spelling:"u4","literature-modern":"u5","literature-classic":"u5",rhetoric:"u5",discourse:"u6","history-language":"u6"}:{vocabulary:"u1",reinforce:"u1",grammar:"u2","reading-main":"u3","reading-tone":"u3","reading-flow":"u4","reading-detail":"u5",translation:"u5",practical:"u6"};
-      const restoredUnit=requested??(common?oldUnits[oldTopic]:undefined);
+      const restoredUnit=requested??legacyTopics?.[oldTopic];
 
       setMode(view?.[0]??(questionOrigin?"summary":"core"));
       setConcept(unitByConcept.has(name)?name:"");
@@ -261,7 +261,7 @@ function Book({
       setPage(0);move(0);pick("");filterWrong(false);setNumberPage(0);setQuery("");setYear("");
     }
     restore();window.addEventListener("popstate",restore);return()=>window.removeEventListener("popstate",restore);
-  },[pool,history,units,unitByConcept,grouped,common]);
+  },[pool,history,units,unitByConcept,grouped,common,legacyTopics]);
   function questionHref(p:number,n:number){return (sourceFor(p)?.base??base)+"/exam/"+pool.dates[p][0]+"/"+n+(history?"?fromPool=1":"");}
   function link(p: number, n: number, mask = 0, name=concept) {
     if(p<0||!pool.dates[p]||!sourceMatches(p))return null;

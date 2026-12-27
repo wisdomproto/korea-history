@@ -449,10 +449,10 @@ const curricula: Curriculum[] = [
 export type PoolUnit = { id: string; title: string; concepts: PoolData["concepts"]; questions: number; drills: number };
 
 function subjectOf(stem: string) {
-  return stem.replace(/^9급-(국가직|지방직)-공무원-(서울시-)?|^경찰공무원순경-|^소방공무원[^-]*-|^계리직-?공무원-/, "");
+  return stem.replace(/^9급-(국가직|지방직)-공무원-(서울시-)?|^경찰공무원순경-|^소방공무원[^-]*-|^계리직-?공무원-/, "").replace(/-공통$/, "");
 }
 
-export function groupPoolConcepts(pool: PoolData): PoolUnit[] {
+export function groupPoolConcepts(pool: Pick<PoolData,"stem"|"concepts">): PoolUnit[] {
   const subject = subjectOf(pool.stem);
   const curriculum = curricula.find(([pattern]) => pattern.test(subject));
   if (!curriculum) return [];

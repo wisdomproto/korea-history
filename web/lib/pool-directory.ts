@@ -2,7 +2,7 @@ import { archiveStem } from "./pool-stem";
 import { getAllExamTypes, getSubjectById } from "./exam-types";
 import { poolFor } from "./pool-notes";
 import type { Entry } from "@/components/PoolDirectory";
-import {commonLanguageFor,commonLanguageSources} from "./common-language";
+import {commonCivilFor} from "./common-civil";
 
 export function directoryFor(civil: boolean) {
   const entries = new Map<string, Entry>();
@@ -21,9 +21,9 @@ export function directoryFor(civil: boolean) {
       );
       const pool = poolFor(stem);
       if (!sub || !stem || !pool || entries.has(stem)) continue;
-      const common=civil?commonLanguageFor(stem):undefined;
+      const common=civil?commonCivilFor(stem):undefined;
       if(common){
-        if(!entries.has(common))entries.set(common,{label:"공무원 공통",subject:common==="korean"?"국어":"영어",path:commonLanguageSources[common][0].base+"/notes",count:commonLanguageSources[common].reduce((sum,source)=>sum+(poolFor(source.stem)?.questions??0),0)});
+        if(!entries.has(common.id))entries.set(common.id,{label:"공무원 공통",subject:common.title,path:common.sources[0].base+"/notes"+(common.title==="한국사"?"?view=archive":""),count:common.sources.reduce((sum,source)=>sum+(poolFor(source.stem)?.questions??0),0)});
         continue;
       }
       const path =

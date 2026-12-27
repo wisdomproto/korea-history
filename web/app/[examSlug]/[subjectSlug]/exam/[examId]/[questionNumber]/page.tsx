@@ -23,6 +23,7 @@ import {
 } from "@/lib/civil-notes";
 import { getAutoRelatedTopicsForQuestion, getAutoMeta } from "@/lib/civil-notes-auto";
 import { unitFor, courseTopic, generalAdmin } from "@/lib/national-course";
+import {commonCivilFor} from "@/lib/common-civil";
 import { archivedRow } from "@/lib/national-archive";
 import { civilQuestionMeta, civilQuizJsonLd } from "@/lib/civil-seo";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -190,7 +191,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
           </Link>
         </div>
 
-        {(exam.slug!==generalAdmin || /-(국어|영어)$/.test(stem??"")) && poolFor(stem) && <Link prefetch={false}
+        {(exam.slug!==generalAdmin || commonCivilFor(stem)) && poolFor(stem) && <Link prefetch={false}
           href={exam.routes.main+"/"+subject.slug+"/notes?view="+(isHistorySubject(subject.id)?"archive&mode=summary":"summary")+"&paper="+encodeURIComponent(examId)+"&no="+qNum}
           className="mb-4 inline-block rounded-xl bg-violet-50 p-3 text-sm font-bold text-violet-800">
           이 문항의 개념 찾기 · 빈칸 도전 →

@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import {gunzipSync,gzipSync} from "node:zlib";
-import {commonLanguageCardKey,commonLanguageId,commonLanguageSources,commonLanguageStem,type CommonLanguage} from "../lib/common-language";
+import {commonLanguageCardKey} from "../lib/common-language";
+import {commonCivilSubjects} from "../lib/common-civil";
 import {poolFor,type PoolData,type PoolNote,type PoolRef} from "../lib/pool-notes";
 import {examNotebook} from "../lib/exam-notebook";
 
@@ -9,9 +10,9 @@ const conceptKey=(value:string)=>normalize(value).toLowerCase();
 const cardKey=(name:string,note:PoolNote)=>JSON.stringify([name,note[3],note[4],note[0]]);
 const signature=(note:PoolNote)=>JSON.stringify([normalize(note[0]),normalize(note[1]),note[5],note[6]??null,note[7]??null]);
 
-for(const language of ["korean","english"] as const satisfies CommonLanguage[]){
-  const title=language==="korean"?"국어":"영어";
-  const sources=commonLanguageSources[language].map(source=>({...source,storageId:poolFor(source.stem)!.id}));
+for(const common of commonCivilSubjects()){
+  const {title,id,stem}=common;
+  const sources=common.sources.map(source=>({...source,storageId:poolFor(source.stem)!.id}));
   const pools=sources.map(source=>JSON.parse(gunzipSync(fs.readFileSync(`public/exam-pools/${source.storageId}.gz`)).toString()) as PoolData);
   const dates:PoolData["dates"]=[];
   const paperSources:number[]=[];
@@ -50,9 +51,12 @@ for(const language of ["korean","english"] as const satisfies CommonLanguage[]){
   }
   // Preserve the national notebook's reviewed concepts, examples and extra
   // textbook recall prompts. The latter intentionally have no fabricated citation.
-  const national=examNotebook(title,language)!;
+  if(common.national){
+  const national=examNotebook(common.national.slug,common.national.note)!;
   const nationalStorage=`gcnote:general:concepts:v1:${national.slug}`;
-  const nationalPapers=new Map(pools[0].dates.map(([id],p)=>[id,p]));
+  const nationalIndex=sources.findIndex(source=>source.stem.startsWith("9급-국가직-공무원-"));
+  if(nationalIndex<0)throw Error(`Missing national pool: ${title}`);
+  const nationalPapers=new Map(pools[nationalIndex].dates.map(([id],p)=>[id,p+offsets[nationalIndex]]));
   for(const unit of national.units){
     for(const concept of unit.concepts){
       const item=group(concept.answer);
@@ -74,6 +78,7 @@ for(const language of ["korean","english"] as const satisfies CommonLanguage[]){
       const body=drill.prompt.includes("___")?drill.prompt.replace("___",drill.answer):`${drill.prompt} → ${drill.answer}`;
       addNote(item,[body,drill.answer,drill.other,-1,0,""],[nationalStorage,drill.key]);
     }
+  }
   }
   // The same authored blank may have been stored under different concept labels
   // in different exams. Keep a single practice card and retain its source links.
@@ -103,13 +108,16 @@ for(const language of ["korean","english"] as const satisfies CommonLanguage[]){
   const total=(key:"questions"|"choices"|"images"|"ocr"|"unread"|"sourceText")=>pools.reduce((n,pool)=>n+(Number(pool.meta[key])||0),0);
   const unlinked=pools.flatMap((pool,index)=>pool.unlinked.map(([p,n])=>[p+offsets[index],n] as [number,number]));
   const links=new Set(concepts.flatMap(([, ,refs])=>refs.map(([p,n])=>`${p}:${n}`)));
-  const result:PoolData={stem:commonLanguageStem(language),dates,paperSources,sources,concepts,unlinked,legacyProgress,meta:{
+  const result:PoolData={stem,dates,paperSources,sources,concepts,unlinked,legacyProgress,meta:{
     questions:total("questions"),choices:total("choices"),images:total("images"),ocr:total("ocr"),unread:total("unread"),sourceText:total("sourceText"),
     linked:links.size,concepts:concepts.length,cards:concepts.reduce((n,c)=>n+c[1].length,0),rounds:dates.length,
     drills:concepts.reduce((n,c)=>n+c[1].filter(note=>note[7]!=="summary").length,0),
   }};
-  if(result.dates.length!==new Set(result.dates.map(([id])=>id)).size)throw Error("Duplicate exam IDs in "+language);
-  if(result.meta.linked+result.unlinked.length!==result.meta.questions)throw Error("Question coverage mismatch in "+language);
-  fs.writeFileSync(`public/exam-pools/${commonLanguageId(language)}.gz`,gzipSync(JSON.stringify(result),{level:6}));
-  console.log(title,result.meta);
+  if(result.dates.length!==new Set(result.dates.map(([id])=>id)).size)throw Error("Duplicate exam IDs in "+title);
+  // Remove stale unlinked entries if supplemental reviewed national concepts
+  // establish a real citation for them.
+  result.unlinked=result.unlinked.filter(([p,n])=>!links.has(`${p}:${n}`));
+  if(result.meta.linked+result.unlinked.length!==result.meta.questions)throw Error("Question coverage mismatch in "+title);
+  fs.writeFileSync(`public/exam-pools/${id}.gz`,gzipSync(JSON.stringify(result),{level:6}));
+  console.log(title,sources.length,result.meta.questions,result.meta.concepts,result.meta.drills);
 }
