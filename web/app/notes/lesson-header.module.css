@@ -58,3 +58,11 @@
 
 @media(max-width:680px){.viewRow nav:has(button:nth-child(6)) svg {display:none}}
 @media(max-width:420px){.viewRow nav:has(button:nth-child(6)) button{flex:1;font-size:clamp(11px,3.25vw,13px)}}
+
+.header[data-civil=true]{top:74px;background:#fff;border:1px solid #ded9f5;border-radius:19px;letter-spacing:normal}
+.header[data-civil=true] .chapter{background:linear-gradient(110deg,#392677,#5e3db7);border-radius:18px 18px 0 0}
+.header[data-civil=true] .chapter h1{font:800 clamp(16px,2.1vw,21px)/1.4 var(--gc-font-sans,sans-serif);gap:9px;flex-wrap:wrap}
+.header[data-civil=true] .era{font-size:13px;color:#eae2ff;padding-right:9px}
+.header[data-civil=true] .viewRow{background:white;border-color:#e4e4f4;border-radius:0 0 18px 18px}
+.header[data-civil=true] .viewRow nav button{color:#202a49;font-size:14px}
+.header[data-civil=true] .viewRow nav button[aria-pressed=true]{background:#f1ecff;color:#6036bf;border-color:#6036bf}

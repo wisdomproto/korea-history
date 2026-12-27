@@ -4,6 +4,9 @@ import {koreanWorkbook} from "../lib/korean-workbook";
 import {supplements,isSpellingError} from "../lib/national-study-supplements";
 import {passageReviews} from "../lib/national-passage-reviews";
 import {optionReviewLinks} from "../lib/national-option-review-links";
+import koreanQuestionReviews from "../lib/national-korean-question-reviews.json";
+import englishReviewedDrills from "../lib/national-english-reviewed-drills.json";
+const reviewedKorean:Record<string,{title:string;summary:string;links:(string|number)[][]}>=koreanQuestionReviews;
 import fs from "node:fs";
 import path from "node:path";
 import {createHash} from "node:crypto";
@@ -158,7 +161,9 @@ for(const [code,note] of Object.entries(subjects)){
         if(answer===other||definition.includes(answer)||isSpellingError(note,unit,definition))continue;
         // Homographs must be distinguished in context, not counted under both meanings.
         if(a.replace(/\s*\([\u3400-\u9fff]+\)$/u,"")===b.replace(/\s*\([\u3400-\u9fff]+\)$/u,"")&&a!==b)continue;
-        const aliases=[canonical,...(answer.match(/\(([\u3400-\u9fff]+)\)$/u)?.slice(1)??[])];
+        const hanja=answer.match(/\(([\u3400-\u9fff]+)\)$/u)?.slice(1)??[];
+        // The rare term 廓正 must be tied to its actual characters rather than the common word 確定.
+        const aliases=answer==="확정(廓正)"?hanja:[canonical,...hanja];
         if(isSpellingError(note,unit,otherDefinition))aliases.push(other);
         const re=new RegExp(aliases.map(v=>escapePattern(clean(v))).join("|"),"i");
         const english=code==="w9"&&/^[a-z][a-z .]+$/i.test(answer);
@@ -198,6 +203,10 @@ function isStructuralOption(text:string,stem:string){
 for(const q of questions){
  const part=q.parts.map(p=>p.map(clean));
  const reviewedLinks=new Map(optionReviewLinks[q.id+":"+q.num]??[]);
+ for(const [answer,mask] of reviewedKorean[q.id+":"+q.num]?.links??[]){
+   if(typeof answer!=="string"||typeof mask!=="number"||!Number.isInteger(mask)||mask<1||mask>63)throw Error("국어 검수 연결 오류: "+q.id+":"+q.num);
+   reviewedLinks.set(answer,(reviewedLinks.get(answer)??0)|mask);
+ }
  const found=[];
  const fieldConcepts=Array.from({length:6},()=>new Set<string>());
  for(const {code,c,re,scope,word} of bank){
@@ -234,6 +243,23 @@ for(const {code,c} of bank){
  if(!c.refs.length)continue;
  c.refs.sort((a,b)=>b[0].localeCompare(a[0])||a[1]-b[1]);
  (results[subjects[code]]??=[]).push(c);
+}
+// Add contextual, separately reviewed English contrasts with their original
+// question citations. Exact duplicate definitions share a concept and count.
+const englishConcepts=results.english??=[];
+for(const row of englishReviewedDrills){
+ const primary=unitFor(row.id,row.number);
+ if(!primary||!unique.has(row.id+":"+row.number))throw Error("영어 검수 연결 누락 "+row.id+":"+row.number);
+ const unit=primary.startsWith("reading-")
+   ?(row.answer.match(/[a-z]/i)?"vocabulary":"grammar")
+   :primary;
+ const normalized=(value:string)=>value.trim().toLowerCase().replace(/\s+/g," ");
+ const existing=englishConcepts.find(c=>c.unit===unit&&normalized(c.answer)===normalized(row.answer)&&normalized(c.prompt)===normalized(row.prompt));
+ const concept=existing??{key:hash("w9:review:"+unit+":"+row.answer+":"+row.prompt),unit,answer:row.answer,prompt:row.prompt,other:row.other,refs:[]};
+ const ref=concept.refs.find(r=>r[0]===row.id&&r[1]===row.number);
+ if(ref)ref[2]|=row.mask;
+ else concept.refs.push([row.id,row.number,row.mask]);
+ if(!existing)englishConcepts.push(concept);
 }
 for(const [code,subject] of Object.entries(subjects)){
  const list=results[subject]??[];

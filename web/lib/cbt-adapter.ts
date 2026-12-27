@@ -5,6 +5,9 @@
 import type { CbtQuestion, CbtExamMeta } from "./cbt-data";
 import type { Question, Exam, Era, Category } from "./types";
 import {nationalArchiveExplanations} from "./national-study-examples";
+import civilKoreanReviews from "./civil-korean-reviewed-explanations.json";
+import civilEnglishReviews from "./civil-english-reviewed-explanations.json";
+import nationalKoreanReviews from "./national-korean-question-reviews.json";
 
 /**
  * 문자열 hash → 32-bit positive integer (questionId 안정적 부여).
@@ -36,6 +39,10 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
   const nationalId=/^((?:g3|w9)\d{8})-\d+$/.exec(q.question_id)?.[1];
   const reviewed=nationalId?nationalArchiveExplanations[nationalId+":"+q.number]:undefined;
   const corrected=reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
+  const koreanReview=(civilKoreanReviews as Record<string,string>)[q.question_id]
+    ?? (nationalKoreanReviews as Record<string,{summary:string}>)[nationalId+":"+q.number]?.summary;
+  const englishReview=(civilEnglishReviews as Record<string,string>)[q.question_id];
+  const languageReview=koreanReview??(q.choiceReasons?.length?undefined:englishReview);
   // CBT는 4지선다도 있고 5지선다도 있음. 한능검 type은 5-tuple 강제.
   // 빈 문자열로 패딩해서 type 만족.
   const choiceTexts = q.choices.map((c) => c.text || "");
@@ -61,7 +68,7 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     correctAnswer: q.correct_answer,
     passage: q.originalText,
     fullQuestionImage: !!q.originalText,
-    choiceReasons: corrected??q.choiceReasons,
+    choiceReasons: corrected??(languageReview?undefined:q.choiceReasons),
     answerSource: q.answerSource,
     choiceCount: q.choices.length,
     points: q.originalText ? 5 : 2,
@@ -69,7 +76,7 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     category: "정치" as Category, // dummy
     difficulty: 2,
     explanation: corrected?corrected.map((reason,i)=>"①②③④"[i]+" "+reason).join("\n"):
-      q.explanation && !/^\s*\d+\s*$/.test(q.explanation) ? q.explanation : undefined,
+      languageReview ?? (q.explanation && !/^\s*\d+\s*$/.test(q.explanation) ? q.explanation : undefined),
   };
 }
 

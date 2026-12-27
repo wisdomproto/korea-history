@@ -11,6 +11,9 @@ import type { PoolData, PoolNote, PoolRef } from "@/lib/pool-notes";
 import styles from "./pool.module.css";
 import paperStyles from "./civil-paper.module.css";
 import { StudyPaper, StudyEmphasis } from "./StudyPaper";
+import { BlankToken } from "./BlankToken";
+import challengeStyles from "./blank-challenge.module.css";
+import { poolAlternative } from "@/lib/blank-answer";
 
 type Props = {
   stem: string;
@@ -24,6 +27,7 @@ type Props = {
   category: "civil" | "cert";
   examHome: string;
   subjects: { label:string; href:string }[];
+  theory?: Record<string,{title:string;html:string;comparisonHtml:string}[]>;
 };
 const size = 10;
 const Practice = dynamic(() => import("./QuestionWithTracking"), { loading: () => <p>문제를 불러오는 중…</p> });
@@ -101,7 +105,7 @@ function Book({
   id,
   reference,
   history,
-  title, exam, examHome, subjects, category,
+  title, exam, examHome, subjects, category, theory,
 }: Props & { pool: PoolData }) {
   const [mode, setMode] = useState<View>("core");
   const [tocOpen,setTocOpen] = useState(true);
@@ -116,7 +120,7 @@ function Book({
   const [concept, setConcept] = useState("");
   const [quiz, setQuiz] = useState<[number,number] | null>(null);
   const [year, setYear] = useState("");
-  const [practiceMode,setPracticeMode] = useState<"all"|"duo"|"recall">(grouped?"all":"duo");
+  const [practiceMode,setPracticeMode] = useState<"duo"|"recall">("duo");
   const [numberPage,setNumberPage] = useState(0);
   const [query, setQuery] = useState("");
   const [origin, setOrigin] = useState(() => {
@@ -155,19 +159,23 @@ function Book({
   const visibleUnits = useMemo(()=>{const matched=new Set(catalog.map(([name])=>unitByConcept.get(name)));return units.filter(unit=>matched.has(unit.id));},[units,catalog,unitByConcept]);
   useEffect(()=>{if(query.trim()&&visibleUnits.length&&!visibleUnits.some(unit=>unit.id===unitId)){setUnitId(visibleUnits[0].id);setConcept("");}},[query,visibleUnits,unitId]);
   const cards = useMemo(
-    () =>
-      list.flatMap(([name, notes]) =>
+    () => {
+      const eligible = new Map(units.map(unit => [unit.id, unit.concepts.flatMap(([, notes]) => notes.filter(note => note[7] !== "summary"))]));
+      return list.flatMap(([name, notes]) =>
         notes.filter(note=>note[7]!=="summary").map((note) => ({
           name,
           note,
+          alternative: poolAlternative(note, eligible.get(unitByConcept.get(name) ?? "") ?? []),
           key: JSON.stringify([name, note[3], note[4], note[0]]),
         })),
-      ),
-    [list],
+      );
+    },
+    [list, units, unitByConcept],
   );
   const [review, setReview] = useState<string[]>([]);
-  const hasDuo=cards.some(c=>!!c.note[2]);
-  const active = practiceMode==="duo"&&hasDuo ? cards.filter((c) => !!c.note[2]) : cards;
+  const duoCount=cards.filter(c=>!!c.alternative).length;
+  const hasDuo=duoCount>0;
+  const active = practiceMode==="duo"&&hasDuo ? cards.filter((c) => !!c.alternative) : cards;
   const deck = onlyWrong
     ? active.filter((c) => review.includes(c.key))
     : active;
@@ -263,16 +271,17 @@ function Book({
   function challenge() {
     if (!cur) return <p>해당하는 빈칸이 없습니다.</p>;
     const { name, note } = cur;
-    const [body, answer, other, p, n] = note;
+    const [body, answer, , p, n] = note;
+    const other = cur.alternative;
     const comparison = note[7] === "comparison";
     const has = body.includes(answer);
     const duo = practiceMode!=="recall" && !!other;
     const options = (p + n + cursor) % 2 ? [answer, other] : [other, answer];
     return (
-      <article className={`${styles.card} ${styles.challenge}`}>
+      <article className={`${styles.card} ${styles.challenge} ${challengeStyles.board}`}>
         <div className={styles.row}>
           <strong>
-            {cursor + 1} / {deck.length} · {duo ? "2지선다" : "직접 떠올리기"}
+            {cursor + 1} / {deck.length} · {duo ? "2지선다" : "빈칸"}
           </strong>
           <button
             onClick={() => {
@@ -293,10 +302,13 @@ function Book({
         {!duo && has && name !== answer && <strong>{name}</strong>}
         {!note[6] && pic(note)}
         <h2>
-          {comparison ? name + "에 대한 옳은 설명은?" : has ? body.replaceAll(answer, "〔　　 〕") : body + " → 〔　　 〕"}
+          {comparison && duo ? name + "에 대한 옳은 설명은?" : <BlankToken
+            prompt={comparison ? name + "에 대한 옳은 설명은?" : has ? body.replaceAll(answer, "___") : body}
+            answer={answer} number={cursor+1} revealed={!!picked} onReveal={!duo ? () => pick(answer) : undefined} />}
         </h2>
-        <div className={styles.options} data-comparison={comparison || undefined}>
-          {duo ? (
+        {!duo && !picked && <p className={challengeStyles.hint}>답을 떠올린 뒤 번호를 눌러 보세요.</p>}
+        {duo && <div className={`${styles.options} ${challengeStyles.choices}`} data-comparison={comparison || undefined}>
+          {(
             options.map((o) => (
               <button
                 key={o}
@@ -310,37 +322,22 @@ function Book({
                 {o}
               </button>
             ))
-          ) : !picked ? (
-            <button onClick={() => pick(answer)}>정답 확인</button>
-          ) : null}
-        </div>
+          )}
+        </div>}
         {picked && (
           <div aria-live="polite">
             <h3>
-              {duo
-                ? picked === answer
-                  ? "정답이에요"
-                  : "다시 기억해 두세요"
-                : "정답"}{" "}
+              {duo ? picked === answer ? "정답이에요" : "오답이에요. ★ 복습에 추가했어요." : "정답"}{" "}
               · {answer}
             </h3>
             <p>
               {name} · {link(p, n,0,name)}
             </p>
             {note[6] && pic(note)}
-            {!duo && (
-              <div className={styles.options}>
-                {[false, true].map((ok) => (
-                  <button
-                    key={String(ok)}
-                    aria-pressed={progress[cur.key] === ok}
-                    onClick={() => record(ok)}
-                  >
-                    {ok ? "기억했어요" : "다시 볼래요"}
-                  </button>
-                ))}
-              </div>
-            )}
+            {!duo && <div className={challengeStyles.rating}>
+              <button aria-pressed={progress[cur.key] === false} onClick={()=>record(false)}>★ 헷갈려요</button>
+              <button aria-pressed={progress[cur.key] === true} onClick={()=>record(true)}>✓ 기억했어요</button>
+            </div>}
           </div>
         )}
         <div className={styles.row}>
@@ -433,7 +430,7 @@ function Book({
             </div>
             <nav aria-label="학습 모드">{views.map(([id,label,icon])=><button key={id} aria-pressed={mode===id} onClick={()=>change(id)}><HomeIcon name={icon}/>{label}</button>)}</nav>
           </header>
-          {reference&&<div className={styles.reference} data-screen-only><Link href={base+"/notes?view=reference"}>단원별 기본 이론 ↗</Link></div>}
+          {reference&&!theory&&<div className={styles.reference} data-screen-only><Link href={base+"/notes?view=reference"}>단원별 기본 이론 ↗</Link></div>}
       {(mode==="core"||mode==="summary")&&<p className={styles.caption} data-screen-only>
         기출 {pool.meta.questions.toLocaleString()}문항 중{" "}
         {pool.meta.linked.toLocaleString()}문항 연결 · 발문·지문·선지에 같은
@@ -491,6 +488,12 @@ function Book({
           </div>
           {mode === "summary" && grouped ? (
             <StudyPaper exam={exam} subject={title} chapter={selectedIndex?String(selectedIndex).padStart(2,"0"):undefined} heading={unitTitle}>
+              {!query.trim()&&!origin&&theory?.[unitId]?.map(part=><section key={part.title}>
+                <h3 className={paperStyles.sectionTitle}>{part.title} · 기본 이론</h3>
+                <div className={shell.body} dangerouslySetInnerHTML={{__html:part.html}}/>
+                <div className={shell.body} dangerouslySetInnerHTML={{__html:part.comparisonHtml}}/>
+              </section>)}
+              {!!theory?.[unitId]?.length&&<h3 className={paperStyles.sectionTitle}>이 시험의 기출 핵심 개념</h3>}
               {list.length ? <table className={paperStyles.table}>
                 <thead><tr><th scope="col">핵심 개념</th><th scope="col">기출 요약 · 정리</th></tr></thead>
                 <tbody>{list.map(([name,notes,rows])=><tr key={name}>
@@ -507,13 +510,14 @@ function Book({
           ) : mode === "blank" ? (
             <>
               <div className={styles.row}>
-                <div className={shell.mode}>{([['all','전체 도전'],['duo','2지선다'],['recall','직접 떠올리기']] as const).map(([value,label])=><button key={value} disabled={value==="duo"&&!hasDuo} aria-pressed={practiceMode===value} onClick={()=>{reset();setPracticeMode(value)}}>{label}</button>)}</div>
+                <div className={challengeStyles.modes}>{([['recall','빈칸'],['duo',`2지선다 (${duoCount})`]] as const).map(([value,label])=><button key={value} disabled={value==="duo"&&!hasDuo} aria-pressed={(hasDuo?practiceMode:"recall")===value} onClick={()=>{reset();setPracticeMode(value)}}>{label}</button>)}</div>
                 <strong>
                   정답{" "}
                   {active.filter((c) => progress[c.key] === true).length} /{" "}
                   {active.length}
                 </strong>
               </div>
+              {!hasDuo && <p className={styles.caption}>이 단원은 빈칸 모드로 복습할 수 있습니다.</p>}
               {challenge()}
             </>
           ) : !pages ? (

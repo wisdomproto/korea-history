@@ -12,7 +12,7 @@ interface Props {
   children: React.ReactNode;
 }
 
-const Contents = createContext({notes:[] as NoteItem[], open:false, toggle:()=>{}});
+export const Contents = createContext({notes:[] as NoteItem[], open:false, toggle:()=>{}, noteHref:undefined as ((id:string,view:string)=>string)|undefined});
 export const useContents = () => useContext(Contents);
 const pinnedKey = "gcnote.reader.pinned";
 const recentKey = "gcnote.reader.recent";
@@ -106,7 +106,7 @@ function Reader({ notes, grouped, children, active, atlas }: Props & { active:No
       positions.current.set(active.id,{search:recent.find(v=>v.id===active.id)?.search??"",y:window.scrollY});
       goingTo.current=id;
     }} pinned={desktop}/>;
-  return <Contents.Provider value={{notes,open,toggle}}>
+  return <Contents.Provider value={{notes,open,toggle,noteHref:undefined}}>
     <Suspense fallback={null}><TrackVisit id={active.id} onChange={setRecent}/></Suspense>
     <div className={[desktop && pinned ? styles.spread : "",atlas ? styles.atlasReader : ""].join(" ")}>
       {desktop ? pinned && <aside className={styles.aside}>{panel}</aside> :

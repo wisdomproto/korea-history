@@ -132,6 +132,25 @@ function evidence(q,pattern,readImages=false){
   for(const c of q.choices??[])if(pattern.test(norm(c.text))||readImages&&(c.images??[]).some(i=>pattern.test(norm(imageText(i)))))mask|=1<<(c.number+1);
   return mask;
 }
+
+// Reuse validated Korean definitions across examination series only when a
+// language question explicitly contains the term. Reading-passage subject
+// matter is deliberately excluded from this cross-series vocabulary match.
+const sharedKorean = national.korean.flatMap(c=>{
+  if(!['grammar','vocabulary','spelling','history-language','rhetoric'].includes(c.unit)||!studyUnit('korean',c.unit,c.answer,c.other)||!c.prompt.includes('___'))return [];
+  if(c.unit==='spelling'&&/비표준|잘못된 표기|틀린 표기/.test(c.prompt))return [];
+  const words=[c.answer.replace(/\([^)]*\)/g,'').trim(),...Array.from(c.answer.matchAll(/\(([一-龥]+)\)/g),m=>m[1])].filter(t=>t.length>=2&&/^[가-힣一-龥A-Za-z0-9·\s]+$/.test(t));
+  if(!words.length||generic.test(c.answer))return [];
+  const pattern=new RegExp('(?<![가-힣一-龥A-Za-z0-9])(?:'+words.map(w=>w.split(/\s+/).map(RegExp.escape).join('\\s*')).join('|')+')(?=$|[^가-힣一-龥A-Za-z0-9]|은|는|이|가|을|를|에|의|과|와|하|되|인|으로|로|이다|하다|했다|할|한|해)');
+  return [{...c,body:c.prompt.replaceAll('___',c.answer),pattern}];
+});
+function sharedKoreanMask(q, concept) {
+  const stem=norm(q.text);
+  if(!vocabQuestion.test(stem)&&!/품사|음운|문장 성분|한자|성어|규범|독음|언어의 특성|표기|조어법|활용|격률|표현 기법/.test(stem))return 0;
+  let mask=concept.pattern.test(stem)?1:0;
+  for(const c of q.choices??[])if(concept.pattern.test(norm(c.text))||(c.images??[]).some(img=>concept.pattern.test(norm(imageText(img)))))mask|=1<<(c.number+1);
+  return mask;
+}
 function validAnswer(q){const correct=q?.choices?.filter(c=>c.is_correct);return correct?.length===1&&correct[0].number===q.correct_answer?correct[0]:null;}
 function literalCount(body,answer){return answer ? body.split(answer).length-1 : 0;}
 function standalone(body){return body.length>=8&&!dependent.test(body)&&!/\?\s*$|^\d+[.,]?\d*\s*\S{0,5}$|^\s*[A-Z가-힣]\s*[,·]/.test(body);}
@@ -141,11 +160,11 @@ function temporal(stem,name,body){
 }
 export function classify(stem,sub,paper,q,name,note){
   const [body,answer,other,,,picture,imageKind,mode]=note;
-  if(!answer)return 'invalid-answer';
   const b=norm(body),a=norm(answer),o=norm(other), sig=signature(b,a,o);
   if(mode==='comparison')return comparisons(stem,q).some(c=>key(c.name)===key(name)&&signature(c.body,c.answer,c.other)===sig)?'drill':'unverified';
   const direct=reviewedRows(paper.exam_id).find(([n,,label,body,answer,other])=>n===q.number&&key(name)===key(label)&&signature(body,answer,other)===sig);
-  if(direct)return temporal(stem,name,b)?'obsolete':direct[6]==='summary'?'summary':'drill';
+  if(direct)return temporal(stem,name,b)?'obsolete':direct[6]==='summary'?'summary':answer?'drill':'invalid-answer';
+  if(!answer)return 'invalid-answer';
   const previousReading = [...(civilLanguageDirect[paper.exam_id]??[]), ...(civilLanguageVisual[paper.exam_id]??[])].find(([n,,label,body,answer,other])=>n===q.number&&key(name)===key(label)&&signature(body,answer,other)===sig);
   if(previousReading&&shareReadingSkill(paper.exam_id,[previousReading])[0]!==previousReading)return 'consolidated-reading';
   if(temporal(stem,name,b))return 'obsolete';
@@ -342,6 +361,20 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
       }
     }
   }
+  if(civic.test(pool.stem)&&addConcepts&&sub==='korean'){
+    for(const [p,paper] of papers.entries())for(const q of paper.questions)for(const c of sharedKorean){
+      const mask=sharedKoreanMask(q,c);
+      if(!mask)continue;
+      const k=key(c.answer);
+      let g=groups.get(k);
+      if(!g){g={name:c.answer,notes:[],refs:new Map()};groups.set(k,g);}
+      if(!g.notes.some(n=>signature(n[0],n[1],n[2])===signature(c.body,c.answer,c.other))){
+        g.notes.push([c.body,c.answer,c.other,p,q.number,'']);stats.added++;stats.drill++;
+      }
+      const refKey=p+':'+q.number,old=g.refs.get(refKey);
+      g.refs.set(refKey,[p,q.number,mask|(old?.[2]??0)]);
+    }
+  }
   if(civic.test(pool.stem)&&addConcepts&&/한국사|한국역사/.test(pool.stem)){
     for(const [p,paper] of papers.entries())for(const q of paper.questions){
       for(const c of historyConcepts){
@@ -408,6 +441,13 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
         }
         const old=g.refs.get(refKey);g.refs.set(refKey,[p,q.number,fact.mask|(old?.[2]??0)]);
       }
+    }
+  }
+  // Keep general subject statements as theory rather than asking learners
+  // to fill the subject name (e.g. Korean language or Hunminjeongeum).
+  if(/국어(?:구)?$/.test(pool.stem)){
+    for(const group of groups.values())for(const note of group.notes){
+      if(note[7]!=="summary"&&!note[2]&&/^(국어|한국어|우리말|훈민정음|국어의 비분절 음운)$/.test(note[1]))note[7]="summary";
     }
   }
   const linked=new Set();

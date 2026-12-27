@@ -74,6 +74,10 @@ test("a reviewed reading explanation can omit a literal blank answer",()=>{
   assert.ok(concept);
   assert.equal(concept[1][0][7],"summary");
   assert.equal(result.meta.linked,1);
+  const repeated=reviewPoolStudy(result,papers);
+  assert.equal(repeated.stats.removed,0);
+  assert.equal(repeated.stats.added,0);
+  assert.deepEqual(repeated.pool.concepts,result.concepts);
 });
 
 test("reviewed PSAT cases share a reusable study skill without passage trivia",()=>{

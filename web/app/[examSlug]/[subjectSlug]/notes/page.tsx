@@ -28,13 +28,26 @@ import {poolFor} from "@/lib/pool-notes";
 import {examNotebook} from "@/lib/exam-notebook";
 import { generalAdmin } from "@/lib/national-course";
 import { civilNotesMeta } from "@/lib/civil-seo";
+import { Suspense } from "react";
+import CivilHistoryNotebook from "@/components/CivilHistoryNotebook";
+import { getStudyNotesIndex, getStudyNote, getImjinData } from "@/lib/imjin-data";
+import { getLesson } from "@/lib/note-lesson";
+import { noteEvents } from "@/lib/atlas-navigation";
+import { notePassages } from "@/lib/note-passages";
+import { getStudyPractice } from "@/lib/study-sources";
+import { IMJIN_NOTE } from "@/lib/imjin";
+import { KINGS_NOTE } from "@/lib/king-study";
+import NoteLesson from "@/app/notes/lesson/NoteLesson";
+import KingLesson from "@/app/notes/kings/KingLesson";
+import ImjinLesson from "@/app/notes/imjin/ImjinLesson";
+import NoteActions from "@/app/notes/[noteId]/NoteActions";
 
 // ISR: 통합 노트는 정적 콘텐츠 — force-dynamic 제거로 봇 크롤마다 재실행 방지.
 export const revalidate = 86400;
 
 interface PageProps {
   params: Promise<{ examSlug: string; subjectSlug: string }>;
-  searchParams: Promise<{view?:string}>;
+  searchParams: Promise<{view?:string;note?:string}>;
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -62,10 +75,24 @@ export default async function PerSubjectNotes({ params, searchParams }: PageProp
   const subject = getSubjectBySlug(decodeURIComponent(subjectSlug));
   if (!exam || !subject) notFound();
 
-  // 한국사 통합: 한능검 87개 시대별 요약노트 인덱스로 redirect
+  // 공무원 화면에서 같은 한국사 학습 자료를 제공한다.
   if (isHistorySubject(subject.id) && exam.id !== "korean-history") {
     const archiveRef=[...exam.subjects.required,...exam.subjects.selectable??[]].find(r=>r.subjectId===subject.id);
-    if(!poolFor(archiveStem(exam.slug,subject.id,archiveRef?.stem))||(await searchParams).view!=="archive") redirect(HISTORY_ROUTES.notes);
+    const archiveAvailable=!!poolFor(archiveStem(exam.slug,subject.id,archiveRef?.stem));
+    const requested=await searchParams;
+    if(!archiveAvailable||requested.view!=="archive") {
+      if(exam.category!=="civil")redirect(HISTORY_ROUTES.notes);
+      const notes=getStudyNotesIndex();
+      const note=getStudyNote(requested.note??notes[0]?.id)??getStudyNote(notes[0]?.id);
+      if(!note)notFound();
+      const title=note.title.replace(/\uFE0F/g,"").trim();
+      const unit=note.id===IMJIN_NOTE?getImjinData():null;
+      const shared={passages:notePassages(note.content,noteEvents(note.id)),summary:{html:note.content,title,showHeading:!!unit},more:<NoteActions questionIds={note.relatedQuestionIds} noteTitle={title} broad/>};
+      const subjects=[...exam.subjects.required,...exam.subjects.selectable??[]].flatMap(r=>{const item=getSubjectById(r.subjectId);return item?[{label:item.label,href:exam.routes.main+"/"+item.slug+"/notes"}]:[]});
+      return <Suspense fallback={<p>한국사 요약노트를 불러오는 중…</p>}><CivilHistoryNotebook exam={exam.shortLabel} examHome={exam.routes.main} base={exam.routes.main+"/"+subject.slug} subjects={subjects} notes={notes} active={note.id} archiveAvailable={archiveAvailable}>
+        <div className="note-page note-print-area">{note.id===KINGS_NOTE?<KingLesson key={note.id} questions={getStudyPractice(note.id)} {...shared}/>:<NoteLesson key={note.id} id={note.id} data={getLesson(note)} {...shared} imjin={unit&&<ImjinLesson practice={unit.practice}/>}/>}</div>
+      </CivilHistoryNotebook></Suspense>;
+    }
   }
 
   // 한능검 한국사만 노트 LIVE — legacy NotesHome 재사용
@@ -80,15 +107,33 @@ export default async function PerSubjectNotes({ params, searchParams }: PageProp
   const ref = [...exam.subjects.required,...exam.subjects.selectable??[]].find(r=>r.subjectId===subject.id);
   const stem = archiveStem(exam.slug,subject.id,ref?.stem ?? subject.questionPool?.stem);
   const pool = ref && poolFor(stem);
-  if (civilNoteMeta && exam.slug===generalAdmin) {
+  // Archived fire-service language subjects have distinct legacy slugs.
+  if (!ref && exam.category==="civil" && (subject.id==="korean-language"||subject.id==="english")) {
+    const suffix=subject.id==="korean-language"?/-국어구$/:/-영어구$/;
+    const legacy=[...exam.subjects.required,...exam.subjects.selectable??[]].find(item=>suffix.test(item.stem??""));
+    const archivedSubject=legacy&&getSubjectById(legacy.subjectId);
+    if(archivedSubject){
+      const params=await searchParams;
+      const query=new URLSearchParams(Object.entries(params).filter((entry):entry is [string,string]=>typeof entry[1]==="string")).toString();
+      redirect(encodeURI(exam.routes.main+"/"+archivedSubject.slug+"/notes")+(query?"?"+query:""));
+    }
+  }
+  if (civilNoteMeta && (exam.slug===generalAdmin || /^9급-국가직-공무원-(국어|영어|행정법총론|행정학개론)$/.test(stem??""))) {
       const course = examNotebook(subject.slug, civilNoteMeta.slug);
-      if (course) return <NationalNotebook key={course.slug} course={course} base={exam.routes.main} />;
+      const subjects=[...exam.subjects.required,...exam.subjects.selectable??[]].flatMap(r=>{const item=getSubjectById(r.subjectId);return item?[{label:item.label,href:exam.routes.main+"/"+item.slug+"/notes"}]:[]});
+      if (course) return <NationalNotebook key={course.slug} course={course} base={exam.routes.main} examLabel={exam.shortLabel} subjects={subjects}/>;
   }
   if (pool && stem && (!civilNoteMeta || (await searchParams).view!=="reference")) {
+    const language=exam.category==="civil"?/국어(?:구)?$/.test(stem)?"korean":/영어(?:구)?$/.test(stem)?"english":null:null;
+    const languageTheory=language?examNotebook(language==="korean"?"국어":"영어",language):null;
+    const theoryUnits=language==="english"
+      ? {u1:["vocabulary","reinforce"],u2:["grammar"],u3:["reading-main","reading-tone"],u4:["reading-flow"],u5:["reading-detail","translation"],u6:["practical"]}
+      : {u1:["reading-modern","logic"],u2:["vocabulary"],u3:["grammar"],u4:["spelling"],u5:["literature-modern","literature-classic","rhetoric"],u6:["discourse","history-language"]};
+    const theory=languageTheory?Object.fromEntries(Object.entries(theoryUnits).map(([id,topics])=>[id,languageTheory.units.filter(unit=>topics.includes(unit.topicId)).map(unit=>({title:unit.title,html:unit.textbook.html,comparisonHtml:unit.textbook.comparisonHtml}))])):undefined;
     return <PoolNotebook key={stem} stem={stem} id={pool.id} title={subject.label} exam={exam.shortLabel} history={isHistorySubject(subject.id)}
       base={exam.routes.main+"/"+subject.slug} reference={!!civilNoteMeta} category={exam.category === "civil" ? "civil" : "cert"} examHome={exam.routes.main}
       subjects={[...exam.subjects.required,...exam.subjects.selectable??[]].flatMap(r=>{const item=getSubjectById(r.subjectId);return item?[{label:item.label,href:exam.routes.main+"/"+item.slug+"/notes"}]:[]})}
-      cdn={process.env.R2_PUBLIC_URL||"https://pub-777d764118c647a2a715fb0b17072419.r2.dev"} />;
+      theory={theory} cdn={process.env.R2_PUBLIC_URL||"https://pub-777d764118c647a2a715fb0b17072419.r2.dev"} />;
   }
   if (civilNoteMeta) {
     const topicsIndex = getNoteTopicsIndex(civilNoteMeta.slug);

@@ -7,7 +7,7 @@ const readingSkills=new Set([
   "빈칸 추론","순서 배열","문장 연결","어휘 교체","통일성","경제성","응집성",
   "상관관계","인과관계","인과 관계","순차 서술","유추","사실 판단","가치 판단",
   "필자 목적","귀납","연역","열거","화제","주제","일부","전체","앞말 반복",
-  "새 대상 도입","원인","결과","양보","조건","통념","반례","배제","공통점","차이점"
+  "새 대상 도입","원인","결과","양보","조건","통념","반례","배제","공통점","차이점","분류 범위의 확인"
 ]);
 // Retain transferable comprehension skills and language signals in reading units.
 export const englishReadingSkills:Record<string,Set<string>>={

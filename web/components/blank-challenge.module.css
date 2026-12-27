@@ -1,0 +1,20 @@
+.modes{display:inline-flex;gap:3px;background:#e4eee9;border-radius:11px;padding:3px;flex-wrap:wrap}
+.modes button{font-size:15px;font-weight:750;color:#48625e;padding:9px 16px;border-radius:8px;background:transparent;cursor:pointer}
+.modes button[aria-pressed=true]{background:#125f51;color:#fff;box-shadow:0 1px 4px #06372933}
+.modes button:disabled{opacity:.45;cursor:default}
+.board{--accent:#125f51;--soft:#e4eee9;--line:#d4ded5;background:#fffdf7!important;border-color:#d4ded5!important}
+.token{display:inline-flex;vertical-align:baseline;align-items:center;justify-content:center;min-width:2.6em;min-height:1.65em;padding:1px 9px;margin:0 4px;position:relative;border:2px solid #e8ac36;border-radius:8px;background:linear-gradient(#167b6b,#064b43);box-shadow:0 2px 0 #083e36;color:#fff!important;font-weight:800;line-height:1.3;font-size:.9em}
+button.token{cursor:pointer}
+.token::after{content:"✦";position:absolute;right:-.2em;top:-.6em;color:#ffd04b;font-size:.9em;pointer-events:none;text-shadow:0 1px 2px #68480044}
+button.token:is(:hover,:focus-visible){outline:2px solid #f1b530;outline-offset:2px}
+.revealed{background:#fff0b7!important;color:#125f51!important;border:1px solid #d9b75e!important;border-radius:5px!important;padding:1px 6px!important;min-width:0!important;margin:0 3px!important;font-size:inherit}
+.hint{color:#48625e;font-size:14px;text-align:center;margin:8px 0 16px}
+.choices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px!important;padding:14px;background:#153e38;border-radius:16px;margin:16px 0;color:white}
+.choices button{background:#fffdf6!important;color:#123e39!important;border:2px solid transparent!important;border-radius:11px;min-height:52px;box-shadow:none!important;overflow-wrap:anywhere;font-weight:750}
+.choices button[data-result=yes],.choices button[data-verdict=yes]{background:#d5f7dc!important;color:#11583b!important;border-color:#65d890!important}
+.choices button[data-result=no],.choices button[data-verdict=no]{background:#ffe7dd!important;color:#963226!important}
+.choices button:enabled:hover{background:#fff3d2!important;border-color:#ffc34d!important}
+.rating{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0;background:#e4eee9;border-radius:12px;padding:10px}
+.rating button{flex:1;min-height:44px;border:1px solid #bdcfc4;border-radius:9px;background:#fffdf6;color:#125f51;font-weight:750;padding:8px}
+.rating button[aria-pressed=true]{background:#125f51;color:white}
+@media(max-width:600px){.modes button{font-size:14px;padding:8px 12px}.choices{padding:10px}.token{margin:0 2px}}

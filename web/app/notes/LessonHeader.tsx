@@ -24,7 +24,7 @@ export function scrollToLesson() {
 }
 
 export default function LessonHeader({id, view, change, children}: Props) {
-  const {notes, open, toggle} = useContents();
+  const {notes, open, toggle, noteHref} = useContents();
   const index = notes.findIndex(n => n.id === id);
   const note = notes[index];
   const params = useSearchParams();
@@ -55,12 +55,12 @@ export default function LessonHeader({id, view, change, children}: Props) {
       <path d={step === -1 ? "M12 5l-5 5 5 5" : "M8 5l5 5-5 5"}/>
     </svg>;
     if (!item) return <button type="button" className={styles.arrow} aria-label={label} disabled>{icon}</button>;
-    const href = view === "map" ? atlasChapterHref(item.id,params) : withExamReturn("/notes/"+item.id+"?view="+view,params);
+    const href = noteHref ? noteHref(item.id,view) : view === "map" ? atlasChapterHref(item.id,params) : withExamReturn("/notes/"+item.id+"?view="+view,params);
     return <Link href={href} prefetch={false} className={styles.arrow} aria-label={label}
       title={label+" · "+item.title.replace(/\uFE0F/g,"").trim()}>{icon}</Link>;
   }
 
-  return <header ref={bar} className={styles.header}>
+  return <header ref={bar} className={styles.header} data-civil={!!noteHref}>
     <div className={styles.chapter}>
         <button type="button" className={styles.choose} onClick={toggle} aria-label="단원 목차"
           aria-expanded={open} aria-controls={open ? "notes-list" : undefined}>

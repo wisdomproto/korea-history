@@ -6,10 +6,16 @@ import dynamic from "next/dynamic";
 import {HomeIcon,NotebookBuddy,OutlineToggleIcon} from "./HomeIcons";
 import type {Notebook as Course} from "@/lib/exam-notebook";
 import {passageReviews} from "@/lib/national-passage-reviews";
+import koreanQuestionReviews from "@/lib/national-korean-question-reviews.json";
+import englishQuestionReviews from "@/lib/national-english-question-reviews.json";
 import s from "./national-notebook.module.css";
+import poolStyles from "./pool.module.css";
 import paperStyles from "./civil-paper.module.css";
 import { StudyPaper, StudyEmphasis } from "./StudyPaper";
+import { BlankToken } from "./BlankToken";
+import challengeStyles from "./blank-challenge.module.css";
 
+const reviewedLanguage={...koreanQuestionReviews,...englishQuestionReviews} as Record<string,{title:string;summary:string}>;
 const Practice=dynamic(()=>import("./QuestionWithTracking"),{loading:()=> <p>문제를 불러오는 중…</p>});
 const views=[
   ["core","핵심 암기","book"],["summary","전체 요약","note"],
@@ -161,8 +167,8 @@ function Challenge({unit,results,save,advance,last}:{
   const solved=attempt!==null;
   return <div className={s.panel}>
     <div className={s.row}>
-      <div className={s.mode}>{["2지선다","직접 떠올리기"].map((label,i)=>
-        <button key={label} aria-pressed={self===!!i} onClick={()=>{setSelf(!!i);show(false)}}>{label}</button>)}</div>
+      <div className={challengeStyles.modes}>{[true,false].map(value=>
+        <button key={String(value)} aria-pressed={self===value} onClick={()=>{setSelf(value);show(false)}}>{value?"빈칸":"2지선다"}</button>)}</div>
       <strong>정답 {correct} / {all.length}</strong>
     </div>
     <progress aria-label="단원 빈칸 정답 수" value={correct} max={all.length}/>
@@ -180,14 +186,14 @@ function Challenge({unit,results,save,advance,last}:{
           data-state={results[c.key]} onClick={()=>select(i)}>{i+1}{results[c.key]===true?" ✓":results[c.key]===false?" ×":""}</button>;
       })}
     </nav>
-    {card ? <div className={s.challenge} key={card.key}>
+    {card ? <div className={`${s.challenge} ${challengeStyles.board}`} key={card.key}>
       <small>빈칸 {index+1} / {queue.length} · {card.count===null?"기본 이론 복습":`관련 기출 ${card.count}문항`}</small>
-      <h3>{card.prompt.includes("___") ? card.prompt.split("___").map((t,i)=><span key={i}>{i===1&&<mark>{solved||revealed?card.answer:"?"}</mark>}{t}</span>) : <>{card.prompt}<br/><mark>{solved||revealed?card.answer:"?"}</mark></>}</h3>
-      {!self ? <div className={s.duo}>{(swap?[card.other,card.answer]:[card.answer,card.other]).map((opt,i)=>
+      <h3><BlankToken prompt={card.prompt} answer={card.answer} number={index+1} revealed={solved||revealed} onReveal={self?()=>show(true):undefined}/></h3>
+      {!self ? <div className={`${s.duo} ${challengeStyles.choices}`}>{(swap?[card.other,card.answer]:[card.answer,card.other]).map((opt,i)=>
         <button key={opt} disabled={solved} data-verdict={solved?(opt===card.answer?"yes":!attempt?"no":""):undefined}
           onClick={()=>mark(opt===card.answer)}>{solved&&opt===card.answer?"✓":i+1}　{opt}</button>)}</div>
-      : !solved && (revealed?<div className={s.duo}><button onClick={()=>mark(false)}>다시 외울래요</button><button onClick={()=>mark(true)}>맞혔어요</button></div>
-      : <button className={s.primary} onClick={()=>show(true)}>정답 확인</button>)}
+      : !solved && (revealed?<div className={challengeStyles.rating}><button onClick={()=>mark(false)}>★ 헷갈려요</button><button onClick={()=>mark(true)}>✓ 기억했어요</button></div>
+      : <p className={challengeStyles.hint}>답을 떠올린 뒤 번호를 눌러 보세요.</p>)}
       {solved && <div aria-live="polite" className={s.feedback}>
         <strong>{attempt?"정답이에요!":"다시 짚어볼게요."}　{card.answer}</strong>
         <p>{card.prompt.includes("___")?card.prompt.replace("___",card.answer):card.prompt+" → "+card.answer}</p>
@@ -204,7 +210,7 @@ function Challenge({unit,results,save,advance,last}:{
   </div>;
 }
 
-export default function NationalNotebook({course,base}:{course:Course;base:string}) {
+export default function NationalNotebook({course,base,examLabel="9급 국가직 일반행정",subjects}:{course:Course;base:string;examLabel?:string;subjects?:{label:string;href:string}[]}) {
   const {units,slug,subject}=course;
   const [idx,setIdx]=useState(0);
   const [tocOpen,setTocOpen]=useState(true);
@@ -241,12 +247,16 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
     }catch{}
     init(true);
     function load(){
-      const i=Math.max(0,units.findIndex(u=>"#topic-"+u.topicId===location.hash));
       const params=new URLSearchParams(location.search);
+      const fromPaper=params.get("paper"),fromNumber=Number(params.get("no"));
+      const indexFromHash=units.findIndex(u=>"#topic-"+u.topicId===location.hash);
+      const indexFromPaper=fromPaper?units.findIndex(u=>papersFor(u).some(p=>p.id===fromPaper&&p.number===fromNumber)): -1;
+      const i=Math.max(0,indexFromHash>=0?indexFromHash:indexFromPaper);
       const v=views.find(([id])=>id===params.get("view"));
       const num=Number(params.get("q"));
       const list=papersFor(units[i]);
-      const selected=Number.isInteger(num)&&list[num]?num:0;
+      const sourceIndex=list.findIndex(p=>p.id===fromPaper&&p.number===fromNumber);
+      const selected=sourceIndex>=0?sourceIndex:Number.isInteger(num)&&list[num]?num:0;
       setYear(params.get("year")===list[selected]?.year?list[selected].year:"");
       more(8);setIdx(i);setView(v?.[0]??"core");setQ(selected);
     }
@@ -270,6 +280,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
     const url=new URL(location.href);
     url.hash="topic-"+units[i].topicId;
     url.searchParams.set("view",v);
+    url.searchParams.delete("paper");url.searchParams.delete("no");
     if(chosen)url.searchParams.set("year",chosen);else url.searchParams.delete("year");
     if(n) url.searchParams.set("q",String(n)); else url.searchParams.delete("q");
     window.history[!push&&i===idx?"replaceState":"pushState"](null,"",url);
@@ -284,10 +295,10 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
   }}><option value="">전체 연도</option>{years.map(y=><option key={y} value={y}>{y}년 ({papers.filter(p=>p.year===y).length})</option>)}</select>;
   return <div className={s.course}>
     <div className={s.intro}>
-      <div><Link href="/civil-notes">공무원 요약노트</Link>　/　<Link href={base}>9급 국가직 일반행정</Link>
+      <div><Link href="/civil-notes">공무원 요약노트</Link>　/　<Link href={base}>{examLabel}</Link>
       <h1>{subject} 요약노트</h1>
-      <div className={s.subjects}>{["국어","영어","행정법","행정학"].map((name,i)=>
-        <Link key={name} prefetch={false} aria-current={name===slug?"page":undefined} href={base+"/"+name+"/notes"}>{["국어","영어","행정법총론","행정학개론"][i]}</Link>)}</div></div>
+      <div className={`${s.subjects} ${poolStyles.subjects}`}><select aria-label="과목 변경" value={base+"/"+slug+"/notes"} onChange={e=>location.assign(e.target.value)}>{(subjects??["국어","영어","행정법","행정학"].map((name,i)=>({label:["국어","영어","행정법총론","행정학개론"][i],href:base+"/"+name+"/notes"}))).map(item=>
+        <option key={item.href} value={item.href}>{item.label}</option>)}</select><Link href={base+"/"+slug+"/exam"}>전체 기출문제</Link></div></div>
       <div className={s.stats}><NotebookBuddy theme="civil"/><div>기출 개념 <b>{conceptCount}개</b> · 빈칸 <b>{allCards.filter(c=>results[c.key]===true).length} / {allCards.length}</b><br/>{course.firstYear}~2026 기출 <b>{total}문항</b></div></div>
     </div>
     <div className={s.layout} data-toc-open={tocOpen} ref={area}>
@@ -321,7 +332,7 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
           </section>
         </>}
         {view==="blank"&&ready&&<Challenge key={unit.topicId} unit={unit} results={results} save={save} last={idx===units.length-1} advance={()=>go(idx+1)}/>}
-        {view==="summary"&&<StudyPaper exam="9급 국가직 일반행정" subject={subject} chapter={number(idx)} heading={unit.title}>
+        {view==="summary"&&<StudyPaper exam={examLabel} subject={subject} chapter={number(idx)} heading={unit.title}>
           <h3 className={paperStyles.sectionTitle}>기본 이론 · 비교 정리</h3>
           {unit.textbook.examples.length>0&&<button className={s.exampleJump} data-screen-only onClick={()=>document.getElementById("textbook-examples")?.scrollIntoView({block:"start",behavior:"smooth"})}>대표 기출 {unit.textbook.examples.length}개 ↓</button>}
           <div className={s.body} dangerouslySetInnerHTML={{__html:unit.textbook.html}}/>
@@ -366,6 +377,10 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
           </div>}
           {unit.questions[q]?<Practice embedded key={unit.questions[q].question.id} exam={unit.questions[q].exam} question={unit.questions[q].question} hideRelatedNotes hideYouTubeInCard/>:
           <OlderPractice key={paper.id+"-"+paper.number} id={paper.id} num={paper.number}/>}
+          {reviewedLanguage[paper.id+":"+paper.number]&&<details className={s.drill}>
+            <summary>선지 판단 근거 · {reviewedLanguage[paper.id+":"+paper.number].title}</summary>
+            <p>{reviewedLanguage[paper.id+":"+paper.number].summary}</p>
+          </details>}
           {related.length>0&&<details className={s.drill}>
             <summary>이 문제의 출제 개념 {related.length}개</summary>
             <div className={s.refs}>{related.map(({i,c})=><button key={c.key} onClick={()=>{
