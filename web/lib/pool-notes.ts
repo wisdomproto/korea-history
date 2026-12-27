@@ -20,7 +20,10 @@ export type PoolRef = [paper: number, number: number, mask: number];
 export type PoolData = {
   stem: string;
   dates: [string, string][];
-  meta: Omit<Meta, "id"> & {drills?: number};
+  meta: Omit<Meta, "id"> & {drills?: number;sourceText?:number};
   concepts: [string, PoolNote[], PoolRef[]][];
   unlinked: [number, number][];
+  sources?: {stem:string; label:string; base:string; storageId:string}[];
+  paperSources?: number[];
+  legacyProgress?: Record<string, [string,string][]>;
 };

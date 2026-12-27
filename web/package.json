@@ -5,12 +5,13 @@
   "scripts": {
     "notes:collect": "tsx scripts/collect-national-sources.ts",
     "notes:ocr": "powershell.exe -NoProfile -File scripts/national-ocr.ps1",
-    "notes:generate": "tsx scripts/build-national-index.ts",
+    "notes:generate": "tsx scripts/build-national-index.ts && tsx scripts/build-common-language-pools.ts",
+    "notes:generate-common": "tsx scripts/build-common-language-pools.ts",
     "notes:test": "tsx --test scripts/exam-notebook.test.ts",
     "predev": "node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs",
     "dev": "next dev",
     "prebuild": "npx tsx scripts/fetch-data.ts && node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs && node scripts/build-question-topic-index.mjs",
-    "build": "node scripts/fetch-data.mjs && node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs && node scripts/build-question-topic-index.mjs && next build",
+    "build": "node scripts/fetch-data.mjs && node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs && node scripts/build-question-topic-index.mjs && tsx scripts/build-common-language-pools.ts && next build",
     "start": "next start",
     "sync:civil-notes": "node scripts/sync-civil-notes.mjs && node scripts/sync-civil-topics.mjs && node scripts/build-question-topic-index.mjs"
   },

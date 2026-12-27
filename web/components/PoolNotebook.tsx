@@ -14,6 +14,7 @@ import { StudyPaper, StudyEmphasis } from "./StudyPaper";
 import { BlankToken } from "./BlankToken";
 import challengeStyles from "./blank-challenge.module.css";
 import { poolAlternative } from "@/lib/blank-answer";
+import {commonLanguageCardKey} from "@/lib/common-language";
 
 type Props = {
   stem: string;
@@ -120,6 +121,11 @@ function Book({
   const [concept, setConcept] = useState("");
   const [quiz, setQuiz] = useState<[number,number] | null>(null);
   const [year, setYear] = useState("");
+  const [sourceFilter,setSourceFilter]=useState("");
+  const common=!!pool.sources;
+  const sourceFor=(p:number)=>pool.sources?.[pool.paperSources?.[p]??-1];
+  const sourceMatches=(p:number)=>!sourceFilter||sourceFor(p)?.stem===sourceFilter;
+  const paperLabel=(p:number)=>`${sourceFor(p)?sourceFor(p)!.label+" · ":""}${pool.dates[p]?.[1]??""}`;
   const [practiceMode,setPracticeMode] = useState<"duo"|"recall">("duo");
   const [numberPage,setNumberPage] = useState(0);
   const [query, setQuery] = useState("");
@@ -134,12 +140,27 @@ function Book({
   const [picked, pick] = useState("");
   const [onlyWrong, filterWrong] = useState(false);
   const [progress, save] = useState<Record<string, boolean>>({});
-  const storage = "gc-pool-v1:" + id;
+  const storage = (common?"gc-common-v1:":"gc-pool-v1:") + id;
+  const cardKey=(name:string,note:PoolNote)=>common?commonLanguageCardKey(name,note):JSON.stringify([name,note[3],note[4],note[0]]);
   useEffect(() => {
     try {
-      save(JSON.parse(localStorage.getItem(storage) || "{}") || {});
+      const saved:Record<string,boolean>=JSON.parse(localStorage.getItem(storage)||"{}")||{};
+      if(pool.legacyProgress&&!localStorage.getItem(storage+":migrated")){
+        const legacy=new Map<string,Record<string,boolean>>();
+        for(const [key,records] of Object.entries(pool.legacyProgress)){
+          if(key in saved)continue;
+          for(const [oldStorage,oldKey] of records){
+            if(!legacy.has(oldStorage))legacy.set(oldStorage,JSON.parse(localStorage.getItem(oldStorage)||"{}")||{});
+            const value=legacy.get(oldStorage)?.[oldKey];
+            if(typeof value==="boolean")saved[key]=saved[key]===true||value;
+          }
+        }
+        localStorage.setItem(storage,JSON.stringify(saved));
+        localStorage.setItem(storage+":migrated","1");
+      }
+      save(saved);
     } catch {}
-  }, [storage]);
+  }, [storage,pool]);
   const catalog = useMemo(() => {
     const s = query.trim().toLowerCase().replace(/\s/g, "");
     return pool.concepts.filter(
@@ -166,11 +187,11 @@ function Book({
           name,
           note,
           alternative: poolAlternative(note, eligible.get(unitByConcept.get(name) ?? "") ?? []),
-          key: JSON.stringify([name, note[3], note[4], note[0]]),
+          key: cardKey(name,note),
         })),
       );
     },
-    [list, units, unitByConcept],
+    [list, units, unitByConcept, common],
   );
   const [review, setReview] = useState<string[]>([]);
   const duoCount=cards.filter(c=>!!c.alternative).length;
@@ -202,6 +223,8 @@ function Book({
     if(question && year && !pool.dates[question[0]][1].startsWith(year))setYear("");
     const url = new URL(location.href);
     url.searchParams.set(history?"mode":"view", view);
+    if(common)url.hash="";
+    if(question&&sourceFilter&&!sourceMatches(question[0])){setSourceFilter("");url.searchParams.delete("source");}
     if(origin && nextUnit && !units.find(unit=>unit.id===nextUnit)?.concepts.some(([, ,refs])=>refs.some(([p,n])=>p===origin.p&&n===origin.n))){
       setOrigin(null);url.searchParams.delete("paper");url.searchParams.delete("no");
     }
@@ -222,27 +245,33 @@ function Book({
       const no=Number(params.get("no"));
       const questionOrigin=source>=0&&no>0?{p:source,n:no}:null;
       const requested=params.get("unit");
+      const oldTopic=location.hash.replace(/^#topic-/,"");
+      const oldUnits:Record<string,string>=pool.stem.startsWith("국어")?{"reading-modern":"u1",logic:"u1",vocabulary:"u2",grammar:"u3",spelling:"u4","literature-modern":"u5","literature-classic":"u5",rhetoric:"u5",discourse:"u6","history-language":"u6"}:{vocabulary:"u1",reinforce:"u1",grammar:"u2","reading-main":"u3","reading-tone":"u3","reading-flow":"u4","reading-detail":"u5",translation:"u5",practical:"u6"};
+      const restoredUnit=requested??(common?oldUnits[oldTopic]:undefined);
 
       setMode(view?.[0]??(questionOrigin?"summary":"core"));
       setConcept(unitByConcept.has(name)?name:"");
-      setUnitId(unitByConcept.get(name)??(requested==="all"||questionOrigin&&!requested?"":units.some(unit=>unit.id===requested)?requested!:(grouped?units[0]?.id??"":"")));
+      setUnitId(unitByConcept.get(name)??(restoredUnit==="all"||questionOrigin&&!restoredUnit?"":units.some(unit=>unit.id===restoredUnit)?restoredUnit!:(grouped?units[0]?.id??"":"")));
+      const requestedSource=params.get("source")??"";
+      setSourceFilter(pool.sources?.some(source=>source.stem===requestedSource)?requestedSource:"");
       setOrigin(questionOrigin);
       const paper=pool.dates.findIndex(([id])=>id===params.get("quizPaper"));
       const number=Number(params.get("quizNo"));
-      setQuiz(paper>=0&&number>0?[paper,number]:null);
+      setQuiz(paper>=0&&number>0?[paper,number]:view?.[0]==="quiz"&&questionOrigin?[questionOrigin.p,questionOrigin.n]:null);
       setPage(0);move(0);pick("");filterWrong(false);setNumberPage(0);setQuery("");setYear("");
     }
     restore();window.addEventListener("popstate",restore);return()=>window.removeEventListener("popstate",restore);
-  },[pool,history,units,unitByConcept,grouped]);
-  function questionHref(p:number,n:number){return base+"/exam/"+pool.dates[p][0]+"/"+n+(history?"?fromPool=1":"");}
+  },[pool,history,units,unitByConcept,grouped,common]);
+  function questionHref(p:number,n:number){return (sourceFor(p)?.base??base)+"/exam/"+pool.dates[p][0]+"/"+n+(history?"?fromPool=1":"");}
   function link(p: number, n: number, mask = 0, name=concept) {
+    if(p<0||!pool.dates[p]||!sourceMatches(p))return null;
     return (
       <a
         key={p + "." + n}
         href={questionHref(p,n)}
         onClick={event=>{if(!event.ctrlKey&&!event.metaKey&&!event.shiftKey&&!event.altKey){event.preventDefault(); change("quiz",name,[p,n]);}}}
       >
-        {pool.dates[p][1]} · {n}번 {position(mask)} ↗
+        {paperLabel(p)} · {n}번 {position(mask)} ↗
       </a>
     );
   }
@@ -250,11 +279,13 @@ function Book({
     return note[5] ? <Figure key={note[5]} src={cdn + note[5]} /> : null;
   }
   function refs(rows: PoolRef[], name:string) {
+    const filtered=rows.filter(([p])=>sourceMatches(p));
     return (
       <details>
-        <summary>관련 기출 {rows.length}문항</summary>
+        <summary>관련 기출 {filtered.length}문항</summary>
         <div className={styles.refs}>
-          {rows.map(([p, n, m]) => link(p, n, m, name))}
+          {filtered.map(([p, n, m]) => link(p, n, m, name))}
+          {!filtered.length&&<small>선택한 시험에 연결된 기출이 없습니다.</small>}
         </div>
       </details>
     );
@@ -331,7 +362,8 @@ function Book({
               · {answer}
             </h3>
             <p>
-              {name} · {link(p, n,0,name)}
+              {name}{p>=0&&sourceMatches(p)&&<> · {link(p,n,0,name)}</>}
+              {common&&refs(pool.concepts.find(c=>c[0]===name)?.[2]??[],name)}
             </p>
             {note[6] && pic(note)}
             {!duo && <div className={challengeStyles.rating}>
@@ -390,20 +422,20 @@ function Book({
     const rows=Array.from(new Map(list.flatMap(([, ,refs])=>refs).map(([p,n])=>[`${p}:${n}`,[p,n] as [number,number]])).values());
     return rows.sort((a,b)=>Number(directlyReviewed.has(`${b[0]}:${b[1]}`))-Number(directlyReviewed.has(`${a[0]}:${a[1]}`))||a[0]-b[0]||a[1]-b[1]);
   },[list]);
-  const filteredQuiz = quizRows.filter(([p])=>!year||pool.dates[p][1].startsWith(year));
-  const chosenQuiz = quiz ?? filteredQuiz[0];
+  const filteredQuiz = quizRows.filter(([p])=>sourceMatches(p)&&(!year||pool.dates[p][1].startsWith(year)));
+  const chosenQuiz = quiz&&sourceMatches(quiz[0])&&(!year||pool.dates[quiz[0]][1].startsWith(year))?quiz:filteredQuiz[0];
   const quizIndex = chosenQuiz ? filteredQuiz.findIndex(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1]) : -1;
   return (
     <>
       <div className={shell.intro} data-screen-only>
         <div><Link href={category==="civil"?"/civil-notes":"/certificates"}>{category==="civil"?"공무원 요약노트":"자격증 요약노트"}</Link>　/　<Link href={examHome}>{exam}</Link>
-          <h1>{title} 요약노트</h1>
+          <h1>{title} {common?"통합 ":""}요약노트</h1>
           <div className={`${shell.subjects} ${styles.subjects}`}>
             <select aria-label="과목 변경" value={base+"/notes"} onChange={e=>location.assign(e.target.value)}>{subjects.map(sub=><option key={sub.href} value={sub.href}>{sub.label}</option>)}</select>
-            <Link href={base+"/exam"}>전체 기출문제</Link>
+            <Link href={(pool.sources?.find(source=>source.stem===sourceFilter)?.base??base)+"/exam"}>{common?"시험 기출문제":"전체 기출문제"}</Link>
           </div>
         </div>
-        <div className={shell.stats}><NotebookBuddy theme={category}/><div>기출 개념 <b>{pool.concepts.length.toLocaleString()}개</b> · 빈칸 <b>{Object.values(progress).filter(Boolean).length} / {pool.meta.drills??pool.meta.cards}</b><br/>{pool.dates.at(-1)?.[1].slice(0,4)}~{pool.dates[0]?.[1].slice(0,4)} 기출 <b>{pool.meta.questions}문항</b></div></div>
+        <div className={shell.stats}><NotebookBuddy theme={category}/><div>기출 개념 <b>{pool.concepts.length.toLocaleString()}개</b> · 빈칸 <b>{Object.values(progress).filter(Boolean).length} / {pool.meta.drills??pool.meta.cards}</b><br/>{[...pool.dates].sort((a,b)=>a[1].localeCompare(b[1]))[0]?.[1].slice(0,4)}~{[...pool.dates].sort((a,b)=>b[1].localeCompare(a[1]))[0]?.[1].slice(0,4)} 기출 <b>{pool.meta.questions}문항</b></div></div>
       </div>
       <div className={shell.layout} data-toc-open={tocOpen}>
         <aside className={shell.toc} data-screen-only id="pool-concept-toc" hidden={!tocOpen}>
@@ -412,8 +444,9 @@ function Book({
           <nav aria-label={`${unitCount} 목록`}>
             {visibleUnits.map(unit=>{
               const index=units.indexOf(unit);
-              const correct=unit.concepts.reduce((sum,[name,notes])=>sum+notes.filter(note=>note[7]!=="summary"&&progress[JSON.stringify([name,note[3],note[4],note[0]])]===true).length,0);
-              return <button key={unit.id} aria-current={unitId===unit.id?"step":undefined} onClick={()=>selectUnit(index+1)}><small>{String(index+1).padStart(2,"0")}</small><span>{unit.title}</span><small>{mode==="blank"?`${correct}/${unit.drills}`:unit.questions}</small></button>;
+              const correct=unit.concepts.reduce((sum,[name,notes])=>sum+notes.filter(note=>note[7]!=="summary"&&progress[cardKey(name,note)]===true).length,0);
+              const questions=sourceFilter?new Set(unit.concepts.flatMap(([, ,refs])=>refs.filter(([p])=>sourceMatches(p)).map(([p,n])=>`${p}:${n}`))).size:unit.questions;
+              return <button key={unit.id} aria-current={unitId===unit.id?"step":undefined} onClick={()=>selectUnit(index+1)}><small>{String(index+1).padStart(2,"0")}</small><span>{unit.title}</span><small>{mode==="blank"?`${correct}/${unit.drills}`:questions}</small></button>;
             })}
             {!visibleUnits.length&&<p>검색 결과가 없어요.</p>}
           </nav>
@@ -430,6 +463,15 @@ function Book({
             </div>
             <nav aria-label="학습 모드">{views.map(([id,label,icon])=><button key={id} aria-pressed={mode===id} onClick={()=>change(id)}><HomeIcon name={icon}/>{label}</button>)}</nav>
           </header>
+          {common&&<section className={styles.sourceFilter} data-screen-only aria-label="관련 기출 시험 필터">
+            <strong>관련 기출 시험</strong>
+            <div role="group" aria-label="시험별 필터">
+              {[{stem:"",label:"전체 시험"},...pool.sources!].map(source=><button type="button" key={source.stem} aria-pressed={sourceFilter===source.stem} onClick={()=>{
+                setSourceFilter(source.stem);setYear("");setQuiz(null);
+                const url=new URL(location.href);source.stem?url.searchParams.set("source",source.stem):url.searchParams.delete("source");url.searchParams.delete("quizPaper");url.searchParams.delete("quizNo");window.history.pushState(null,"",url);
+              }}>{source.label}</button>)}
+            </div>
+          </section>}
           {reference&&!theory&&<div className={styles.reference} data-screen-only><Link href={base+"/notes?view=reference"}>단원별 기본 이론 ↗</Link></div>}
       {(mode==="core"||mode==="summary")&&<p className={styles.caption} data-screen-only>
         기출 {pool.meta.questions.toLocaleString()}문항 중{" "}
@@ -445,21 +487,21 @@ function Book({
       </p>}
       {mode === "quiz" ? (
         <div className={shell.practice}>
-          <div className={shell.row}><strong>관련 기출 {filteredQuiz.length}문항</strong><select aria-label="기출 연도" value={year} onChange={e=>{setYear(e.target.value);setQuiz(null)}}><option value="">전체 연도</option>{Array.from(new Set(pool.dates.map(([,date])=>date.slice(0,4)))).map(y=><option key={y} value={y}>{y}년</option>)}</select></div>
+          <div className={shell.row}><strong>관련 기출 {filteredQuiz.length}문항</strong><select aria-label="기출 연도" value={year} onChange={e=>{setYear(e.target.value);setQuiz(null)}}><option value="">전체 연도</option>{Array.from(new Set(pool.dates.filter((_,p)=>sourceMatches(p)).map(([,date])=>date.slice(0,4)))).sort((a,b)=>b.localeCompare(a)).map(y=><option key={y} value={y}>{y}년</option>)}</select></div>
           {chosenQuiz ? <>
-            <div className={shell.row}><select aria-label="연결 기출 선택" value={`${chosenQuiz[0]}:${chosenQuiz[1]}`} onChange={e=>{const [p,n]=e.target.value.split(":").map(Number);change("quiz",concept,[p,n])}}>{!filteredQuiz.some(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1])&&<option value={`${chosenQuiz[0]}:${chosenQuiz[1]}`}>{pool.dates[chosenQuiz[0]][1]} · {chosenQuiz[1]}번</option>}{filteredQuiz.map(([p,n])=><option key={`${p}:${n}`} value={`${p}:${n}`}>{pool.dates[p][1]} · {n}번</option>)}</select>
+            <div className={shell.row}><select aria-label="연결 기출 선택" value={`${chosenQuiz[0]}:${chosenQuiz[1]}`} onChange={e=>{const [p,n]=e.target.value.split(":").map(Number);change("quiz",concept,[p,n])}}>{!filteredQuiz.some(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1])&&<option value={`${chosenQuiz[0]}:${chosenQuiz[1]}`}>{paperLabel(chosenQuiz[0])} · {chosenQuiz[1]}번</option>}{filteredQuiz.map(([p,n])=><option key={`${p}:${n}`} value={`${p}:${n}`}>{paperLabel(p)} · {n}번</option>)}</select>
               <button disabled={quizIndex<=0} onClick={()=>change("quiz",concept,filteredQuiz[quizIndex-1])}>이전</button><button disabled={quizIndex<0||quizIndex>=filteredQuiz.length-1} onClick={()=>change("quiz",concept,filteredQuiz[quizIndex+1])}>다음</button></div>
-            <PoolPractice key={`${chosenQuiz[0]}:${chosenQuiz[1]}`} stem={pool.stem} paper={pool.dates[chosenQuiz[0]][0]} num={chosenQuiz[1]} href={questionHref(...chosenQuiz)}/>
+            <PoolPractice key={`${chosenQuiz[0]}:${chosenQuiz[1]}`} stem={sourceFor(chosenQuiz[0])?.stem??pool.stem} paper={pool.dates[chosenQuiz[0]][0]} num={chosenQuiz[1]} href={questionHref(...chosenQuiz)}/>
             <div className={shell.panel}><strong>관련 개념</strong><div className={styles.refs}>{pool.concepts.filter(([, ,rows])=>rows.some(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1])).map(([name])=><button key={name} onClick={()=>change("summary",name)}>{name} →</button>)}</div><Link href={questionHref(...chosenQuiz)}>원본 문제 페이지 ↗</Link></div>
           </>:<p>관련 기출이 없습니다.</p>}
-          <details className={shell.panel}><summary>전체 시험 회차 및 연결 보류 문항</summary>{pool.dates.map(([paper,date],i)=><div className={styles.row} key={paper}><Link href={base+"/exam/"+paper+(history?"/1?fromPool=1":"")}>{date} 기출 풀기 →</Link>{pool.unlinked.filter(([p])=>p===i).map(([p,n])=><Link key={n} href={questionHref(p,n)}>연결 보류 {n}번</Link>)}</div>)}</details>
+          <details className={shell.panel}><summary>시험 회차 및 연결 보류 문항</summary>{pool.dates.map(([paper],i)=>sourceMatches(i)&&<div className={styles.row} key={paper}><Link href={(sourceFor(i)?.base??base)+"/exam/"+paper+(history?"/1?fromPool=1":"")}>{paperLabel(i)} 기출 풀기 →</Link>{pool.unlinked.filter(([p])=>p===i).map(([p,n])=><Link key={n} href={questionHref(p,n)}>연결 보류 {n}번</Link>)}</div>)}</details>
         </div>
       ) : (
         <>
           {origin && (
             <div className={styles.row} data-screen-only>
               <strong>
-                {pool.dates[origin.p][1]} · {origin.n}번 관련 개념
+                {paperLabel(origin.p)} · {origin.n}번 관련 개념
               </strong>
               <button
                 onClick={() => {
@@ -493,17 +535,17 @@ function Book({
                 <div className={shell.body} dangerouslySetInnerHTML={{__html:part.html}}/>
                 <div className={shell.body} dangerouslySetInnerHTML={{__html:part.comparisonHtml}}/>
               </section>)}
-              {!!theory?.[unitId]?.length&&<h3 className={paperStyles.sectionTitle}>이 시험의 기출 핵심 개념</h3>}
+              {!!theory?.[unitId]?.length&&<h3 className={paperStyles.sectionTitle}>{common?"공통 기출 핵심 개념":"이 시험의 기출 핵심 개념"}</h3>}
               {list.length ? <table className={paperStyles.table}>
                 <thead><tr><th scope="col">핵심 개념</th><th scope="col">기출 요약 · 정리</th></tr></thead>
                 <tbody>{list.map(([name,notes,rows])=><tr key={name}>
-                  <td><div className={paperStyles.term}>{name}</div><span className={paperStyles.count}>{rows.length}문항 출제</span></td>
+                  <td><div className={paperStyles.term}>{name}</div><span className={paperStyles.count}>{rows.filter(([p])=>sourceMatches(p)).length}문항 출제</span></td>
                   <td><ul className={paperStyles.facts}>{notes.map((note,i)=><li className={paperStyles.fact} key={i}>
                     {note[5]&&<a className={paperStyles.picLink} href={cdn+note[5]} target="_blank" rel="noopener"><img className={paperStyles.image} src={cdn+note[5]} loading="lazy" alt="기출 자료 원본"/></a>}
                     <p><StudyEmphasis body={note[0]} answer={note[1]}/>{note[2]&&!note[0].includes(note[1])&&<> → <mark>{note[1]}</mark></>}</p>
                     {note[6]==="choice"&&<small>원본 선지 문자 인식 · </small>}{link(note[3],note[4],0,name)}
                   </li>)}</ul>
-                  <details className={paperStyles.sourceList} data-screen-only><summary>관련 기출 {rows.length}문항</summary>{rows.map(([p,n,m])=>link(p,n,m,name))}</details></td>
+                  <details className={paperStyles.sourceList} data-screen-only><summary>관련 기출 {rows.filter(([p])=>sourceMatches(p)).length}문항</summary>{rows.filter(([p])=>sourceMatches(p)).map(([p,n,m])=>link(p,n,m,name))}</details></td>
                 </tr>)}</tbody>
               </table>:<p>일치하는 개념이 없습니다.</p>}
             </StudyPaper>
@@ -548,7 +590,7 @@ function Book({
                     <article className={styles.card} key={name}>
                       <div className={styles.row}>
                         <h2>{name}</h2>
-                        <strong>관련 기출 {rows.length}문항</strong>
+                        <strong>관련 기출 {rows.filter(([p])=>sourceMatches(p)).length}문항</strong>
                       </div>
                       {notes.slice(0, 2).map(fact)}
                       {notes.length > 2 && (

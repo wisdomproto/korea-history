@@ -34,6 +34,11 @@
 @media(min-width:901px){.mobileSearch{display:none}}
 
 .numberGrid{margin-bottom:18px}
+.sourceFilter{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:14px 0;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:white;font-size:14px}
+.sourceFilter>strong{color:var(--ink);white-space:nowrap}
+.sourceFilter>div{display:flex;flex-wrap:wrap;gap:7px}
+.sourceFilter button{padding:7px 12px;border:1px solid var(--line);border-radius:9px;background:white;color:var(--accent);font-weight:700;cursor:pointer}
+.sourceFilter button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
 
 
 .card progress{border:0;border-radius:6px;overflow:hidden;background:#eeeaf9}.card progress::-webkit-progress-bar{background:#eeeaf9}.card progress::-webkit-progress-value{background:var(--accent)}.card progress::-moz-progress-bar{background:var(--accent)}
