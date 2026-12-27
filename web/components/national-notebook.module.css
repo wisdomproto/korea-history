@@ -166,3 +166,29 @@
   .layout[data-toc-open=true] .toc:not([hidden]){display:flex;position:static;max-height:340px;margin-bottom:12px}
 }
 @media(max-width:680px){.chapter .tocToggle{min-width:50px;gap:4px;padding:0 6px;font-size:12px}}
+@media print{
+  .course:has([data-civil-paper]){margin:0!important;padding:0!important;font-size:10.5pt;color:#1b3229}
+  .course:has([data-civil-paper]) .layout{display:block!important;max-width:none!important;margin:0!important}
+  .course:has([data-civil-paper]) .study{display:block!important;max-width:none!important;min-width:0!important}
+  .course:has([data-civil-paper]) .intro,.course:has([data-civil-paper]) .toc,.course:has([data-civil-paper]) .head{display:none!important}
+}
+.course [data-civil-paper] .body{color:#263a30;font-size:16px;line-height:1.8}
+.course [data-civil-paper] .body h3,.course [data-civil-paper] .body h4{color:#285d4d;border-bottom:1px solid #c8d8cc}
+.course [data-civil-paper] .body table{border-collapse:collapse;width:100%;max-width:100%}
+.course [data-civil-paper] .body th{background:#285d4d;color:white;font-weight:800;border-color:#285d4d}
+.course [data-civil-paper] .body td{border-color:#d7ded0}
+.course [data-civil-paper] .body tr:nth-child(even) td{background:#f3f6ed}
+.course [data-civil-paper] .body strong{color:#214b3d;background:linear-gradient(transparent 55%,#ffeaa0 55%)}
+.course [data-civil-paper] .body :global(.tldr-box),.course [data-civil-paper] .body :global(.law-box){background:#eef4eb;border-left:3px solid #507560}
+.printExamples{display:none}
+@media print{
+  .course [data-civil-paper] .body{font-size:10pt;line-height:1.5;margin:2mm 0 4mm}
+  .course [data-civil-paper] .body h3,.course [data-civil-paper] .body h4{font-size:12pt;break-after:avoid;margin:4mm 0 2mm}
+  .course [data-civil-paper] .body table{display:table;overflow:visible;font-size:9.5pt;table-layout:auto;max-width:100%}
+  .course [data-civil-paper] .body th,.course [data-civil-paper] .body td{min-width:0;padding:2mm;overflow-wrap:anywhere;word-break:keep-all}
+  .course [data-civil-paper] .body thead{display:table-header-group}
+  .course [data-civil-paper] .body img{max-width:100%;max-height:65mm;object-fit:contain;break-inside:avoid}
+  .printExamples{display:block;margin:4mm 0;font-size:10pt;line-height:1.5}
+  .printExamples h3{font-size:12pt;break-after:avoid}
+  .printExample{border-top:1pt solid #d7ded0;padding:2mm 0;break-inside:auto}.printExample b{break-after:avoid}.printExample p{white-space:pre-wrap;margin:1mm 0}.printExample ol{padding-left:6mm;list-style:decimal}.printExample img{max-width:100%;max-height:65mm;object-fit:contain;margin:2mm auto;break-inside:avoid}
+}

@@ -37,3 +37,7 @@
 
 
 .card progress{border:0;border-radius:6px;overflow:hidden;background:#eeeaf9}.card progress::-webkit-progress-bar{background:#eeeaf9}.card progress::-webkit-progress-value{background:var(--accent)}.card progress::-moz-progress-bar{background:var(--accent)}
+@media print{
+  .wrap:has([data-civil-paper]){padding:0!important;margin:0!important;max-width:none!important}
+  .wrap:has([data-civil-paper]) [data-pool-study]{display:block!important;min-width:0!important;scroll-margin:0!important}
+}

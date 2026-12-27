@@ -7,6 +7,8 @@ import {HomeIcon,NotebookBuddy,OutlineToggleIcon} from "./HomeIcons";
 import type {Notebook as Course} from "@/lib/exam-notebook";
 import {passageReviews} from "@/lib/national-passage-reviews";
 import s from "./national-notebook.module.css";
+import paperStyles from "./civil-paper.module.css";
+import { StudyPaper, StudyEmphasis } from "./StudyPaper";
 
 const Practice=dynamic(()=>import("./QuestionWithTracking"),{loading:()=> <p>문제를 불러오는 중…</p>});
 const views=[
@@ -46,6 +48,24 @@ const cards=(unit:Unit)=>[...unit.concepts.flatMap(c=>[c,...c.examples].map((p,i
 function ConceptList({unit,units,open,brief=false}:{unit:Unit;units:Unit[];open:(i:number,n:number)=>void;brief?:boolean}){
   const [active,setActive]=useState("");
   const list=brief?unit.concepts.slice(0,5):unit.concepts;
+  if(!brief)return <table className={paperStyles.table}>
+    <thead><tr><th scope="col">핵심 개념</th><th scope="col">기출 요약 · 정리</th></tr></thead>
+    <tbody>{list.map(c=><tr key={c.key} id={"concept-"+c.key}>
+      <td><div className={paperStyles.term}>{c.answer}</div><span className={paperStyles.count}>{c.citations.length}문항 출제</span></td>
+      <td><ul className={paperStyles.facts}>
+        <li className={paperStyles.fact}><p><StudyEmphasis body={c.prompt.includes("___")?c.prompt.replace("___",c.answer):c.prompt+" → "+c.answer} answer={c.answer}/></p></li>
+        {c.examples.map((example,i)=><li key={i} className={paperStyles.fact}><p><StudyEmphasis body={example.prompt.includes("___")?example.prompt.replace("___",example.answer):example.prompt+" → "+example.answer} answer={example.answer}/></p></li>)}
+        {unit.application?.key===c.key&&<li className={paperStyles.fact}><b>{unit.application.title}</b><p>{unit.application.example}</p><p>{unit.application.why}</p></li>}
+      </ul>
+      {c.citations.length>0&&<details className={paperStyles.sourceList} data-screen-only><summary>관련 기출 {c.citations.length}문항</summary><div className={s.refs}>{c.citations.map(([i,n,mask])=>{
+        const u=units[i],q=u.questions[n],old=u.archive[n-u.questions.length];
+        const year=q?q.exam.examDate.slice(0,4):old.year;
+        const label=["발문","지문","①","②","③","④"].filter((_,j)=>mask&(1<<j)).join(" ");
+        return <button key={i+"-"+n} onClick={()=>open(i,n)}>{year}년 {q?q.question.questionNumber:old.printed}번 <small>{label}</small> ↗</button>;
+      })}</div></details>}
+      </td>
+    </tr>)}</tbody>
+  </table>;
   return <div className={s.concepts}>
     {list.map(c=>{
       const expanded=active===c.key;
@@ -87,7 +107,7 @@ function TextbookExamples({unit,units,open}:{unit:Unit;units:Unit[];open:(i:numb
   const [selected,setSelected]=useState(0);
   const example=unit.textbook.examples[selected];
   const item=units[example.unitIndex].questions[example.questionIndex];
-  return <section id="textbook-examples" className={s.textbookExamples}>
+  return <section id="textbook-examples" className={s.textbookExamples} data-screen-only>
     <div className={s.row}><h2>대표 기출로 이해하기</h2><small>{unit.textbook.examples.length}문항</small></div>
     <div className={s.exampleTabs} role="group" aria-label="대표 기출 선택">
       {unit.textbook.examples.map((ref,i)=><button type="button" key={ref.id+":"+ref.number} aria-pressed={selected===i}
@@ -301,22 +321,32 @@ export default function NationalNotebook({course,base}:{course:Course;base:strin
           </section>
         </>}
         {view==="blank"&&ready&&<Challenge key={unit.topicId} unit={unit} results={results} save={save} last={idx===units.length-1} advance={()=>go(idx+1)}/>}
-        {view==="summary"&&<article className={s.panel}>
-          <div className={s.row}><h2>{unit.title}</h2>{unit.textbook.examples.length>0
-            ?<button className={s.exampleJump} onClick={()=>document.getElementById("textbook-examples")?.scrollIntoView({block:"start",behavior:"smooth"})}>대표 기출 {unit.textbook.examples.length}개 ↓</button>
-            :<b>기본 이론 · 비교 정리</b>}</div>
+        {view==="summary"&&<StudyPaper exam="9급 국가직 일반행정" subject={subject} chapter={number(idx)} heading={unit.title}>
+          <h3 className={paperStyles.sectionTitle}>기본 이론 · 비교 정리</h3>
+          {unit.textbook.examples.length>0&&<button className={s.exampleJump} data-screen-only onClick={()=>document.getElementById("textbook-examples")?.scrollIntoView({block:"start",behavior:"smooth"})}>대표 기출 {unit.textbook.examples.length}개 ↓</button>}
           <div className={s.body} dangerouslySetInnerHTML={{__html:unit.textbook.html}}/>
           {unit.textbook.examples.length>0&&<TextbookExamples key={"examples-"+unit.topicId} unit={unit} units={units} open={open}/>}
+          {unit.textbook.examples.length>0&&<section className={s.printExamples}>
+            <h3>대표 기출과 해설</h3>
+            {unit.textbook.examples.map(ref=>{
+              const item=units[ref.unitIndex].questions[ref.questionIndex];
+              return <div key={ref.id+":"+ref.number} className={s.printExample}>
+                <b>{ref.year}년 {ref.printed}번 · {ref.label}</b>
+                {item&&<><p>{item.question.content}</p>{item.question.passage&&<p>{item.question.passage}</p>}{item.question.imageUrl&&<img src={item.question.imageUrl} loading="lazy" alt="기출 지문 자료"/>}
+                  <ol>{item.question.choices.slice(0,item.question.choiceCount??item.question.choices.length).map((choice,i)=><li key={i}>{choice}{item.question.choiceImages?.[i]&&<img src={item.question.choiceImages[i]!} loading="lazy" alt={`${i+1}번 선택지 자료`}/>}</li>)}</ol>
+                  <p><b>정답 {item.question.correctAnswer}번</b> {item.question.explanation}</p>
+                </>}
+              </div>;
+            })}
+          </section>}
           <div className={s.body} dangerouslySetInnerHTML={{__html:unit.textbook.comparisonHtml}}/>
-          <details className={s.sourceList}>
+          <details className={s.sourceList} data-screen-only>
             <summary>학습 기준 자료</summary>
             {unit.textbook.sources.map(source=><a key={source.url} href={source.url} target="_blank" rel="noopener noreferrer">{source.label} ↗</a>)}
           </details>
-          <div className={s.studyDivider}><h2>기출 핵심 개념</h2><b>{unit.concepts.length}개</b></div>
-          <small>발문·지문·선지에서 찾은 관련 문항 수입니다. 한 문항에 같은 개념이 여러 번 등장해도 한 번만 집계합니다. 이미지 지문은 문자 인식 결과를 포함합니다.</small>
+          <h3 className={paperStyles.sectionTitle}>기출 핵심 개념 · {unit.concepts.length}개</h3>
           <ConceptList key={unit.topicId} unit={unit} units={units} open={open}/>
-          <button className={s.primary} onClick={()=>go(idx,"blank")}>빈칸으로 복습하기 →</button>
-        </article>}
+        </StudyPaper>}
         {view==="quiz"&&paper ? <div className={s.practice}>
           <div className={s.row}><strong>단원 기출 {available.length}문항</strong>{yearFilter}</div>
           <div className={s.row}>

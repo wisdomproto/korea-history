@@ -9,6 +9,8 @@ import shell from "./national-notebook.module.css";
 import { groupPoolConcepts } from "@/lib/pool-units";
 import type { PoolData, PoolNote, PoolRef } from "@/lib/pool-notes";
 import styles from "./pool.module.css";
+import paperStyles from "./civil-paper.module.css";
+import { StudyPaper, StudyEmphasis } from "./StudyPaper";
 
 type Props = {
   stem: string;
@@ -86,7 +88,7 @@ export default function PoolNotebook(props: Props) {
           <button onClick={() => location.reload()}>다시 시도</button>
         </p>
       ) : (
-        <div className={shell.intro}><div><h1>{props.title} 요약노트</h1><p role="status">기출 개념을 불러오는 중…</p></div></div>
+        <div className={shell.intro} data-screen-only><div><h1>{props.title} 요약노트</h1><p role="status">기출 개념을 불러오는 중…</p></div></div>
       )}
     </main>
   );
@@ -396,7 +398,7 @@ function Book({
   const quizIndex = chosenQuiz ? filteredQuiz.findIndex(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1]) : -1;
   return (
     <>
-      <div className={shell.intro}>
+      <div className={shell.intro} data-screen-only>
         <div><Link href={category==="civil"?"/civil-notes":"/certificates"}>{category==="civil"?"공무원 요약노트":"자격증 요약노트"}</Link>　/　<Link href={examHome}>{exam}</Link>
           <h1>{title} 요약노트</h1>
           <div className={`${shell.subjects} ${styles.subjects}`}>
@@ -407,7 +409,7 @@ function Book({
         <div className={shell.stats}><NotebookBuddy theme={category}/><div>기출 개념 <b>{pool.concepts.length.toLocaleString()}개</b> · 빈칸 <b>{Object.values(progress).filter(Boolean).length} / {pool.meta.drills??pool.meta.cards}</b><br/>{pool.dates.at(-1)?.[1].slice(0,4)}~{pool.dates[0]?.[1].slice(0,4)} 기출 <b>{pool.meta.questions}문항</b></div></div>
       </div>
       <div className={shell.layout} data-toc-open={tocOpen}>
-        <aside className={shell.toc} id="pool-concept-toc" hidden={!tocOpen}>
+        <aside className={shell.toc} data-screen-only id="pool-concept-toc" hidden={!tocOpen}>
           <strong>{unitCount} 목차 <small>{units.length}</small></strong>
           <input type="search" aria-label="단원과 개념 검색" placeholder="단원·개념 검색" value={query} onChange={e=>{setQuery(e.target.value);setConcept("");reset()}}/>
           <nav aria-label={`${unitCount} 목록`}>
@@ -421,7 +423,7 @@ function Book({
           <small>{mode==="blank"?"빈칸 정답 수 / 전체":"숫자는 관련 기출 문항 수"}</small>
         </aside>
         <div className={shell.study} data-pool-study>
-          <header className={shell.head}>
+          <header className={shell.head} data-screen-only>
             <div className={shell.chapter}>
               <button className={shell.tocToggle} aria-controls="pool-concept-toc" aria-expanded={tocOpen} aria-label={tocOpen?`${unitCount} 목차 접기`:`${unitCount} 목차 펼치기`} onClick={()=>setTocOpen(open=>!open)}><OutlineToggleIcon open={tocOpen}/><span>목차</span></button>
               <button aria-label={`이전 ${unitCount}`} disabled={selectedIndex<=1} onClick={()=>selectUnit(selectedIndex-1)}>‹</button>
@@ -431,8 +433,8 @@ function Book({
             </div>
             <nav aria-label="학습 모드">{views.map(([id,label,icon])=><button key={id} aria-pressed={mode===id} onClick={()=>change(id)}><HomeIcon name={icon}/>{label}</button>)}</nav>
           </header>
-          {reference&&<div className={styles.reference}><Link href={base+"/notes?view=reference"}>단원별 기본 이론 ↗</Link></div>}
-      {(mode==="core"||mode==="summary")&&<p className={styles.caption}>
+          {reference&&<div className={styles.reference} data-screen-only><Link href={base+"/notes?view=reference"}>단원별 기본 이론 ↗</Link></div>}
+      {(mode==="core"||mode==="summary")&&<p className={styles.caption} data-screen-only>
         기출 {pool.meta.questions.toLocaleString()}문항 중{" "}
         {pool.meta.linked.toLocaleString()}문항 연결 · 발문·지문·선지에 같은
         개념이 여러 번 나와도 한 문항으로 셉니다.{" "}
@@ -458,7 +460,7 @@ function Book({
       ) : (
         <>
           {origin && (
-            <div className={styles.row}>
+            <div className={styles.row} data-screen-only>
               <strong>
                 {pool.dates[origin.p][1]} · {origin.n}번 관련 개념
               </strong>
@@ -474,7 +476,7 @@ function Book({
               </button>
             </div>
           )}
-          <div className={`${styles.row} ${styles.mobileSearch}`}>
+          <div className={`${styles.row} ${styles.mobileSearch}`} data-screen-only>
             <input
               aria-label="본문 개념 검색"
               placeholder="개념이나 핵심 문장 검색"
@@ -487,7 +489,22 @@ function Book({
             />
             <span>{list.length}개 개념</span>
           </div>
-          {mode === "blank" ? (
+          {mode === "summary" && grouped ? (
+            <StudyPaper exam={exam} subject={title} chapter={selectedIndex?String(selectedIndex).padStart(2,"0"):undefined} heading={unitTitle}>
+              {list.length ? <table className={paperStyles.table}>
+                <thead><tr><th scope="col">핵심 개념</th><th scope="col">기출 요약 · 정리</th></tr></thead>
+                <tbody>{list.map(([name,notes,rows])=><tr key={name}>
+                  <td><div className={paperStyles.term}>{name}</div><span className={paperStyles.count}>{rows.length}문항 출제</span></td>
+                  <td><ul className={paperStyles.facts}>{notes.map((note,i)=><li className={paperStyles.fact} key={i}>
+                    {note[5]&&<a className={paperStyles.picLink} href={cdn+note[5]} target="_blank" rel="noopener"><img className={paperStyles.image} src={cdn+note[5]} loading="lazy" alt="기출 자료 원본"/></a>}
+                    <p><StudyEmphasis body={note[0]} answer={note[1]}/>{note[2]&&!note[0].includes(note[1])&&<> → <mark>{note[1]}</mark></>}</p>
+                    {note[6]==="choice"&&<small>원본 선지 문자 인식 · </small>}{link(note[3],note[4],0,name)}
+                  </li>)}</ul>
+                  <details className={paperStyles.sourceList} data-screen-only><summary>관련 기출 {rows.length}문항</summary>{rows.map(([p,n,m])=>link(p,n,m,name))}</details></td>
+                </tr>)}</tbody>
+              </table>:<p>일치하는 개념이 없습니다.</p>}
+            </StudyPaper>
+          ) : mode === "blank" ? (
             <>
               <div className={styles.row}>
                 <div className={shell.mode}>{([['all','전체 도전'],['duo','2지선다'],['recall','직접 떠올리기']] as const).map(([value,label])=><button key={value} disabled={value==="duo"&&!hasDuo} aria-pressed={practiceMode===value} onClick={()=>{reset();setPracticeMode(value)}}>{label}</button>)}</div>
