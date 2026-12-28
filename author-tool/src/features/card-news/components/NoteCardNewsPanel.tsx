@@ -25,7 +25,7 @@ const SECTION_LABELS: Record<string, string> = {
 };
 
 interface NoteSlideResult {
-  noteId: string;
+  id: string;
   title: string;
   era: string;
   slides: string[];
@@ -211,7 +211,7 @@ export function NoteCardNewsPanel() {
 
           <div className="space-y-4">
             {results.map((r, idx) => (
-              <div key={idx} className="rounded-lg border p-4">
+              <div key={r.id} className="rounded-lg border p-4">
                 <div className="flex items-center gap-2 mb-3">
                   <span className={`rounded px-1.5 py-0.5 text-xs ${ERA_COLORS[r.era] || 'bg-gray-100'}`}>{r.era}</span>
                   <span className="text-sm font-bold">{r.title}</span>

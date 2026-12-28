@@ -80,9 +80,9 @@ export async function generateChannelContent(
     case 'instagram': {
       // 블로그 카드가 있으면 블로그 기반, 없으면 기본글 기반
       const blogContent = file.blog?.[0];
-      if (blogContent?.cards?.length) {
+      if (Array.isArray(blogContent?.cards) && blogContent.cards.length) {
         const blogText = blogContent.cards
-          .map((c: any, i: number) => `[카드 ${i + 1}]\n${c.content}`)
+          .map((c, i) => `[카드 ${i + 1}]\n${c.content}`)
           .filter((t: string) => t.trim())
           .join('\n\n');
         prompt = prompts.buildCardNewsPrompt(blogText, source);
@@ -114,7 +114,7 @@ export async function generateChannelContent(
   const channelKey = getChannelKey(opts.channel);
   if (channelKey) {
     // Delete old images from R2
-    const oldItems = (file as any)[channelKey] as any[];
+    const oldItems = file[channelKey];
     if (oldItems?.length) {
       for (const item of oldItems) {
         const targets = item.slides || item.cards || item.scenes || [];
@@ -129,7 +129,7 @@ export async function generateChannelContent(
         }
       }
     }
-    (file as any)[channelKey] = [channelContent];
+    file[channelKey] = [channelContent];
     file.content.updatedAt = new Date().toISOString();
     await writeContentFile(opts.contentId, file);
   }

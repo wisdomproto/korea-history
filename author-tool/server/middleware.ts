@@ -10,10 +10,10 @@ export class AppError extends Error {
   }
 }
 
-type AsyncRequestHandler = (req: Request, res: Response, next: NextFunction) => Promise<void>;
+type AsyncRequestHandler<P> = (req: Request<P>, res: Response, next: NextFunction) => Promise<void>;
 
-export function asyncHandler(fn: AsyncRequestHandler) {
-  return (req: Request, res: Response, next: NextFunction) => {
+export function asyncHandler<P = Request['params']>(fn: AsyncRequestHandler<P>) {
+  return (req: Request<P>, res: Response, next: NextFunction) => {
     fn(req, res, next).catch(next);
   };
 }

@@ -8,7 +8,7 @@ export const ExamController = {
     res.json({ success: true, data: exams });
   }),
 
-  getById: asyncHandler(async (req, res) => {
+  getById: asyncHandler<{ id: string }>(async (req, res) => {
     const id = parseInt(req.params.id, 10);
     const examFile = await ExamService.getById(id);
     res.json({ success: true, data: examFile });
@@ -19,13 +19,13 @@ export const ExamController = {
     res.status(201).json({ success: true, data: examFile });
   }),
 
-  update: asyncHandler(async (req, res) => {
+  update: asyncHandler<{ id: string }>(async (req, res) => {
     const id = parseInt(req.params.id, 10);
     const examFile = await ExamService.update(id, req.body);
     res.json({ success: true, data: examFile });
   }),
 
-  delete: asyncHandler(async (req, res) => {
+  delete: asyncHandler<{ id: string }>(async (req, res) => {
     const id = parseInt(req.params.id, 10);
     await ExamService.delete(id);
     res.json({ success: true, data: null });

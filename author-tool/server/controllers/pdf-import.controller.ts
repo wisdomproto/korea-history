@@ -3,7 +3,7 @@ import type { Request, Response } from 'express';
 
 export const PdfImportController = {
   parse: async (req: Request, res: Response) => {
-    const file = (req as any).file;
+    const file = req.file;
     if (!file) {
       res.status(400).json({ success: false, error: 'PDF 파일이 없습니다.' });
       return;

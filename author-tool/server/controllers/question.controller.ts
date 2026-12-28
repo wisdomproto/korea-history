@@ -14,7 +14,7 @@ export const QuestionController = {
     res.status(201).json({ success: true, data: question });
   }),
 
-  update: asyncHandler(async (req, res) => {
+  update: asyncHandler<{ id: string }>(async (req, res) => {
     const id = parseInt(req.params.id, 10);
     const hasChoiceImages = req.body.choiceImages?.some((ci: string | null) => ci);
     if (hasChoiceImages) {
@@ -28,7 +28,7 @@ export const QuestionController = {
     res.json({ success: true, data: question });
   }),
 
-  delete: asyncHandler(async (req, res) => {
+  delete: asyncHandler<{ id: string }>(async (req, res) => {
     const id = parseInt(req.params.id, 10);
     await QuestionService.delete(id);
     res.json({ success: true, data: null });

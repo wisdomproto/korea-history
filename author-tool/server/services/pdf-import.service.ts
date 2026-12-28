@@ -97,9 +97,12 @@ export const PdfImportService = {
     onProgress?.('PDF 텍스트 추출 중...');
     const { PDFParse } = await import('pdf-parse');
     const parser = new PDFParse({ data: pdfBuffer });
-    await parser.load();
-    const result = await parser.getText();
-    const text = result.text;
+    let text: string;
+    try {
+      text = (await parser.getText()).text;
+    } finally {
+      await parser.destroy();
+    }
 
     // Strip page separators to check for real content
     const stripped = text?.replace(/--\s*\d+\s*of\s*\d+\s*--/g, '').trim() ?? '';

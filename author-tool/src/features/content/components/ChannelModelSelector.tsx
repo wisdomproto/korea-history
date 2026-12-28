@@ -1,7 +1,5 @@
 // author-tool/src/features/content/components/ChannelModelSelector.tsx
-import { useQuery } from '@tanstack/react-query';
-import { apiGet } from '../../../lib/axios';
-import type { ModelsResponse } from '../../../lib/types';
+import { useCardNewsModels } from '@/features/card-news/hooks/useCardNews';
 
 interface Props {
   type: 'text' | 'image';
@@ -11,14 +9,8 @@ interface Props {
 }
 
 export function ChannelModelSelector({ type, value, onChange, label }: Props) {
-  const { data: models } = useQuery<ModelsResponse>({
-    queryKey: ['models'],
-    queryFn: () => apiGet<ModelsResponse>('/card-news/models'),
-    staleTime: Infinity,
-  });
-
-  const raw = models as any;
-  const list = type === 'text' ? (raw?.textModels || raw?.text) : (raw?.imageModels || raw?.image);
+  const { data: models } = useCardNewsModels();
+  const list = models?.[type];
   if (!list) return null;
 
   return (

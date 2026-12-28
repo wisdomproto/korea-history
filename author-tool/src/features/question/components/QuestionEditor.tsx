@@ -56,7 +56,8 @@ export function QuestionEditor({ question, examId, onSave, saving }: QuestionEdi
   // Build save payload from current state
   const buildPayload = useCallback(() => {
     return {
-      content, imageUrl: imageUrl || null,
+      // Send an empty string when cleared so JSON keeps the deletion on save.
+      content, imageUrl,
       choiceImages,
       choices, correctAnswer, era, category, difficulty, points,
       explanation: explanation || undefined,

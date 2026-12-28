@@ -1,11 +1,12 @@
 // author-tool/src/features/content/hooks/useContent.ts
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import * as api from '../api/content.api';
-import type { ContentFile, ChannelType } from '../../../lib/content-types';
+import type { ChannelType } from '../../../lib/content-types';
 
 const KEYS = {
-  list: (projectId?: string) => ['contents', projectId ?? 'all'] as const,
-  detail: (id: string) => ['contents', id] as const,
+  lists: ['contents', 'list'] as const,
+  list: (projectId?: string) => [...KEYS.lists, projectId] as const,
+  detail: (id: string) => ['contents', 'detail', id] as const,
 };
 
 export function useContents(projectId?: string) {
@@ -28,7 +29,7 @@ export function useCreateContent() {
   return useMutation({
     mutationFn: (vars: { title: string; sourceType: 'exam' | 'note' | 'free'; sourceId?: string; projectId?: string }) =>
       api.createContent(vars.title, vars.sourceType, vars.sourceId, vars.projectId),
-    onSuccess: (_data, vars) => qc.invalidateQueries({ queryKey: KEYS.list(vars.projectId) }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.lists }),
   });
 }
 
@@ -38,7 +39,7 @@ export function useUpdateContent() {
     mutationFn: (vars: { id: string; updates: Partial<{ title: string; status: string }> }) =>
       api.updateContent(vars.id, vars.updates),
     onSuccess: (_data, vars) => {
-      qc.invalidateQueries({ queryKey: KEYS.list });
+      qc.invalidateQueries({ queryKey: KEYS.lists });
       qc.invalidateQueries({ queryKey: KEYS.detail(vars.id) });
     },
   });
@@ -48,7 +49,7 @@ export function useDeleteContent() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => api.deleteContent(id),
-    onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.list }),
+    onSuccess: () => qc.invalidateQueries({ queryKey: KEYS.lists }),
   });
 }
 
@@ -110,7 +111,7 @@ export function useGenerateImage() {
 export function useRefreshContent() {
   const qc = useQueryClient();
   return (contentId: string) => {
-    qc.invalidateQueries({ queryKey: KEYS.list });
+    qc.invalidateQueries({ queryKey: KEYS.lists });
     qc.invalidateQueries({ queryKey: KEYS.detail(contentId) });
   };
 }

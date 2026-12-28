@@ -55,10 +55,10 @@ router.post('/generate', asyncHandler(async (req, res) => {
 
 /** POST /api/card-news/download — download ZIP of generated PNGs */
 router.post('/download', asyncHandler(async (req, res) => {
-  const { questions, ctaText, ctaUrl, useAiExplanation, model } = req.body;
+  const { questions, ctaText, ctaUrl, model, bgImageBase64 } = req.body;
 
   const results = await generateCardNews(
-    { questions, ctaText, ctaUrl, useAiExplanation, model },
+    { questions, ctaText, ctaUrl, model, bgImageBase64 },
   );
 
   res.setHeader('Content-Type', 'application/zip');
@@ -114,7 +114,7 @@ router.get('/saved', asyncHandler(async (_req, res) => {
 }));
 
 /** DELETE /api/card-news/saved/:id — delete a saved card news */
-router.delete('/saved/:id', asyncHandler(async (req, res) => {
+router.delete('/saved/:id', asyncHandler<{ id: string }>(async (req, res) => {
   await deleteCardNews(req.params.id);
   res.json({ success: true });
 }));

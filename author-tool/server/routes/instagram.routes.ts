@@ -17,7 +17,7 @@ router.post(
   '/publish',
   upload.array('images', 10),
   asyncHandler(async (req, res) => {
-    const files = (req.files as Express.Multer.File[]) || [];
+    const files = Array.isArray(req.files) ? req.files : [];
     const caption = typeof req.body.caption === 'string' ? req.body.caption : '';
     const contentId = typeof req.body.contentId === 'string' && req.body.contentId ? req.body.contentId : 'adhoc';
 

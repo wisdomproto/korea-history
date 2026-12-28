@@ -41,7 +41,7 @@ export const cardNewsApi = {
       questions: QuestionData[];
       ctaText?: string;
       ctaUrl?: string;
-      useAiExplanation?: boolean;
+      bgImageBase64?: string;
       model?: string;
     },
     onProgress: (msg: string) => void,

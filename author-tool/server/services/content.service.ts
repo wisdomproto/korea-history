@@ -152,15 +152,15 @@ export async function saveChannelContent(
   id: string,
   channel: string,
   channelContentId: string,
-  data: any,
+  data: ChannelContentItem,
 ): Promise<ContentFile | null> {
   const file = await readContentFile(id);
   if (!file) return null;
 
-  const channelKey = getChannelKey(channel) as keyof ContentFile | null;
+  const channelKey = getChannelKey(channel);
   if (!channelKey) return null;
 
-  const arr = file[channelKey] as ChannelContentItem[];
+  const arr = file[channelKey];
   if (!Array.isArray(arr)) return null;
   const idx = arr.findIndex((c) => c.id === channelContentId);
   if (idx >= 0) {
@@ -186,9 +186,9 @@ export async function deleteChannelContent(
   const channelKey = getChannelKey(channel);
   if (!channelKey) return null;
 
-  const arr = file[channelKey] as ChannelContentItem[];
+  const arr = file[channelKey];
   if (!Array.isArray(arr)) return null;
-  (file as Record<string, unknown>)[channelKey] = arr.filter((c) => c.id !== channelContentId);
+  file[channelKey] = arr.filter((c) => c.id !== channelContentId);
 
   file.content.updatedAt = new Date().toISOString();
   await writeContentFile(id, file);

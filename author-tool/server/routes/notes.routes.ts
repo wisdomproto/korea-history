@@ -17,7 +17,7 @@ router.get('/stats', asyncHandler(async (_req, res) => {
 }));
 
 /** GET /api/notes/:id — get single note with full content */
-router.get('/:id', asyncHandler(async (req, res) => {
+router.get('/:id', asyncHandler<{ id: string }>(async (req, res) => {
   const note = getNoteById(req.params.id);
   if (!note) {
     res.status(404).json({ success: false, error: '노트를 찾을 수 없습니다.' });
@@ -27,7 +27,7 @@ router.get('/:id', asyncHandler(async (req, res) => {
 }));
 
 /** PUT /api/notes/:id — update note */
-router.put('/:id', asyncHandler(async (req, res) => {
+router.put('/:id', asyncHandler<{ id: string }>(async (req, res) => {
   const updated = updateNote(req.params.id, req.body);
   res.json({ success: true, data: updated });
 }));
