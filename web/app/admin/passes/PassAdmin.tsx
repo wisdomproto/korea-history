@@ -13,7 +13,10 @@ type Action = "lookup" | "issue" | "reissue" | "cancel";
 export default function PassAdmin() {
   const { user, loading } = useAccount();
   return <div className={`${styles.surface} mx-auto max-w-2xl space-y-5 py-6`}>
-    <Link className="text-sm font-bold text-[#245ae5]" href="/account#redeem">← 내 정보</Link>
+    <div className="flex justify-between text-sm font-bold text-[#245ae5]">
+      <Link href="/account#redeem">← 내 정보</Link>
+      {user && <Link href="/admin/members">회원 관리 →</Link>}
+    </div>
     <h1 className="text-3xl font-extrabold">이용권 발급 관리</h1>
     {loading ? <p role="status">권한 확인 중…</p> : !user
       ? <Link href="/login?next=/admin/passes" className="inline-block font-bold text-[#245ae5] underline">운영자 계정으로 로그인</Link>

@@ -62,7 +62,10 @@ export default function StorePassCard() {
         </svg>
         이용권 등록
       </h2>
-      {operator && <Link href="/admin/passes" className="rounded-lg bg-[#ebf2ff] px-3 py-2 text-xs font-bold text-[#245ae5]">발급 관리 →</Link>}
+      {operator && <div className="flex flex-wrap gap-2">
+        <Link href="/admin/members" className="rounded-lg bg-[#ebf2ff] px-3 py-2 text-xs font-bold text-[#245ae5]">회원 관리 →</Link>
+        <Link href="/admin/passes" className="rounded-lg bg-[#ebf2ff] px-3 py-2 text-xs font-bold text-[#245ae5]">발급 관리 →</Link>
+      </div>}
     </div>
     {preview?.applied ? <div role="status" className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">
       <strong>통합 이용권 {preview.months}개월을 등록했어요.</strong>
