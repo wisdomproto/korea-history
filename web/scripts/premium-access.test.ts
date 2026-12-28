@@ -31,7 +31,8 @@ test("guests can read the exam, answers and related titles without embedded note
 
 test("direct visits and Next navigation respect the launch window", async () => {
   for (const path of [
-    "/notes", "/notes/s3-02", "/notes/atlas", "/civil-notes/korean",
+    "/notes", "/notes/s3-02", "/notes/s1-04?view=summary", "/notes/atlas?note=s1-04",
+    "/civil-notes", "/civil-notes/korean", "/civil-notes/korean/grammar",
     "/9급-국가직-일반행정/국어/notes", "/wrong-answers",
     "/9급-국가직-일반행정/wrong-answers", "/9급-국가직-일반행정/국어/wrong-answers",
   ]) {
@@ -40,6 +41,10 @@ test("direct visits and Next navigation respect the launch window", async () => 
       assert.equal(res.status, 200, path);
       assert.match(res.headers.get("cache-control") ?? "", /no-store/, path);
       const body = await res.text();
+      if (path.startsWith("/notes")) {
+        const payload = body.replaceAll('\\"', '"');
+        assert.equal(/"search":"[^"]{20,}"/.test(payload), preview, path + " sidebar index");
+      }
       if (preview) {
         assert.match(body, /public-preview/, path);
         continue;
@@ -56,6 +61,7 @@ test("guest note endpoints and notebook downloads respect launch", async () => {
     "/api/study/sources?note=s3-02&image=0", "/api/study/sources?note=s3-02&question=81001",
     "/api/study/sources?practice&question=81001", "/api/study/sources?counts&question=81001",
     "/exam-pools/000b926ee35ee904.gz",
+    ...(preview ? [] : ["/r2/notes/index.json", "/r2/civil-notes/korean.json", "/r2/civil-notes-auto/meta.json"]),
   ]) {
     const res = await read(path);
     if (preview) {
@@ -67,6 +73,18 @@ test("guest note endpoints and notebook downloads respect launch", async () => {
     assert.equal(res.status, 401, path);
     assert.match(res.headers.get("cache-control") ?? "", /private.*no-store/);
     assert.equal(await res.text(), "");
+  }
+});
+
+test("banners require server authorization even during public preview", async () => {
+  for (const [method, path] of [
+    ["POST", "/api/banners/verify"], ["POST", "/api/banners"], ["DELETE", "/api/banners"],
+    ["POST", "/api/banners/upload"],
+  ]) {
+    const body = path.endsWith("/upload") ? new FormData() : "{}";
+    const result = await read(path, { method, body });
+    assert.ok([403, 503].includes(result.status), method + " " + path);
+    assert.match(result.headers.get("cache-control") ?? "", /private.*no-store/);
   }
 });
 

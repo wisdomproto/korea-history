@@ -3,8 +3,14 @@ import { getTopics } from "@/lib/note-lesson";
 import { noteEvents } from "@/lib/atlas-navigation";
 import NotesLayout from "./NotesLayout";
 import { getStudyNotesIndex } from "@/lib/imjin-data";
+import { pageAccess } from "@/components/PremiumPage";
 
-export default function Layout({ children }: { children: React.ReactNode }) {
+export default async function Layout({ children }: { children: React.ReactNode }) {
+  // The sidebar search index includes card answers. Guests get the page's
+  // public outline or pass prompt without serializing the reader at all.
+  const { member } = await pageAccess();
+  if (!member) return children;
+
   const notes = getStudyNotesIndex().map(n=>({...n,
     search: [...noteEvents(n.id).map(e=>e.title),...getTopics(n.id).flatMap(t=>t.cards.map(c=>c.answer))].join(" "),
   }));

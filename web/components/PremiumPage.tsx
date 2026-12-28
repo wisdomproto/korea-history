@@ -1,6 +1,9 @@
-import type { ReactNode } from "react";
+import { cache, type ReactNode } from "react";
 import { premiumAccess } from "@/lib/premium-server";
 import PremiumGate, { type Feature } from "./PremiumGate";
+
+// Share one decision between the layout and page only within this server render.
+export const pageAccess = cache(premiumAccess);
 
 // Do not build or serialize the private tree until the server grants access.
 export function premiumPage<Props extends object>(
@@ -9,7 +12,7 @@ export function premiumPage<Props extends object>(
   outline?: () => ReactNode,
 ) {
   return async function ProtectedPage(props: Props) {
-    const { member } = await premiumAccess();
+    const { member } = await pageAccess();
     return <PremiumGate member={member} feature={feature} outline={!member && outline?.()}>
       {member ? await render(props) : null}
     </PremiumGate>;

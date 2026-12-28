@@ -3,6 +3,7 @@
 import { createContext, Suspense, useContext, useEffect, useRef, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import { eventById } from "@/lib/atlas-navigation";
+import { useAccount } from "@/components/AuthProvider";
 import NotesSidebar, { type NoteItem } from "./NotesSidebar";
 import styles from "./reader.module.css";
 
@@ -41,6 +42,9 @@ function TrackVisit({id, onChange}:{id:string; onChange:(v:Visit[])=>void}) {
 
 export default function NotesLayout(props: Props) {
   const pathname = usePathname();
+  const { preview, user, membership } = useAccount();
+  // Next can keep this layout mounted through logout or trial expiry.
+  if (!preview && !(user && membership?.is_premium)) return props.children;
   if (pathname === "/notes/atlas") {
     return (
       <Suspense fallback={<p role="status">역사 지도를 불러오는 중입니다…</p>}>

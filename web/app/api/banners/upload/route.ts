@@ -1,12 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
+import { bannerAdminError } from "@/lib/banner-admin";
 
 // POST /api/banners/upload — upload image to Supabase Storage
 export async function POST(req: NextRequest) {
-  const formData = await req.formData();
-  const file = formData.get("file") as File;
+  const formData = await req.formData().catch(() => null);
+  const denied = bannerAdminError(formData?.get("adminPassword"));
+  if (denied) return denied;
+  const file = formData?.get("file");
 
-  if (!file) {
+  if (!(file instanceof File)) {
     return NextResponse.json({ error: "파일이 필요합니다." }, { status: 400 });
   }
 

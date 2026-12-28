@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { supabase } from "@/lib/supabase";
-
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "admin1234";
+import { bannerAdminError } from "@/lib/banner-admin";
 
 // GET /api/banners — list active banners
 export async function GET() {
@@ -19,12 +18,10 @@ export async function GET() {
 
 // POST /api/banners — create banner (admin only)
 export async function POST(req: NextRequest) {
-  const body = await req.json();
-  const { image_url, link_url, title, sort_order, adminPassword } = body;
-
-  if (adminPassword !== ADMIN_PASSWORD) {
-    return NextResponse.json({ error: "관리자 비밀번호가 틀렸습니다." }, { status: 403 });
-  }
+  const body = await req.json().catch(() => null);
+  const denied = bannerAdminError(body?.adminPassword);
+  if (denied) return denied;
+  const { image_url, link_url, title, sort_order } = body;
 
   if (!image_url) {
     return NextResponse.json({ error: "이미지 URL이 필요합니다." }, { status: 400 });
@@ -44,12 +41,10 @@ export async function POST(req: NextRequest) {
 
 // DELETE /api/banners — delete banner (admin only)
 export async function DELETE(req: NextRequest) {
-  const body = await req.json();
-  const { id, adminPassword } = body;
-
-  if (adminPassword !== ADMIN_PASSWORD) {
-    return NextResponse.json({ error: "관리자 비밀번호가 틀렸습니다." }, { status: 403 });
-  }
+  const body = await req.json().catch(() => null);
+  const denied = bannerAdminError(body?.adminPassword);
+  if (denied) return denied;
+  const { id } = body;
 
   const { error } = await supabase.from("banners").delete().eq("id", id);
   if (error) {

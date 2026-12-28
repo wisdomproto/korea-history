@@ -12,6 +12,7 @@ interface Banner {
 
 export default function BannerAdmin() {
   const [authenticated, setAuthenticated] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [password, setPassword] = useState("");
   const [banners, setBanners] = useState<Banner[]>([]);
   const [loading, setLoading] = useState(false);
@@ -45,9 +46,24 @@ export default function BannerAdmin() {
     localStorage.setItem("banner-speed", String(ms));
   };
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (password) setAuthenticated(true);
+    if (!password || checking) return;
+    setChecking(true);
+    setError("");
+    try {
+      const result = await fetch("/api/banners/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ adminPassword: password }),
+      });
+      if (result.status === 204) setAuthenticated(true);
+      else setError((await result.json()).error);
+    } catch {
+      setError("관리자 권한을 확인하지 못했습니다. 다시 시도해 주세요.");
+    } finally {
+      setChecking(false);
+    }
   };
 
   const handleUpload = async () => {
@@ -60,6 +76,7 @@ export default function BannerAdmin() {
     try {
       // 1. Upload image
       const form = new FormData();
+      form.append("adminPassword", password);
       form.append("file", file);
       const uploadRes = await fetch("/api/banners/upload", { method: "POST", body: form });
       const uploadData = await uploadRes.json();
@@ -95,11 +112,12 @@ export default function BannerAdmin() {
 
   const handleDelete = async (id: string) => {
     if (!confirm("이 배너를 삭제하시겠습니까?")) return;
-    await fetch("/api/banners", {
+    const result = await fetch("/api/banners", {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, adminPassword: password }),
     });
+    if (!result.ok) { setError((await result.json()).error); return; }
     fetchBanners();
   };
 
@@ -110,13 +128,16 @@ export default function BannerAdmin() {
         <form onSubmit={handleLogin} className="space-y-3">
           <input
             type="password"
+            required
+            disabled={checking}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="관리자 비밀번호"
             className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-green-400 focus:outline-none focus:ring-2 focus:ring-green-100"
             autoFocus
           />
-          <button className="w-full btn-primary !rounded-xl !py-3 text-sm">로그인</button>
+          {error && <p role="alert" className="text-sm text-red-600">{error}</p>}
+          <button disabled={checking} className="w-full btn-primary !rounded-xl !py-3 text-sm">{checking ? "확인 중…" : "로그인"}</button>
         </form>
       </div>
     );
