@@ -30,7 +30,7 @@ export default function MembershipNotice() {
     초대 진행 상황을 저장하지 못했어요. 다시 채점해 주세요.
     <button className="shrink-0 underline" onClick={() => setFailed(false)}>닫기</button>
   </div>;
-  if (preview && !pathname.startsWith("/auth/")) return (
+  if (preview && pathname !== "/" && !pathname.startsWith("/auth/")) return (
     <aside className="border-b border-blue-100 bg-blue-50 px-4 py-2 text-center text-xs font-medium leading-5 text-blue-900 [word-break:keep-all]">
       요약노트·오답노트는 12월 31일까지 모두 무료예요. <strong>1월 1일부터 통합 이용권이 필요해요.</strong> 기출문제와 해설은 계속 무료예요.
     </aside>

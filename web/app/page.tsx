@@ -5,13 +5,13 @@ import styles from "./home.module.css";
 import { Metadata } from "next";
 import Link from "next/link";
 import RecentHistory from "@/components/RecentHistory";
-import StudyUpdate from "@/components/StudyUpdate";
+import LaunchNotice from "@/components/LaunchNotice";
 import MultiExamStrip from "@/components/MultiExamStrip";
 import NationalPractice from "@/components/NationalPractice";
 import OtherExamsSection from "@/components/OtherExamsSection";
 import CivilNotesSection from "@/components/CivilNotesSection";
 
-const title = "기출노트 — 한능검 무료 기출문제와 요약노트 | 9급 공무원·자격증";
+const title = "기출노트 — 한능검 기출문제 무료 풀이와 요약노트 | 9급 공무원·자격증";
 const description = "한능검 기출문제와 시대별 요약노트, 국가직 9급 과목별 기출과 선지별 해설을 한곳에서 만나세요. 풀고 틀린 문제는 오답노트로 복습하세요.";
 export const metadata: Metadata = {
   title: { absolute: title },
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <StudyUpdate />
+      <LaunchNotice />
       <div className={styles.hub}>
         <div className={styles.welcome}>
           <NotebookBuddy />

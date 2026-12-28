@@ -1,5 +1,4 @@
 "use client";
-import ExamCover from "@/components/ExamCover";
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
@@ -103,7 +102,7 @@ export default function NotesHome({ notes, grouped }: Props) {
 
   return (
     <div>
-      <ExamCover compact theme="history" tag="한국사능력검정시험" title="한능검 요약노트" description={`시대별 핵심 정리 · ${notes.length}편`}/>
+      <h1 className="sr-only">한능검 요약노트 · 시대별 핵심 정리 {notes.length}편</h1>
 
       {/* Search */}
       <div className="flex items-center gap-2.5 rounded-2xl border border-gray-200/80 bg-white px-4 py-3 mb-5">
