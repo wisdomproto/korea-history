@@ -1,3 +1,4 @@
+import PdfPromo from "@/components/PdfPromo";
 import ExamCover from "@/components/ExamCover";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -27,6 +28,8 @@ export default function ExamListPage() {
       />
 
       <ExamCover compact theme="history" tag="한능검 · 심화" title="회차별 기출문제" description={`${exams.length}개 회차 · 최신순`}/>
+
+      <PdfPromo className="mb-5" />
 
       {/* Intro (SEO / unique content) */}
       <section className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 card-shadow text-[13px] leading-[1.75] text-slate-600 space-y-2.5">

@@ -1,3 +1,4 @@
+import PdfPromo from "@/components/PdfPromo";
 import { HomeIcon, NotebookBuddy } from "@/components/HomeIcons";
 import ExamArt from "@/components/ExamArt";
 import styles from "./home.module.css";
@@ -55,6 +56,7 @@ export default function HomePage() {
             </div>
           </section>
         </div>
+        <PdfPromo className="mt-6" />
         <RecentHistory />
         <div className={styles.practice}><NationalPractice /></div>
         <CivilNotesSection />

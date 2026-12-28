@@ -5,8 +5,7 @@ import Link from "next/link";
 import AnswerStats, { StatisticsConsent, shareAnswer } from "./AnswerStats";
 import { Question } from "@/lib/types";
 import AdSlot from "@/components/AdSlot";
-import { CoupangProductRow } from "@/components/CoupangAd";
-import { getCoupangProducts } from "@/lib/coupang-products";
+import PdfPromo from "@/components/PdfPromo";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import game from "./study-game.module.css";
 import {recordResult} from "@/lib/quiz-streak";
@@ -349,7 +348,7 @@ export default function QuestionCard({
 
           {/* Ad: after explanation, before youtube */}
           <AdSlot size="rectangle" slot={process.env.NEXT_PUBLIC_AD_SLOT_QUESTION} className="my-2" />
-          <CoupangProductRow products={getCoupangProducts("history")} className="my-2" />
+          <PdfPromo className="my-2" />
 
           {!hideYouTubeInCard && youtube && (
             <div className="rounded-2xl overflow-hidden border border-slate-200/60 bg-white shadow-md">

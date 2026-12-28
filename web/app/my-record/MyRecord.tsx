@@ -8,8 +8,7 @@ import { StatisticsConsent } from "@/components/AnswerStats";
 import { getExamHistory, getGradeColor, resetExamHistory, type ExamRecord } from "@/lib/exam-history";
 import { getWrongAnswers, saveWrongAnswers, type WrongAnswer } from "@/lib/wrong-answers";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
-import { CoupangProductRow } from "@/components/CoupangAd";
-import { getCoupangProducts } from "@/lib/coupang-products";
+import PdfPromo from "@/components/PdfPromo";
 
 const ERA_ORDER = ["선사·고조선", "삼국", "남북국", "고려", "조선 전기", "조선 후기", "근대", "현대"];
 
@@ -284,7 +283,7 @@ export default function MyRecord() {
         </Link>
       </div>
 
-      <CoupangProductRow products={getCoupangProducts("history")} />
+      <PdfPromo />
     </div>
   );
 }

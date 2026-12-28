@@ -10,8 +10,7 @@ import {
   WrongAnswer,
 } from "@/lib/wrong-answers";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
-import { CoupangProductRow } from "@/components/CoupangAd";
-import { getCoupangProducts } from "@/lib/coupang-products";
+import PdfPromo from "@/components/PdfPromo";
 
 type MainTab = "all" | "analysis";
 type StatusFilter = "all" | "unresolved" | "resolved";
@@ -181,7 +180,7 @@ export default function WrongAnswers({ papers = {} }: { papers?: Record<number,s
         )}
       </div>
 
-      <CoupangProductRow products={getCoupangProducts("history")} className="mb-4" />
+      <PdfPromo className="mb-4" />
 
       {/* Main tabs */}
       <div className="flex gap-1 mb-4 rounded-2xl bg-slate-100 p-1">

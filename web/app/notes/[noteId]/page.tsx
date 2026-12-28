@@ -11,8 +11,7 @@ import { getBlogPostByRelatedNoteId } from "@/lib/blog";
 import NoteContent from "./NoteContent";
 import NoteActions from "./NoteActions";
 import AdSlot from "@/components/AdSlot";
-import { CoupangProductRow } from "@/components/CoupangAd";
-import { getCoupangProducts } from "@/lib/coupang-products";
+import PdfPromo from "@/components/PdfPromo";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import { NoteIntro, NoteOutro } from "@/components/NoteSEOContent";
 import NoteLesson from "../lesson/NoteLesson";
@@ -180,7 +179,7 @@ async function NotePage({ params }: Props) {
         </Suspense>
       </div>
 
-      <CoupangProductRow products={getCoupangProducts("history")} className="mb-6" />
+      <PdfPromo className="mb-6" />
 
       <details className="mb-6 rounded-xl border border-stone-300/70 bg-white/45 px-4 text-sm print:hidden">
         <summary className="cursor-pointer py-4 font-bold text-emerald-900">

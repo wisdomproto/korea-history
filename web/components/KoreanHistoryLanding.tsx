@@ -1,3 +1,4 @@
+import PdfPromo from "@/components/PdfPromo";
 import Link from "next/link";
 import { getAllExams, getAllKeywords } from "@/lib/data";
 import { getNotesGroupedBySection } from "@/lib/notes";
@@ -34,6 +35,7 @@ export default function KoreanHistoryLanding() {
         <span><strong>{title}</strong><small>{detail}</small></span>
       </Link>)}
     </div>
+    <PdfPromo className="mt-6" />
     <RecentHistory/>
     <section>
       <h2>시대별 요약노트</h2>
