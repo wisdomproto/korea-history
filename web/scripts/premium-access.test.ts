@@ -77,3 +77,13 @@ test("a cross-origin request cannot write the session cookie", async () => {
   assert.equal(res.status, 403);
   assert.equal(res.headers.get("set-cookie"), null);
 });
+
+test("invitation server proof accepts a lookup without granting any reward", async () => {
+  const res = await read("/api/invite", {
+    method: "POST",
+    headers: { Origin: new URL(base).origin, "Content-Type": "application/json" },
+    body: JSON.stringify({ action: "start", code: "0000000000000000" }),
+  });
+  assert.equal(res.status, 404, "unknown invitation should return 404, check REFERRAL_SERVER_KEY if 503");
+  assert.equal(await res.json(), null);
+});

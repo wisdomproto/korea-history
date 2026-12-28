@@ -86,7 +86,7 @@ export default function LoginForm({ next, invite }: { next?: string; invite?: st
       </div>
       <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-sm font-bold text-[var(--gc-amber)]">{preview ? "지금 가입하면 1월 1일부터 7일 무료" : "첫 가입 7일 무료"}</span>
       <h2>{invite ? <>친구가 기출노트에<br />초대했어요!</> : <>오늘도 기출노트로<br />한 걸음 더.</>}</h2>
-      <p>{invite ? <>가입하면 7일간 무료로 이용할 수 있어요.<br />로그인하고 서로 다른 기출문제 10개를 채점하면 초대한 친구도 7일을 받아요.</> : <>한능검부터 공무원, 자격증까지.<br />하나의 계정으로 공부하고 복습하세요.</>}</p>
+      <p>{invite ? <>{preview ? "지금 가입하면 1월 1일부터 7일간 무료예요." : "가입하면 7일간 무료로 이용할 수 있어요."}<br />로그인하고 서로 다른 기출문제 10개를 채점하면 초대한 친구도 7일을 받아요.</> : <>한능검부터 공무원, 자격증까지.<br />하나의 계정으로 공부하고 복습하세요.</>}</p>
       <ul className={styles.benefits}>
         <li><span><HomeIcon name="quiz" /></span>기출문제 무료 풀이</li>
         <li><span><HomeIcon name="note" /></span>전 과목 요약노트</li>
@@ -96,7 +96,7 @@ export default function LoginForm({ next, invite }: { next?: string; invite?: st
     </section>
     <section className={styles.form}>
     <h1>기출노트 시작하기</h1>
-    <p>간편 로그인으로 가입하고 학습을 시작하세요.</p>
+    <p>{preview ? "12월 31일까지 모두 무료, 첫 가입 체험은 1월 1일부터 7일간 적용돼요." : "간편 로그인으로 가입하고 학습을 시작하세요."}</p>
     <div className="mt-7 space-y-3">
       {providers.map(provider => <button key={provider.id} type="button" disabled={busy} onClick={() => void social(provider.id)} className={`${styles.provider} ${provider.style}`}><span aria-hidden="true">{provider.symbol}</span>{provider.label}</button>)}
     </div>

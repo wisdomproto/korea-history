@@ -1,3 +1,11 @@
+import { beforeLaunch, PREVIEW } from "./launch";
+
+// Only the server clock controls anonymous access. Never read a time from the request.
+export async function notebookAccess(token?: string, now = Date.now(), request: typeof fetch = fetch) {
+  if (beforeLaunch(now)) return { member: PREVIEW, status: 200 };
+  return checkPremium(token, request);
+}
+
 // Both requests run as the current user, never the service role. The database
 // calculates expiry using its own clock. Do not cache a result across requests.
 export async function checkPremium(token?: string, request: typeof fetch = fetch) {

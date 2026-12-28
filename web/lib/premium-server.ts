@@ -1,11 +1,9 @@
 import "server-only";
 import { cookies } from "next/headers";
-import { beforeLaunch, PREVIEW } from "./launch";
-import { checkPremium as verifyMember } from "./premium-check";
+import { notebookAccess } from "./premium-check";
 
-export async function checkPremium(token?: string) {
-  if (beforeLaunch()) return { member: PREVIEW, status: 200 };
-  return verifyMember(token);
+export function checkPremium(token?: string) {
+  return notebookAccess(token);
 }
 
 export const sessionCookie = "gcnote-access";
