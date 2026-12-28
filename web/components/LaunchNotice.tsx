@@ -70,12 +70,21 @@ export default function LaunchNotice() {
           <div className={styles.row}>
             <span>계속 무료</span>
             <div><strong>전 회차 기출문제와 해설</strong>
-              <p>로그인 없이도 문제를 풀고 해설을 볼 수 있어요.</p></div>
+              <p>로그인 없이 계속 이용할 수 있어요.</p></div>
           </div>
           <div className={styles.row}>
             <span>7일 무료</span>
             <div><strong>첫 가입 시 통합 이용권 체험</strong>
-              <p>{preview ? "12월 31일까지는 모두 무료예요. 미리 가입하면 1월 1일부터 7일간 체험할 수 있어요." : "기존 회원은 1월 1일부터, 새 회원은 가입일부터 7일간 무료예요."}</p></div>
+              <p>{preview ? "12월 31일까지 모두 무료예요. 미리 가입하면 1월 1일부터 7일 무료예요." : "기존 회원은 1월 1일부터, 새 회원은 가입일부터 7일간 무료예요."}</p></div>
+          </div>
+          <div className={`${styles.row} ${styles.invite}`}>
+            <span>한 명당</span>
+            <div>
+              <Link href={user ? "/account#invite" : "/login?next=%2Faccount%23invite"} onClick={() => close()}>
+                <strong>친구 초대로 7일 무료 연장</strong> <span aria-hidden="true">→</span>
+              </Link>
+              <p>친구가 내 링크로 처음 가입하고 서로 다른 기출문제 10개를 채점하면 내 이용권이 7일 늘어나요.</p>
+            </div>
           </div>
           <div className={styles.prices}>
             <strong>전 과목 통합 이용권</strong>
