@@ -122,7 +122,7 @@ function DirectoryView() {
         {!data.rows.length && <p className={s.empty}>조건에 맞는 회원이 없습니다.</p>}
       </div>
       <Pager total={data.total} page={page} move={move}/>
-    </>}
+    </>
     {selected && <History member={selected} close={() => open(null)}/>}
   </>;
 }
