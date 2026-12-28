@@ -1,9 +1,11 @@
 // Clip outside a padded viewport so artificial closing edges are never visible.
 // Keep full coordinates at close zoom. Quantized windows let nearby pans share a path.
+import {MAP_HEIGHT} from "./history-map";
 type Point=[number,number];
 type Ring={points:Point[]; minX:number;minY:number;maxX:number;maxY:number};
 
 export const COAST_URL = "/history-map/hd/coast-v1.bin";
+export const COAST_Y_SCALE = MAP_HEIGHT / 1800;
 
 // Unsigned varints for ring lengths, zigzag deltas in hundredths of a map unit.
 function unpack(bytes:Uint8Array):Ring[]{
@@ -75,8 +77,11 @@ function cut(points:Point[],axis:0|1,limit:number,lower:boolean){
   return result;
 }
 
-export function coastWindows(source:string|Uint8Array){
-  const rings=typeof source==="string"?parse(source):unpack(source);
+export function coastWindows(source:string|Uint8Array,yScale=1){
+  const raw=typeof source==="string"?parse(source):unpack(source);
+  // The HD DEM coastline was generated in a 1600×1800 grid. Project it
+  // to the atlas' 1600×1783 Mercator canvas before clipping local windows.
+  const rings=yScale===1?raw:raw.map(r=>({...r,points:r.points.map(([x,y])=>[x,y*yScale] as Point),minY:r.minY*yScale,maxY:r.maxY*yScale}));
   const cache=new Map<string,string>();
   return (x:number,y:number,w:number,h:number)=>{
     const left=Math.floor((x-8)/100)*100,top=Math.floor((y-8)/100)*100;

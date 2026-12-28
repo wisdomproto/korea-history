@@ -133,13 +133,13 @@ function Tactics({mode,phase:step,setPhase:setStep}:PhaseProps&{mode:string}){
     <small>청록 · {mode==="연합 함대"?"조명 수군":"조선 수군"}　주홍 · 일본군　배치 개략도</small>
   </div>
 }
-export function CampaignDetail({battle:b,phase,setPhase}:PhaseProps&{battle:Battle}){
+export function CampaignDetail({battle:b,phase,setPhase,film=false}:PhaseProps&{battle:Battle;film?:boolean}){
   return <aside className={css.detail} aria-label="전황 해설">
     <small>{b.date} · {b.focus} · 음력</small>
     <h2>{b.title}</h2>
-    {b.tactic&&<Tactics key={b.title} mode={b.tactic} phase={phase} setPhase={setPhase}/>}
+    {b.tactic&&!film&&<Tactics key={b.title} mode={b.tactic} phase={phase} setPhase={setPhase}/>}
     <p>{b.detail}</p>
-    <small>주홍 · 일본군　청록 · 조선·명군　노랑 · 피란길<br/>화살표는 주요 이동 방향을 나타냅니다.</small>
+    <small>주홍 · 일본군　{film?"파랑":"청록"} · 조선·명군　노랑 · 피란길<br/>{film?"군단 표식과 점선은 주요 이동 방향을 나타냅니다.":"화살표는 주요 이동 방향을 나타냅니다."}</small>
     <a href="/imjin/war.html">내레이션과 함께 90초로 보기 ↗</a>
   </aside>
 }

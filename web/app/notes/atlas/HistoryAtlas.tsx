@@ -8,6 +8,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { LAST_ATLAS, atlasPoints, nearestPoint, noteEvents, noteHref, noteTarget, resolveAtlas, withExamReturn, type AtlasUnit } from "@/lib/atlas-navigation";
 import AtlasMap from "./AtlasMap";
 import {battles,CampaignTime,CampaignDetail} from "./Campaign";
+import CampaignFilm from "./CampaignFilm";
 import EventNavigator from "./EventNavigator";
 import LessonHeader from "../LessonHeader";
 import type { View } from "../LessonTabs";
@@ -41,6 +42,7 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   const params = useSearchParams();
   const router = useRouter();
   const [byYear, setByYear] = useState(false);
+  const [film, setFilm] = useState(true);
   const { unit, event, year, period } = resolveAtlas(units, params);
   const sourceId = Number(params.get("source"));
   const [query, setQuery] = useState("");
@@ -169,7 +171,10 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       {returnTo && <Link className={styles.back} href={returnTo}>← 풀던 문제로</Link>}
     </LessonHeader>
     <div className={styles.workspace}>
-      {battle?<CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={()=>update({battle:"off",phase:null})}/>:<>
+      {battle?(film?null:<>
+        <button className={styles.returnEvent} onClick={()=>setFilm(true)}>▶ 전황 애니메이션 보기</button>
+        <CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={()=>update({battle:"off",phase:null})}/>
+      </>):<>
       {(unit.id==="s3-08"||start>=0)&&<button className={styles.returnEvent} onClick={()=>move(Math.max(0,start))}>임진왜란 전황 탐색 · 13개 시점 →</button>}
       <div id="historical-timeline" className={styles.timelineSection} data-expanded={byYear}>
         <EventNavigator events={events} current={current} year={year} onSelect={selectEvent} compact={byYear}
@@ -200,9 +205,9 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       </div>
       </>}
       <div className={styles.workbench}>
-        <AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
-          unitTitle={unit.title} onSelect={selectEvent} kingLesson={isKings}/>
-        {battle?<CampaignDetail battle={battle} phase={phase} setPhase={n=>update({phase:n})}/>:<aside className={styles.detail} aria-label="사건 설명">
+        {battle&&film?<CampaignFilm index={index} move={move} exit={()=>update({battle:"off",phase:null})} openDetail={()=>setFilm(false)}/>:<AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
+          unitTitle={unit.title} onSelect={selectEvent} kingLesson={isKings}/>}
+        {battle?<CampaignDetail battle={battle} phase={phase} film={film} setPhase={n=>{setFilm(false);update({phase:n})}}/>:<aside className={styles.detail} aria-label="사건 설명">
           <div className={styles.detailTop}><div className={styles.yearLabel}>
             <span>{event && year === event.year ? "사건 시기" : "지도 기준 연도"}</span><strong>{event && year === event.year ? eventDate(event) : formatHistoryYear(year)}</strong>
           </div><div className={styles.eraContext}><span>{korea.join(" · ")||unit.period}</span>{ruler&&<b>{ruler.name} 재위</b>}</div></div>

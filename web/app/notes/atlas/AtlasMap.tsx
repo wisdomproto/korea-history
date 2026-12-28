@@ -11,7 +11,7 @@ import styles from "./atlas.module.css";
 import { StrategyCity, StrategyToken } from "./StrategyMapSymbols";
 import {CampaignLayer,battleView,type Battle} from "./Campaign";
 import { AtlasBase } from "./AtlasBase";
-import { coastWindows, COAST_URL } from "@/lib/atlas-coast";
+import { coastWindows, COAST_URL, COAST_Y_SCALE } from "@/lib/atlas-coast";
 import { MAP_WIDTH as W, MAP_HEIGHT as H, mapProject } from "@/lib/history-map";
 import { capitalStory } from "@/lib/king-study";
 import { eventById } from "@/lib/atlas-navigation";
@@ -95,7 +95,7 @@ export default function AtlasMap({phase=0,battle,year,event,events,unitTitle,onS
     fetch(COAST_URL,{signal:abort.signal})
       .then(async r=>{
         if(!r.ok)throw Error();
-        const clip=coastWindows(new Uint8Array(await r.arrayBuffer()));
+        const clip=coastWindows(new Uint8Array(await r.arrayBuffer()),COAST_Y_SCALE);
         if(!abort.signal.aborted)setCoastFor(()=>clip);
       }).catch(()=>{if(!abort.signal.aborted)setFailed(true)});
     return ()=>abort.abort();

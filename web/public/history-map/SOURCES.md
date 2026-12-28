@@ -21,3 +21,8 @@ The small locator for sites outside the main map uses [Natural Earth 1:110m land
 - [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)의 Terrarium 고도 자료를 사용합니다. 동아시아는 줌 9, 한반도 중남부는 줌 10 자료를 참고합니다. 해안선은 고도 0m를 기준으로 추출해 단순화한 현대 지형이며 역사적 간척과 물길 변화를 재현하지 않습니다.
 - 저장소 루트에서 `python scripts/build-atlas-hd.py`로 지형 타일과 해안선을 생성합니다. `node scripts/build-strategy-map.mjs`로 산과 파도 기호를 생성합니다.
 - 웹 디렉터리에서 `node --import tsx scripts/export-imjin-atlas.tsx`를 실행하면 1592년 조선 팔도와 지도 기호를 90초 해설 화면에 반영합니다.
+
+### 임진왜란 전투 확대 지도
+
+- 진주성·평양성·행주산성·충주 인근의 현대 하천 및 수면은 [OpenStreetMap 기여자](https://www.openstreetmap.org/copyright)의 ODbL 공개 지리 데이터를 사용합니다. Overpass API에서 `waterway=river`, `natural=water`와 `water=river` 자료를 조회해 해당 지역으로 잘라 Web Mercator 좌표로 변환했습니다. `web/lib/imjin-tactical-water.json`에 변환한 선·면 자료를 저장합니다.
+- 부산진 및 옥포·한산도·칠천량·명량·노량의 실제 확대 해안선도 같은 OSM 데이터의 `natural=coastline`에서 해당 해역을 추출했습니다. 육지 면을 구성해 자르고 단순화한 자료는 `web/lib/imjin-tactical-coast.json`에 저장합니다.
