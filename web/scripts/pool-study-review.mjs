@@ -43,6 +43,8 @@ import fs from 'node:fs';
 
 const criminalRowsFile = new URL('./civil-criminal-law-reviewed-rows.json', import.meta.url);
 const criminalRows = fs.existsSync(criminalRowsFile) ? JSON.parse(fs.readFileSync(criminalRowsFile, 'utf8')) : {};
+const procedureRowsFile = new URL('./civil-criminal-procedure-reviewed-rows.json', import.meta.url);
+const procedureRows = fs.existsSync(procedureRowsFile) ? JSON.parse(fs.readFileSync(procedureRowsFile, 'utf8')) : {};
 
 const national=JSON.parse(fs.readFileSync(new URL('../lib/national-index.json',import.meta.url),'utf8'));
 const norm=s=>(s??'').normalize('NFC').replace(/\s+/g,' ').trim();
@@ -302,6 +304,10 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
 
   if(addConcepts&&/형법(?:총론)?$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>criminalRows[paper.exam_id]?.some(row=>row[0]===q.number)))){
     return reviewCompleteSubjectPool(pool,papers,criminalRows,name=>name);
+  }
+
+  if(addConcepts&&/형사소송법(?:개론)?$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>procedureRows[paper.exam_id]?.some(row=>row[0]===q.number)))){
+    return reviewCompleteSubjectPool(pool,papers,procedureRows,name=>name);
   }
 
   const maps=papers.map(p=>new Map(p.questions.map(q=>[q.number,q])));
