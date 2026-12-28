@@ -1,4 +1,5 @@
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 import StudyLink from "./StudyLink";
 import { getAllExamNumbers } from "@/lib/data";
 
@@ -71,19 +72,9 @@ export default function Footer() {
       >
         <div className="flex flex-col md:flex-row gap-10 md:gap-20 mb-8">
           <div className="max-w-[320px]">
-            <div style={{ marginBottom: 8 }}>
-              <span
-                className="font-serif-kr"
-                style={{
-                  fontSize: 22,
-                  fontWeight: 900,
-                  color: "var(--gc-ink)",
-                  letterSpacing: "-0.03em",
-                }}
-              >
-                기출노트
-              </span>
-            </div>
+            <Link href="/" aria-label="기출노트 홈" className="mb-3 inline-flex">
+              <BrandLogo className="h-auto w-[119px]" />
+            </Link>
             <div style={{ lineHeight: 1.7 }}>
               <b style={{ color: "var(--gc-ink)" }}>기출노트</b>는 한능검과 공무원, 자격증 시험을 위한 학습 플랫폼입니다.
               시험별 기출문제를 풀고 요약노트와 오답노트로 복습하세요.{" "}

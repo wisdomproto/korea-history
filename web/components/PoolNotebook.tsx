@@ -66,6 +66,7 @@ export default function PoolNotebook(props: Props) {
     const ac = new AbortController();
     async function load() {
       const r = await fetch("/exam-pools/" + props.id + ".gz", {
+        cache: "no-store",
         signal: ac.signal,
       });
       if (!r.ok) throw Error();

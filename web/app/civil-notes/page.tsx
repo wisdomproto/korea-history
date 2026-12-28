@@ -1,3 +1,4 @@
+import { premiumPage } from "@/components/PremiumPage";
 import type { Metadata } from "next";
 import CivilNotesSection from "@/components/CivilNotesSection";
 import styles from "../home.module.css";
@@ -10,6 +11,9 @@ export const metadata: Metadata = {
   openGraph: {title, description, url: "/civil-notes", siteName: "기출노트"},
 };
 
-export default function CivilNotesIndex() {
+function CivilNotesIndex() {
   return <div className={styles.hub}><CivilNotesSection directory /></div>;
 }
+
+export const dynamic = "force-dynamic";
+export default premiumPage(CivilNotesIndex, "요약노트", CivilNotesIndex);

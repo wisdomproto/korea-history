@@ -266,7 +266,7 @@ function CertGuide({
             ) : (
               <>
                 <strong className="text-[var(--gc-ink)]">현재 시행 중</strong> — {exam.shortLabel} 응시자는
-                한능검 인증서로 한국사 시험을 대체합니다. 기출노트의 한능검 1,900문항 + 87 요약노트로 무료 대비 가능.
+                한능검 인증서로 한국사 시험을 대체합니다. 한능검 기출문제와 해설은 회원가입 없이 무료로 볼 수 있습니다.
               </>
             )}
           </p>
@@ -461,7 +461,7 @@ function KoreanHistoryHub({ exam }: { exam: ExamTypeWithSubjects }) {
             ) : (
               <>
                 <strong className="text-[var(--gc-ink)]">현재 시행 중</strong> — {exam.shortLabel} 응시자는
-                한능검 인증서로 한국사 시험을 대체합니다. 기출노트의 한능검 콘텐츠로 무료 학습 가능.
+                한능검 인증서로 한국사 시험을 대체합니다. 한능검 기출문제와 해설은 회원가입 없이 무료로 볼 수 있습니다.
               </>
             )}
           </p>
@@ -672,7 +672,7 @@ function CommonSubjectsStrategy({ exam }: { exam: ExamTypeWithSubjects }) {
           </div>
           <p className="text-xs text-[var(--gc-ink2)] leading-relaxed mb-3">
             {exam.shortLabel} 한국사는 <strong>{grade}</strong> 인증으로 대체.
-            기출노트의 한능검 1,900+ 기출과 87 시대별 요약노트로 무료 학습.
+            한능검 기출문제와 해설은 회원가입 없이 무료로 볼 수 있습니다.
           </p>
           <Link
             href="/exam"
@@ -788,8 +788,7 @@ function SubjectStrategyByJobSeries({ exam }: { exam: ExamTypeWithSubjects }) {
                 </span>
               </div>
               <p className="text-xs text-[var(--gc-ink2)] leading-relaxed mb-2">
-                <strong>{grade}</strong> 인증으로 대체. 한능검 1,900+ 기출 + 87 시대별 요약노트
-                무료 학습. 평균 1~2개월 준비로 합격 등급 도달.
+                <strong>{grade}</strong> 인증으로 대체. 한능검 기출문제 무료 풀이. 평균 1~2개월 준비로 합격 등급 도달.
               </p>
               <Link
                 href="/exam"
@@ -1224,7 +1223,7 @@ function FaqSection({
     {
       q: `${exam.shortLabel} 한국사는 어떻게 대비하나요?`,
       a: certBadge
-        ? `${exam.shortLabel} 한국사는 ${grade} 인증서로 대체됩니다. 기출노트의 한능검 1,900+ 기출과 87개 시대별 요약노트로 무료 학습 가능합니다. 한능검은 연 5회(2·5·8·10·11월) 시행되니 시험 시즌 전에 미리 합격 등급을 확보해두는 게 유리합니다.`
+        ? `${exam.shortLabel} 한국사는 ${grade} 인증서로 대체됩니다. 한능검 기출문제와 해설은 회원가입 없이 무료로 볼 수 있습니다. 한능검은 연 5회(2·5·8·10·11월) 시행되니 시험 시즌 전에 미리 합격 등급을 확보해두는 게 유리합니다.`
         : `${exam.shortLabel}의 한국사 학습은 한능검 콘텐츠로 진행 가능합니다.`,
     },
     ...(isChildSeries && electives.length > 0
@@ -1277,7 +1276,7 @@ function FaqSection({
       : []),
     {
       q: "기출노트는 정말 무료인가요?",
-      a: "네. 기출문제·요약노트·오답노트·학습세션은 모두 무료이며 회원가입 없이 바로 사용 가능합니다. 운영비는 페이지당 1~2개의 간단한 광고로 충당하며 학습 흐름을 끊지 않도록 배치했습니다.",
+      a: "기출문제와 정답·해설은 회원가입 없이 무료로 볼 수 있습니다. 요약노트와 오답노트는 통합 이용권이 필요하며 처음 가입하면 7일간 무료로 체험할 수 있습니다.",
     },
     {
       q: "다른 과목 (국어/영어 등)은 언제 추가되나요?",
@@ -1374,7 +1373,7 @@ function SeoProse({
             초시생 평균 12~18개월, 전공 배경이 있으면 6~9개월, 직장인 병행은 18~24개월이 일반적입니다.
             <strong> 한국사를 한능검 합격으로 미리 따두면</strong> 실제 시험 준비는 4과목으로 줄어 합격이 빨라집니다 —
             2027년부터 9급 한국사가 한능검으로 전면 통합되므로 더더욱 미리 준비할 가치가 있습니다.
-            기출노트의 한능검 콘텐츠(1,900+ 기출 · 87 시대별 요약노트 · 자동 오답노트)로 무료 학습 가능.
+            한능검 기출문제와 해설은 회원가입 없이 무료로 볼 수 있습니다.
           </p>
 
           <h3 className="font-serif-kr text-lg font-bold text-[var(--gc-ink)] not-prose mt-8 mb-3">
@@ -1441,13 +1440,11 @@ function SeoProse({
       )}
 
       <h3 className="font-serif-kr text-lg font-bold text-[var(--gc-ink)] not-prose mt-8 mb-3">
-        기출노트 — 무료 학습 도구
+        기출노트 — 무료 기출문제 풀이
       </h3>
       <p>
-        기출노트는 회원가입 없이 바로 사용할 수 있는 무료 시험 학습 도구입니다. 한능검 1,900+ 기출문제와
-        87개 시대별 요약노트, 자동 오답노트, 맞춤 학습 세션을 제공합니다.
-        다른 사이트와 달리 <strong>문제를 풀고 정답 확인 시 관련 요약노트의 정확한 부분이 자동 연결</strong>되어
-        학습 흐름이 끊기지 않습니다. 운영비는 페이지당 1~2개의 간결한 광고로 충당합니다.
+        회원가입 없이 기출문제를 풀고 정답과 해설을 무료로 확인하세요.
+        통합 이용권이 있으면 문제에 연결된 요약노트를 읽고 오답노트로 복습할 수 있습니다.
       </p>
       <p className="text-xs text-[var(--gc-ink2)]/70 mt-6">
         키워드: {exam.seo.keywords.slice(0, 8).join(", ")}

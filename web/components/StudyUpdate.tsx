@@ -44,7 +44,7 @@ export default function StudyUpdate() {
           </button>
           <p>한능검 요약노트 대규모 업데이트</p>
           <h2 id="study-update-title">지도로 흐름을 읽고<br/><em>빈칸으로</em> 확인해요</h2>
-          <div className={styles.mascot}><GameIcon name="tiger" size={134} /></div>
+          <div className={styles.mascot}><GameIcon name="noti" size={134} /></div>
         </div>
         <div className={styles.body}>
           <ul>

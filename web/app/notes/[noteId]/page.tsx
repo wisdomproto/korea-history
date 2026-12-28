@@ -1,7 +1,7 @@
+import { premiumPage } from "@/components/PremiumPage";
 import { Metadata } from "next";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
-import { getAllNoteIds } from "@/lib/notes";
 import Link from "next/link";
 import { getNoteLectures } from "@/lib/note-lectures";
 import { breadcrumbJsonLd } from "@/lib/seo";
@@ -31,9 +31,6 @@ interface Props {
   params: Promise<{ noteId: string }>;
 }
 
-export async function generateStaticParams() {
-  return getAllNoteIds().map((id) => ({ noteId: id }));
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { noteId } = await params;
@@ -82,7 +79,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-export default async function NotePage({ params }: Props) {
+async function NotePage({ params }: Props) {
   const { noteId } = await params;
   const note = getStudyNote(noteId);
   if (!note) notFound();
@@ -130,7 +127,7 @@ export default async function NotePage({ params }: Props) {
       ] : []),
     ],
     inLanguage: "ko",
-    isAccessibleForFree: true,
+    isAccessibleForFree: false,
     publisher: {
       "@type": "Organization",
       name: "기출노트 한능검",
@@ -286,3 +283,6 @@ export default async function NotePage({ params }: Props) {
     </div>
   );
 }
+
+export const dynamic = "force-dynamic";
+export default premiumPage(NotePage);

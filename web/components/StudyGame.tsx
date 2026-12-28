@@ -5,8 +5,13 @@ import {soundEnabled,toggleSound,watchSound} from "@/lib/sounds";
 import {streak,subscribeRun} from "@/lib/quiz-streak";
 import styles from "./study-game.module.css";
 
-const icons=["correct","wrong","crown","star","book","scroll","brush","next","tiger","retry","bell","silent"] as const;
+const icons=["correct","wrong","crown","star","book","scroll","brush","next","noti","retry","bell","silent"] as const;
 export function GameIcon({name,size=26}:{name:typeof icons[number];size?:number}){
+  if (name === "noti") return (
+    <span aria-hidden="true" style={{display:"inline-block", width:size, maxWidth:"100%", flexShrink:0}}>
+      <NotebookBuddy compact />
+    </span>
+  );
   const i=icons.indexOf(name);
   return <span aria-hidden="true" className={styles.icon} style={{
     width:size,backgroundPosition:(i%4*100/3)+"% "+Math.floor(i/4)*50+"%"
@@ -22,7 +27,7 @@ export function SoundSwitch(){
 export function Combo(){
   const count=useSyncExternalStore(subscribeRun,streak,()=>0);
   return <span className={styles.combo} title="이 탭에서 처음 채점한 문제만 연속 정답에 반영돼요">
-    <GameIcon name={count>=3?"crown":"tiger"} size={34}/>
+    <GameIcon name={count>=3?"crown":"noti"} size={34}/>
     <span>연속 정답 <b key={count}>{count}</b></span>
   </span>;
 }

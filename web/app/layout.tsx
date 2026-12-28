@@ -4,6 +4,8 @@ import {getAllExamNumbers} from "@/lib/data";
 import AnnouncementBar from "@/components/AnnouncementBar";
 import Footer from "@/components/Footer";
 import SideRails from "@/components/SideRails";
+import AuthProvider from "@/components/AuthProvider";
+import MembershipNotice from "@/components/MembershipNotice";
 import { examMenu } from "@/lib/exam-menu";
 import "./globals.css";
 import "./exam-theme.css";
@@ -21,13 +23,13 @@ export const metadata: Metadata = {
   manifest: "/manifest.json",
   icons: {
     icon: [
-      { url: "/favicon-16.png", sizes: "16x16", type: "image/png" },
-      { url: "/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { url: "/favicon-16.png?v=noti1", sizes: "16x16", type: "image/png" },
+      { url: "/favicon-32.png?v=noti1", sizes: "32x32", type: "image/png" },
+      { url: "/icon-192.png?v=noti1", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png?v=noti1", sizes: "512x512", type: "image/png" },
     ],
-    apple: "/apple-touch-icon.png",
-    shortcut: "/favicon-32.png",
+    apple: "/apple-touch-icon.png?v=noti1",
+    shortcut: "/favicon-32.png?v=noti1",
   },
   appleWebApp: {
     capable: true,
@@ -64,6 +66,7 @@ const ORGANIZATION_SCHEMA = {
       url: "https://gcnote.co.kr",
       description:
         "한능검, 공무원, 자격증 기출문제와 요약노트를 제공하는 학습 플랫폼입니다.",
+      logo: "https://gcnote.co.kr/icon-512.png?v=noti1",
       foundingDate: "2025-09-01",
       founder: {
         "@type": "Person",
@@ -146,16 +149,19 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <div className="flex min-h-screen flex-col">
-          <Header {...examMenu()}>
-            <AnnouncementBar available={getAllExamNumbers()} />
-          </Header>
-          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
-            {children}
-          </main>
-          <SideRails />
-          <Footer />
-        </div>
+        <AuthProvider>
+          <div className="flex min-h-screen flex-col">
+            <Header {...examMenu()}>
+              <AnnouncementBar available={getAllExamNumbers()} />
+            </Header>
+            <MembershipNotice />
+            <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-5">
+              {children}
+            </main>
+            <SideRails />
+            <Footer />
+          </div>
+        </AuthProvider>
       </body>
     </html>
   );

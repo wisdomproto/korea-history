@@ -1,3 +1,4 @@
+import { premiumPage } from "@/components/PremiumPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -5,7 +6,6 @@ import {
   getCivilNote,
   getCivilTopic,
   getNoteTopicsIndex,
-  getAllTopicParams,
   getQuestionsForTopic,
 } from "@/lib/civil-notes";
 import NotesShell from "@/components/notes/NotesShell";
@@ -24,14 +24,9 @@ const GROUP_COLORS = [
   "border-l-teal-500",
 ];
 
-// ISR — 274 단원 모두 첫 요청 시 SSR + 1일 캐시. 빌드 0개 prerender.
 // 사용자 첫 접속 1~2초 지연, 이후 캐시 즉시.
-export const revalidate = 86400;
 export const dynamicParams = true;
 
-export async function generateStaticParams() {
-  return [];
-}
 
 // 노트 slug → 그 과목의 대표 9급 직렬 (기출문제 링크용)
 function getSubjectSlugForNote(noteSlug: string): { examSlug: string; subjectSlug: string } {
@@ -82,7 +77,7 @@ export async function generateMetadata(
   };
 }
 
-export default async function TopicPage({
+async function TopicPage({
   params,
 }: {
   params: Promise<{ slug: string; topicId: string }>;
@@ -108,7 +103,7 @@ export default async function TopicPage({
     inLanguage: "ko",
     learningResourceType: "단권화 단원",
     educationalLevel: "9급 공무원 시험",
-    isAccessibleForFree: true,
+    isAccessibleForFree: false,
     about: topic.keywords.slice(0, 10),
     isPartOf: {
       "@type": "Article",
@@ -431,3 +426,6 @@ function buildGroups(slug: string, topics: ReturnType<typeof getNoteTopicsIndex>
   }
   return groups;
 }
+
+export const dynamic = "force-dynamic";
+export default premiumPage(TopicPage);

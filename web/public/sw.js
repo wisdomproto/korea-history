@@ -19,6 +19,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
+  if (/^\/r2\/(civil-notes-auto|civil-notes|notes)\//.test(url.pathname)) return;
   if (!/\.(png|jpe?g|webp|svg|ico|woff2?)$/i.test(url.pathname)) return;
 
   e.respondWith(
@@ -28,7 +29,7 @@ self.addEventListener("fetch", (e) => {
       if (cached && !needsFreshContent) return cached;
       try {
         const res = await fetch(req);
-        if (res.ok) cache.put(req, res.clone());
+        if (res.ok && !/private|no-store/i.test(res.headers.get("cache-control") || "")) cache.put(req, res.clone());
         return res;
       } catch {
         return cached || Response.error();

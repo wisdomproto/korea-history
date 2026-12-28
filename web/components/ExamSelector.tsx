@@ -100,8 +100,8 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
           letterSpacing: "-0.01em",
         }}
       >
-        {!simple && <span aria-hidden className="text-[15px] leading-none">📚</span>}
-        <span className="whitespace-nowrap">다른 시험</span>
+        {!simple && <span aria-hidden className="hidden sm:inline text-[15px] leading-none">📚</span>}
+        <span className="whitespace-nowrap"><span className="hidden min-[390px]:inline">다른 </span>시험</span>
         <span
           aria-hidden
           className={`ml-0.5 flex items-center justify-center rounded-full transition-transform ${open ? "rotate-180" : ""}`}

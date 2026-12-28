@@ -41,7 +41,7 @@ export function isHistorySubject(subjectId: string | undefined | null): boolean 
 export function historyUnifiedMeta(examLabel: string): Metadata {
   return {
     title: `${examLabel} 한국사 — 한능검으로 무료 학습 | 기출노트`,
-    description: `${examLabel} 한국사는 한능검 인증으로 대체됩니다. 기출노트의 한능검 1,900+ 기출문제와 87개 시대별 요약노트로 무료 학습 가능. 회원가입 없이 바로 풀이.`,
+    description: `${examLabel} 한국사는 한능검 인증으로 대체됩니다. 한능검 기출문제는 회원가입 없이 무료로 풀고, 시대별 요약노트는 통합 이용권으로 확인하세요.`,
     keywords: [
       `${examLabel} 한국사`,
       "공무원 한국사",

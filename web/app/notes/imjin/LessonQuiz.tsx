@@ -10,6 +10,7 @@ import type { ImjinQuestion } from "@/lib/imjin-data";
 import { useLessonDialog } from "./useLessonDialog";
 import {playNextSound,playSelectSound,playCorrectSound,playWrongSound,playRetrySound,playMarkSound} from "@/lib/sounds";
 import {recordResult} from "@/lib/quiz-streak";
+import { useInviteAnswer } from "@/components/useInviteAnswer";
 import {Combo,SoundSwitch,Verdict} from "@/components/StudyGame";
 import styles from "./lesson.module.css";
 
@@ -40,6 +41,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
   const [failed, setFailed] = useState(false);
   const [notice, setNotice] = useState("");
   const track = useAnswerTracking(q, exam);
+  const recordInviteAnswer = useInviteAnswer();
   const label = "제" + exam.examNumber + "회 " + q.questionNumber + "번";
   const correct = answer.choice === q.correctAnswer;
 
@@ -60,6 +62,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
     setRun(count);
     if(correct)playCorrectSound(!!count&&count%3===0);else playWrongSound();
     shareAnswer(q.id,answer.choice);
+    void recordInviteAnswer(q.id,answer.choice);
     save({ ...answer, submitted: true });
     try { track(answer.choice, correct); }
     catch { setNotice("학습 기록을 저장하지 못했습니다. 이 창에서 해설을 확인하세요."); }

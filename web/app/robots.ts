@@ -9,6 +9,10 @@ export default function robots(): MetadataRoute.Robots {
   const sharedDisallow = [
     "/admin/",
     "/api/",
+    "/login",
+    "/account",
+    "/invite/",
+    "/auth/",
     "/study/session",
     // localStorage UI — 색인 X (AdSense 콘텐츠 평가에서 빈 페이지 제외)
     "/wrong-answers",

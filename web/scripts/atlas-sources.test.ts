@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { statSync } from "node:fs";
 import { withMissingChoices } from "../lib/exam-choice-sources";
-import { GET } from "../app/api/study/sources/route";
+import { studySourceResponse as GET } from "../lib/study-source-response";
 import { atlasChapterHref, atlasHref, atlasPoints, backToNote, nearestPoint, noteEvents, resolveAtlas, withExamReturn } from "../lib/atlas-navigation";
 import { getLesson } from "../lib/note-lesson";
 import { lessonLinks } from "../lib/lesson-links";

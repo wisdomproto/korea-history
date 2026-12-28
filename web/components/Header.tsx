@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import BrandLogo from "./BrandLogo";
 import { usePathname } from "next/navigation";
 import { IMJIN_PATH } from "@/lib/imjin-links";
 import StudyLink from "./StudyLink";
 import { useState, useEffect } from "react";
 import ExamSelector from "@/components/ExamSelector";
 import PWAInstallButton from "@/components/PWAInstallButton";
+import { useAccount } from "./AuthProvider";
+import AccountLink from "@/components/AccountLink";
 import { getExamSlugFromPath, getSubjectSlugFromPath } from "@/lib/exam-context";
 import type { MenuExam as ExamType, MenuSubject as Subject } from "@/lib/exam-menu";
 
@@ -62,9 +65,16 @@ interface HeaderProps {
 
 export default function Header({ examTypes, subjects, children }: HeaderProps) {
   const pathname = usePathname();
+  const { loading, membership, preview } = useAccount();
+  const navLabel = (label: string) => {
+    if (preview || loading || membership?.is_premium || !["요약노트", "오답노트"].includes(label)) return label;
+    return <>{label}<svg className="ml-1 inline-block align-[-1px] opacity-70" role="img" aria-label="이용권 필요" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.3">
+      <rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/>
+    </svg></>;
+  };
   function openNotes(e: { preventDefault: () => void }) {
     setMobileOpen(false);
-    if (pathname !== IMJIN_PATH) return;
+    if ((!preview && !membership?.is_premium) || pathname !== IMJIN_PATH) return;
     e.preventDefault();
     const url = new URL(window.location.href);
     url.searchParams.delete("view");
@@ -111,10 +121,11 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
     !pathname.startsWith("/wrong-answers") &&
     !pathname.startsWith("/my-record");
 
-  const isHistory = examSlug === "한능검" && !/^\/(blog|board|privacy|terms|about|admin)(\/|$)/.test(pathname);
-  const theme = pathname === "/certificates" ? "cert" : pathname === "/" ? undefined : pathname.startsWith("/civil-notes") ? "civil"
+  const accountRoute = /^\/(login|account|auth|invite|admin\/passes)(\/|$)/.test(pathname);
+  const isHistory = examSlug === "한능검" && !/^\/(blog|board|privacy|terms|about|admin|login|account|auth)(\/|$)/.test(pathname);
+  const theme = pathname === "/certificates" ? "cert" : pathname === "/" || accountRoute ? undefined : pathname.startsWith("/civil-notes") ? "civil"
     : isHistory ? "history" : !currentExam ? undefined : currentExam.category === "civil" ? "civil" : "cert";
-  const hub = pathname === "/certificates" || pathname === "/" || pathname.startsWith("/civil-notes") ||
+  const hub = accountRoute || pathname === "/certificates" || pathname === "/" || pathname.startsWith("/civil-notes") ||
     Boolean(theme && pathname.split("/").filter(Boolean).length === 1 && currentExam && !isHistory);
   const navItems = hub ? [
     { href: "/한능검", label: "한능검", match: ["/한능검"] },
@@ -131,24 +142,15 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
           borderBottom: `1px solid ${hair}`,
         }}
       >
-        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center gap-1.5 sm:gap-4 xl:gap-8 px-2.5 sm:px-5 xl:px-8">
+        <div className="mx-auto flex h-[68px] max-w-[1280px] items-center gap-0.5 min-[400px]:gap-1.5 sm:gap-4 xl:gap-8 px-1.5 min-[400px]:px-2.5 sm:px-5 xl:px-8">
           {/* Logo */}
           <Link
             href="/"
             prefetch={false}
-            className="flex shrink-0 items-baseline gap-1.5 whitespace-nowrap no-underline"
+            aria-label="기출노트 홈"
+            className="flex h-11 shrink-0 items-center"
           >
-            <span
-              className="font-serif-kr"
-              style={{
-                fontSize: "clamp(19px, 6vw, 26px)",
-                fontWeight: 900,
-                color: ink,
-                letterSpacing: "-0.04em",
-              }}
-            >
-              기출노트
-            </span>
+            <BrandLogo className="h-auto w-[84px] min-[360px]:w-[96px] min-[400px]:w-[104px] sm:w-[124px] xl:w-[136px]" />
           </Link>
 
           {/* Exam selector — always visible, default = 한능검 */}
@@ -212,7 +214,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {label}
+                    {navLabel(label)}
                   </StudyLink>
                 );
               })}
@@ -239,6 +241,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
             게시판
           </Link>
 
+          <AccountLink />
           {/* PWA 설치 버튼 — 게시판 옆 amber fill, 환경별 분기 */}
           <PWAInstallButton variant="desktop" />
 
@@ -301,7 +304,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
                       fontFamily: "var(--gc-font-sans)",
                     }}
                   >
-                    <span>{label}</span>
+                    <span>{navLabel(label)}</span>
                     {active && (
                       <span
                         className="ml-auto w-1.5 h-1.5 rounded-full"

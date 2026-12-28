@@ -2,9 +2,9 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "기출노트 소개 — 한능검 무료 학습 사이트",
+  title: "기출노트 소개 — 한능검 무료 기출문제 풀이 사이트",
   description:
-    "기출노트는 1인 개발자가 운영하는 한국사능력검정시험 무료 학습 플랫폼입니다. 운영 동기, 콘텐츠 제작 원칙, 운영자 정보, 연락처를 안내합니다.",
+    "기출노트는 1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼입니다. 운영 동기, 콘텐츠 제작 원칙, 운영자 정보, 연락처를 안내합니다.",
   keywords: [
     "기출노트 소개",
     "기출노트 운영자",
@@ -14,8 +14,8 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "기출노트 소개 — 한능검 무료 학습 사이트",
-    description: "1인 개발자가 운영하는 한국사능력검정시험 무료 학습 플랫폼.",
+    title: "기출노트 소개 — 한능검 무료 기출문제 풀이 사이트",
+    description: "1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼.",
     url: "/about",
     type: "profile",
     siteName: "기출노트 한능검",
@@ -34,7 +34,7 @@ export default function AboutPage() {
     inLanguage: "ko-KR",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     description:
-      "기출노트는 1인 개발자가 운영하는 한국사능력검정시험 무료 학습 플랫폼입니다.",
+      "기출노트는 1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼입니다.",
     mainEntity: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
@@ -77,12 +77,11 @@ export default function AboutPage() {
           About · 기출노트 소개
         </p>
         <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-3">
-          한국사를 누구나 무료로 공부할 수 있도록
+          누구나 기출문제를 무료로 풀 수 있도록
         </h1>
         <p className="text-[15px] text-slate-600 leading-relaxed">
-          기출노트는 1인 개발자가 운영하는 한국사능력검정시험 무료 학습 플랫폼입니다.
-          시험 자료가 비싸고 흩어져 있어 어려움을 겪는 수험생들에게,
-          누구나 평생 무료로 학습할 수 있는 통합 자료를 제공하는 것을 목표로 만들었습니다.
+          기출노트는 1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼입니다.
+          흩어져 있는 기출문제와 해설을 한곳에서 무료로 볼 수 있도록 만들었습니다.
         </p>
       </header>
 
@@ -101,7 +100,7 @@ export default function AboutPage() {
             제가 만들 수 있는 한 가지는 <strong>웹사이트</strong>였고,
             그래서 1년에 가까운 시간을 들여 1,900여 개 기출문제와 87편 시대별 요약노트,
             22편 long-form 한국사 가이드, 그리고 모든 문제를 시대별·키워드별로 묶는 학습 도구를 만들었습니다.
-            모든 자료는 <strong>평생 무료</strong>이고, 별도 가입 없이 누구나 바로 사용할 수 있습니다.
+            기출문제와 해설은 <strong>회원가입 없이 무료</strong>입니다. 요약노트와 오답노트는 통합 이용권으로 볼 수 있으며, 처음 가입하면 7일간 무료로 체험할 수 있습니다.
           </p>
         </div>
       </section>
@@ -192,10 +191,7 @@ export default function AboutPage() {
           <li className="flex gap-3">
             <span className="font-bold text-amber-700 shrink-0">5.</span>
             <div>
-              <strong>무료 + 광고로 운영</strong>: 학습 자료는 평생 무료입니다.
-              사이트 유지에 필요한 비용(서버·도메인·운영 시간)은
-              광고 수익으로 일부 충당합니다.
-              학습에 방해되지 않는 위치에만 광고를 배치하려고 노력합니다.
+              <strong>운영 비용</strong>은 이용권 판매와 광고 수익으로 충당합니다.
             </div>
           </li>
         </ul>

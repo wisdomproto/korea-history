@@ -8,7 +8,7 @@ import { lessonMatches } from "../lib/lesson-matches";
 import { getExamByNumber } from "../lib/data";
 import { lessonArchive, withLessonArchive } from "../lib/lesson-archive";
 import { getStudyNote } from "../lib/imjin-data";
-import { GET as readSource } from "../app/api/study/sources/route";
+import { studySourceResponse as readSource } from "../lib/study-source-response";
 import { KINGS_NOTE } from "../lib/king-study";
 import { comparable } from "../lib/note-passages";
 import { eventById,noteTarget } from "../lib/atlas-navigation";

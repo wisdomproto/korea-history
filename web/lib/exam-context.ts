@@ -27,6 +27,10 @@ const LEGACY_OR_SITE_SEGMENTS = new Set([
   "privacy",
   "terms",
   "api",
+  "login",
+  "account",
+  "invite",
+  "auth",
 ]);
 
 // 서브 라우트 segment (실제 시험-과목이 아님). 두 번째 segment가 이거면 subject가 아님.

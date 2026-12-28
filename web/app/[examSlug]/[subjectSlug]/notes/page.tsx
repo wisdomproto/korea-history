@@ -1,3 +1,4 @@
+import { premiumPage } from "@/components/PremiumPage";
 import {archiveStem} from "@/lib/pool-stem";
 import {commonCivilFor,commonCivilSubjects} from "@/lib/common-civil";
 import {commonCivilTheory} from "@/lib/common-civil-theory";
@@ -44,8 +45,6 @@ import KingLesson from "@/app/notes/kings/KingLesson";
 import ImjinLesson from "@/app/notes/imjin/ImjinLesson";
 import NoteActions from "@/app/notes/[noteId]/NoteActions";
 
-// ISR: 통합 노트는 정적 콘텐츠 — force-dynamic 제거로 봇 크롤마다 재실행 방지.
-export const revalidate = 86400;
 
 interface PageProps {
   params: Promise<{ examSlug: string; subjectSlug: string }>;
@@ -71,7 +70,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return civilNotesMeta(exam, subject, hasContent);
 }
 
-export default async function PerSubjectNotes({ params, searchParams }: PageProps) {
+async function PerSubjectNotes({ params, searchParams }: PageProps) {
   const { examSlug, subjectSlug } = await params;
   const exam = getExamTypeBySlug(decodeURIComponent(examSlug));
   const subject = getSubjectBySlug(decodeURIComponent(subjectSlug));
@@ -246,3 +245,6 @@ export default async function PerSubjectNotes({ params, searchParams }: PageProp
     </main>
   );
 }
+
+export const dynamic = "force-dynamic";
+export default premiumPage(PerSubjectNotes);

@@ -1,3 +1,4 @@
+import { premiumPage } from "@/components/PremiumPage";
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import {
@@ -15,9 +16,6 @@ interface PageProps {
   params: Promise<{ examSlug: string }>;
 }
 
-export function generateStaticParams() {
-  return [];
-}
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { examSlug } = await params;
@@ -31,7 +29,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function ExamWrongAnswers({ params }: PageProps) {
+async function ExamWrongAnswers({ params }: PageProps) {
   const { examSlug } = await params;
   const slug = decodeURIComponent(examSlug);
   const exam = getExamTypeBySlug(slug);
@@ -78,3 +76,5 @@ function examToPlain(exam: ExamType) {
     routesMain: exam.routes.main,
   };
 }
+
+export default premiumPage(ExamWrongAnswers, "오답노트");

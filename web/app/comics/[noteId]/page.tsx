@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { unitComics } from "@/lib/unit-comics";
 import { noteEvents } from "@/lib/atlas-navigation";
 import { getStudySources } from "@/lib/study-sources";
-import { ComicPopups, type ComicSource } from "./ComicPopups";
+import { ComicPopups } from "./ComicPopups";
 import ComicReader from "./ComicReader";
 
 interface Props {
@@ -34,6 +34,6 @@ export default async function UnitComicPage({params}: Props) {
   const episodes=Object.keys(unitComics);
   const index=episodes.indexOf(noteId);
   const ids=new Set(comic.chapters.flatMap(chapter=>chapter.panels.flatMap(panel=>panel.sources??[])));
-  const sources:ComicSource[]=getStudySources(noteId).filter(item=>ids.has(item.key)).map(({key,title,src,caption,photo})=>({key,title,src,caption,photo}));
-  return <ComicPopups key={noteId} noteId={noteId} unitTitle={comic.unitTitle} events={noteEvents(noteId)}><ComicReader comic={comic} sources={sources} previousEpisode={episodes[index-1]} nextEpisode={episodes[index+1]}/></ComicPopups>;
+  const sources = getStudySources(noteId).filter(item => item.kind !== "note" && ids.has(item.key));
+  return <ComicPopups sources={sources} key={noteId} noteId={noteId} unitTitle={comic.unitTitle} events={noteEvents(noteId)}><ComicReader comic={comic} sources={sources} previousEpisode={episodes[index-1]} nextEpisode={episodes[index+1]}/></ComicPopups>;
 }

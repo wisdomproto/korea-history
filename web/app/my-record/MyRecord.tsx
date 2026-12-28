@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
+import { useReviewState } from "@/components/ReviewStatus";
+import { useAccount } from "@/components/AuthProvider";
 import Link from "next/link";
 import { StatisticsConsent } from "@/components/AnswerStats";
 import { getExamHistory, getGradeColor, resetExamHistory, type ExamRecord } from "@/lib/exam-history";
@@ -26,15 +28,19 @@ function getPctColor(pct: number) {
 export default function MyRecord() {
   const examSlug = useCurrentExamSlug();
   const subjectSlug = useCurrentSubjectSlug();
+  const { user, membership, preview, loading } = useAccount();
+  const { version, status, owner } = useReviewState();
+  const guestReview = preview && !loading && !user && !owner && status === "guest";
+  const canReview = guestReview || (!!user && owner === user.id && !!membership?.is_premium && (status === "saved" || status === "syncing"));
   const [history, setHistory] = useState<ExamRecord[]>([]);
   const [wrongAnswers, setWrongAnswers] = useState<WrongAnswer[]>([]);
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setHistory(getExamHistory(examSlug, subjectSlug));
-    setWrongAnswers(getWrongAnswers(examSlug, subjectSlug));
+    setWrongAnswers(canReview ? getWrongAnswers(examSlug, subjectSlug) : []);
     setMounted(true);
-  }, [examSlug, subjectSlug]);
+  }, [examSlug, subjectSlug, canReview, version]);
 
   const stats = useMemo(() => {
     if (history.length === 0) return null;
@@ -86,9 +92,14 @@ export default function MyRecord() {
         {(history.length > 0 || wrongAnswers.length > 0) && (
           <button
             onClick={() => {
-              if (!confirm("현재 시험·과목의 풀이 기록과 오답 기록을 초기화하시겠습니까?")) return;
+              if (!confirm(guestReview ? "이 기기의 풀이 기록과 오답을 초기화할까요?" : canReview ? "이 기기의 풀이 기록과 계정의 오답 기록을 초기화할까요? 같은 시험·과목의 오답이 모든 기기에서 삭제됩니다." : "풀이 기록만 초기화할까요? 오답 기록은 유지됩니다.")) return;
               resetExamHistory(examSlug, subjectSlug);
-              saveWrongAnswers([], examSlug, subjectSlug);
+              if (user && examSlug === "한능검") {
+                for (const key of Object.keys(localStorage)) {
+                  if (key.startsWith("gcnote:score:" + user.id + ":")) localStorage.removeItem(key);
+                }
+              }
+              if (canReview) saveWrongAnswers([], examSlug, subjectSlug, wrongAnswers);
               setHistory([]);
               setWrongAnswers([]);
             }}
@@ -127,7 +138,7 @@ export default function MyRecord() {
             <p className="text-sm text-gray-500 mt-1">예상 급수</p>
           </div>
           <div className="rounded-2xl bg-white border border-gray-200/80 p-5">
-            <p className="text-3xl font-extrabold text-red-500">{unresolvedCount}</p>
+            <p className="text-3xl font-extrabold text-red-500">{canReview ? unresolvedCount : "—"}</p>
             <p className="text-sm text-gray-500 mt-1">오답 문제</p>
           </div>
         </div>
@@ -250,14 +261,15 @@ export default function MyRecord() {
       {/* Quick Actions */}
       <div className="flex gap-3">
         <Link
-          href="/wrong-answers"
+          href={examSlug === "한능검" ? "/wrong-answers" : "/" + encodeURIComponent(examSlug) + "/" + encodeURIComponent(subjectSlug) + "/wrong-answers"}
           className="flex-1 rounded-2xl bg-white border border-gray-200/80 p-5 text-center hover:shadow-md hover:-translate-y-0.5 transition-all"
         >
           <svg className="w-6 h-6 text-red-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
           <p className="text-sm font-bold text-gray-700">오답 복습</p>
-          {unresolvedCount > 0 && (
+          {!canReview && <p className="mt-1 text-xs text-gray-500">{preview || membership?.is_premium ? "동기화 확인 중" : "통합 이용권 필요"}</p>}
+          {canReview && unresolvedCount > 0 && (
             <p className="text-xs text-red-500 font-semibold mt-1">{unresolvedCount}문제</p>
           )}
         </Link>

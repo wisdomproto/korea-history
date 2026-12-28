@@ -8,6 +8,7 @@ import { connectionLabels, eventLinks, kingLinks, linksForKing, type Connection 
 import { eventById } from "@/lib/atlas-navigation";
 import { comparisons, reigns } from "@/lib/king-study";
 import { examLabel } from "@/lib/source-types";
+import { useReviewState } from "@/components/ReviewStatus";
 import { getWrongAnswers } from "@/lib/wrong-answers";
 import { getMarkedQuestionIds } from "@/lib/marked-questions";
 import PassageViewer from "@/components/PassageViewer";
@@ -103,6 +104,7 @@ export function PracticePanel({questions, map, reset, scopeSelect, subject, auto
   const raw = params.get("filter");
   const filter:Filter = raw && Object.hasOwn(kinds, raw) && (auto || raw!=="related") ? raw as Filter : "all";
   const quiz = Number(params.get("quiz"));
+  const {version} = useReviewState();
   const [review,setReview] = useState<Set<number>>(new Set());
   const lastQuestion = useRef<number>(0);
   const list = useRef<HTMLDivElement>(null);
@@ -130,7 +132,7 @@ export function PracticePanel({questions, map, reset, scopeSelect, subject, auto
       drillUrl({atlasSource:lastQuestion.current});
     }
     lastQuestion.current = 0;
-  },[quiz]);
+  },[quiz,version]);
   useEffect(()=>{
     const el = list.current;
     const button = el?.querySelector<HTMLElement>("[aria-pressed=true]");

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Question, Exam } from "@/lib/types";
 import QuestionWithTracking from "./QuestionWithTracking";
-import NoteDrawer, { type NoteContent } from "./NoteDrawer";
+import NoteDrawer from "./NoteDrawer";
 import CoupangSubjectRow from "./CoupangSubjectRow";
 import type { RelatedNoteLink } from "./QuestionCard";
 
@@ -11,9 +11,8 @@ interface Props {
   question: Question;
   exam: Exam;
   relatedNotes?: RelatedNoteLink[];
-  noteContents?: NoteContent[];
-  /** Civil topic embedded CSS (cream/amber design tokens) — single style for all topics. */
-  noteStyleCSS?: string;
+  noteSlug: string;
+  course: boolean;
   /** examSlug + subjectSlug for "전체 노트 페이지로" link. */
   notesIndexHref?: string;
 }
@@ -27,13 +26,13 @@ export default function CivilLearnPanel({
   question,
   exam,
   relatedNotes,
-  noteContents,
-  noteStyleCSS,
+  noteSlug,
+  course,
   notesIndexHref,
 }: Props) {
   const [answered, setAnswered] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const hasNotes = (noteContents ?? []).length > 0;
+  const hasNotes = (relatedNotes ?? []).length > 0;
 
   return (
     <>
@@ -69,7 +68,7 @@ export default function CivilLearnPanel({
             <span className="text-xl shrink-0">📝</span>
             <div className="flex-1 min-w-0">
               <div className="font-bold text-slate-900 text-[14px]">
-                관련 단원 ({(noteContents ?? []).length}편)
+                관련 단원 ({(relatedNotes ?? []).length}편)
               </div>
               <div className="text-[12px] text-slate-500 mt-0.5">
                 이 문제와 매칭되는 핵심 단원
@@ -91,10 +90,10 @@ export default function CivilLearnPanel({
       {/* Drawer */}
       {hasNotes && (
         <NoteDrawer
-          noteContents={noteContents!}
+          notes={relatedNotes!}
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}
-          extraCSS={noteStyleCSS}
+          noteSlug={noteSlug} course={course}
           fullPageHref={
             notesIndexHref
               ? (note) => `${notesIndexHref}#topic-${note.sectionId}`

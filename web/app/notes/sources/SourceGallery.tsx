@@ -17,7 +17,7 @@ import { useLessonDialog } from "../imjin/useLessonDialog";
 import styles from "./sources.module.css";
 
 type Mode = "all" | "lesson" | "atlas" | "material";
-interface Props { note?: string; event?: string; mode: Mode; title?: string; group?:string }
+interface Props { comicSources?: StudySource[]; note?: string; event?: string; mode: Mode; title?: string; group?:string }
 type Kind = SourceKind | "all";
 type Panel = "gallery" | "picture" | "solve" | "zoom";
 
@@ -254,8 +254,8 @@ function Shelf(props:Props) {
   const query = new URLSearchParams({note:note ?? "", event:event ?? ""});
   if (group) query.set("group",group);
   const url = "/api/study/sources?" + query;
-  const {data, wait} = useResource<StudySource[]>(opened || mode==="atlas" || mode==="lesson" ? url : "");
-  const gallery = <Gallery key={url} {...props} items={data} wait={wait}/>;
+  const {data, wait} = useResource<StudySource[]>(!props.comicSources && (opened || mode==="atlas" || mode==="lesson") ? url : "");
+  const gallery = <Gallery key={url} {...props} items={props.comicSources ?? data} wait={wait}/>;
   if (mode === "lesson" || mode === "material") return gallery;
   if (mode === "atlas") {
     const related = data?.filter(i => isVisualSource(i) && i.kind!=="object" && !i.related).slice(0,3);

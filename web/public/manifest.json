@@ -1,7 +1,7 @@
 {
   "name": "기출노트",
   "short_name": "기출노트",
-  "description": "한국사능력검정시험·공무원시험·자격시험 기출문제와 요약노트 무료 학습 플랫폼",
+  "description": "한국사능력검정시험·공무원시험·자격시험 무료 기출문제와 통합 이용권으로 보는 요약노트·오답노트",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -13,19 +13,19 @@
   "categories": ["education", "books"],
   "icons": [
     {
-      "src": "/icon-192.png",
+      "src": "/icon-192.png?v=noti1",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-512.png",
+      "src": "/icon-512.png?v=noti1",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icon-maskable-512.png",
+      "src": "/icon-maskable-512.png?v=noti1",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

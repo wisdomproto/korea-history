@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { GET } from "../app/api/study/sources/route";
+import { studySourceResponse as GET } from "../lib/study-source-response";
 import { noteEvents } from "../lib/atlas-navigation";
 import { getAllExams } from "../lib/data";
 import { KINGS_NOTE, kings, countries, comparisons, reigns, capitalStory } from "../lib/king-study";

@@ -2,12 +2,11 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getAllQuestionParams, getQuestion, getRelatedQuestionsInEra } from "@/lib/data";
 import { getYouTubeTimestamp } from "@/lib/youtube";
-import { getRelatedNotes, getNoteById } from "@/lib/notes";
+import { getRelatedNotes } from "@/lib/notes";
 import { questionMeta, questionJsonLd, breadcrumbJsonLd } from "@/lib/seo";
 import BreadCrumb from "@/components/BreadCrumb";
 import QuestionWithRelatedPanel from "@/components/QuestionWithRelatedPanel";
 import QuestionSEOContent from "@/components/QuestionSEOContent";
-import type { NoteContent } from "@/components/NoteDrawer";
 import QuestionNav from "@/components/QuestionNav";
 import PrevNextNav from "@/components/PrevNextNav";
 import ShareButtons from "@/components/ShareButtons";
@@ -104,22 +103,6 @@ export default async function QuestionPage({ params }: Props) {
         exam={exam}
         youtube={getYouTubeTimestamp(examNumber, questionNumber)}
         relatedNotes={getRelatedNotes(question.id)}
-        noteContents={(() => {
-          const related = getRelatedNotes(question.id);
-          return related
-            .map((rn): NoteContent | null => {
-              const note = getNoteById(rn.id);
-              if (!note) return null;
-              return {
-                id: rn.id,
-                title: rn.title,
-                eraLabel: rn.eraLabel,
-                sectionId: rn.sectionId,
-                content: note.content,
-              };
-            })
-            .filter((n): n is NoteContent => n !== null);
-        })()}
       />
 
       {/* Server-rendered study material — 비-스포일러 본문은 기본 노출, 정답은 접힘.

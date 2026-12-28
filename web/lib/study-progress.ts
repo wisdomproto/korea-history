@@ -1,6 +1,7 @@
 export const STUDY_PROGRESS_KEY = "gcnote-study-progress-v1";
 
 export interface StudySessionData {
+  reviewOwner?: string | null; // null denotes a guest review from the free preview.
   ids: number[];
   title: string;
   totalAvailable?: number;

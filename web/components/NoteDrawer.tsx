@@ -1,25 +1,21 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-
-export interface NoteContent {
-  id: string;
-  title: string;
-  eraLabel: string;
-  content: string; // HTML
-  sectionId: string;
-}
+import type { RelatedNoteLink } from "./QuestionCard";
+import { useAccount } from "./AuthProvider";
+import { PassPrompt } from "./PremiumGate";
+import { syncServerSession } from "@/lib/session-sync";
+import { supabase } from "@/lib/supabase";
 
 interface Props {
-  noteContents: NoteContent[];
+  notes: RelatedNoteLink[];
   open: boolean;
   onClose: () => void;
-  /** Extra CSS to inject (e.g. civil topic embedded styles).
-   *  When set, `.note-content` class is suppressed to avoid override conflicts. */
-  extraCSS?: string;
+  noteSlug?: string;
+  course?: boolean;
   /** href resolver for "전체 노트 페이지로" link. Default `/notes/${id}` (한능검). */
-  fullPageHref?: (note: NoteContent) => string;
+  fullPageHref?: (note: RelatedNoteLink) => string;
 }
 
 /**
@@ -33,12 +29,45 @@ interface Props {
  * - Closes on ESC, backdrop click, or ✕ button. Body scroll locked.
  */
 export default function NoteDrawer({
-  noteContents,
+  notes,
   open,
   onClose,
-  extraCSS,
+  noteSlug,
+  course,
   fullPageHref,
 }: Props) {
+  const { user, membership, loading, preview } = useAccount();
+  const allowed = open && (preview || (user && membership?.is_premium));
+  const query = new URLSearchParams();
+  if (noteSlug) query.set("slug", noteSlug);
+  if (course) query.set("course", "1");
+  for (const note of notes) query.append("id", noteSlug ? note.sectionId : note.id);
+  const url = "/api/notes?" + query;
+  const [data, setData] = useState<{html: string[]; css: string; url: string} | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    setData(null);
+    setFailed(false);
+    if (!allowed) return;
+    const controller = new AbortController();
+    async function load() {
+      if (!preview) {
+        const { data: { session } } = await supabase.auth.getSession();
+        if (!session || !await syncServerSession(session.access_token)) throw Error();
+      }
+      const response = await fetch(url, { cache: "no-store", signal: controller.signal });
+      if (!response.ok) {
+        window.dispatchEvent(new Event("gcnote:refresh-account"));
+        throw Error();
+      }
+      const result = await response.json();
+      if (!controller.signal.aborted) setData({ ...result, url });
+    }
+    void load().catch(() => { if (!controller.signal.aborted) setFailed(true); });
+    return () => controller.abort();
+  }, [allowed, url, user?.id, preview]);
+  const content = allowed && data?.url === url ? data : null;
+  const extraCSS = content?.css;
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -53,7 +82,7 @@ export default function NoteDrawer({
   }, [open, onClose]);
 
   if (!open) return null;
-  if (noteContents.length === 0) return null;
+  if (notes.length === 0) return null;
 
   return (
     <div
@@ -79,7 +108,7 @@ export default function NoteDrawer({
               관련 요약노트
             </h2>
             <p className="text-[11px] text-slate-500 mt-0.5 leading-snug">
-              {noteContents.length}편 · 이 문제 시대의 핵심 단원 · ESC로 닫기
+              {notes.length}편 · 관련 핵심 단원 · ESC로 닫기
             </p>
           </div>
           <button
@@ -105,7 +134,9 @@ export default function NoteDrawer({
 
         {/* Body — 모든 노트 일렬, 다 펼쳐진 상태 */}
         <div className="flex-1 overflow-y-auto">
-          {noteContents.map((note, idx) => (
+          {!loading && (!allowed || failed) ? <div className="px-4">
+            <PassPrompt feature="요약노트" destination={fullPageHref?.(notes[0])} unavailable={failed && Boolean(allowed)} />
+          </div> : !content ? <p role="status" className="p-8 text-center">요약노트 확인 중…</p> : notes.map((note, idx) => (
             <article
               key={note.id}
               className={
@@ -125,7 +156,7 @@ export default function NoteDrawer({
               <div className="px-6 pb-6">
                 <div
                   className={extraCSS ? "civil-drawer-body overflow-x-auto" : "note-content"}
-                  dangerouslySetInnerHTML={{ __html: expandAllDetails(note.content) }}
+                  dangerouslySetInnerHTML={{ __html: expandAllDetails(content.html[idx]) }}
                 />
                 <Link
                   href={fullPageHref ? fullPageHref(note) : `/notes/${note.id}`}

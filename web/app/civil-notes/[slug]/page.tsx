@@ -1,20 +1,15 @@
+import { premiumPage } from "@/components/PremiumPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
   getCivilNote,
   getCivilTopic,
-  getAllCivilNoteSlugs,
   getCivilNoteIndex,
   getNoteTopicsIndex,
 } from "@/lib/civil-notes";
 
-// ISR — 23개 노트 모두 prerender (수가 적어 부담 X)
-export const revalidate = 86400;
 
-export async function generateStaticParams() {
-  return getAllCivilNoteSlugs().map((slug) => ({ slug }));
-}
 
 export async function generateMetadata(
   { params }: { params: Promise<{ slug: string }> },
@@ -23,7 +18,7 @@ export async function generateMetadata(
   const note = getCivilNote(slug);
   if (!note) return { title: "노트 없음 | 기출노트" };
 
-  const title = `${note.subject} 자동 단권화 — ${note.topics.length}단원 무료 요약노트 | 9급 공무원`;
+  const title = `${note.subject} 자동 단권화 — ${note.topics.length}단원 요약노트 | 9급 공무원`;
   const description = `${note.examLabel} ${note.subject} 자동 단권화. ${note.topics.length}단원 기본 이론 정리. ${note.keywords.slice(0, 8).join(" · ")}`;
   const url = `https://gcnote.co.kr/civil-notes/${note.slug}`;
 
@@ -44,7 +39,7 @@ export async function generateMetadata(
   };
 }
 
-export default async function CivilNotePage({
+async function CivilNotePage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -60,12 +55,12 @@ export default async function CivilNotePage({
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Article",
-    headline: `${note.subject} 자동 단권화 — ${note.topics.length}단원 무료 요약노트`,
+    headline: `${note.subject} 자동 단권화 — ${note.topics.length}단원 요약노트`,
     description: `${note.examLabel} ${note.subject} 자동 단권화. ${note.topics.length}단원 기본 이론 정리.`,
     inLanguage: "ko",
     learningResourceType: "요약노트",
     educationalLevel: "9급 공무원 시험",
-    isAccessibleForFree: true,
+    isAccessibleForFree: false,
     about: note.keywords.slice(0, 10),
     publisher: {
       "@type": "Organization",
@@ -242,3 +237,6 @@ export default async function CivilNotePage({
     </>
   );
 }
+
+export const dynamic = "force-dynamic";
+export default premiumPage(CivilNotePage);

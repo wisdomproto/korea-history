@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { useAccount } from "@/components/AuthProvider";
 import Link from "next/link";
 import {playNextSound} from "@/lib/sounds";
 import QuestionCard, { type RelatedNoteLink } from "@/components/QuestionCard";
@@ -17,6 +18,7 @@ interface StudyQuestion extends Question {
 }
 
 export default function StudySession() {
+  const account = useAccount();
   const router = useRouter();
   const examSlug = useCurrentExamSlug();
   const subjectSlug = useCurrentSubjectSlug();
@@ -60,6 +62,13 @@ export default function StudySession() {
     if (loading || !sessionData || !questions.length) return;
     localStorage.setItem(STUDY_PROGRESS_KEY, JSON.stringify({session:sessionData,currentQuestionId:questions[current]?.id,answers}));
   }, [loading,sessionData,questions,current,answers]);
+
+  if (sessionData?.reviewOwner !== undefined && (account.loading || (sessionData.reviewOwner === null
+    ? !account.preview || !!account.user
+    : sessionData.reviewOwner !== account.user?.id || !account.membership?.is_premium))) {
+    return <div className="py-12 text-center">{account.loading ? "계정 확인 중…" :
+      <Link href="/wrong-answers">오답노트에서 다시 시작하기 →</Link>}</div>;
+  }
 
   const handleAnswer = (selectedAnswer: number, isCorrect: boolean) => {
     const q = questions[current];

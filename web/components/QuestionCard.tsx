@@ -10,6 +10,7 @@ import { getCoupangProducts } from "@/lib/coupang-products";
 import YouTubeEmbed from "@/components/YouTubeEmbed";
 import game from "./study-game.module.css";
 import {recordResult} from "@/lib/quiz-streak";
+import { useInviteAnswer } from "./useInviteAnswer";
 import {Combo,GameIcon,SoundSwitch,Verdict} from "./StudyGame";
 import { playRetrySound, playMarkSound, playSelectSound, playCorrectSound, playWrongSound } from "@/lib/sounds";
 import PassageViewer from "@/components/PassageViewer";
@@ -71,6 +72,7 @@ export default function QuestionCard({
   const feedbackRef = useRef<HTMLDivElement>(null);
   const [atlasReturn, setAtlasReturn] = useState<string | null>(null);
   const pathname = usePathname();
+  const recordInviteAnswer = useInviteAnswer();
   const studySession = pathname === "/study/session";
   const statsId = question.statsKey ?? (getExamSlugFromPath(pathname) === "한능검" ? question.id : null);
   const evidence = !embedded && getExamSlugFromPath(pathname) === "한능검"
@@ -145,6 +147,7 @@ export default function QuestionCard({
   const handleReveal = () => {
     if (selected === null || revealed) return;
     if (statsId) shareAnswer(statsId,selected);
+    if (statsId) void recordInviteAnswer(statsId,selected);
     if (embedded) writeAttempt(question.id, {choice: selected, submitted: true});
     setRevealed(true);
     const isCorrect = selected === question.correctAnswer;
@@ -276,7 +279,7 @@ export default function QuestionCard({
               <span>정답 확인</span>
             </>
           ) : (
-            <><GameIcon name="tiger" size={34}/><span>보기를 선택하세요</span></>
+            <><GameIcon name="noti" size={34}/><span>보기를 선택하세요</span></>
           )}
         </button>
       )}

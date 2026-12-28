@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Question, Exam } from "@/lib/types";
 import QuestionWithTracking from "./QuestionWithTracking";
-import NoteDrawer, { type NoteContent } from "./NoteDrawer";
+import NoteDrawer from "./NoteDrawer";
 import YouTubeEmbed from "./YouTubeEmbed";
 import type { RelatedNoteLink } from "./QuestionCard";
 import { IMJIN_NOTE, evidenceHref } from "@/lib/imjin";
@@ -19,7 +19,6 @@ interface Props {
   exam: Exam;
   youtube?: YouTubeData | null;
   relatedNotes?: RelatedNoteLink[];
-  noteContents?: NoteContent[];
 }
 
 /**
@@ -37,11 +36,10 @@ export default function QuestionWithRelatedPanel({
   exam,
   youtube,
   relatedNotes,
-  noteContents,
 }: Props) {
   const [answered, setAnswered] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const hasNotes = (noteContents ?? []).length > 0;
+  const hasNotes = (relatedNotes ?? []).length > 0;
 
   return (
     <>
@@ -76,7 +74,7 @@ export default function QuestionWithRelatedPanel({
             <span className="text-xl shrink-0">📝</span>
             <div className="flex-1 min-w-0">
               <div className="font-bold text-slate-900 text-[14px]">
-                관련 요약노트 ({(noteContents ?? []).length}편)
+                관련 요약노트 ({(relatedNotes ?? []).length}편)
               </div>
               <div className="text-[12px] text-slate-500 mt-0.5">
                 이 문제 시대의 핵심 단원
@@ -140,7 +138,7 @@ export default function QuestionWithRelatedPanel({
       {/* Drawer */}
       {hasNotes && (
         <NoteDrawer
-          noteContents={noteContents!}
+          notes={relatedNotes!}
           fullPageHref={note => (note.id === IMJIN_NOTE && evidenceHref(question.id)) || "/notes/" + note.id}
           open={drawerOpen}
           onClose={() => setDrawerOpen(false)}

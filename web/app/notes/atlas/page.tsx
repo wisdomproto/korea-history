@@ -1,3 +1,4 @@
+import { premiumPage } from "@/components/PremiumPage";
 import { COAST_URL } from "@/lib/atlas-coast";
 import type { Metadata } from "next";
 import { getAtlasUnits } from "@/lib/atlas-units";
@@ -12,7 +13,7 @@ interface Query {
   fromStudy?: string;
 }
 
-export default async function AtlasPage({ searchParams }: { searchParams: Promise<Query> }) {
+async function AtlasPage({ searchParams }: { searchParams: Promise<Query> }) {
   const params = await searchParams;
   let returnTo: string | undefined;
   if (/^\d{1,3}$/.test(params.returnExam ?? "") && /^\d{1,2}$/.test(params.returnQuestion ?? "")) {
@@ -24,3 +25,6 @@ export default async function AtlasPage({ searchParams }: { searchParams: Promis
     <HistoryAtlas units={getAtlasUnits()} returnTo={returnTo} />
   </>;
 }
+
+export const dynamic = "force-dynamic";
+export default premiumPage(AtlasPage);

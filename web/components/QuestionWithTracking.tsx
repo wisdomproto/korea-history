@@ -48,7 +48,8 @@ export function useAnswerTracking(question: Question, exam: Exam, onAnswered?: (
       question.category,
       question.points,
       examSlug,
-      subjectSlug
+      subjectSlug,
+      question.statsKey?.startsWith("cbt:") ? question.statsKey.split(":").at(-2) : undefined
     );
 
     // Mark answered for nav dot

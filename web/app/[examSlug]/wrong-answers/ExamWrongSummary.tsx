@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import ReviewStatus, { useReviewState } from "@/components/ReviewStatus";
 import BreadCrumb from "@/components/BreadCrumb";
-import { getWrongAnswers } from "@/lib/wrong-answers";
+import { getWrongAnswers, guestReviewCount } from "@/lib/wrong-answers";
 
 interface ExamPlain {
   id: string;
@@ -21,6 +22,7 @@ interface SubjectInfo {
 }
 
 interface SubjectWithCounts extends SubjectInfo {
+  local: number;
   total: number;
   unresolved: number;
 }
@@ -32,6 +34,7 @@ export default function ExamWrongSummary({
   exam: ExamPlain;
   subjects: SubjectInfo[];
 }) {
+  const { version, status } = useReviewState();
   const [withCounts, setWithCounts] = useState<SubjectWithCounts[]>([]);
   const [mounted, setMounted] = useState(false);
 
@@ -40,16 +43,17 @@ export default function ExamWrongSummary({
       const all = getWrongAnswers(exam.slug, s.slug);
       return {
         ...s,
+        local: guestReviewCount(exam.slug,s.slug),
         total: all.length,
         unresolved: all.filter((a) => !a.resolved).length,
       };
     });
     setWithCounts(enriched);
-    setMounted(true);
-  }, [exam.slug, subjects]);
+    setMounted(status === "guest" || status === "saved" || status === "syncing");
+  }, [exam.slug, subjects, version, status]);
 
-  const withData = withCounts.filter((s) => s.total > 0);
-  const empty = withCounts.filter((s) => s.total === 0);
+  const withData = withCounts.filter((s) => s.total > 0 || s.local > 0);
+  const empty = withCounts.filter((s) => s.total === 0 && !s.local);
 
   return (
     <div>
@@ -66,9 +70,7 @@ export default function ExamWrongSummary({
         과목별로 자동 수집된 오답을 확인하고 다시 풀어볼 수 있습니다.
       </p>
 
-      {!mounted && (
-        <div className="py-12 text-center text-slate-400 text-sm">로딩 중...</div>
-      )}
+      <ReviewStatus />
 
       {mounted && withData.length === 0 && (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center card-shadow">
@@ -98,7 +100,7 @@ export default function ExamWrongSummary({
                   <span className="text-2xl shrink-0">📝</span>
                   <span className="font-bold text-[15px] text-slate-900 truncate">{s.label}</span>
                   <span className="rounded-full bg-rose-50 text-rose-700 px-2 py-0.5 text-[11px] font-bold shrink-0">
-                    오답 {s.unresolved}개
+                    {s.local ? "가져오기 " + s.local + "개" : "오답 " + s.unresolved + "개"}
                   </span>
                   {s.total !== s.unresolved && (
                     <span className="rounded-full bg-emerald-50 text-emerald-700 px-2 py-0.5 text-[11px] font-bold shrink-0">

@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useAccount } from "@/components/AuthProvider";
 import { getWrongAnswers } from "@/lib/wrong-answers";
 import { saveExamRecord } from "@/lib/exam-history";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export default function ExamResult({ examNumber }: Props) {
+  const { user, loading } = useAccount();
   const examSlug = useCurrentExamSlug();
   const subjectSlug = useCurrentSubjectSlug();
   const [stats, setStats] = useState<{
@@ -25,18 +27,19 @@ export default function ExamResult({ examNumber }: Props) {
   } | null>(null);
 
   useEffect(() => {
-    // Get actually answered questions from localStorage
+    if (loading) return;
     let answeredCount = 0;
-    try {
-      const raw = localStorage.getItem(`answered-${examNumber}`);
-      if (raw) answeredCount = JSON.parse(raw).length;
-    } catch {}
-
-    const allWrong = getWrongAnswers(examSlug, subjectSlug);
-    const examWrong = allWrong.filter(
-      (a) => a.examNumber === examNumber && !a.resolved
-    );
-
+    let examWrong: {era: string}[] = [];
+    if (user) {
+      try {
+        const score: Record<string,string|null> = JSON.parse(localStorage.getItem("gcnote:score:" + user.id + ":" + examNumber) || "{}");
+        answeredCount = Object.keys(score).length;
+        examWrong = Object.values(score).flatMap(era => era === null ? [] : [{ era }]);
+      } catch {}
+    } else {
+      try { answeredCount = JSON.parse(localStorage.getItem("answered-" + examNumber) || "[]").length; } catch {}
+      examWrong = getWrongAnswers(examSlug, subjectSlug).filter(a => a.examNumber === examNumber && !a.resolved);
+    }
     const wrongByEra: Record<string, number> = {};
     for (const w of examWrong) {
       wrongByEra[w.era] = (wrongByEra[w.era] || 0) + 1;
@@ -57,7 +60,7 @@ export default function ExamResult({ examNumber }: Props) {
       wrong: examWrong.length,
       wrongByEra,
     });
-  }, [examNumber, examSlug, subjectSlug]);
+  }, [examNumber, examSlug, subjectSlug, loading, user?.id]);
 
   if (!stats) {
     return (

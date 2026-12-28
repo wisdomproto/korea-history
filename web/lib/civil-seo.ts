@@ -108,8 +108,8 @@ export function civilSubjectMeta(
   subject: Subject,
   indexable = true,
 ): Metadata {
-  const title = `${exam.shortLabel} ${subject.label} — 단원별 정리·기출문제 무료`;
-  const description = `${exam.label} ${subject.label} 단원별 정리와 기출문제를 무료로. 회차별 풀이, 자동 오답노트, 학습 기록까지 — 기출노트.`;
+  const title = `${exam.shortLabel} ${subject.label} — 무료 기출문제와 단원별 정리`;
+  const description = `${exam.label} ${subject.label} 회차별 기출문제와 해설은 무료입니다. 통합 이용권으로 단원별 요약노트와 오답노트를 이용하세요.`;
   const path = `${exam.routes.main}/${subject.slug}`;
   return {
     title,

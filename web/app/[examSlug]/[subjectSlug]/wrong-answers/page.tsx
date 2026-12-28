@@ -1,14 +1,17 @@
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getExamTypeBySlug, getSubjectBySlug } from "@/lib/exam-types";
-import WrongAnswersPage from "@/app/wrong-answers/page";
+import { premiumPage } from "@/components/PremiumPage";
+import WrongAnswers from "@/app/wrong-answers/WrongAnswers";
+import { getCbtManifest } from "@/lib/cbt-data";
+import { adaptCbtExamMeta } from "@/lib/cbt-adapter";
+import { archiveStem } from "@/lib/pool-stem";
 import {
   isHistorySubject,
   HISTORY_ROUTES,
   historyUnifiedMeta,
 } from "@/lib/korean-history-redirect";
 
-// localStorage 기반 (사용자별) → SSG 의미 X. 첫 요청 시 dynamic 렌더.
 export const dynamic = "force-dynamic";
 
 interface PageProps {
@@ -31,7 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function PerSubjectWrongAnswers({ params }: PageProps) {
+async function PerSubjectWrongAnswers({ params }: PageProps) {
   const { examSlug, subjectSlug } = await params;
   const exam = getExamTypeBySlug(decodeURIComponent(examSlug));
   const subject = getSubjectBySlug(decodeURIComponent(subjectSlug));
@@ -39,5 +42,12 @@ export default async function PerSubjectWrongAnswers({ params }: PageProps) {
   if (isHistorySubject(subject.id) && exam.id !== "korean-history") {
     redirect(HISTORY_ROUTES.wrongAnswers);
   }
-  return <WrongAnswersPage />;
+  // Entries saved before account sync have only the numeric CBT identifier.
+  const ref = [...exam.subjects.required, ...(exam.subjects.selectable ?? [])].find(s=>s.subjectId===subject.id);
+  const stem = archiveStem(exam.slug, subject.id, ref?.stem ?? subject.questionPool?.stem);
+  const manifest = stem ? await getCbtManifest(stem).catch(() => null) : null;
+  const papers = Object.fromEntries((manifest?.exams ?? []).map(m => [adaptCbtExamMeta(m).id, m.exam_id]));
+  return <WrongAnswers papers={papers} />;
 }
+
+export default premiumPage(PerSubjectWrongAnswers, "오답노트");

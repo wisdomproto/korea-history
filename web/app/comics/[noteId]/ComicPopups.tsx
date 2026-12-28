@@ -39,7 +39,7 @@ function MapPopup({events, noteId, unitTitle, close}: {
   </dialog>;
 }
 
-export function ComicPopups({noteId, unitTitle, events, children}: {noteId:string; unitTitle:string; events:HistoryEvent[]; children:ReactNode}) {
+export function ComicPopups({noteId, unitTitle, events, sources, children}: {sources:StudySource[]; noteId:string; unitTitle:string; events:HistoryEvent[]; children:ReactNode}) {
   const [mapEvents,setMapEvents] = useState<HistoryEvent[]>([]);
   function openMap(ids:string[]) {
     const selected=ids.flatMap(id=>events.find(event=>event.id===id) ?? []);
@@ -47,7 +47,7 @@ export function ComicPopups({noteId, unitTitle, events, children}: {noteId:strin
   }
   return <MapContext.Provider value={openMap}>
     {children}
-    <SourceGallery mode="material" note={noteId}/>
+    <SourceGallery mode="material" comicSources={sources}/>
     {!!mapEvents.length && <MapPopup events={mapEvents} noteId={noteId} unitTitle={unitTitle} close={()=>setMapEvents([])}/>}
   </MapContext.Provider>;
 }
