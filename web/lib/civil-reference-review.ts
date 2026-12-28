@@ -225,6 +225,31 @@ export function reviewCivilReference(slug: string, topic: string, html: string) 
   if (slug === "realtor-1" && topic === "t7") {
     body = body.replace("분묘 설치 후 20년 점유 시 (시효 취득). 단 2001년 이후 신규 분묘는 적용 X", "장사법 시행 전 설치한 분묘의 기지를 20년간 평온·공연하게 점유하면 시효취득할 수 있다. 토지 소유자가 지료를 청구하면 청구일부터 지급해야 한다(대법원 2017다228007).");
   }
+
+  if (slug === "social-welfare") {
+    body = body
+      .replace("길버트·스펙트 5분류", "길버트·테렐의 급여 형태")
+      .replace("1935 미국 사회보장법</strong>: 세계 최초 사회보장", "1935 미국 사회보장법</strong>: 노령보험·실업보상 및 공공부조의 법적 기반")
+      .replace("1977 의료보험법", "1977 직장의료보험")
+      .replace("65세+ 또는 노인성질병 (2007)", "65세 이상 또는 노인성 질병이 있는 65세 미만, 6개월 이상 일상생활 수행이 어려운 사람 (2007년 제정, 2008년 시행)")
+      .replace("단계적 폐지 중 (2021 생계·의료·주거 폐지, 일부 잔존)", "주거·교육급여는 폐지, 생계급여는 2021년 원칙적으로 폐지(고소득·고재산 부양의무자 예외), 의료급여는 일부 유지. 2026년 의료급여 부양비 폐지")
+      .replace("카두신 4유형</strong>: 지지적·보충적·대리적·보호적 서비스", "카두신 3유형</strong>: 지지적(가족기능 강화)·보충적(부모 역할 보완)·대리적(부모 역할 대체) 서비스")
+      .replace("등급 (1~5) → 시설/재가 급여", "1~5등급 및 인지지원등급 → 인정 등급에 따른 시설·재가 급여")
+      .replace("장애인 등록제·장애등급제</strong> (2019 폐지)", "장애등급제</strong> (2019년 폐지, 장애인 등록제 유지)")
+      .replace("의무고용률 (민간 3.1%·공공 3.6%)", "50명 이상 사업장의 장애인 의무고용. 의무고용률은 출제 연도별 법률·시행령 기준 확인")
+      .replace("입원 유형 4가지", "입원 유형 5가지")
+      .replace("시·도지사에 의한 입원", "특별자치시장·특별자치도지사·시장·군수·구청장에 의한 입원")
+      .replace("응급입원(72시간)", "응급입원(공휴일 제외 3일 이내, 의사와 경찰관 동의)")
+      .replace("WHO 정신건강 정의</strong>: 단순 질환 부재가 아니라 신체·정신·사회적 안녕 상태", "WHO 건강 정의</strong>: 신체적·정신적·사회적 안녕 상태")
+      .replace("보호자가 18세 미만 아동에게 신체적·정신적·성적 학대 + 유기·방임", "성인이 아동의 건강·복지를 해치거나 정상 발달을 저해할 수 있는 신체적·정신적·성적 폭력 또는 가혹행위 및 보호자의 유기·방임");
+    if (topic === "t4" || topic === "reinforce") {
+      body = body.replace("의료·생계급여 점진적 폐지 (생계 2021, 의료 단계적)", "2021년 생계급여 부양의무자 기준 원칙적 폐지(고소득·고재산 예외). 의료급여 부양의무자 기준 일부 유지, 2026년 부양비 폐지");
+      body += '<h3>2026년 국민연금 개정</h3><ul><li>보험료율은 2026년 9.5%부터 매년 0.5%p씩 인상되어 2033년 13%에 도달한다. 사업장가입자는 사용자와 절반씩 부담한다.</li><li>2026년 이후 가입기간의 명목소득대체율은 43%로 조정된다(40년 가입 기준). 지급보장이 법률에 명시되고 출산·군복무 크레딧 및 저소득 지역가입자 지원이 확대되었다.</li><li>기초생활보장 급여별 선정기준은 기준 중위소득의 일정 비율로 정해지며 매년 고시한다.</li></ul><p>참고 — <a href="https://www.nps.or.kr/pnsinfo/ntpsklg/getOHAF0104M0.do" target="_blank" rel="noopener noreferrer">국민연금공단 연금개혁 안내</a>, <a href="https://www.mohw.go.kr/gallery.es?act=view&amp;bid=0003&amp;list_no=379755&amp;mid=a10606030000" target="_blank" rel="noopener noreferrer">보건복지부 의료급여 개편</a></p>';
+    }
+    if (topic === "t5") {
+      body += '<h3>아동수당·보육의 변경</h3><ul><li>아동수당은 2026년 만 9세 미만 아동을 대상으로 하며 지역별 추가 급여가 있다. 과거 기출의 연령·금액 기준은 해당 시험 당시 제도를 적용한다.</li><li>중앙정부의 영유아 보육 업무는 2024년 교육부로 이관되었다.</li></ul><p>참고 — <a href="https://www.mohw.go.kr/menu.es?mid=a10711030100" target="_blank" rel="noopener noreferrer">보건복지부 아동수당</a>, <a href="https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=295&amp;boardSeq=100297&amp;lev=0" target="_blank" rel="noopener noreferrer">교육부 유보통합 조직 개편</a></p>';
+    }
+  }
   const stack: {start: number; remove: boolean}[] = [];
   const ranges: [number, number][] = [];
   for (const match of body.matchAll(/<div\b[^>]*>|<\/div\s*>/gi)) {
