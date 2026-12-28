@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { useAccount } from "@/components/AuthProvider";
 import { accountProvider, membershipDate } from "@/lib/membership";
@@ -10,7 +9,6 @@ import styles from "./account.module.css";
 
 export default function StorePassCard() {
   const { user } = useAccount();
-  const [operator, setOperator] = useState(false);
   const [value, setValue] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -18,10 +16,7 @@ export default function StorePassCard() {
   const uid = user?.id;
 
   useEffect(() => {
-    let active = true;
     if (location.hash === "#redeem") document.getElementById("redeem")?.scrollIntoView();
-    void supabase.rpc("store_operator").then(({ data }) => { if (active) setOperator(data === true); });
-    return () => { active = false; };
   }, [uid]);
 
   async function redeem(event: FormEvent) {
@@ -62,17 +57,13 @@ export default function StorePassCard() {
         </svg>
         이용권 등록
       </h2>
-      {operator && <div className="flex flex-wrap gap-2">
-        <Link href="/admin/members" className="rounded-lg bg-[#ebf2ff] px-3 py-2 text-xs font-bold text-[#245ae5]">회원 관리 →</Link>
-        <Link href="/admin/passes" className="rounded-lg bg-[#ebf2ff] px-3 py-2 text-xs font-bold text-[#245ae5]">발급 관리 →</Link>
-      </div>}
     </div>
     {preview?.applied ? <div role="status" className="mt-4 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900">
       <strong>통합 이용권 {preview.months}개월을 등록했어요.</strong>
       <p className="mt-1">{membershipDate(preview.premium_until)}까지 전 과목을 이용할 수 있어요.</p>
       <button onClick={() => setPreview(null)} className="mt-3 underline">다른 코드 등록</button>
     </div> : <form onSubmit={redeem}>
-      <label htmlFor="pass-code" className="mt-3 block text-sm leading-relaxed text-[#526585]">네이버 스마트스토어에서 PDF와 함께 받은 이용권 코드를 입력하세요.</label>
+      <label htmlFor="pass-code" className="mt-3 block text-sm leading-relaxed text-[#526585]">네이버 스마트스토어에서 구매한 이용권 코드를 입력하세요.</label>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <input id="pass-code" required maxLength={80} value={value} disabled={busy} readOnly={!!preview}
           autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="GCNT-XXXX-XXXX-XXXX-XXXX"
@@ -90,7 +81,7 @@ export default function StorePassCard() {
           <button disabled={busy} className={styles.action}>{busy ? "등록 중…" : "이 계정에 등록"}</button>
           <button type="button" disabled={busy} className="px-2 py-3" onClick={() => setPreview(null)}>취소</button>
         </div>
-      </div> : <p className="mt-3 text-xs leading-relaxed text-[#526585]">6개월·12개월 결합 상품 전용이에요. 남은 이용 기간에 더해지며, 만료된 경우 등록일부터 시작해요.</p>}
+      </div> : <p className="mt-3 text-xs leading-relaxed text-[#526585]">6개월·12개월 단독 및 PDF 결합 상품에 사용할 수 있어요. 남은 이용 기간에 더해지며, 만료된 경우 등록일부터 시작해요.</p>}
     </form>}
   </section>;
 }

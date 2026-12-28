@@ -94,8 +94,9 @@ function DirectoryView() {
   const [page, move] = useState(1);
   const [selected, open] = useState<Member | null>(null);
   const { data, notice, retry, failed } = useDirectory<Directory>(query, filter, page);
-  if (failed) return notice;
+  if (failed || !data) return notice;
   return <>
+    <div className={s.line}><Link href="https://korea-history-production.up.railway.app/admin/">← 관리자 홈</Link><Link href="/admin/passes">이용권 발급 관리 →</Link></div>
     <div className={s.line}><h1>회원 관리</h1><button onClick={retry}>새로고침 ↻</button></div>
     <div className={s.filters}>
       {(Object.keys(filters) as Filter[]).map(k => <button key={k} aria-pressed={filter === k} onClick={() => {select(k); move(1);}}>
@@ -108,7 +109,7 @@ function DirectoryView() {
       <button type="submit">검색</button>
       <button type="button" onClick={() => {setInput(""); search(""); select("all"); move(1);}}>초기화</button>
     </form>
-    {!data ? notice : <>
+    <>
       <h2>{filters[filter]} · {data.total.toLocaleString("ko-KR")}명</h2>
       <div className={s.table}>
         <div className={s.head}><span>계정 / 로그인 방식</span><span>가입일</span><span>이용 상태</span><span>만료일</span><span>상세</span></div>
@@ -129,7 +130,6 @@ function DirectoryView() {
 export default function Members() {
   const { user, loading } = useAccount();
   return <div className={s.panel}>
-    <div className={s.line}><Link href="/account#redeem">← 내 정보</Link><Link href="/admin/passes">이용권 발급 관리 →</Link></div>
     {loading ? <p className={s.empty}>계정 확인 중…</p> : !user
       ? <Link className={s.empty} href="/login?next=/admin/members">운영자 계정으로 로그인</Link>
       : <DirectoryView key={user.id}/>}

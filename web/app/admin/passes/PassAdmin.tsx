@@ -13,11 +13,6 @@ type Action = "lookup" | "issue" | "reissue" | "cancel";
 export default function PassAdmin() {
   const { user, loading } = useAccount();
   return <div className={`${styles.surface} mx-auto max-w-2xl space-y-5 py-6`}>
-    <div className="flex justify-between text-sm font-bold text-[#245ae5]">
-      <Link href="/account#redeem">← 내 정보</Link>
-      {user && <Link href="/admin/members">회원 관리 →</Link>}
-    </div>
-    <h1 className="text-3xl font-extrabold">이용권 발급 관리</h1>
     {loading ? <p role="status">권한 확인 중…</p> : !user
       ? <Link href="/login?next=/admin/passes" className="inline-block font-bold text-[#245ae5] underline">운영자 계정으로 로그인</Link>
       : <OrderEditor key={user.id} />}
@@ -81,6 +76,11 @@ function OrderEditor() {
     catch { setMessage("코드를 선택해서 직접 복사해 주세요."); }
   }
   return <>
+    <div className="flex justify-between text-sm font-bold text-[#245ae5]">
+      <Link href="https://korea-history-production.up.railway.app/admin/">← 관리자 홈</Link>
+      <Link href="/admin/members">회원 관리 →</Link>
+    </div>
+    <h1 className="text-3xl font-extrabold">이용권 발급 관리</h1>
     <section className={`${styles.card} p-5 sm:p-7`}>
       <h2 className="text-xl font-bold">스마트스토어 주문 조회</h2>
       <p className="mt-2 text-sm leading-relaxed text-[#526585]">판매자센터에서 결제가 확인된 주문번호를 입력하세요. 한 주문에 코드 한 개를 발급할 수 있어요.</p>

@@ -1,3 +1,4 @@
+import { protectAdmin } from './admin-auth.js';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
@@ -41,12 +42,16 @@ const isDev = process.env.NODE_ENV !== 'production';
 async function startServer() {
   const app = express();
 
-  app.use(cors());
+  app.get('/api/health', (_req, res) => {
+    res.json({ success: true, data: { status: 'ok' } });
+  });
+  if (isDev) app.use(cors());
+  else protectAdmin(app);
   app.use(express.json({ limit: '10mb' }));
 
   // R2 proxy — bypass CORS for Expo dev (localhost:8081 → R2)
   if (config.r2.publicUrl) {
-    app.use('/r2', async (req, res) => {
+    app.use('/r2', cors(), async (req, res) => {
       const r2Url = `${config.r2.publicUrl}${req.path}`;
       try {
         const upstream = await fetch(r2Url);
@@ -66,10 +71,6 @@ async function startServer() {
   }
 
   // API routes
-  app.get('/api/health', (_req, res) => {
-    res.json({ success: true, data: { status: 'ok', dataDir: config.dataDir } });
-  });
-
   app.use('/api/exams', examRoutes);
   app.use('/api/questions', questionRoutes);
   app.use('/api/generate', generatorRoutes);
