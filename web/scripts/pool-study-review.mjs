@@ -23,6 +23,7 @@ import { civilSocialDirect } from './civil-social-review.mjs';
 import { civilLibraryDirect } from './civil-library-review.mjs';
 import { civilAdminDirect } from './civil-admin-review.mjs';
 import { administrativeLawTopic, civilAdminLawDirect, civilAdminLawReasons } from './civil-admin-law-review.mjs';
+import { civilAdminScienceDirect, civilAdminScienceReasons } from './civil-admin-science-review.mjs';
 import { civilFinanceDirect } from './civil-finance-review.mjs';
 import { civilCustomsDirect } from './civil-customs-review.mjs';
 import { civilMiscDirect } from './civil-misc-review.mjs';
@@ -289,7 +290,11 @@ function focusedFacts(stem,q){
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
 
   if(addConcepts&&/행정법총론(?:구)?$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>civilAdminLawReasons[`${paper.exam_id}:${q.number}`]))){
-    return reviewAdministrativeLawPool(pool,papers);
+    return reviewCompleteSubjectPool(pool,papers,civilAdminLawDirect,administrativeLawTopic);
+  }
+
+  if(addConcepts&&/행정학개론$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>civilAdminScienceReasons[`${paper.exam_id}:${q.number}`]))){
+    return reviewCompleteSubjectPool(pool,papers,civilAdminScienceDirect,name=>name);
   }
 
   const maps=papers.map(p=>new Map(p.questions.map(q=>[q.number,q])));
@@ -468,13 +473,13 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
   return {pool:{...pool,meta,concepts,unlinked},stats};
 }
 
-function reviewAdministrativeLawPool(pool,papers){
+function reviewCompleteSubjectPool(pool,papers,direct,topicFor){
   const groups=new Map();
   const stats={checked:pool.concepts.reduce((sum,[,notes])=>sum+notes.length,0),drill:0,summary:0,added:0,removed:0,reasons:{}};
   const links=new Set();
   for(const [p,paper] of papers.entries()){
     const byNumber=new Map();
-    for(const row of civilAdminLawDirect[paper.exam_id]){
+    for(const row of direct[paper.exam_id]){
       const rows=byNumber.get(row[0])??[];
       rows.push(row);byNumber.set(row[0],rows);
     }
@@ -482,7 +487,7 @@ function reviewAdministrativeLawPool(pool,papers){
       for(const [,bits,name,body,answer,other,mode] of byNumber.get(q.number)??[]){
         const summary=mode==='summary';
         if(!summary&&(temporal(pool.stem,name,body)||!answer||!other||literalCount(body,answer)!==1))continue;
-        const topic=administrativeLawTopic(name,body);
+        const topic=topicFor(name,body);
         const groupKey=key(topic);
         let group=groups.get(groupKey);
         if(!group){group={name:topic,notes:new Map(),refs:new Map()};groups.set(groupKey,group);}
@@ -501,7 +506,7 @@ function reviewAdministrativeLawPool(pool,papers){
   }
   const concepts=[...groups.values()].map(group=>[group.name,[...group.notes.values()],[...group.refs.values()]]).sort((a,b)=>b[2].length-a[2].length||a[0].localeCompare(b[0],'ko'));
   const unlinked=papers.flatMap((paper,p)=>paper.questions.filter(q=>!links.has(`${p}:${q.number}`)).map(q=>[p,q.number]));
-  if(unlinked.length)throw Error(`Reviewed administrative-law questions without concepts: ${pool.stem}`);
+  if(unlinked.length)throw Error(`Reviewed questions without concepts: ${pool.stem}`);
   const previousSignatures=new Set(pool.concepts.flatMap(([name,notes])=>notes.map(note=>`${key(name)}:${signature(note[0],note[1],note[2])}`)));
   const currentSignatures=new Set(concepts.flatMap(([name,notes])=>notes.map(note=>`${key(name)}:${signature(note[0],note[1],note[2])}`)));
   stats.added=[...currentSignatures].filter(sig=>!previousSignatures.has(sig)).length;

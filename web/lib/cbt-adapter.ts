@@ -8,6 +8,7 @@ import {nationalArchiveExplanations} from "./national-study-examples";
 import civilKoreanReviews from "./civil-korean-reviewed-explanations.json";
 import civilEnglishReviews from "./civil-english-reviewed-explanations.json";
 import civilAdminLawReviews from "./civil-admin-law-reviewed-explanations.json";
+import civilAdminScienceReviews from "./civil-admin-science-reviewed-explanations.json";
 import nationalKoreanReviews from "./national-korean-question-reviews.json";
 
 /**
@@ -40,7 +41,8 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
   const nationalId=/^((?:g3|w9)\d{8})-\d+$/.exec(q.question_id)?.[1];
   const reviewed=nationalId?nationalArchiveExplanations[nationalId+":"+q.number]:undefined;
   const lawReview=(civilAdminLawReviews as Record<string,{answer:number;reasons:string[]}>)[q.question_id];
-  const corrected=lawReview?.answer===q.correct_answer?lawReview.reasons:reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
+  const scienceReview=(civilAdminScienceReviews as Record<string,{answer:number;reasons:string[]}>)[q.question_id];
+  const corrected=scienceReview?.answer===q.correct_answer?scienceReview.reasons:lawReview?.answer===q.correct_answer?lawReview.reasons:reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
   const koreanReview=(civilKoreanReviews as Record<string,string>)[q.question_id]
     ?? (nationalKoreanReviews as Record<string,{summary:string}>)[nationalId+":"+q.number]?.summary;
   const englishReview=(civilEnglishReviews as Record<string,string>)[q.question_id];
