@@ -6,6 +6,7 @@ import {heritageSources} from "@/lib/heritage-photos";
 import {stages} from "./korean-war-stages";
 import {drawCampaign,loadTerrain} from "./korean-war-map";
 import MapPlayer,{type PlayerProps} from "./MapPlayer";
+import {WarNumbers,WarTotals} from "./WarNumbers";
 import css from "./campaign-film.module.css";
 import atlas from "./atlas.module.css";
 
@@ -35,6 +36,7 @@ export default function KoreanWarFilm(props:PlayerProps){
   return <>
     <MapPlayer {...props} paused={photoOpen} jumpRef={jump} title="6·25 전쟁" years="1950 — 1953" stages={stages} duration={7300} transition={1800}
       loadTerrain={loadTerrain} drawCampaign={drawCampaign}
+      scoreboard={progress=><WarNumbers index={index} progress={progress}/>}
       legend={<><span><i style={{background:"#175ba2"}}/>{index===0?"국군":"국군·유엔군"}</span><span><i style={{background:"#a53128"}}/>북한군</span>{index>=4&&<span><i style={{background:"#df8036"}}/>중국군</span>}</>}>
       <div className={css.commanders}>
         <article style={{borderLeftColor:"#185e9b"}}><small>주요 인물</small><strong>{stage.person}</strong><p>{stage.role}</p></article>
@@ -46,6 +48,7 @@ export default function KoreanWarFilm(props:PlayerProps){
       <div className={atlas.detailContent} style={{maxHeight:"none"}}>
         <div className={atlas.eventTitle}><h2>{stage.title}</h2></div>
         <p className={atlas.eventDescription}>{stage.detail}</p>
+        <WarTotals/>
         {index===4&&<Photo slug="chosin" onOpen={setPhotoOpen}/>}
         {stage.photo&&<Photo slug={stage.photo} onOpen={setPhotoOpen}/>}
         <nav aria-label="전황 순서" style={{display:"grid",gap:4,margin:"12px 0 18px"}}>

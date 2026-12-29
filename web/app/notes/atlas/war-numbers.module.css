@@ -1,0 +1,29 @@
+.panel{background:#102737;color:#f4f8fc;padding:8px 12px;font-variant-numeric:tabular-nums}
+.scope,.pair{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.scope{font-size:12px;margin-bottom:6px;color:#f7e6bc}
+.scope span{font-size:10px;color:#b9ccdb;white-space:nowrap}
+.side{flex:1;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:3px 6px;min-width:0;padding:6px 12px;background:#214c73;border-left:4px solid #85c5ff;border-radius:6px}
+.side+.side{background:#783a34;border-color:#ff927d}
+.side span{font-size:12px;word-break:keep-all;font-weight:700}
+.side b,.side strong{font-weight:900;font-size:22px;text-align:right;letter-spacing:-.03em;line-height:1.18;white-space:nowrap}
+.side strong{font-size:17px;color:#ffe1a3}
+.panel summary,.total summary{cursor:pointer;font-weight:700}
+.panel details{font-size:12px;color:#d4e4ef;margin-top:5px}
+.panel p,.total p{margin:8px 0;line-height:1.6;word-break:keep-all}
+.panel a,.total a{display:inline-block;text-decoration:underline;margin-right:12px}
+.total{font-size:13px;background:#e7ecdf;padding:10px;color:#274446;border-radius:7px;margin-bottom:12px}
+.total table{width:100%;font-size:12px;text-align:right;font-variant-numeric:tabular-nums;margin:8px 0}
+.total th,.total td{padding:5px 2px;border-bottom:1px solid #c9d3c0}
+.total th:first-child{text-align:left}
+@media(max-width:620px){
+  .panel{padding:6px 8px}.scope,.pair{gap:5px}.scope{font-size:11px}
+  .side{padding:5px 7px;grid-template-columns:1fr;gap:0;border-left-width:3px}
+  .side span{font-size:10px}.side b,.side strong{text-align:left;font-size:18px}.side strong{font-size:15px}
+  .panel details{font-size:11px}
+}
+.panel table{width:100%;text-align:right;border-spacing:4px}
+.panel th:first-child{text-align:left}
+.side b small{font-size:11px;color:#fff6c7;margin-right:5px;vertical-align:middle}
+.balance{height:5px;border-radius:3px;overflow:hidden;background:#ed836d;margin-top:7px}
+.balance div{height:100%;background:#78bfff;border-right:2px solid white}
+.panel>.pair .side{align-self:stretch}

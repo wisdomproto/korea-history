@@ -10,12 +10,13 @@ type Options<Terrain> = PlayerProps & {
   children?:ReactNode; duration?:number; transition?:number;
   jumpRef?:Ref<(index:number)=>void>;
   paused?:boolean;
+  scoreboard?:(progress:number)=>ReactNode;
   loadTerrain:()=>Promise<Terrain>;
   drawCampaign:(el:HTMLCanvasElement,terrain:Terrain,index:number,t:number,previous:number,travel:number,wide:boolean)=>void;
 };
 
 export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,legend,lunar,children,
-  loadTerrain,drawCampaign,jumpRef,paused,duration=9600,transition=3100}:Options<Terrain>){
+  loadTerrain,drawCampaign,jumpRef,paused,scoreboard,duration=9600,transition=3100}:Options<Terrain>){
   const canvas=useRef<HTMLCanvasElement>(null);
   const [terrain,setTerrain]=useState<Terrain>();
   const [error,setError]=useState(false);
@@ -114,6 +115,7 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
           <span className={css.date}>{stage.date} {lunar&&<small>음력</small>}</span>
           <div className={css.sides}>{legend}</div>
         </div>
+        {scoreboard?.(t)}
         <div className={css.battlePhase}>
           <strong>{moving?stage.place+" 방면으로 이동 중":stage.phases[phase]}</strong>
           <div className={css.phaseSteps}>{stage.phases.map((label,i)=><button key={label} title={label} aria-label={label} aria-pressed={!moving&&phase===i} onClick={()=>{setPlaying(false);setSingle(false);seek([0,.5,.94][i]*duration);}}>{i+1}</button>)}</div>
