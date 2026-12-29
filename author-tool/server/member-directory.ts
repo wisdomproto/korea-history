@@ -2,7 +2,7 @@ import express from 'express';
 
 const filters = new Set(['all', 'active', 'soon', 'expired', 'none']);
 const sorts = new Set(['study_desc', 'study_asc', 'grades_desc', 'grades_asc',
-  'joined_desc', 'joined_asc', 'expiry_desc', 'expiry_asc']);
+  'invites_desc', 'invites_asc', 'joined_desc', 'joined_asc', 'expiry_desc', 'expiry_asc']);
 const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;
 
 async function call(res: express.Response, rpc: 'author_directory' | 'author_member_action', params: object) {

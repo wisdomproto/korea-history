@@ -4,6 +4,8 @@ do $test$
 declare
   tag text := 'sort-'||gen_random_uuid()::text;
   member_id uuid;
+  inviter_id uuid;
+  ticket_id uuid := gen_random_uuid();
   op uuid := (select user_id from gcnote_private.member_readers limit 1);
   today date := (now() at time zone 'Asia/Seoul')::date;
   stamp timestamptz := now()-interval '1 day';
@@ -24,6 +26,14 @@ begin
       update public.profiles set premium_until=now()+(5+n)*interval '1 day' where id=member_id;
     end if;
   end loop;
+  select id into strict inviter_id from auth.users where email=tag||'-22@example.invalid';
+  insert into gcnote_private.invitations(ticket,inviter,invitee,rewarded_at)
+    select ticket_id,inviter_id,id,now() from auth.users where email=tag||'-1@example.invalid';
+  insert into public.membership_transactions(user_id,source,source_id,premium_until)
+    values(inviter_id,'referral',ticket_id::text,now()+interval '7 days');
+  insert into gcnote_private.invitations(inviter,invitee)
+    select inviter_id,id from auth.users where email=tag||'-2@example.invalid';
+  insert into gcnote_private.invitations(inviter) values(inviter_id);
   update gcnote_private.directory_config set key_hash=encode(sha256(convert_to(proof,'UTF8')),'hex') where singleton;
   set local role anon;
   begin
@@ -40,6 +50,13 @@ begin
     then raise exception 'Page boundary / 30 day count'; end if;
   result:=public.author_directory(tag,'all',1,null,proof,'grades_asc');
   if result#>>'{rows,0,grades_30d}' is distinct from '0' then raise exception 'Grades asc'; end if;
+  result:=public.author_directory(tag,'all',1,null,proof,'invites_desc');
+  if result#>>'{rows,0,id}' is distinct from inviter_id::text
+    or result#>>'{rows,0,invite_total}' is distinct from '2'
+    or result#>>'{rows,0,invite_successes}' is distinct from '1'
+    or result#>>'{rows,0,grades_30d}' is distinct from '23'
+    or result#>>'{rows,1,invite_total}' is distinct from '0'
+    then raise exception 'Invite counts, duplicate joins, unclaimed tickets or grades'; end if;
   result:=public.author_directory(tag,'active',1,null,proof,'study_desc');
   if result->>'total' is distinct from '2' or result#>>'{rows,0,grades_30d}' is distinct from '3'
     then raise exception 'Filtered study desc'; end if;
@@ -51,6 +68,10 @@ begin
     raise exception 'Unauthorized user';
   exception when insufficient_privilege then null; end;
   perform set_config('request.jwt.claim.sub',op::text,true);
+  result:=public.member_directory(tag,'all',2,null,'invites_asc');
+  if result#>>'{rows,2,id}' is distinct from inviter_id::text then raise exception 'Invite page boundary'; end if;
+  result:=public.member_directory(tag,'active',1,null,'invites_desc');
+  if result#>>'{rows,0,invite_total}' is distinct from '0' then raise exception 'Invite filter'; end if;
   result:=public.member_directory(tag,'all',1,null,'study_asc');
   if result#>>'{rows,0,grades_30d}' is distinct from '2' then raise exception 'Study asc'; end if;
   result:=public.member_directory(tag,'all',2,null,'study_asc');

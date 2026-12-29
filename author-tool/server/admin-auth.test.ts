@@ -76,7 +76,7 @@ test('only an active administrator session can read protected resources', async 
     const failed = await directory(cookie);
     assert.equal(failed.status, 502);
     assert.equal((await failed.text()).includes(proof), false);
-    for (const sort_key of ['study_desc','study_asc','grades_desc','grades_asc','joined_desc','joined_asc','expiry_desc','expiry_asc']) {
+    for (const sort_key of ['study_desc','study_asc','grades_desc','grades_asc','invites_desc','invites_asc','joined_desc','joined_asc','expiry_desc','expiry_asc']) {
       const sorted = { query_text: 'sample', filter_key: 'active', page_no: 2, detail_id: null, sort_key };
       assert.equal((await directory(cookie, sorted)).status, 200);
       assert.deepEqual(calls.at(-1), [url + '/rest/v1/rpc/author_directory', { ...sorted, proof }]);

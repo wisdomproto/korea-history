@@ -9,6 +9,7 @@ type Filter = keyof typeof filters;
 const sorts = {
   study_desc: "최근 학습일 최신순", study_asc: "최근 학습일 오래된순",
   grades_desc: "풀이 많은 순", grades_asc: "풀이 적은 순",
+  invites_desc: "초대 가입 많은 순", invites_asc: "초대 가입 적은 순",
   joined_desc: "최근 가입순", joined_asc: "가입 오래된 순",
   expiry_asc: "만료일 빠른 순", expiry_desc: "만료일 늦은 순",
 };
@@ -18,6 +19,7 @@ type Member = {
   id: string; email: string | null; provider: string | null;
   created_at: string; last_sign_in_at: string | null; premium_until: string | null;
   last_study_at: string | null; grades_30d: number;
+  invite_total: number; invite_successes: number;
   status: Exclude<Filter, "all">;
 };
 type Change = MembershipTransaction & { previous_until: string | null; order_no: string | null };
@@ -29,6 +31,18 @@ type Tools = React.ComponentType<ToolProps>;
 const shortDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
 const date = (v: string | null) => v ? shortDate.format(new Date(v)) : "—";
 const time = (v: string | null) => v ? membershipDate(v) : "—";
+
+function Invites({ member, detail = false }: { member: Member; detail?: boolean }) {
+  const { invite_total: total, invite_successes: success } = member;
+  if (total == null || success == null) return <>—</>;
+  const pending = total - success;
+  return <span className={s.invites} data-has-invites={total > 0}>
+    {!detail && <i>초대 가입 </i>}
+    <b>{total.toLocaleString("ko-KR")}명</b>
+    {(total > 0 || detail) && <small>성공 {success}명 · 진행 중 {pending}명</small>}
+    {detail && <small>누적 보상 {(success * 7).toLocaleString("ko-KR")}일</small>}
+  </span>;
+}
 
 export type ReadDirectory = (
   params: { query_text: string; filter_key: Filter; page_no: number; detail_id: string | null; sort_key: Sort },
@@ -91,6 +105,7 @@ function History({ member, close, tools: Actions }: {member: Member; close: (cha
       <dt>가입일</dt><dd>{time(member.created_at)}</dd>
       <dt>최근 로그인</dt><dd>{time(member.last_sign_in_at)}</dd>
       <dt>이용권 만료</dt><dd>{time(until)}</dd>
+      <dt>초대 가입</dt><dd><Invites member={member} detail /></dd>
     </dl>
     {Actions && <Actions member={{ ...member, premium_until: until }} updated={value => {
       setUntil(value); move(1); retry();
@@ -126,7 +141,7 @@ function DirectoryList({ tools }: { tools?: Tools }) {
   const [sort, setSort] = useState<Sort>(defaultSort);
   const { data, notice, retry, failed } = useDirectory<Directory>(query, filter, page, null, sort);
   function order(next: Sort) { setSort(next); move(1); }
-  function column(name: "study" | "grades" | "joined" | "expiry", label: string) {
+  function column(name: "study" | "grades" | "invites" | "joined" | "expiry", label: string) {
     const active = sort.startsWith(name + "_");
     const asc = sort.endsWith("_asc");
     const next: Sort = (active ? !asc : name === "expiry") ? `${name}_asc` : `${name}_desc`;
@@ -155,13 +170,15 @@ function DirectoryList({ tools }: { tools?: Tools }) {
           {Object.entries(sorts).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
         </select>
       </div>
-      <small className={s.caption}>최근 학습일은 마지막 채점 또는 요약노트 열람일이에요. 풀이 횟수는 최근 30일간의 채점 수로, 재도전도 포함해요.</small>
+      <small className={s.caption}>최근 학습일은 마지막 채점 또는 요약노트 열람일이에요. 풀이 횟수는 최근 30일간 재도전을 포함해요.<br/>
+        초대 가입은 각 회원의 링크로 가입한 친구 수예요. 친구가 서로 다른 기출 10문제를 채점하면 초대한 회원에게 7일이 지급돼요.</small>
       <div className={s.table}>
-        <div className={s.head}><span>계정 / 로그인 방식</span>{column("study", "최근 학습일")}{column("grades", "풀이 횟수")}<span>이용 상태</span>{column("expiry", "만료일")}{column("joined", "가입일")}<span>상세</span></div>
+        <div className={s.head}><span>계정 / 로그인 방식</span>{column("study", "최근 학습일")}{column("grades", "풀이 횟수")}{column("invites", "초대 가입")}<span>이용 상태</span>{column("expiry", "만료일")}{column("joined", "가입일")}<span>상세</span></div>
         {data.rows.map(m => <button key={m.id} className={s.row} onClick={() => open(m)} aria-haspopup="dialog">
           <span><b>{m.email || "이메일 미제공"}</b><small>{accountProvider(m.provider ?? undefined)} · {m.id.slice(0,8)}</small></span>
           <span className={s.study} title={time(m.last_study_at)}><i>최근 학습일 </i>{m.last_study_at ? date(m.last_study_at) : "기록 없음"}</span>
           <span className={s.grades}><i>풀이 </i>{m.grades_30d.toLocaleString("ko-KR")}회</span>
+          <Invites member={m} />
           <span className={s.status} data-status={m.status}>{filters[m.status]}</span>
           <span className={s.expiry}><i>만료 </i>{date(m.premium_until)}</span>
           <span className={s.joined}><i>가입 </i>{date(m.created_at)}</span><span className={s.more}>상세 ›</span>
