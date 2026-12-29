@@ -6,9 +6,18 @@ import s from "./directory.module.css";
 
 const filters = { all: "전체 회원", active: "이용 중", soon: "3일 내 만료", expired: "만료", none: "이용권 없음" };
 type Filter = keyof typeof filters;
+const sorts = {
+  study_desc: "최근 학습일 최신순", study_asc: "최근 학습일 오래된순",
+  grades_desc: "풀이 많은 순", grades_asc: "풀이 적은 순",
+  joined_desc: "최근 가입순", joined_asc: "가입 오래된 순",
+  expiry_asc: "만료일 빠른 순", expiry_desc: "만료일 늦은 순",
+};
+type Sort = keyof typeof sorts;
+const defaultSort: Sort = "study_desc";
 type Member = {
   id: string; email: string | null; provider: string | null;
   created_at: string; last_sign_in_at: string | null; premium_until: string | null;
+  last_study_at: string | null; grades_30d: number;
   status: Exclude<Filter, "all">;
 };
 type Change = MembershipTransaction & { previous_until: string | null; order_no: string | null };
@@ -17,27 +26,28 @@ type Directory = Result<Member> & { counts: Record<Filter, number> };
 const source = { trial: "신규 가입 무료체험", referral: "친구 초대", purchase: "이용권 등록", adjustment: "관리자 만료일 변경" };
 export type ToolProps = { member: Member; updated: (until: string) => void };
 type Tools = React.ComponentType<ToolProps>;
-const date = (v: string | null) => v ? membershipDate(v, false) : "—";
+const shortDate = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit" });
+const date = (v: string | null) => v ? shortDate.format(new Date(v)) : "—";
 const time = (v: string | null) => v ? membershipDate(v) : "—";
 
 export type ReadDirectory = (
-  params: { query_text: string; filter_key: Filter; page_no: number; detail_id: string | null },
+  params: { query_text: string; filter_key: Filter; page_no: number; detail_id: string | null; sort_key: Sort },
   signal: AbortSignal,
 ) => Promise<{ data: unknown; error?: { code: string } | null }>;
 
 const Reader = createContext<ReadDirectory | null>(null);
 
-function useDirectory<T>(query: string, filter: Filter, page: number, member: string | null = null) {
+function useDirectory<T>(query: string, filter: Filter, page: number, member: string | null = null, sort: Sort = defaultSort) {
   const read = useContext(Reader)!;
   const [refresh, update] = useState(0);
   const [state, set] = useState<{key: string; data?: T; error?: string}>();
-  const key = JSON.stringify([query, filter, page, member, refresh]);
+  const key = JSON.stringify([query, filter, page, member, sort, refresh]);
   useEffect(() => {
     const controller = new AbortController();
     async function load() {
       try {
         const { data, error } = await read({
-          query_text: query, filter_key: filter, page_no: page, detail_id: member,
+          query_text: query, filter_key: filter, page_no: page, detail_id: member, sort_key: sort,
         }, controller.signal);
         if (controller.signal.aborted) return;
         if (!error && data) set({ key, data: data as T });
@@ -48,7 +58,7 @@ function useDirectory<T>(query: string, filter: Filter, page: number, member: st
     }
     void load();
     return () => controller.abort();
-  }, [read, query, filter, page, member, key]);
+  }, [read, query, filter, page, member, sort, key]);
   const current = state?.key === key ? state : undefined;
   const retry = () => update(n => n + 1);
   const notice = current?.error
@@ -113,7 +123,17 @@ function DirectoryList({ tools }: { tools?: Tools }) {
   const [filter, select] = useState<Filter>("all");
   const [page, move] = useState(1);
   const [selected, open] = useState<Member | null>(null);
-  const { data, notice, retry, failed } = useDirectory<Directory>(query, filter, page);
+  const [sort, setSort] = useState<Sort>(defaultSort);
+  const { data, notice, retry, failed } = useDirectory<Directory>(query, filter, page, null, sort);
+  function order(next: Sort) { setSort(next); move(1); }
+  function column(name: "study" | "grades" | "joined" | "expiry", label: string) {
+    const active = sort.startsWith(name + "_");
+    const asc = sort.endsWith("_asc");
+    const next: Sort = (active ? !asc : name === "expiry") ? `${name}_asc` : `${name}_desc`;
+    return <button className={s.sort} data-active={active} type="button" title={sorts[next]}
+      aria-label={label + (active ? (asc ? " 오름차순" : " 내림차순") : "") + ", " + sorts[next] + "으로 정렬"}
+      onClick={() => order(next)}>{label} <span aria-hidden>{active ? (asc ? "↑" : "↓") : "↕"}</span></button>;
+  }
   if (failed || !data) return notice;
   return <>
     <div className={s.line}><h1>회원 관리</h1><button onClick={retry}>새로고침 ↻</button></div>
@@ -126,17 +146,25 @@ function DirectoryList({ tools }: { tools?: Tools }) {
     <form onSubmit={e => { e.preventDefault(); move(1); search(input.trim()); }}>
       <input aria-label="회원 검색" type="search" autoComplete="off" maxLength={254} placeholder="이메일, 회원 ID 또는 등록한 주문번호" value={input} onChange={e => setInput(e.target.value)} />
       <button type="submit">검색</button>
-      <button type="button" onClick={() => {setInput(""); search(""); select("all"); move(1);}}>초기화</button>
+      <button type="button" onClick={() => {setInput(""); search(""); select("all"); order(defaultSort);}}>초기화</button>
     </form>
     <div>
-      <h2>{filters[filter]} · {data.total.toLocaleString("ko-KR")}명</h2>
+      <div className={s.summary}>
+        <h2>{filters[filter]} · {data.total.toLocaleString("ko-KR")}명</h2>
+        <select className={s.order} aria-label="회원 정렬" value={sort} onChange={e => order(e.target.value as Sort)}>
+          {Object.entries(sorts).map(([key, label]) => <option key={key} value={key}>{label}</option>)}
+        </select>
+      </div>
+      <small className={s.caption}>최근 학습일은 마지막 채점 또는 요약노트 열람일이에요. 풀이 횟수는 최근 30일간의 채점 수로, 재도전도 포함해요.</small>
       <div className={s.table}>
-        <div className={s.head}><span>계정 / 로그인 방식</span><span>가입일</span><span>이용 상태</span><span>만료일</span><span>상세</span></div>
+        <div className={s.head}><span>계정 / 로그인 방식</span>{column("study", "최근 학습일")}{column("grades", "풀이 횟수")}<span>이용 상태</span>{column("expiry", "만료일")}{column("joined", "가입일")}<span>상세</span></div>
         {data.rows.map(m => <button key={m.id} className={s.row} onClick={() => open(m)} aria-haspopup="dialog">
           <span><b>{m.email || "이메일 미제공"}</b><small>{accountProvider(m.provider ?? undefined)} · {m.id.slice(0,8)}</small></span>
-          <span><i>가입 </i>{date(m.created_at)}</span>
+          <span className={s.study} title={time(m.last_study_at)}><i>최근 학습일 </i>{m.last_study_at ? date(m.last_study_at) : "기록 없음"}</span>
+          <span className={s.grades}><i>풀이 </i>{m.grades_30d.toLocaleString("ko-KR")}회</span>
           <span className={s.status} data-status={m.status}>{filters[m.status]}</span>
-          <span><i>만료 </i>{date(m.premium_until)}</span><span className={s.more}>상세 ›</span>
+          <span className={s.expiry}><i>만료 </i>{date(m.premium_until)}</span>
+          <span className={s.joined}><i>가입 </i>{date(m.created_at)}</span><span className={s.more}>상세 ›</span>
         </button>)}
         {!data.rows.length && <p className={s.empty}>조건에 맞는 회원이 없습니다.</p>}
       </div>

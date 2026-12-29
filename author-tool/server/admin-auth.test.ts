@@ -47,7 +47,7 @@ test('only an active administrator session can read protected resources', async 
   const cookie = header.split(';')[0];
   assert.equal((await request('/api/admin-session', { headers: { cookie } })).status, 204);
   assert.equal((await directory(cookie, {}, 'https://other.invalid')).status, 403);
-  for (const params of [{ filter_key: 'unknown' }, { page_no: 0 }, { detail_id: 'abc' }, { query_text: 'x'.repeat(255) }]) {
+  for (const params of [{ sort_key: 'bad' }, { filter_key: 'unknown' }, { page_no: 0 }, { detail_id: 'abc' }, { query_text: 'x'.repeat(255) }]) {
     assert.equal((await directory(cookie, params)).status, 400);
   }
   const originalConfig = process.env.MEMBER_DIRECTORY_CONFIG;
@@ -71,11 +71,16 @@ test('only an active administrator session can read protected resources', async 
       assert.match(result.headers.get('cache-control')!, /no-store/);
       assert.deepEqual(await result.json(), { total: 0, rows: [] });
       assert.deepEqual(calls.at(-1), [url + '/rest/v1/rpc/author_directory',
-        { query_text: '', filter_key: 'all', page_no: 1, detail_id, proof }]);
+        { query_text: '', filter_key: 'all', page_no: 1, detail_id, sort_key: 'joined_desc', proof }]);
     }
     const failed = await directory(cookie);
     assert.equal(failed.status, 502);
     assert.equal((await failed.text()).includes(proof), false);
+    for (const sort_key of ['study_desc','study_asc','grades_desc','grades_asc','joined_desc','joined_asc','expiry_desc','expiry_asc']) {
+      const sorted = { query_text: 'sample', filter_key: 'active', page_no: 2, detail_id: null, sort_key };
+      assert.equal((await directory(cookie, sorted)).status, 200);
+      assert.deepEqual(calls.at(-1), [url + '/rest/v1/rpc/author_directory', { ...sorted, proof }]);
+    }
     const params = { target: id, request_id: id, action: 'message', content: 'hello', expected_until: null };
     assert.equal((await action(cookie, params, 'https://other.invalid')).status, 403);
     for (const invalid of [
