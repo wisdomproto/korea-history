@@ -1,4 +1,5 @@
 import { protectAdmin } from './admin-auth.js';
+import { registerDirectory } from './member-directory.js';
 import express from 'express';
 import cors from 'cors';
 import path from 'path';
@@ -46,7 +47,10 @@ async function startServer() {
     res.json({ success: true, data: { status: 'ok' } });
   });
   if (isDev) app.use(cors());
-  else protectAdmin(app);
+  else {
+    protectAdmin(app);
+    registerDirectory(app);
+  }
   app.use(express.json({ limit: '10mb' }));
 
   // R2 proxy — bypass CORS for Expo dev (localhost:8081 → R2)

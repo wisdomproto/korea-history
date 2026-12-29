@@ -23,7 +23,7 @@ async function checkPassword(password: string) {
   return true;
 }
 
-function login(message = '') {
+function login(message = '', members = false) {
   return `<!doctype html><html lang="ko"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>기출노트 관리자 로그인</title>
 <style>
@@ -35,6 +35,7 @@ button{cursor:pointer;font-weight:700;background:#204ee9;color:white;border:0;ma
 p{color:#b72a32;font-size:14px}small{display:block;margin-top:18px;color:#596785;text-align:center}
 </style><main><strong>기출노트</strong><h1>관리자 로그인</h1>
 <form action="/admin/login" method="post"><label for="pw">관리자 비밀번호</label>
+${members ? '<input type="hidden" name="next" value="members">' : ''}
 <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus maxlength="256">
 ${message ? '<p role="alert">' + message + '</p>' : ''}
 <button>로그인</button></form><small>로그인 상태는 최대 8시간 유지됩니다.</small></main></html>`;
@@ -56,6 +57,7 @@ export function protectAdmin(app: express.Express) {
     next();
   });
   app.post('/admin/login', express.urlencoded({ extended: false, limit: '4kb' }), async (req, res) => {
+    const members = req.body?.next === 'members';
     const now = Date.now();
     for (const [key, expiry] of sessions) if (expiry <= now) sessions.delete(key);
     const windowStart = now - 5 * 60_000;
@@ -64,7 +66,7 @@ export function protectAdmin(app: express.Express) {
     for (const [key, limit] of [['global', 60], ['ip:' + ip, 8]] as const) {
       const times = (attempts.get(key) ?? []).filter(time => time > windowStart);
       if (times.length >= limit) {
-        res.status(429).send(login('시도 횟수가 많습니다. 5분 후 다시 시도해 주세요.'));
+        res.status(429).send(login('시도 횟수가 많습니다. 5분 후 다시 시도해 주세요.', members));
         return;
       }
       attempts.set(key, [...times, now]);
@@ -72,18 +74,18 @@ export function protectAdmin(app: express.Express) {
     const password = req.body?.password;
     try {
       if (typeof password !== 'string' || !password || !(await checkPassword(password))) {
-        res.status(401).send(login('비밀번호를 확인해 주세요.'));
+        res.status(401).send(login('비밀번호를 확인해 주세요.', members));
         return;
       }
     } catch {
-      res.status(503).send(login('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.'));
+      res.status(503).send(login('인증 서버에 연결할 수 없습니다. 잠시 후 다시 시도해 주세요.', members));
       return;
     }
     attempts.delete('ip:' + ip);
     sessions.delete(token(req));
     const id = randomBytes(32).toString('hex');
     sessions.set(id, now + lifetime);
-    res.cookie(cookie, id, { ...options, maxAge: lifetime }).redirect(303, '/admin/');
+    res.cookie(cookie, id, { ...options, maxAge: lifetime }).redirect(303, members ? '/admin/members' : '/admin/');
   });
   app.post('/admin/logout', (req, res) => {
     sessions.delete(token(req));
@@ -94,9 +96,9 @@ export function protectAdmin(app: express.Express) {
       next();
     } else if (req.baseUrl.toLowerCase() === '/api') {
       res.status(401).json({ error: '관리자 로그인이 필요합니다. 새로고침 후 로그인해 주세요.' });
-    } else if (req.baseUrl.toLowerCase() === '/admin' && req.path === '/') {
+    } else if (req.baseUrl.toLowerCase() === '/admin' && (req.path === '/' || /^\/members\/?$/.test(req.path))) {
       res.set('Content-Security-Policy', "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
-      res.send(login());
+      res.send(login('', req.path !== '/'));
     } else {
       res.redirect(303, '/admin/');
     }

@@ -33,7 +33,7 @@ interface SidebarProps {
 
 function AdminMenu({ compact = false }: { compact?: boolean }) {
   return <nav aria-label="운영 관리" className={compact ? 'flex flex-col items-center gap-2 py-2 border-t text-xs' : 'flex items-center gap-3 px-4 py-2.5 border-b bg-slate-50 text-xs'}>
-    <a className="font-bold text-blue-700 hover:underline" href="https://gcnote.co.kr/admin/members" target="_blank" rel="noopener noreferrer" title="회원 관리">{compact ? '회원' : '회원 관리 ↗'}</a>
+    <a className="font-bold text-blue-700 hover:underline" href={import.meta.env.PROD ? '/admin/members' : 'https://gcnote.co.kr/admin/members'} target="_blank" rel="noopener noreferrer" title="회원 관리">{compact ? '회원' : '회원 관리 ↗'}</a>
     <a className="font-bold text-blue-700 hover:underline" href="https://gcnote.co.kr/admin/passes" target="_blank" rel="noopener noreferrer" title="이용권 발급">{compact ? '발급' : '이용권 발급 ↗'}</a>
     {import.meta.env.PROD && <form className={compact ? '' : 'ml-auto'} action="/admin/logout" method="post">
       <button className="text-slate-600 hover:underline" title="관리자 로그아웃">{compact ? '종료' : '로그아웃'}</button>
