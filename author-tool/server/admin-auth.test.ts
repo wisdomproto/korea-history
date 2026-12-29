@@ -32,6 +32,10 @@ test('only an active administrator session can read protected resources', async 
       headers: { cookie, origin, 'Content-Type': 'application/json' },
       body: JSON.stringify({ query_text: '', filter_key: 'all', page_no: 1, detail_id: null, ...params }) });
   assert.equal((await directory()).status, 401);
+  const action = (cookie: string, data: object, origin = 'https://' + host) =>
+    request('/api/member-action', { method: 'POST', headers: { cookie, origin, 'Content-Type': 'application/json' },
+      body: JSON.stringify(data) });
+  assert.equal((await action('', {})).status, 401);
   assert.equal((await request('/api/admin-session')).status, 401);
   assert.equal((await request('/docs/strategy.html')).status, 303);
   assert.equal((await request('/api/projects')).status, 401);
@@ -72,6 +76,19 @@ test('only an active administrator session can read protected resources', async 
     const failed = await directory(cookie);
     assert.equal(failed.status, 502);
     assert.equal((await failed.text()).includes(proof), false);
+    const params = { target: id, request_id: id, action: 'message', content: 'hello', expected_until: null };
+    assert.equal((await action(cookie, params, 'https://other.invalid')).status, 403);
+    for (const invalid of [
+      { content: '   ' }, { content: 'x'.repeat(1001) }, { target: 'all' }, { action: 'delete' },
+      { action: 'expiry', content: '2027-02-29' }, { action: 'expiry', content: '2027-02-25', expected_until: 'bad' },
+    ]) assert.equal((await action(cookie, { ...params, ...invalid })).status, 400);
+    for (const body of [params, { ...params, action: 'expiry', content: '2028-02-29' }]) {
+      assert.equal((await action(cookie, { ...body, proof: 'ignored' })).status, 200);
+      assert.deepEqual(calls.at(-1), [url + '/rest/v1/rpc/author_member_action', { ...body, proof }]);
+    }
+    assert.equal((await action(cookie, { ...params, action: 'overview' })).status, 200);
+    assert.deepEqual(calls.at(-1), [url + '/rest/v1/rpc/author_member_action',
+      { target: id, action: 'overview', request_id: null, content: null, expected_until: null, proof }]);
   } finally {
     globalThis.fetch = originalFetch;
     if (originalConfig === undefined) delete process.env.MEMBER_DIRECTORY_CONFIG;
@@ -86,6 +103,7 @@ test('only an active administrator session can read protected resources', async 
   assert.equal((await request('/admin/logout', { method: 'POST', headers: { cookie, Origin: 'https://' + host } })).status, 303);
   assert.equal((await request('/api/projects', { headers: { cookie } })).status, 401);
   assert.equal((await directory(cookie)).status, 401);
+  assert.equal((await action(cookie, {})).status, 401);
   const resume = await request('/admin/login', { method: 'POST', headers: { Origin: 'https://' + host },
     body: new URLSearchParams({ password: 'local-only-fixture', next: 'members' }) });
   assert.equal(resume.headers.get('location'), '/admin/members');

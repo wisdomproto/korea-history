@@ -14,7 +14,9 @@ type Member = {
 type Change = MembershipTransaction & { previous_until: string | null; order_no: string | null };
 type Result<T> = { rows: T[]; total: number };
 type Directory = Result<Member> & { counts: Record<Filter, number> };
-const source = { trial: "신규 가입 무료체험", referral: "친구 초대", purchase: "이용권 등록", adjustment: "구매 취소" };
+const source = { trial: "신규 가입 무료체험", referral: "친구 초대", purchase: "이용권 등록", adjustment: "관리자 만료일 변경" };
+export type ToolProps = { member: Member; updated: (until: string) => void };
+type Tools = React.ComponentType<ToolProps>;
 const date = (v: string | null) => v ? membershipDate(v, false) : "—";
 const time = (v: string | null) => v ? membershipDate(v) : "—";
 
@@ -65,25 +67,29 @@ function Pager({ total, page, move }: {total: number; page: number; move: (n: nu
   </nav>;
 }
 
-function History({ member, close }: {member: Member; close: () => void}) {
+function History({ member, close, tools: Actions }: {member: Member; close: (changed: boolean) => void; tools?: Tools}) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [until, setUntil] = useState(member.premium_until);
   const [page, move] = useState(1);
-  const { data, notice } = useDirectory<Result<Change>>("", "all", page, member.id);
+  const { data, notice, retry } = useDirectory<Result<Change>>("", "all", page, member.id);
   useEffect(() => { dialog.current?.showModal(); }, []);
-  return <dialog className={s.dialog} ref={dialog} aria-labelledby="member-heading" onClose={close}>
+  return <dialog className={s.dialog} ref={dialog} aria-labelledby="member-heading" onClose={() => close(until !== member.premium_until)}>
     <div className={s.line}><h2 id="member-heading">회원 상세</h2><button onClick={() => dialog.current?.close()}>닫기 ×</button></div>
     <strong>{member.email || "이메일 미제공"}</strong><small>{member.id}</small>
     <dl>
       <dt>로그인 방식</dt><dd>{accountProvider(member.provider ?? undefined)}</dd>
       <dt>가입일</dt><dd>{time(member.created_at)}</dd>
       <dt>최근 로그인</dt><dd>{time(member.last_sign_in_at)}</dd>
-      <dt>이용권 만료</dt><dd>{time(member.premium_until)}</dd>
+      <dt>이용권 만료</dt><dd>{time(until)}</dd>
     </dl>
+    {Actions && <Actions member={{ ...member, premium_until: until }} updated={value => {
+      setUntil(value); move(1); retry();
+    }} />}
     <h2>이용권 이력 {data && <span>· {data.total}건</span>}</h2>
     {!data ? notice : <>
       {!data.total && <p className={s.empty}>등록된 이력이 없습니다.</p>}
       {data.rows.map(c => <article key={c.id}>
-        <div className={s.line}><b>{source[c.source]} {c.purchase_months ? c.purchase_months + "개월" : ""}</b><small>{time(c.created_at)}</small></div>
+        <div className={s.line}><b>{c.source === "adjustment" && c.purchase_months ? "구매 취소" : source[c.source]} {c.purchase_months ? c.purchase_months + "개월" : ""}</b><small>{time(c.created_at)}</small></div>
         {c.order_no && <p>주문번호 {c.order_no}</p>}
         <p>만료일 {time(c.previous_until)} → {time(c.premium_until)}</p>
       </article>)}
@@ -92,16 +98,16 @@ function History({ member, close }: {member: Member; close: () => void}) {
   </dialog>;
 }
 
-export default function DirectoryView({ read, home, passes }: { read: ReadDirectory; home: string; passes: string }) {
+export default function DirectoryView({ read, home, passes, tools }: { read: ReadDirectory; home: string; passes: string; tools?: Tools }) {
   return <Reader.Provider value={read}>
     <div className={s.panel}>
       <div className={s.line}><a href={home}>← 관리자 홈</a><a href={passes}>이용권 발급 관리 →</a></div>
-      <DirectoryList />
+      <DirectoryList tools={tools} />
     </div>
   </Reader.Provider>;
 }
 
-function DirectoryList() {
+function DirectoryList({ tools }: { tools?: Tools }) {
   const [input, setInput] = useState("");
   const [query, search] = useState("");
   const [filter, select] = useState<Filter>("all");
@@ -130,12 +136,15 @@ function DirectoryList() {
           <span><b>{m.email || "이메일 미제공"}</b><small>{accountProvider(m.provider ?? undefined)} · {m.id.slice(0,8)}</small></span>
           <span><i>가입 </i>{date(m.created_at)}</span>
           <span className={s.status} data-status={m.status}>{filters[m.status]}</span>
-          <span><i>만료 </i>{date(m.premium_until)}</span><span className={s.more}>이력 ›</span>
+          <span><i>만료 </i>{date(m.premium_until)}</span><span className={s.more}>상세 ›</span>
         </button>)}
         {!data.rows.length && <p className={s.empty}>조건에 맞는 회원이 없습니다.</p>}
       </div>
       <Pager total={data.total} page={page} move={move}/>
     </div>
-    {selected && <History member={selected} close={() => open(null)}/>}
+    {selected && <History member={selected} tools={tools} close={changed => {
+      open(null);
+      if (changed) retry();
+    }}/>}
   </>;
 }

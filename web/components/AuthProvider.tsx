@@ -26,6 +26,7 @@ export interface InviteStatus {
 }
 
 interface AccountState {
+  unread: number;
   preview: boolean;
   user: User | null;
   invite: InviteStatus | null;
@@ -35,13 +36,36 @@ interface AccountState {
   error: boolean;
 }
 
-const emptyState: AccountState = { preview: false, user: null, invite: null, membership: null, transactions: [], loading: true, error: false };
+const emptyState: AccountState = { unread: 0, preview: false, user: null, invite: null, membership: null, transactions: [], loading: true, error: false };
 const AccountContext = createContext<AccountState>(emptyState);
 
 export function useAccount() { return useContext(AccountContext); }
 
 export default function AuthProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<Omit<AccountState, "preview">>(emptyState);
+  const [state, setState] = useState<Omit<AccountState, "preview" | "unread">>(emptyState);
+  const [badge, setBadge] = useState({ id: "", count: 0 });
+  const memberId = state.user?.id;
+  useEffect(() => {
+    if (!memberId) return;
+    let sequence = 0;
+    async function refreshBadge() {
+      if (document.hidden) return;
+      const request = ++sequence;
+      const { count, error } = await supabase.from("member_messages")
+        .select("id", { count: "exact", head: true }).eq("user_id", memberId!).is("read_at", null);
+      if (request === sequence && !error && count !== null) setBadge({ id: memberId!, count });
+    }
+    void refreshBadge();
+    const timer = setInterval(refreshBadge, 60_000);
+    window.addEventListener("gcnote:refresh-inbox", refreshBadge);
+    document.addEventListener("visibilitychange", refreshBadge);
+    return () => {
+      sequence++;
+      clearInterval(timer);
+      window.removeEventListener("gcnote:refresh-inbox", refreshBadge);
+      document.removeEventListener("visibilitychange", refreshBadge);
+    };
+  }, [memberId]);
   const [preview, setPreview] = useState(false);
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout>;
@@ -120,7 +144,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  return <AccountContext.Provider value={{ ...state, preview }}>
+  return <AccountContext.Provider value={{ ...state, preview, unread: badge.id === memberId ? badge.count : 0 }}>
     {children}
     <LoginNotice user={state.user} />
   </AccountContext.Provider>;

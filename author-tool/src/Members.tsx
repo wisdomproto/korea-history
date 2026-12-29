@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import DirectoryView, { type ReadDirectory } from '../../web/app/admin/members/DirectoryView';
+import MemberTools from './MemberTools';
 
 const read: ReadDirectory = async (params, signal) => {
   const response = await fetch('/api/member-directory', {
@@ -30,6 +31,6 @@ export default function Members() {
     };
   }, []);
   return <main className="mx-auto max-w-6xl px-4 py-6">
-    <DirectoryView read={read} home="/admin/" passes="https://gcnote.co.kr/admin/passes" />
+    <DirectoryView read={read} tools={MemberTools} home="/admin/" passes="https://gcnote.co.kr/admin/passes" />
   </main>;
 }

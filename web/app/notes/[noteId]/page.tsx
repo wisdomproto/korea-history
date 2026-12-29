@@ -1,3 +1,4 @@
+import { NoteActivity } from "@/components/StudyActivity";
 import { premiumPage } from "@/components/PremiumPage";
 import { Metadata } from "next";
 import { Suspense } from "react";
@@ -152,6 +153,7 @@ async function NotePage({ params }: Props) {
 
   return (
     <div className="note-page">
+      <NoteActivity key={noteId} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{

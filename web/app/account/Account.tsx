@@ -9,6 +9,7 @@ import { supabase } from "@/lib/supabase";
 import styles from "./account.module.css";
 import InviteCard from "./InviteCard";
 import StorePassCard from "./StorePassCard";
+import Inbox from "./Inbox";
 import { syncServerSession } from "@/lib/session-sync";
 
 const sourceLabels = { trial: "최초 가입 무료체험", referral: "친구 초대", purchase: "스마트스토어 구매", adjustment: "이용권 조정" };
@@ -57,6 +58,7 @@ export default function Account() {
         </p>
       </div>
     </section>
+    <Inbox key={user.id} userId={user.id} />
     <section className={`${styles.card} ${styles.membership} flex items-center justify-between p-5 sm:p-7`}>
       <div>
         <h2 className="text-sm font-bold text-[#395883]">통합 이용권</h2>

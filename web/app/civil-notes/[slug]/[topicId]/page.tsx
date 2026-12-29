@@ -1,3 +1,4 @@
+import { NoteActivity } from "@/components/StudyActivity";
 import { premiumPage } from "@/components/PremiumPage";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -230,6 +231,7 @@ async function TopicPage({
         </header>
 
         {/* 단원 본문 — 원본 HTML */}
+        <NoteActivity key={topic.topicId} />
         <article dangerouslySetInnerHTML={{ __html: topic.html }} />
 
         {/* 이 단원에서 출제된 기출문제 (역방향 자동 매칭) */}

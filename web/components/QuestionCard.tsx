@@ -10,6 +10,7 @@ import YouTubeEmbed from "@/components/YouTubeEmbed";
 import game from "./study-game.module.css";
 import {recordResult} from "@/lib/quiz-streak";
 import { useInviteAnswer } from "./useInviteAnswer";
+import { useGradeActivity } from "./StudyActivity";
 import {Combo,GameIcon,SoundSwitch,Verdict} from "./StudyGame";
 import { playRetrySound, playMarkSound, playSelectSound, playCorrectSound, playWrongSound } from "@/lib/sounds";
 import PassageViewer from "@/components/PassageViewer";
@@ -72,6 +73,7 @@ export default function QuestionCard({
   const [atlasReturn, setAtlasReturn] = useState<string | null>(null);
   const pathname = usePathname();
   const recordInviteAnswer = useInviteAnswer();
+  const countGrade = useGradeActivity();
   const studySession = pathname === "/study/session";
   const statsId = question.statsKey ?? (getExamSlugFromPath(pathname) === "한능검" ? question.id : null);
   const evidence = !embedded && getExamSlugFromPath(pathname) === "한능검"
@@ -145,6 +147,7 @@ export default function QuestionCard({
 
   const handleReveal = () => {
     if (selected === null || revealed) return;
+    countGrade();
     if (statsId) shareAnswer(statsId,selected);
     if (statsId) void recordInviteAnswer(statsId,selected);
     if (embedded) writeAttempt(question.id, {choice: selected, submitted: true});

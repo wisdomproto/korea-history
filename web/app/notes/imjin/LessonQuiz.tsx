@@ -11,6 +11,7 @@ import { useLessonDialog } from "./useLessonDialog";
 import {playNextSound,playSelectSound,playCorrectSound,playWrongSound,playRetrySound,playMarkSound} from "@/lib/sounds";
 import {recordResult} from "@/lib/quiz-streak";
 import { useInviteAnswer } from "@/components/useInviteAnswer";
+import { useGradeActivity } from "@/components/StudyActivity";
 import {Combo,SoundSwitch,Verdict} from "@/components/StudyGame";
 import styles from "./lesson.module.css";
 
@@ -42,6 +43,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
   const [notice, setNotice] = useState("");
   const track = useAnswerTracking(q, exam);
   const recordInviteAnswer = useInviteAnswer();
+  const countGrade = useGradeActivity();
   const label = "제" + exam.examNumber + "회 " + q.questionNumber + "번";
   const correct = answer.choice === q.correctAnswer;
 
@@ -57,6 +59,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
   }
   function grade() {
     if (!answer.choice || answer.submitted) return;
+    countGrade();
     setGraded(q.id);
     const count=recordResult(String(q.id),correct);
     setRun(count);

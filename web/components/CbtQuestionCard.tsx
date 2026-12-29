@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useGradeActivity } from "./StudyActivity";
 import type { CbtQuestion } from "@/lib/cbt-data";
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 export default function CbtQuestionCard({ question }: Props) {
   const [selected, setSelected] = useState<number | null>(null);
   const [revealed, setRevealed] = useState(false);
+  const countGrade = useGradeActivity();
 
   const handleSelect = (n: number) => {
     if (revealed) return;
@@ -21,7 +23,9 @@ export default function CbtQuestionCard({ question }: Props) {
   };
 
   const handleReveal = () => {
-    if (selected != null) setRevealed(true);
+    if (selected == null || revealed) return;
+    countGrade();
+    setRevealed(true);
   };
 
   const isCorrect = selected === question.correct_answer;
