@@ -10,6 +10,8 @@ import AtlasMap from "./AtlasMap";
 import {battles,CampaignTime,CampaignDetail} from "./Campaign";
 import CampaignFilm from "./CampaignFilm";
 import ByungjaFilm from "./ByungjaFilm";
+import KoreanWarFilm from "./KoreanWarFilm";
+import {stages as warStages} from "./korean-war-stages";
 import {stages as byungjaStages} from "./byungja-stages";
 import EventNavigator from "./EventNavigator";
 import LessonHeader from "../LessonHeader";
@@ -57,6 +59,12 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   const start=battles.findIndex(b=>b.anchor===current?.id);
   const requested=Number(params.get("battle"))-1;
   const isByungja=current?.id==="byungja"&&params.get("battle")!=="off";
+  const warIndex=warStages.findIndex(s=>s.events.includes(current?.id??""));
+  const isWar=warIndex>=0&&params.get("battle")!=="off"&&(unit.id==="s7-06"||requested>=0);
+  function moveWar(n:number){
+    const event=warStages[n].events[0];
+    update({note:"s7-06",event,year:noteTarget("s7-06",event).year,period:"현대",battle:n+1,phase:null,source:null});
+  }
   function moveByungja(n:number){
     update({note:"s3-09",event:"byungja",year:1636,period:"조선 후기",battle:n+1,phase:null,source:null});
   }
@@ -177,11 +185,12 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       {returnTo && <Link className={styles.back} href={returnTo}>← 풀던 문제로</Link>}
     </LessonHeader>
     <div className={styles.workspace}>
-      {isByungja?null:battle?(film?null:<>
+      {isByungja||isWar?null:battle?(film?null:<>
         <button className={styles.returnEvent} onClick={()=>setFilm(true)}>▶ 전황 애니메이션 보기</button>
         <CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={()=>update({battle:"off",phase:null})}/>
       </>):<>
       {unit.id==="s3-09"&&<button className={styles.returnEvent} onClick={()=>moveByungja(0)}>병자호란 전황 탐색 · {byungjaStages.length}개 시점 →</button>}
+      {(unit.id==="s7-06"||warIndex>=0)&&<button className={styles.returnEvent} onClick={()=>moveWar(Math.max(0,warIndex))}>6·25 전쟁 전황 탐색 · {warStages.length}개 시점 →</button>}
       {(unit.id==="s3-08"||start>=0)&&<button className={styles.returnEvent} onClick={()=>move(Math.max(0,start))}>임진왜란 전황 탐색 · 13개 시점 →</button>}
       <div id="historical-timeline" className={styles.timelineSection} data-expanded={byYear}>
         <EventNavigator events={events} current={current} year={year} onSelect={selectEvent} compact={byYear}
@@ -212,7 +221,8 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       </div>
       </>}
       <div className={styles.workbench}>
-        {isByungja?<ByungjaFilm index={byungjaStages[requested]?requested:0} move={moveByungja} exit={()=>update({battle:"off",phase:null})}/>:<>
+        {isWar?<KoreanWarFilm index={warStages[requested]?requested:warIndex} move={moveWar} exit={()=>update({battle:"off",phase:null})}/>:
+        isByungja?<ByungjaFilm index={byungjaStages[requested]?requested:0} move={moveByungja} exit={()=>update({battle:"off",phase:null})}/>:<>
         {battle&&film?<CampaignFilm index={index} move={move} exit={()=>update({battle:"off",phase:null})} openDetail={()=>setFilm(false)}/>:<AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
           unitTitle={unit.title} onSelect={selectEvent} kingLesson={isKings}/>}
         {battle?<CampaignDetail battle={battle} phase={phase} film={film} setPhase={n=>{setFilm(false);update({phase:n})}}/>:<aside className={styles.detail} aria-label="사건 설명">
