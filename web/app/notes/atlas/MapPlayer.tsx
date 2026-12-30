@@ -14,7 +14,7 @@ type Options<Terrain> = PlayerProps & {
   transitionInOverview?:boolean|"includeSteps";
   loadTerrain:()=>Promise<Terrain>;
   drawCampaign:(el:HTMLCanvasElement,terrain:Terrain,index:number,t:number,previous:number,travel:number,wide:boolean,previousT:number)=>void;
-  mapKey?:ReactNode;
+  mapKey?:ReactNode|((progress:number)=>ReactNode);
 };
 
 export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,legend,lunar,children,
@@ -133,7 +133,7 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
         {error?<button onClick={()=>{setError(false);setRetry(retry+1);}}>지도 다시 불러오기</button>:<canvas ref={canvas} className={css.map} style={{width:"100%"}} aria-label={stage.title+" 전황도"}/>}
         {!error&&scoreboard?.(leaving?1:t,leaving?1:travel,previous)}
         </div>
-        {mapKey}
+        {typeof mapKey==="function"?mapKey(leaving?1:t):mapKey}
         <div className={css.caption}><span>{stage.place}</span><h3>{stage.title}</h3><p>{stage.summary}</p></div>
       </div>
       {children}

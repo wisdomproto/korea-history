@@ -11,16 +11,17 @@ function surface(w:number,h:number){
 // The inset uses the same coast, regions and front as the main map. Rasterise
 // its land mask and the cumulative outlines once, rather than replaying a war
 // whenever the player seeks to a late scene.
-export function makeOverview(shore:Path2D,regions:Path2D[],advances:Path2D[],theater:"khitan"|"mongol"|"joseon"){
+export function makeOverview(shore:Path2D,regions:Path2D[],advances:Path2D[],theater:"khitan"|"mongol"|"joseon"|"korea"){
   const joseon=theater==="joseon";
+  const korea=theater==="korea";
   const northMargin=theater==="khitan"?84:0;
-  const inset=joseon?{x:448,y:400,width:688,height:1120,resolution:.375}
+  const inset=joseon||korea?{x:448,y:400,width:688,height:1120,resolution:.375}
     :{x:502,y:687-northMargin,width:512,height:812+northMargin,resolution:.375};
   const {x,y,width,height,resolution:k}=inset;
   const base=surface(width*k,height*k),mini=surface(width*k,height*k);
   base.setTransform(k,0,0,k,-x*k,-y*k);
   base.clip(shore,"evenodd");
-  base.fillStyle=joseon?"#a4c7b5":"#5287ac";
+  base.fillStyle=joseon?"#a4c7b5":korea?"#356a9f":"#5287ac";
   for(const region of regions)base.fill(region);
   const tile=surface(24,24);
   tile.beginPath();tile.moveTo(-1,25);tile.lineTo(25,-1);
@@ -32,12 +33,12 @@ export function makeOverview(shore:Path2D,regions:Path2D[],advances:Path2D[],the
     union.addPath(area);
     history.push(union);
   }
-  return {base,mini,hatch,history,inset,joseon};
+  return {base,mini,hatch,history,inset,joseon,korea};
 }
 export type Overview=ReturnType<typeof makeOverview>;
 
 export function paintHistory(c:Context,terrain:Overview,seen:Path2D,scale:number,small:boolean){
-  c.fillStyle=small?"#ba8066":terrain.joseon?"#cf9769a6":"#bb735799";
+  c.fillStyle=small?"#ba8066":terrain.joseon?"#cf9769a6":terrain.korea?"#d4995e52":"#bb735799";
   c.fill(seen);
   if(!small){
     const spacing=scale<1?8:16;

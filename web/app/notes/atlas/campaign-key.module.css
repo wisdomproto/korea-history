@@ -11,3 +11,6 @@
 .key .home { background:#4d89b6; }
 @media(max-width:540px) { .key { font-size:11px;gap:11px; } .key i { width:12px; } }
 .key .joseon { background:#b9d5c7; }
+.key .north { background:#a6473d; }
+.key .south { background:#356a9f; }
+.key .recovered { background:repeating-linear-gradient(135deg,#686f85 0 3px,#f4ca9a 3px 4px); }

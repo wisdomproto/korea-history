@@ -1,5 +1,13 @@
 import styles from "./campaign-key.module.css";
 
+export function KoreanWarMapKey({south,north}:{south:string;north:string}){
+  return <div className={styles.key} aria-label="전황 지도 범례">
+    <span><i className={styles.north}/>{north}</span>
+    <span><i className={styles.recovered}/>누적 침입 지역</span>
+    <span><i className={styles.south}/>{south}</span>
+  </div>;
+}
+
 export default function CampaignMapKey({enemy,divided=false}:{
   enemy:"거란"|"몽골"|"삼별초"|"일본"|"청";divided?:boolean;
 }){

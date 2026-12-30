@@ -1,22 +1,9 @@
 import {warCounters} from "./war-counters";
-import {mapProject,MAP_WIDTH,MAP_HEIGHT} from "@/lib/history-map";
+import {MAP_WIDTH,MAP_HEIGHT} from "@/lib/history-map";
 import {places,stages,type City} from "./korean-war-stages";
-
-type XY=[number,number];
-const project=([lon,lat]:number[])=>mapProject({lon,lat});
-const clamp=(x:number)=>Math.max(0,Math.min(1,x));
-const smooth=(x:number)=>clamp(x)**2*(3-2*clamp(x));
-const mix=(a:XY,b:XY,t:number):XY=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
-// Ordered west to east. These are schematic front positions, not control of every pocket.
-const parallel=[[123,38],[125.9,38],[126.5,38],[126.9,38],[127.25,38],[127.55,38],[127.9,38],[128.3,38],[128.7,38],[132,38]];
-const seoul=[[123,37.65],[126.2,37.55],[126.6,37.5],[126.98,37.42],[127.25,37.55],[127.6,37.72],[128,37.81],[128.45,37.7],[129,37.55],[132,37.5]];
-const perimeter=[[127.8,33.8],[128.15,35.12],[128.46,35.35],[128.36,35.7],[128.42,36],[128.32,36.4],[128.68,36.44],[129,36.28],[129.45,36.15],[132,36.12]];
-const recapture=[[123,37.93],[126,37.87],[126.55,37.79],[127,37.73],[127.3,37.76],[127.62,37.86],[127.95,37.78],[128.2,37.89],[128.7,37.95],[132,37.9]];
-const north=[[123,39.8],[124.7,39.85],[125.4,40.12],[125.8,40.84],[126.14,40.23],[126.9,39.9],[127.3,40.53],[128.2,40.66],[129.35,41.34],[132,41.7]];
-const january=[[123,36.87],[126.5,36.9],[126.85,37.04],[127.13,37.13],[127.57,37.29],[127.92,37.23],[128.4,37.25],[128.74,37.42],[129.15,37.41],[132,37.43]];
-const stalemate=[[123,37.8],[126,37.9],[126.58,37.92],[126.93,38.05],[127.27,38.22],[127.55,38.12],[127.95,38.22],[128.25,38.16],[128.5,38.52],[132,38.55]];
-const mdl=[[123,37.7],[126.13,37.76],[126.62,37.91],[126.91,38.02],[127.18,38.3],[127.53,38.32],[127.8,38.28],[128.14,38.31],[128.38,38.61],[132,38.61]];
-const fronts=[parallel,seoul,perimeter,recapture,north,parallel,january,stalemate,mdl].map(row=>row.map(project));
+import {clamp,ease as smooth,mix,type XY} from "./goryeo-geometry";
+import {advances,fronts,northOf,parallelY as parallelMapY,project,warFront} from "./korean-war-front";
+import {locator,makeOverview,paintHistory} from "./campaign-overview";
 const blue="#97d8ff";
 const format=new Intl.NumberFormat("ko-KR");
 // Track a point on each successive front, away from the two offshore endpoints.
@@ -30,10 +17,60 @@ export async function loadTerrain(){
     if(!r.ok)throw Error("해안선 로딩 실패");
     return r.json() as Promise<{korea:string;mainland:string;context:string;division:XY[]}>;
   }),units.decode(),relief.decode()]);
-  return {units,relief,korea:new Path2D(paths.korea),mainland:new Path2D(paths.mainland),
-    context:new Path2D(paths.context),division:paths.division};
+  const korea=new Path2D(paths.korea),mainland=new Path2D(paths.mainland);
+  const overview=makeOverview(korea,[korea],advances.map(outline),"korea");
+  return {units,relief,korea,mainland,overview,context:new Path2D(paths.context),division:paths.division};
 }
-export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof loadTerrain>>,index:number,t:number,previous:number,travel:number,wide:boolean){
+
+function outline(points:XY[]){
+  const path=new Path2D();
+  for(const p of points)path.lineTo(...p);
+  path.closePath();
+  return path;
+}
+
+const allied="#356a9f",opposing="#a6473d";
+type Terrain=Awaited<ReturnType<typeof loadTerrain>>;
+
+// Both views use one front in atlas coordinates. The historical layer can
+// show through the current front as soon as the Incheon beachhead opens.
+function territory(data:Terrain,index:number,frame:ReturnType<typeof warFront>){
+  const {line,boundary,beachhead}=frame;
+  const current=outline(northOf(line));
+  const edge=new Path2D();
+  for(const point of line)edge.lineTo(...point);
+  const history=data.overview.history[index];
+  return (c:CanvasRenderingContext2D,scale:number,small:boolean)=>{
+    c.save();
+    // Offshore islands keep their prewar colors. Ships never extend the land front.
+    c.clip(data.korea);
+    c.fillStyle=opposing;c.fillRect(0,0,MAP_WIDTH,parallelMapY);
+    c.clip(data.mainland);
+    c.fillStyle=allied;c.fillRect(0,0,MAP_WIDTH,MAP_HEIGHT);
+    c.save();
+    c.beginPath();c.rect(0,parallelMapY,MAP_WIDTH,MAP_HEIGHT-parallelMapY);c.clip();
+    paintHistory(c,data.overview,history,scale,small);
+    c.restore();
+    c.save();
+    if(beachhead){
+      c.beginPath();c.rect(0,0,MAP_WIDTH,MAP_HEIGHT);
+      c.moveTo(beachhead.center[0]+beachhead.rx,beachhead.center[1]);
+      c.ellipse(...beachhead.center,beachhead.rx,beachhead.ry,0,0,Math.PI*2);c.clip("evenodd");
+    }
+    c.fillStyle=opposing;c.fill(current);
+    c.restore();
+    c.lineJoin="round";c.lineCap="round";
+    if(!small){
+      c.globalAlpha=.33;c.globalCompositeOperation="multiply";
+      c.drawImage(data.relief,0,0,MAP_WIDTH,MAP_HEIGHT);
+      c.globalAlpha=1;c.globalCompositeOperation="source-over";
+      c.strokeStyle="#fff8dd";c.lineWidth=5/scale;c.stroke(edge);
+    }
+    c.strokeStyle=boundary?"#ffd679":"#ffb876";c.lineWidth=(small?3.5:2.5)/scale;c.stroke(edge);
+    c.restore();
+  };
+}
+export function drawCampaign(el:HTMLCanvasElement,data:Terrain,index:number,t:number,previous:number,travel:number,wide:boolean){
   const w=el.clientWidth,h=el.clientHeight,ratio=Math.min(devicePixelRatio,2);
   if(!w||!h)return;
   if(el.width!==Math.round(w*ratio)||el.height!==Math.round(h*ratio)){
@@ -57,29 +94,17 @@ export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof
     c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.stroke();c.setLineDash([]);
   }
   const transform=new DOMMatrix([scale,0,0,scale,x,y]);
-  const land=new Path2D(),other=new Path2D(),mainland=new Path2D();
-  mainland.addPath(data.mainland,transform);
+  const land=new Path2D(),other=new Path2D();
   land.addPath(data.korea,transform);other.addPath(data.context,transform);
   c.fillStyle="#27343d";c.fill(other);
-  c.fillStyle="#356a9f";c.fill(land);
-  const parallelY=view(fronts[0][0])[1];
-  c.save();c.clip(land);c.fillStyle="#a6473d";c.fillRect(0,0,w,Math.max(0,parallelY));c.restore();
-  const progress=smooth(index===2?(t-.22)/.78:index===1?t*1.32:t);
-  const boundary=index===7&&t>.68;
-  const front=boundary?data.division.map(view):fronts[index].map((p,i)=>view(mix(p,fronts[index+1][i],progress)));
-  c.save();c.clip(mainland);
-  c.fillStyle="#356a9f";c.fillRect(0,0,w,h);
-  c.beginPath();
-  for(const p of front)c.lineTo(...p);
-  c.lineTo(w+2000,front[front.length-1][1]);c.lineTo(w+2000,-2000);c.lineTo(-2000,-2000);c.lineTo(-2000,front[0][1]);c.closePath();
-  c.fillStyle="#a6473d";c.fill();
-  if(index===2&&t>.21){
-    c.fillStyle="#356a9f";c.beginPath();c.ellipse(...at("인천"),scale*53*smooth((t-.21)*1.6),scale*24*smooth((t-.21)*1.6),0,0,Math.PI*2);c.fill();
-  }
-  c.globalAlpha=.33;c.globalCompositeOperation="multiply";
-  c.drawImage(data.relief,x,y,MAP_WIDTH*scale,MAP_HEIGHT*scale);
-  c.globalAlpha=1;c.globalCompositeOperation="source-over";
-  line(front,"#fff8dd",5);line(front,boundary?"#ffd679":"#ffb876",2.5);
+  c.fillStyle=allied;c.fill(land);
+  const parallelY=y+parallelMapY*scale;
+  const frame=warFront(index,t,data.division);
+  const {progress,boundary}=frame;
+  const front=frame.line.map(view);
+  const paint=territory(data,index,frame);
+  c.save();c.translate(x,y);c.scale(scale,scale);
+  paint(c,scale,false);
   c.restore();
   c.strokeStyle="#192838";c.lineWidth=1;c.stroke(land);
   line([[0,parallelY],[w,parallelY]],"#ffffff88",1.35,[6,5]);
@@ -133,6 +158,7 @@ export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof
     line(route,blue,3,[5,5]);unit(1,mix(route[0],route[1],smooth((t-.18)*2)));
     if(t>.48)sea(at("흥남"),view(project([129.95,38.72])),(t-.48)*2.6);
   }
+  const inset=wide?null:locator(c,data.overview,paint,compact,center,[w/scale,(h-clearance)/scale],w);
   const marker=mix(fronts[index][anchorIndices[index]],fronts[index+1][anchorIndices[index+1]],progress);
   const [cx,cy]=view(marker);
   // Move the totals out of the bends in the Pusan perimeter and the Yalu front.
@@ -146,6 +172,7 @@ export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof
   const avoid=(a:number,b:number,pad:number)=>boxes.some(box=>Math.abs(a-box.x)<box.rx+pad&&Math.abs(b-box.y)<box.ry+9);
   const insetX=compact?155:198,insetY=compact?121:160;
   boxes.push({x:insetX/2,y:insetY/2,rx:insetX/2,ry:insetY/2});
+  if(inset)boxes.push({x:inset.x+inset.w/2,y:inset.h/2,rx:inset.w/2,ry:inset.h/2});
   // Project both totals onto their respective sides of the moving front.
   for(const side of [1,0]){
     const sign=side===0?1:-1;
@@ -157,11 +184,17 @@ export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof
     const dy=side===1?-yalu*scale*82:pocket*size*.63;
     let a=Math.min(w-half-8,Math.max(half+8,cx+dx));
     let b=Math.min(h-fontSize-10,Math.max(42+fontSize,cy+sign*gap+dy));
-    if(b<insetY+fontSize&&a-half<insetX){
-      if(insetX+2*half+6<w)a=insetX+half+3;
-      else b=insetY+fontSize;
+    const margin=fontSize*1.25;
+    const left=b<insetY+margin?insetX+4:8;
+    const right=inset&&b<inset.h+margin?inset.x-4:w-8;
+    if(a-half<left||a+half>right){
+      if(right-left>=half*2)a=Math.min(right-half,Math.max(left+half,a));
+      else b=Math.max(b,(a-half<left?insetY:0)+margin,(a+half>right&&inset?inset.h:0)+margin);
     }
-    boxes.push({x:a,y:b,rx:half,ry:fontSize});
+    const offset=sign*fontSize*.73;
+    // The caption is on the outer side, leaving more room for places
+    // between the two numbers around the front itself.
+    boxes.push({x:a,y:b+offset*.3,rx:half,ry:fontSize*.85});
     c.translate(a,b);
     const angle=Math.atan2(front[6][1]-front[3][1],front[6][0]-front[3][0]);
     c.rotate(boundary?0:Math.max(-.18,Math.min(.18,angle)));
@@ -170,7 +203,6 @@ export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof
     c.strokeStyle=side===0?"#102e50":"#56211b";c.lineWidth=4;
     c.strokeText(value,0,0);c.fillStyle="#fff";c.fillText(value,0,0);
     const caption=counters[side].name+" 병력";
-    const offset=side===0?fontSize*.73:-fontSize*.73;
     c.font="800 "+(compact?11:13)+"px sans-serif";
     c.lineWidth=3;c.strokeText(caption,0,offset);
     c.fillStyle=side===0?"#bfebff":"#ffcfb5";c.fillText(caption,0,offset);
@@ -181,8 +213,15 @@ export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof
     c.textAlign="center";c.textBaseline="middle";c.lineJoin="round";
     c.strokeStyle="#0b1a2bd9";c.lineWidth=3;c.strokeText(text,a,b);c.fillStyle=color;c.fillText(text,a,b);
   }
-  if(parallelY>52&&parallelY<h-15)label("38선",w-29,parallelY-11);
-  if(boundary)label("군사분계선",Math.min(w-48,front[front.length-1][0]+42),front[front.length-1][1]-8);
+  if(parallelY>52&&parallelY<h-15){
+    const right=inset&&parallelY-22<inset.h?inset.x:w;
+    label("38선",right-29,parallelY-11);
+  }
+  if(boundary){
+    const [east,north]=front[front.length-1];
+    const right=inset&&north-18<inset.h?inset.x:w;
+    label("군사분계선",Math.min(right-48,east+42),north-8);
+  }
   const labels:City[]=wide?[...new Set<City>([stage.place,"서울","평양","부산","원산","대구"])]:stage.labels;
   const used:XY[]=[];
   for(const city of [stage.place,...labels.filter(city=>city!==stage.place)]){
@@ -195,15 +234,16 @@ export function drawCampaign(el:HTMLCanvasElement,data:Awaited<ReturnType<typeof
       c.lineWidth=1.7;c.strokeStyle="#25394a";c.stroke();
     }
     const dir=city==="인천"||city==="평양"||city==="판문점"||a>w-50?-1:1;
-    let lx=Math.min(w-23,Math.max(23,a+dir*(city.length*7+10)));
-    const free=()=>[b,b-18,b+18,b-36,b+36,b-54,b+54].find(v=>v>10&&v<h-10&&!avoid(lx,v,city.length*7)&&used.every(([u,z])=>Math.abs(v-z)>17||Math.abs(lx-u)>48));
-    let ly=free();
-    if(ly===undefined){
-      lx=Math.min(w-23,Math.max(23,a-dir*(city.length*7+10)));
-      ly=free();
+    const pad=city.length*7,near=dir*(pad+10),far=dir*(pad+54);
+    let lx=a,ly:number|undefined;
+    // Retain the focus label even between two large strength counters.
+    for(const dx of active?[near,-near,far,-far]:[near,-near]){
+      lx=Math.min(w-pad-6,Math.max(pad+6,a+dx));
+      ly=[b,b-18,b+18,b-36,b+36,b-54,b+54].find(v=>v>10&&v<h-10&&!avoid(lx,v,pad)&&used.every(([u,z])=>Math.abs(v-z)>17||Math.abs(lx-u)>48));
+      if(ly!==undefined)break;
     }
     if(ly===undefined)continue;
-    if(clear&&Math.abs(ly-b)>22)line([[a,b],[lx,ly]],"#ffffff9c",1);
+    if(clear&&(Math.abs(ly-b)>22||Math.abs(lx-a)>45))line([[a,b],[lx,ly]],"#ffffff9c",1);
     used.push([lx,ly]);label(city,lx,ly,active?"#ffdf88":"#ecf5fa");
   }
 }

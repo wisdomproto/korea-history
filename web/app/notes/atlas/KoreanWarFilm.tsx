@@ -5,6 +5,8 @@ import Image from "next/image";
 import {heritageSources} from "@/lib/heritage-photos";
 import {stages} from "./korean-war-stages";
 import {drawCampaign,loadTerrain} from "./korean-war-map";
+import {KoreanWarMapKey} from "./CampaignMapKey";
+import {warCounters} from "./war-counters";
 import MapPlayer,{type PlayerProps} from "./MapPlayer";
 import {WarNumbers,WarTotals,WarSources} from "./WarNumbers";
 import css from "./campaign-film.module.css";
@@ -36,6 +38,10 @@ export default function KoreanWarFilm(props:PlayerProps){
   return <>
     <MapPlayer {...props} paused={photoOpen} jumpRef={jump} title="6·25 전쟁" years="1950 — 1953" stages={stages} duration={7300} transition={1800}
       loadTerrain={loadTerrain} drawCampaign={drawCampaign}
+      mapKey={progress=>{
+        const [south,north]=warCounters(index,progress);
+        return <KoreanWarMapKey south={south.name} north={north.name}/>;
+      }}
       scoreboard={progress=><WarNumbers index={index} progress={progress}/>}>
       <WarSources index={index}/>
       <div className={css.commanders}>
@@ -57,7 +63,8 @@ export default function KoreanWarFilm(props:PlayerProps){
             <span style={{opacity:.75}}>0{i+1}</span>{s.title}
           </button>)}
         </nav>
-        <p className={atlas.eventDescription}>색은 각 진영의 대략적인 전선 범위를 나타냅니다. 고립된 부대와 후방의 교전 지역은 생략했습니다. 점선은 전쟁 전 38선입니다.</p>
+        <p className={atlas.eventDescription}>점선은 전쟁 전 38선입니다. 북한군과 중국군이 38선 이남으로 진출했다가 물러난 곳에는 사선이 남습니다. 미니맵에서는 이 지역을 갈색으로, 현재 보는 범위를 금색 테두리로 표시합니다.</p>
+        <p className={atlas.eventDescription}>전선과 누적 침입 범위는 육지의 주요 전선을 바탕으로 그린 개략도입니다. 고립된 부대와 후방의 교전 지역은 생략했습니다.</p>
         <a className={atlas.reference} href={"https://encykorea.aks.ac.kr/Article/"+links[index]} target="_blank" rel="noreferrer">한국민족문화대백과사전 · 상세 해설 ↗</a><br/>
         <a className={atlas.reference} href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-0-countries/" target="_blank" rel="noreferrer">해안선 · Natural Earth ↗</a>
       </div>
