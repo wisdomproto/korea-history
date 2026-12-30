@@ -27,3 +27,21 @@
 .balance{height:5px;border-radius:3px;overflow:hidden;background:#ed836d;margin-top:7px}
 .balance div{height:100%;background:#78bfff;border-right:2px solid white}
 .panel>.pair .side{align-self:stretch}
+
+.overlay{position:absolute;inset:0;pointer-events:none;font-variant-numeric:tabular-nums;z-index:1;color:#fff}
+.tally,.badge{position:absolute;top:12px;border:1px solid #dbedff29;background:#07111ee6;border-radius:9px;box-shadow:0 4px 16px #08142530}
+.tally{left:12px;width:180px;padding:10px 12px;line-height:1.25}
+.tally>b{font-size:22px;letter-spacing:.025em;font-weight:850;display:block}
+.tally>span{font-size:11px;color:#c4d3df}
+.tally h3{border-top:1px solid #fff3;padding-top:6px;margin:6px 0 3px;font-size:11px;font-weight:700;color:#e6eef7}
+.tally>div{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#ffa48f;font-weight:750}
+.tally>div:last-child{color:#9ed1ff}
+.tally strong{font-size:18px;letter-spacing:-.03em}
+.badge{right:12px;font-size:11px;padding:5px 8px;color:#d3e2ee}
+.overlay .balance{position:absolute;bottom:0;width:100%;margin:0;border-radius:0;height:5px}
+@container (max-width:540px){
+  .tally{top:7px;left:7px;padding:7px 8px;width:145px}
+  .tally>b{font-size:17px}.tally>span,.tally h3,.tally>div,.badge{font-size:10px}
+  .tally strong{font-size:15px}.tally h3{margin-top:4px;padding-top:4px}
+  .badge{top:7px;right:7px}
+}

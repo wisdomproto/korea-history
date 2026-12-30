@@ -6,7 +6,7 @@ import {heritageSources} from "@/lib/heritage-photos";
 import {stages} from "./korean-war-stages";
 import {drawCampaign,loadTerrain} from "./korean-war-map";
 import MapPlayer,{type PlayerProps} from "./MapPlayer";
-import {WarNumbers,WarTotals} from "./WarNumbers";
+import {WarNumbers,WarTotals,WarSources} from "./WarNumbers";
 import css from "./campaign-film.module.css";
 import atlas from "./atlas.module.css";
 
@@ -36,8 +36,8 @@ export default function KoreanWarFilm(props:PlayerProps){
   return <>
     <MapPlayer {...props} paused={photoOpen} jumpRef={jump} title="6·25 전쟁" years="1950 — 1953" stages={stages} duration={7300} transition={1800}
       loadTerrain={loadTerrain} drawCampaign={drawCampaign}
-      scoreboard={progress=><WarNumbers index={index} progress={progress}/>}
-      legend={<><span><i style={{background:"#175ba2"}}/>{index===0?"국군":"국군·유엔군"}</span><span><i style={{background:"#a53128"}}/>북한군</span>{index>=4&&<span><i style={{background:"#df8036"}}/>중국군</span>}</>}>
+      scoreboard={progress=><WarNumbers index={index} progress={progress}/>}>
+      <WarSources index={index}/>
       <div className={css.commanders}>
         <article style={{borderLeftColor:"#185e9b"}}><small>주요 인물</small><strong>{stage.person}</strong><p>{stage.role}</p></article>
         <article style={{borderLeftColor:"#ab7129"}}><small>시험 포인트</small><strong>{stage.key}</strong></article>

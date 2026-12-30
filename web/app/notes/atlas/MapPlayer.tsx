@@ -6,7 +6,7 @@ import css from "./campaign-film.module.css";
 export type PlayerProps={index:number;move:(n:number)=>void;exit:()=>void};
 type Scene={title:string;place:string;date:string;summary:string;phases:string[]};
 type Options<Terrain> = PlayerProps & {
-  title:string; years:string; stages:Scene[]; legend:ReactNode; lunar?:boolean;
+  title:string; years:string; stages:Scene[]; legend?:ReactNode; lunar?:boolean;
   children?:ReactNode; duration?:number; transition?:number;
   jumpRef?:Ref<(index:number)=>void>;
   paused?:boolean;
@@ -111,17 +111,19 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
         <div className={css.progress}><input type="range" min={0} max={stages.length-1} value={index} aria-label="전황 시점" aria-valuetext={stage.title} onChange={e=>jump(Number(e.target.value))}/><span>{index+1} / {stages.length}</span></div>
       </div>
       <div className={css.scene}>
-        <div className={css.sceneTop} style={{paddingRight:12}}>
+        {!scoreboard&&<div className={css.sceneTop} style={{paddingRight:12}}>
           <span className={css.date}>{stage.date} {lunar&&<small>음력</small>}</span>
           <div className={css.sides}>{legend}</div>
-        </div>
-        {scoreboard?.(t)}
+        </div>}
         <div className={css.battlePhase}>
           <strong>{moving?stage.place+" 방면으로 이동 중":stage.phases[phase]}</strong>
           <div className={css.phaseSteps}>{stage.phases.map((label,i)=><button key={label} title={label} aria-label={label} aria-pressed={!moving&&phase===i} onClick={()=>{setPlaying(false);setSingle(false);seek([0,.5,.94][i]*duration);}}>{i+1}</button>)}</div>
           <button disabled={!terrain} onClick={()=>{seek(0);setManual(false);setSingle(true);setPlaying(true);setWide(false);}}>↻ 장면 재생</button>
         </div>
+        <div className={scoreboard?css.liveMap:undefined}>
         {error?<button onClick={()=>{setError(false);setRetry(retry+1);}}>지도 다시 불러오기</button>:<canvas ref={canvas} className={css.map} style={{width:"100%"}} aria-label={stage.title+" 전황도"}/>}
+        {!error&&scoreboard?.(t)}
+        </div>
         <div className={css.caption}><span>{stage.place}</span><h3>{stage.title}</h3><p>{stage.summary}</p></div>
       </div>
       {children}

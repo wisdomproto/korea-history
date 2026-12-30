@@ -50,3 +50,7 @@
 
 .lossTrack{grid-column:1/-1;height:5px;border-radius:4px;background:#071b2866;overflow:hidden}.lossTrack>div{height:100%;background:#9cdcff;border-radius:4px}.redStrength .lossTrack>div{background:#ffb59d}.strengthCards .lossNote{color:#ffe0b0;font-size:10px;min-height:1.35em}.strengthCards strong{font-size:clamp(16px,2.4vw,26px)}
 @media(max-width:600px){.strengthCards strong{font-size:18px}.strengthCards .lossNote{font-size:10px}}
+
+.liveMap{position:relative;isolation:isolate;background:#0c2131;container-type:inline-size}
+.liveMap .map{height:clamp(450px,63vh,630px);aspect-ratio:auto}
+@container (max-width:540px){.liveMap .map{height:clamp(475px,138cqw,640px)}}
