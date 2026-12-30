@@ -17,7 +17,7 @@ async function coastline(south:boolean) {
   return {
     regional:new Path2D(coast(125,425,978,south?1190:780)),
     islands:south?new Path2D(coast(545,908,300,610)):null,
-    wide:south?new Path2D(coast(0,300,1600,1400)):null
+    wide:new Path2D(coast(0,300,1600,1400))
   };
 }
 

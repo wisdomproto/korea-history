@@ -1,8 +1,26 @@
-import {position, sites, type Site} from "./khitan-geography";
+import {advanceProgress, advances, khitanFront, position, sites, type Site} from "./khitan-geography";
 import {clamp, ease, mix, project, type XY} from "./goryeo-geometry";
 import {khitanCounters, stages} from "./khitan-stages";
-import {landscape, riverLabels, type Terrain} from "./goryeo-terrain";
-export {loadTerrain} from "./goryeo-terrain";
+import {landscape, loadTerrain as loadGoryeo, riverLabels} from "./goryeo-terrain";
+import {locator,makeOverview,paintHistory} from "./goryeo-overview";
+
+function sweptArea(from:XY,to:XY){
+  const area=new Path2D();
+  for(const p of khitanFront(to).border)area.lineTo(...p);
+  for(const p of khitanFront(from).border.reverse())area.lineTo(...p);
+  area.closePath();
+  return area;
+}
+
+export async function loadTerrain(){
+  const terrain=await loadGoryeo();
+  const country=new Path2D();
+  for(const region of terrain.goryeo)country.addPath(region);
+  // Leave room for the camera frame on both sides of the Yalu.
+  const overview=makeOverview(terrain,advances.map(a=>sweptArea(a.from,a.to)),84);
+  return {...terrain,country,overview};
+}
+type Terrain=Awaited<ReturnType<typeof loadTerrain>>;
 
 type Box={x:number;y:number;w:number;h:number};
 const format=new Intl.NumberFormat("ko-KR");
@@ -10,7 +28,7 @@ const tau=Math.PI*2;
 const gold="#ffe099";
 const add=([a,b]:XY,x:number,y:number):XY=>[a+x,b+y];
 
-export function drawCampaign(canvas:HTMLCanvasElement, terrain:Terrain, index:number,t:number,previous:number,travel:number,wide:boolean) {
+export function drawCampaign(canvas:HTMLCanvasElement, terrain:Terrain, index:number,t:number,previous:number,travel:number,wide:boolean,previousT=1) {
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h) return;
   const dpr=Math.min(window.devicePixelRatio,2);
@@ -23,7 +41,7 @@ export function drawCampaign(canvas:HTMLCanvasElement, terrain:Terrain, index:nu
   const stage=stages[index], {id}=stage;
   const talks=id==="talks",decisive=id==="guiju",retreat=id==="rescue"||decisive;
   const rout=decisive?ease(t,.58,.96):id==="rescue"?ease(t,.42,.95):0;
-  const last=position(previous,1), scene=position(index,t);
+  const last=position(previous,previousT), scene=position(index,t);
   const slide=ease(travel), front=mix(last.front,scene.front,slide);
   const center=wide?project(125.67,38.98):mix(last.center,scene.center,slide);
   const span=wide?365:last.span*(1-slide)+scene.span*slide+42*Math.sin(Math.PI*slide);
@@ -49,15 +67,17 @@ export function drawCampaign(canvas:HTMLCanvasElement, terrain:Terrain, index:nu
     c.drawImage(image,a-s/2,b-s/2,s,s);
   }
 
-  // The lead edge is transverse to the north-west/south-east invasion route.
-  // Its flanks bend back towards the Yalu as the advance deepens.
-  const reach=(44+Math.max(0,front[1]-730)*.16)*(decisive?1-.48*rout:1);
-  function edge(side:number,depth=0):XY {
-    const along=side*reach;
-    const ahead=depth-reach*(.57*side*side+.025*Math.sin(side*14)+.018*Math.sin(side*25));
-    return [front[0]+along*.8+ahead*.6,front[1]-along*.6+ahead*.8];
+  const {reach,edge,border}=khitanFront(front,decisive?rout:0);
+  const now=advanceProgress(index,t);
+  const prior=travel===1?now:advanceProgress(previous,previousT);
+  const progress=prior+(now-prior)*slide;
+  const completed=Math.floor(progress);
+  let seen=terrain.overview.history[completed];
+  if(progress>completed){
+    const {from,to}=advances[completed];
+    seen=new Path2D(seen);
+    seen.addPath(sweptArea(from,mix(from,to,progress-completed)));
   }
-  const border=Array.from({length:61},(_,i)=>edge(i/30-1));
   const zone=new Path2D();
   for(const p of border)zone.lineTo(...p);
   if(decisive) {
@@ -76,17 +96,27 @@ export function drawCampaign(canvas:HTMLCanvasElement, terrain:Terrain, index:nu
   zone.closePath();
   const stroke=new Path2D();
   for(const p of border)stroke.lineTo(...p);
+  const crossingY=advances[0].from[1];
+  function paint(c:CanvasRenderingContext2D,scale:number,small=false){
+    c.save();
+    if(!small)c.clip(terrain.country,"evenodd");
+    paintHistory(c,terrain.overview,seen,scale,small);
+    c.restore();
+    c.save();
+    c.globalAlpha=decisive?1-rout:ease(front[1],crossingY,crossingY+16);
+    const occupiedLand=c.createLinearGradient(...front,...edge(0,-Math.max(28,front[1]-710)*1.24));
+    occupiedLand.addColorStop(0,"#cf5039ca");occupiedLand.addColorStop(.7,"#c94934a1");
+    occupiedLand.addColorStop(1,"#cd483300");
+    c.fillStyle=small?"#f26045":decisive?"#cd4734b8":occupiedLand;
+    c.fill(zone);
+    const frontLine=decisive?zone:stroke;
+    if(!small){c.strokeStyle="#702e22a6";c.lineWidth=6/scale;c.stroke(frontLine);}
+    c.strokeStyle="#ffd598";c.lineWidth=(small?2.8:2.6)/scale;c.stroke(frontLine);
+    c.restore();
+  }
   c.save();c.translate(x,y);c.scale(scale,scale);
   c.clip(terrain.shore,"evenodd");
-  const occupiedLand=c.createLinearGradient(...front,...edge(0,-Math.max(28,front[1]-710)*1.24));
-  occupiedLand.addColorStop(0,"#cf5039ca");occupiedLand.addColorStop(.7,"#c94934a1");
-  occupiedLand.addColorStop(1,"#cd483300");
-  c.globalAlpha=decisive?1-rout:ease(front[1],720,737);
-  c.fillStyle=decisive?"#cd4734b8":occupiedLand;c.fill(zone);
-  const frontLine=decisive?zone:stroke;
-  c.strokeStyle="#702e22a6";c.lineWidth=6/scale;c.stroke(frontLine);
-  c.strokeStyle="#ffd598";c.lineWidth=2.6/scale;c.stroke(frontLine);
-  c.globalAlpha=1;
+  paint(c,scale);
   c.strokeStyle="#153e55";c.lineWidth=Math.max(3/scale,1.17);c.stroke(terrain.water);
   c.strokeStyle="#85d3e5";c.lineWidth=Math.max(1.4/scale,.64);c.stroke(terrain.water);
   c.restore();
@@ -245,6 +275,9 @@ export function drawCampaign(canvas:HTMLCanvasElement, terrain:Terrain, index:nu
 
   const topLeft:Box={x:0,y:0,w:compact?156:197,h:compact?132:158};
   occupied.push(topLeft,{x:w-141,y:0,w:141,h:47});
+  const inset=wide?null:locator(c,terrain.overview,paint,compact,
+    [center[0],center[1]-clearance/(2*scale)],[w/scale,h/scale],w);
+  if(inset)occupied.push(inset);
   function free(a:number,b:number,rx:number,ry:number) {
     return a>=rx+4&&a<=w-rx-4&&b>=ry+5&&b<=h-ry-7&&
       occupied.every(o=>a+rx<o.x||a-rx>o.x+o.w||b+ry<o.y||b-ry>o.y+o.h);
@@ -352,7 +385,8 @@ export function drawCampaign(canvas:HTMLCanvasElement, terrain:Terrain, index:nu
     // pixels apart in the overview. Callouts follow the outer ring in order.
     const left=Math.max(35,Math.min(...ring.map(p=>p[0]))-45);
     const right=Math.min(w-35,Math.max(...ring.map(p=>p[0]))+45);
-    const top=Math.max(left<topLeft.w+32?topLeft.h+16:56,ring[0][1]-9);
+    const top=Math.max(left<topLeft.w+32?topLeft.h+16:56,ring[0][1]-9,
+      inset&&right+32>inset.x?inset.h+16:0);
     const step=Math.max(32,(ring[4][1]-top)/2);
     for(const [i,name] of scene.labels.entries()){
       if(reveal*ring.length<i)continue;

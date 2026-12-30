@@ -2,7 +2,8 @@ import {ease,mix,project,type XY} from "./goryeo-geometry";
 import {landscape,loadTerrain as goryeoTerrain,picture,riverLabels} from "./goryeo-terrain";
 import {position,sites,type Site} from "./mongol-geography";
 import {across as alongFront,fieldAt,fighting} from "./mongol-front";
-import {makeTerritory,territoryFrame,locator} from "./mongol-territory";
+import {makeTerritory,territoryFrame} from "./mongol-territory";
+import {locator} from "./goryeo-overview";
 import {civilianCaptives,mongolCounters,stages} from "./mongol-stages";
 
 export async function loadTerrain(){
@@ -336,8 +337,8 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
     [0,0,compact?156:198,compact?132:158],[w-141,0,w,47]
   ];
   if(!wide){
-    locator(c,terrain.territory,frame.paint,compact,[cx,cy],[w/scale,h/scale],w);
-    boxes.push([w-(compact?92:119),0,w,compact?153:196]);
+    const box=locator(c,terrain.territory,frame.paint,compact,[cx,cy],[w/scale,h/scale],w);
+    boxes.push([box.x,box.y,w,box.h]);
   }
   function free([a,b]:XY,rx:number,ry:number){
     return a-rx>3&&a+rx<w-3&&b-ry>5&&b+ry<h-6&&

@@ -2,6 +2,7 @@
 
 import {useRef} from "react";
 import MapPlayer, {type PlayerProps} from "./MapPlayer";
+import GoryeoMapKey from "./GoryeoMapKey";
 import {drawCampaign, loadTerrain} from "./khitan-map";
 import {khitanCounters, overview, stages} from "./khitan-stages";
 import css from "./campaign-film.module.css";
@@ -16,14 +17,16 @@ const figures = [
 ];
 const number = new Intl.NumberFormat("ko-KR");
 
-function Tally({index,t}:{index:number;t:number}) {
+function Tally({index,t,previous,travel}:{index:number;t:number;previous:number;travel:number}) {
   const stage=stages[index];
+  const prior=stages[previous];
+  const between=travel<1&&previous+1===index&&prior.invasion!==stage.invasion;
   const counters=khitanCounters(index,t);
   const [blue,red]=counters.map(c=>c.strength);
   return <section className={score.overlay} aria-label="고려·거란 전황 수치">
-    <div className={score.tally}>
-      <b className={styles.date}>{stage.date}</b>
-      <span>제{stage.invasion}차 침입 · 음력</span>
+    <div className={score.tally+" "+styles.tally}>
+      <b className={styles.date}>{between?parseInt(prior.date)+" → "+parseInt(stage.date)+"년":stage.date}</b>
+      <span>{between?prior.invasion+"차 철수 → "+stage.invasion+"차 침입":"제"+stage.invasion+"차 침입 · 음력"}</span>
       <h3>누적 사상자 · 모의</h3>
       {[1,0].map(i=><div key={i}>
         <span>{i?"거란":"고려"}</span>
@@ -42,9 +45,10 @@ export default function KhitanFilm(props:PlayerProps) {
   const bothGoryeo=stage.id==="rescue"||stage.id==="guiju";
   return <>
     <MapPlayer {...props} jumpRef={jump} title="고려·거란 전쟁" years="993 — 1019" stages={stages}
-      duration={10000} transition={2200} transitionInOverview
+      duration={10000} transition={2200} transitionInOverview="includeSteps"
       loadTerrain={loadTerrain} drawCampaign={drawCampaign}
-      scoreboard={t=><Tally index={index} t={t}/>}>
+      mapKey={<GoryeoMapKey enemy="거란"/>}
+      scoreboard={(t,travel,previous)=><Tally index={index} t={t} travel={travel} previous={previous}/>}>
       <section className={score.panel} aria-label="병력 자료">
         <details>
           <summary>기록에 나온 병력과 모의 수치 구분</summary>
@@ -74,7 +78,8 @@ export default function KhitanFilm(props:PlayerProps) {
             <span>{s.invasion}차</span>{s.title}
           </button>)}
         </nav>
-        <p className={atlas.eventDescription}>푸른색은 고려군, 붉은색은 거란군의 활동 범위입니다. 전선은 진격과 후퇴를 보여 주기 위한 개략선으로, 성마다 실제 지배 상황은 달랐습니다.</p>
+        <p className={atlas.eventDescription}>붉은색은 거란군의 현재 전선입니다. 거란군이 물러나도 침입을 겪은 지역에는 사선이 남습니다. 범위는 진격 경로를 따라 단순화했으며 성마다 실제 지배 상황은 달랐습니다.</p>
+        <p className={atlas.eventDescription}>작은 지도의 금색 테두리가 현재 보고 있는 지역입니다. 전체 전황을 누르면 압록강에서 개경까지 한눈에 볼 수 있습니다.</p>
         <p className={atlas.eventDescription}>{figures[stage.invasion-1]}</p>
         <a className={atlas.reference} href={stage.reference[1]} target="_blank" rel="noreferrer">{stage.reference[0]} ↗</a>
         <br/><a className={atlas.reference} href={overview} target="_blank" rel="noreferrer">우리역사넷 · 전쟁의 배경과 전개 ↗</a>

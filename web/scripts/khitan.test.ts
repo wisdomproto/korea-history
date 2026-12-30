@@ -1,8 +1,47 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {khitanCounters, khitanSceneFor, stages} from "../app/notes/atlas/khitan-stages";
-import {position, six, sites} from "../app/notes/atlas/khitan-geography";
+import {advanceProgress, advances, khitanFront, position, six, sites} from "../app/notes/atlas/khitan-geography";
+import {mix} from "../app/notes/atlas/goryeo-geometry";
 import {noteTarget} from "../lib/atlas-navigation";
+
+test("세 차례의 침입 범위가 누적되고 담판과 퇴각 뒤에도 그대로 남는다",()=>{
+  let reached=0;
+  for(const [i,stage] of stages.entries()){
+    if(i)assert.equal(advanceProgress(i,0),reached);
+    const start=advanceProgress(i,0);
+    for(let step=0;step<=100;step++){
+      const now=advanceProgress(i,step/100);
+      assert.ok(now>=reached&&now<=advances.length);
+      if(["talks","rescue","guiju"].includes(stage.id))assert.equal(now,start);
+      reached=now;
+    }
+  }
+  assert.equal(reached,advances.length);
+  assert.equal(advanceProgress(7,.47),advanceProgress(8,1));
+  const at=(i:number,t:number)=>advances.slice(0,Math.floor(advanceProgress(i,t)));
+  assert.deepEqual([...new Set(at(8,1).map(a=>stages[a.index].invasion))],[1,2,3]);
+  // Rewind from Guiju to the negotiations. The second invasion must disappear.
+  assert.ok(at(5,1).some(a=>a.to===sites.개경));
+  assert.ok(at(1,1).every(a=>stages[a.index].invasion===1));
+  assert.ok(!at(4,.5).some(a=>a.to===sites.개경));
+});
+
+test("누적 영역의 끝은 재생 중인 거란군 전선의 실제 위치와 일치한다",()=>{
+  for(const [i,leg] of advances.entries()){
+    if(leg.start===leg.end)continue;
+    for(const part of [.1,.5,.9]){
+      const t=leg.start+(leg.end-leg.start)*part;
+      const progress=advanceProgress(leg.index,t);
+      assert.equal(Math.floor(progress),i);
+      const head=mix(leg.from,leg.to,progress-i);
+      const {front}=position(leg.index,t);
+      const {border}=khitanFront(head);
+      const middle=border[Math.floor(border.length/2)];
+      assert.ok(Math.hypot(middle[0]-front[0],middle[1]-front[1])<1e-8);
+    }
+  }
+});
 
 test("고려 연대표에서 같은 사건을 공유하는 장면까지 복원한다",()=>{
   for(const [i,stage] of stages.entries()){

@@ -75,6 +75,46 @@ const shots: Record<typeof stages[number]["id"],Shot>={
   }
 };
 
+// Both the ranks and the area swept by them use the same curved front.
+export function khitanFront(front:XY,collapse=0){
+  const reach=(44+Math.max(0,front[1]-730)*.16)*(1-.48*collapse);
+  function edge(side:number,depth=0):XY {
+    const along=side*reach;
+    const ahead=depth-reach*(.57*side*side+.025*Math.sin(side*14)+.018*Math.sin(side*25));
+    return [front[0]+along*.8+ahead*.6,front[1]-along*.6+ahead*.8];
+  }
+  const border=Array.from({length:61},(_,i)=>edge(i/30-1));
+  return {reach,edge,border};
+}
+
+// These campaigns advance from the Yalu towards the south-east. The opening
+// shot already starts at Bongsan. Holds, withdrawals and the flight to Guiju
+// add no new ground to the accumulated extent.
+export const advances=[
+  {index:0,start:0,end:0,from:crossing,to:sites.봉산},
+  ...stages.flatMap(({id},index)=>{
+    const {march}=shots[id];
+    return march.slice(1).flatMap(([end,to],i)=>{
+      const [start,from]=march[i];
+      return to[1]>from[1]?[{index,start,end,from,to}]:[];
+    });
+  })
+];
+
+// The integer part indexes a cached union. The fraction grows the next
+// strip with the active front, regardless of playback speed or seek order.
+export function advanceProgress(index:number,t:number){
+  let count=0;
+  for(const segment of advances){
+    if(segment.index>index)break;
+    if(segment.index===index&&t<segment.end){
+      return count+ease(t,segment.start,segment.end);
+    }
+    count++;
+  }
+  return count;
+}
+
 export function position(index:number,t:number) {
   const id=stages[index].id;
   const {focus,span,march,target,labels}=shots[id];
