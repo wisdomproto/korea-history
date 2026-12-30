@@ -2,10 +2,11 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const root = '.exam-sources/pools/';
-const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론'];
+const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론','회계원리','지방세법','관세법개론','간호관리','지역사회간호학','공중보건','보건행정','의료관계법규','응용역학개론','토목설계'];
 const selected = process.argv.filter(arg => subjects.includes(arg));
 const wanted = selected.length ? selected : subjects;
-const stems = fs.readdirSync(root).filter(name => !name.startsWith('관세사-') && wanted.some(subject => name.endsWith('-'+subject+'.json') || name.endsWith('-'+subject+'구.json') || (subject === '컴퓨터일반' && name === '계리직공무원-컴퓨터-일반.json')));
+const aliases = {'컴퓨터일반':['계리직공무원-컴퓨터-일반.json'],'간호관리':['9급-지방직-공무원-서울시-간호관리8급.json'],'지역사회간호학':['9급-지방직-공무원-서울시-지역사회간호.json']};
+const stems = fs.readdirSync(root).filter(name => !name.startsWith('관세사-') && wanted.some(subject => name.endsWith('-'+subject+'.json') || name.endsWith('-'+subject+'구.json') || aliases[subject]?.includes(name)));
 const reviews = new Map();
 function review(stem, id, number, answer, topic, reasons, term, alternative, prompt) {
   const key = `${stem}:${id}:${number}`;
@@ -40,7 +41,7 @@ for (const entry of all) if (reviews.has(entry.key)) verifiedSignatures.set(entr
 // option; the other choices explain which required statements were omitted.
 function optionReasons(q, record) {
   const statements = q.choices.every(choice => !choice.text || /^[\sㄱ-ㅎ㉠-㉻①-⑳O○X×0-9,·()\-–→개명없음]+$/iu.test(choice.text)) && (q.images?.length || /(?:모두|몇 개|몇개|묶|조합|나열|순서|연결)/.test(q.text ?? ''));
-  if (!statements) return record.reasons;
+  if (!statements || !q.choices.some(choice => /[ㄱ-ㅎ㉠-㉻]/u.test(choice.text ?? ''))) return record.reasons;
   const correct = q.choices.find(choice => choice.number === q.correct_answer);
   const required = correct?.text?.match(/[ㄱ-ㅎ㉠-㉻]/g) ?? [];
   return q.choices.map(choice => {
@@ -61,7 +62,7 @@ function optionReasons(q, record) {
 // exam explanations. Worked calculations and historical-law caveats stay in the notes.
 function studyReasons(record) {
   const reasons = [...new Set(record.reasons)];
-  const useful = reasons.filter(reason => !/^(?:(?:[①②③④⑤]|\d번|이 (?:선지|보기)|해당 (?:선지|보기))(?:은|는|이|가)?\s*)?(?:정답이다|오답이다|맞다|틀리다|옳다|옳지 않다|해당하지 않는다|계산 결과와 다르다|정답이 아니다)\.?$/.test(reason.trim()));
+  const useful = reasons.filter(reason => !/^(?:(?:[①②③④⑤]|\d번|이 (?:선지|보기)|해당 (?:선지|보기))(?:은|는|이|가)?\s*)?(?:정답이다|오답이다|맞다|틀리다|옳다|옳지 않다|해당하지 않는다|계산 결과와 다르다|정답이 아니다)\.?$/.test(reason.trim()) && !reason.endsWith(' 에서 구한 결과와 다르다.'));
   return useful.length ? useful : reasons;
 }
 const totals = Object.fromEntries(stems.map(stem => [stem, {questions:0, choices:0, reviewed:0, reviewedChoices:0, duplicates:0}]));
