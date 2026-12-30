@@ -57,6 +57,9 @@
 .rail .button { font-size:13px; padding:10px 12px; gap:4px; }
 @media screen and (min-width:1536px) and (min-height:600px) { .rails:not(.atlas) { display:block; } }
 @media screen and (min-width:1800px) and (min-height:600px) { .rails.atlas { display:block; } }
+/* Embedded practice replaces the surrounding note's promos with the one under the explanation. */
+body:has([data-question-practice]) .rails,
+body:has([data-question-practice]) .slot:not([data-question-practice] *) { display:none; }
 @container (max-width:740px) {
   .banner { min-height:136px; padding:16px 3cqi; gap:3cqi; }
   .tag,.detail { font-size:13px; }

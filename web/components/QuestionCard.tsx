@@ -172,7 +172,7 @@ export default function QuestionCard({
   const isCorrect = selected === question.correctAnswer;
 
   return (
-    <div className={game.round}>
+    <div className={game.round} data-question-practice="">
       {(examNumber===undefined||question.archiveSource)&&<div className={game.hud}><Combo/><SoundSwitch/></div>}
       {examNumber !== undefined && !question.archiveSource && (
         <div className={game.hud}>

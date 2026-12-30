@@ -1,4 +1,5 @@
 import { premiumPage } from "@/components/PremiumPage";
+import PdfPromo from "@/components/PdfPromo";
 import {archiveStem} from "@/lib/pool-stem";
 import {commonCivilFor,commonCivilSubjects} from "@/lib/common-civil";
 import {commonCivilTheory} from "@/lib/common-civil-theory";
@@ -247,4 +248,9 @@ async function PerSubjectNotes({ params, searchParams }: PageProps) {
 }
 
 export const dynamic = "force-dynamic";
-export default premiumPage(PerSubjectNotes);
+export default premiumPage(async (props: PageProps) => (
+  <>
+    {await PerSubjectNotes(props)}
+    <PdfPromo className="mt-6" />
+  </>
+));

@@ -8,7 +8,9 @@ export function observePromo(link: HTMLAnchorElement, position: PromoPosition) {
   let inView = false;
   let finished = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const visible = () => document.visibilityState === "visible" && !document.querySelector("dialog[open]");
+  // A quiz dialog can show its own explanation banner, but covers page banners.
+  const visible = () => document.visibilityState === "visible" &&
+    Array.from(document.querySelectorAll("dialog[open]")).every(dialog => dialog.contains(link));
 
   function stopViewing() {
     finished = true;

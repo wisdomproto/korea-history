@@ -6,9 +6,10 @@ test('counts only continuous visible exposure or a quick click, once per banner'
   t.mock.timers.enable({ apis: ['setTimeout'] });
   const events: string[] = [];
   let dialog = false;
+  let insideDialog = false;
   let intersect: (fraction: number) => void = () => {};
   const doc = Object.assign(new EventTarget(), {
-    visibilityState: 'visible', querySelector: () => dialog ? {} : null,
+    visibilityState: 'visible', querySelectorAll: () => dialog ? [{ contains: () => insideDialog }] : [],
   });
   class Observer {
     constructor(callback: (entries: unknown[]) => void) {
@@ -81,6 +82,13 @@ test('counts only continuous visible exposure or a quick click, once per banner'
   listeners.get('auxclick')!({ button: 1, isTrusted: true });
   assert.deepEqual(events.slice(3), ['pdf_banner_view_left', 'pdf_banner_click_left']);
   disposeLeft();
+  dialog = true;
+  insideDialog = true;
+  const stopQuiz = observePromo(link, 'inline');
+  intersect(1);
+  tick();
+  stopQuiz();
+  assert.deepEqual(events.slice(5), ['pdf_banner_view_inline']);
   globals.window.location.hostname = 'localhost';
   observePromo(quick, 'inline');
   assert.equal(listeners.size, 0);

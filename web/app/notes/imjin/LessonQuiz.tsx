@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import PassageViewer from "@/components/PassageViewer";
+import PdfPromo from "@/components/PdfPromo";
 import AnswerStats, { StatisticsConsent, shareAnswer } from "@/components/AnswerStats";
 import { useAnswerTracking } from "@/components/QuestionWithTracking";
 import { getMarkedQuestionIds, toggleMarkedQuestion } from "@/lib/marked-questions";
@@ -77,7 +78,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
     catch { setNotice("헷갈림 표시를 저장할 수 없습니다."); }
   }
 
-  return <dialog ref={dialog} className={styles.quiz} aria-label={label + " 기출 풀이"}
+  return <dialog ref={dialog} className={styles.quiz} aria-label={label + " 기출 풀이"} data-question-practice=""
     onCancel={e => { e.preventDefault(); if (!expanded) onClose(); }}
     onClick={e => { if (e.target === e.currentTarget) onClose(); }}>
     <div className={styles.quizHead}>
@@ -123,6 +124,7 @@ export default function LessonQuiz({ item, group, expanded, onQuestion, onClose,
         <p>{guide.reason}</p>
       </div>}
       {answer.submitted?<AnswerStats key={q.id} id={q.id} correct={q.correctAnswer} selected={answer.choice}/>:<StatisticsConsent/>}
+      {answer.submitted && <PdfPromo className="my-2" />}
       {notice && <p role="alert">{notice}</p>}
     </div>
     <div className={styles.quizActions}>

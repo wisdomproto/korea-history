@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import ReviewStatus, { useReviewState } from "@/components/ReviewStatus";
 import BreadCrumb from "@/components/BreadCrumb";
+import PdfPromo from "@/components/PdfPromo";
 import { getWrongAnswers, guestReviewCount } from "@/lib/wrong-answers";
 
 interface ExamPlain {
@@ -71,6 +72,7 @@ export default function ExamWrongSummary({
       </p>
 
       <ReviewStatus />
+      <PdfPromo className="mb-4" />
 
       {mounted && withData.length === 0 && (
         <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center card-shadow">
