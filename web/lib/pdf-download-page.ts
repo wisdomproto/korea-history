@@ -64,12 +64,17 @@ main{width:min(100% - 36px,660px);margin:clamp(26px,7vh,76px) auto 32px}
 .label{color:#164ada;font-size:14px;font-weight:750}h1,h2{letter-spacing:-.05em;line-height:1.3}
 h1{font-size:clamp(28px,5vw,38px);margin:7px 0 12px}p,small,footer{color:#53647d}
 p{margin:0 0 26px}h2{font-size:20px;margin:0 0 5px}small,footer{font-size:14px}
+.warning{padding:18px 20px;margin-bottom:20px;border:1px solid #f6c5c1;border-radius:16px;background:#fff5f4}
+.warning h2{display:flex;align-items:center;gap:8px;color:#ae211e;font-size:18px;margin-bottom:8px;text-wrap:balance}
+.warning svg{flex:none}.warning p{font-size:15px;color:#573837;margin:0;line-height:1.65;letter-spacing:-.02em}
+.warning strong{color:#991d1b}
 form{display:flex;align-items:center;gap:20px;padding:22px 24px;background:white;border:1px solid #dce5f5;border-radius:18px;margin:14px 0;box-shadow:0 4px 16px #10337306}
 .cover{display:block;width:76px;height:auto;border-radius:3px;box-shadow:0 4px 11px #152a5924}
 button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;cursor:pointer;border:none;background:#194fe4;color:white;padding:12px 18px;margin-left:auto;border-radius:12px}
 button:hover:enabled{background:#1238af}button:disabled{background:#e7edf6;color:#596a83;cursor:default}
 footer{margin-top:26px;border-top:1px solid #d8e2ef;padding-top:18px}
 @media(max-width:535px){form{display:grid;grid-template-columns:72px 1fr;gap:12px 16px;padding:18px}.cover{grid-row:span 2;width:72px}button{margin:0;width:100%;padding:10px 6px;font-size:15px}h2{font-size:18px}.logo{margin-bottom:32px}}
+@media(max-width:535px){.warning{padding:15px;margin-bottom:16px}.warning h2{font-size:16px}.warning p{font-size:14px}}
 </style>
 </head>
 <body><main>
@@ -118,8 +123,17 @@ export async function verifiedDownload(request: Request, kind: "download" | "tri
   const view = `<div class="label">한능검 심화 · PDF 2권 세트${kind === "trial" ? " · 운영자 테스트" : ""}</div>
 <h1>내 PDF 내려받기</h1>
 <p id="notice">두 권을 각각 내려받아 기기에 저장해 주세요.</p>
+<section class="warning" aria-labelledby="usage-title">
+  <h2 id="usage-title">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2 3.5 5.5V11c0 5 3.5 8.5 8.5 11 5-2.5 8.5-6 8.5-11V5.5Z M12 7v5m0 4h.01"/>
+    </svg>PDF·링크 무단 공유 및 재판매 금지
+  </h2>
+  <p>모든 페이지에 <strong>주문별 고유 워터마크</strong>가 숨겨져 있습니다.
+  PDF가 유출되면 이 표시로 원래 주문을 확인할 수 있습니다.</p>
+</section>
 ${forms}
-<footer>본인 학습용 PDF입니다. 파일과 메일의 개인 다운로드 링크를 공유하지 마세요.<br>
+<footer>본인 학습을 위한 인쇄와 필기는 가능합니다.<br>
 ${kind === "trial" ? "테스트 링크는 발급 후 24시간 동안 유효합니다." : "다운로드 기한은 발송 메일에서 확인해 주세요."}</footer>
 `;
   return new Response(view, {
