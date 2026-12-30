@@ -16,6 +16,8 @@ import challengeStyles from "./blank-challenge.module.css";
 import { poolAlternative } from "@/lib/blank-answer";
 import {commonLanguageCardKey} from "@/lib/common-language";
 import {certificateSections, certificateSectionFor, certificateSectionPool} from "@/lib/cert-sections";
+import studyVisualIndex from "@/lib/study-visual-index.json";
+import { ChapterConceptMap, ConceptDiagram, SourceFigure, diagramFor, type SourceVisual, type VisualCatalog } from "./StudyConceptVisual";
 
 type Props = {
   stem: string;
@@ -62,6 +64,7 @@ function position(mask: number) {
 
 export default function PoolNotebook(props: Props) {
   const [pool, setPool] = useState<PoolData>();
+  const [visuals, setVisuals] = useState<{ stem: string; catalog: VisualCatalog }>({ stem: "", catalog: {} });
   const [error, setError] = useState(false);
   const options = useMemo(() => props.category === "cert" ? certificateSections(props.stem) : [], [props.category, props.stem]);
   const [section, setSection] = useState(() => options[0]?.id ?? "");
@@ -111,10 +114,29 @@ export default function PoolNotebook(props: Props) {
     });
     return () => ac.abort();
   }, [props.id, props.stem]);
+  useEffect(() => {
+    if (pool?.stem !== props.stem) return;
+    const ac = new AbortController();
+    const ids = [...new Set(pool.sources?.map(source => source.storageId) ?? [props.id])]
+      .filter(id => id in studyVisualIndex);
+    Promise.allSettled(ids.map(async id => {
+      const response = await fetch(`/study-visuals/${id}.json`, { signal: ac.signal });
+      if (!response.ok) throw Error("visual catalog unavailable");
+      return response.json() as Promise<VisualCatalog>;
+    })).then(results => {
+      if (ac.signal.aborted) return;
+      const catalog: VisualCatalog = {};
+      for (const result of results) if (result.status === "fulfilled") {
+        for (const [key, figures] of Object.entries(result.value)) (catalog[key] ??= []).push(...figures);
+      }
+      setVisuals({ stem: props.stem, catalog });
+    });
+    return () => ac.abort();
+  }, [pool, props.id, props.stem]);
   return (
     <main className={`${shell.course} ${styles.wrap}`}>
       {scopedPool ? (
-        <Book key={`${props.stem}:${activeSection}`} {...props} pool={scopedPool} certOptions={options} certSection={activeSection} selectCertSection={selectSection} />
+        <Book key={`${props.stem}:${activeSection}`} {...props} pool={scopedPool} visualCatalog={visuals.stem === props.stem ? visuals.catalog : {}} visualReady={visuals.stem === props.stem} certOptions={options} certSection={activeSection} selectCertSection={selectSection} />
       ) : error ? (
         <p>
           노트를 불러오지 못했습니다.{" "}
@@ -134,8 +156,8 @@ function Book({
   id,
   reference,
   history,
-  title, exam, examHome, subjects, category, theory,legacyTopics, certOptions, certSection, selectCertSection,
-}: Props & { pool: PoolData; certOptions: ReturnType<typeof certificateSections>; certSection: string; selectCertSection: (value: string) => void }) {
+  title, exam, examHome, subjects, category, theory,legacyTopics, certOptions, certSection, selectCertSection, visualCatalog, visualReady,
+}: Props & { pool: PoolData; certOptions: ReturnType<typeof certificateSections>; certSection: string; selectCertSection: (value: string) => void; visualCatalog: VisualCatalog; visualReady: boolean }) {
   const [mode, setMode] = useState<View>("core");
   const [tocOpen,setTocOpen] = useState(true);
   useEffect(()=>{setTocOpen(!window.matchMedia("(max-width:900px)").matches)},[]);
@@ -207,6 +229,29 @@ function Book({
     if(mode==="summary"&&concept){const index=selected.findIndex(([name])=>name===concept);if(index>0)selected.unshift(...selected.splice(index,1));}
     return selected;
   }, [catalog, unitId, unitByConcept, mode, concept]);
+  const studyVisuals = useMemo(() => {
+    const normalized = (value: string) => value.normalize("NFC").replace(/\s+/g, "").toLowerCase();
+    const seenSources = new Set<string>();
+    const seenDiagrams = new Set<string>();
+    const selected: { name: string; diagram?: NonNullable<ReturnType<typeof diagramFor>>; figure?: SourceVisual; paper?: number; number?: number }[] = [];
+    for (const [name, notes, rows] of list) {
+      const diagram = diagramFor(pool.stem, name);
+      const useDiagram = diagram && !seenDiagrams.has(diagram.id) ? diagram : undefined;
+      if (useDiagram) seenDiagrams.add(useDiagram.id);
+      const bodies = new Set(notes.map(note => normalized(note[0])));
+      let source: { figure: SourceVisual; paper: number; number: number } | undefined;
+      for (const [paper, number] of rows) {
+        if (sourceFilter && pool.sources?.[pool.paperSources?.[paper] ?? -1]?.stem !== sourceFilter) continue;
+        const key = `${pool.dates[paper]?.[0]}:${number}`;
+        if (seenSources.has(key)) continue;
+        const match = visualCatalog[key]?.find(item => normalized(item.topic) === normalized(name) || bodies.has(normalized(item.explanation)));
+        if (match) { source = { figure: match, paper, number }; seenSources.add(key); break; }
+      }
+      if (useDiagram || source) selected.push({ name, diagram: useDiagram, ...source });
+      if (selected.length >= 12) break;
+    }
+    return selected;
+  }, [list, pool, visualCatalog, sourceFilter]);
   const visibleUnits = useMemo(()=>{const matched=new Set(catalog.map(([name])=>unitByConcept.get(name)));return units.filter(unit=>matched.has(unit.id));},[units,catalog,unitByConcept]);
   useEffect(()=>{if(query.trim()&&visibleUnits.length&&!visibleUnits.some(unit=>unit.id===unitId)){setUnitId(visibleUnits[0].id);setConcept("");}},[query,visibleUnits,unitId]);
   const cards = useMemo(
@@ -306,6 +351,34 @@ function Book({
   }
   function pic(note: PoolNote) {
     return note[5] ? <Figure key={note[5]} src={cdn + note[5]} /> : null;
+  }
+  const featuredVisuals = [...studyVisuals.filter(item => item.diagram).slice(0, 1), ...studyVisuals.filter(item => item.figure && !item.diagram).slice(0, 1)];
+  function conceptVisual(name: string, featured = false) {
+    const item = studyVisuals.find(visual => visual.name === name);
+    if (!item || (!featured && featuredVisuals.includes(item))) return null;
+    return <div key={name}>
+      {item.diagram && <ConceptDiagram diagram={item.diagram} />}
+      {item.figure && item.paper !== undefined && item.number !== undefined && <SourceFigure figure={item.figure} cdn={cdn} citation={link(item.paper, item.number, 0, name)} />}
+    </div>;
+  }
+  function visualSpotlight() {
+    const supported = category === "civil" || pool.stem.startsWith("컴퓨터활용능력-");
+    if (!featuredVisuals.length && (!supported || !list.length)) return null;
+    const showIllustration = supported && visualReady && !studyVisuals.some(item => item.figure);
+    const showMap = supported && !featuredVisuals.some(item => item.diagram);
+    const points = list.flatMap(([name, notes, refs]) => {
+      const note = notes.find(item => item[7] === "summary" && item[0].length <= 180) ?? notes.find(item => item[0].length <= 180) ?? notes[0];
+      if (!note?.[0]) return [];
+      const needsAnswer = note[2] && note[1] && !note[0].includes(note[1]);
+      const sentences = note[0].split(/(?<=[.!?])\s+/);
+      const body = needsAnswer ? `${note[0]} → ${note[1]}` : sentences[0].length >= 24 && sentences[0].length <= 180 ? sentences[0] : note[0];
+      return [{ name, body, count: refs.filter(([paper]) => sourceMatches(paper)).length }];
+    }).sort((a, b) => b.count - a.count).slice(0, 4);
+    return <section aria-label="그림으로 이해하기">
+      <h3 className={paperStyles.sectionTitle}>그림으로 이해하기</h3>
+      {(showIllustration || showMap) && <ChapterConceptMap stem={pool.stem} subject={selectedCertTitle} title={unitTitle} points={points} showIllustration={showIllustration} showMap={showMap} />}
+      {featuredVisuals.map(item => conceptVisual(item.name, true))}
+    </section>;
   }
   function refs(rows: PoolRef[], name:string) {
     const filtered=rows.filter(([p])=>sourceMatches(p));
@@ -562,6 +635,7 @@ function Book({
           </div>
           {mode === "summary" && grouped ? (
             <StudyPaper exam={exam} subject={selectedCertTitle ?? title} chapter={selectedIndex?String(selectedIndex).padStart(2,"0"):undefined} heading={unitTitle}>
+              {visualSpotlight()}
               {!query.trim()&&!origin&&theory?.[unitId]?.map(part=><section key={part.title}>
                 <h3 className={paperStyles.sectionTitle}>{part.title} · 기본 이론</h3>
                 <div className={shell.body} dangerouslySetInnerHTML={{__html:part.html}}/>
@@ -577,6 +651,7 @@ function Book({
                     <p><StudyEmphasis body={note[0]} answer={note[1]}/>{note[2]&&!note[0].includes(note[1])&&<> → <mark>{note[1]}</mark></>}</p>
                     {note[6]==="choice"&&<small>원본 선지 문자 인식 · </small>}{link(note[3],note[4],0,name)}
                   </li>)}</ul>
+                  {conceptVisual(name)}
                   <details className={paperStyles.sourceList} data-screen-only><summary>관련 기출 {rows.filter(([p])=>sourceMatches(p)).length}문항</summary>{rows.filter(([p])=>sourceMatches(p)).map(([p,n,m])=>link(p,n,m,name))}</details></td>
                 </tr>)}</tbody>
               </table>:<p>일치하는 개념이 없습니다.</p>}
@@ -599,6 +674,7 @@ function Book({
           ) : (
             <>
               {grouped&&<div className={styles.row}><strong>{unitTitle}</strong><small>{list.length}개 개념 · 빈칸 {cards.length}개</small></div>}
+              {visualSpotlight()}
               {mode==="summary"&&pages>1&&pagination}
               {list
                 .slice(mode==="core"?0:page*pageSize,mode==="core"?5:page*pageSize+pageSize)
@@ -624,6 +700,7 @@ function Book({
                         <h2>{name}</h2>
                         <strong>관련 기출 {rows.filter(([p])=>sourceMatches(p)).length}문항</strong>
                       </div>
+                      {conceptVisual(name)}
                       {notes.slice(0, 2).map(fact)}
                       {notes.length > 2 && (
                         <details>

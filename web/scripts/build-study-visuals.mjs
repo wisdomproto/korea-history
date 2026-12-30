@@ -1,0 +1,80 @@
+import fs from 'node:fs';
+import { visualReviewedRows, directReviewedRows } from './pool-study-review.mjs';
+import { computerDirectRows } from './cert-computer-direct-review.mjs';
+import { spreadsheetVisualRows } from './cert-spreadsheet-visual-review.mjs';
+import { specificRows } from './cert-spreadsheet-review.mjs';
+import { visualRows } from './cert-computer-general-review.mjs';
+import { topicAliases } from './cert-computer-skills-review.mjs';
+
+const read = file => JSON.parse(fs.readFileSync(new URL(file, import.meta.url), 'utf8'));
+const index = read('../lib/pool-index.json');
+const priority = read('./civil-priority-reviewed-rows.json');
+const figureCue = /(?:아래|다음|주어진|제시된)\s*(?:의\s*)?(?:그림|도형|표|시트|지도|자료|SQL)|그림\s*(?:과\s*같|에서|은\s|에\s*나타)|그래프|차트|회로|도표|도식|구조도|표와\s*같|표를\s*(?:이용|보고)|워크시트|다이어그램|단면|모멘트도|하중도|파형|대화\s*상자|아이콘/;
+const visualExplanation = /그래프|차트|회로|도표|도식|구조도|단면|모멘트도|피스톤|전압|전류|파형|지도에서|축의|연결 구조|행렬|테이블|쿼리|셀 참조|그림\s*(?:의|에서|은)/;
+const output = new URL('../public/study-visuals/', import.meta.url);
+fs.mkdirSync(output, { recursive: true });
+const manifest = {};
+const totals = { computer: { questions: 0, figures: 0 }, civil: { questions: 0, figures: 0 } };
+const linkedStems = { computer: new Set(), civil: new Set() };
+
+function imagePath(image) {
+  const url = image?.url ?? '';
+  if (/^\/civil-exams\/[\w./-]+$/.test(url) && !url.includes('..')) return url;
+  if (!URL.canParse(url)) return '';
+  const path = new URL(url).pathname;
+  return /^\/cbt-images\/[\w./()-]+$/.test(path) && !path.includes('..') ? path : '';
+}
+
+function readableSize(path) {
+  const filename = path.split('/').at(-1);
+  const file = new URL(`../.exam-sources/pools/ocr/${filename}`, import.meta.url);
+  if (!fs.existsSync(file)) return true;
+  const bytes = fs.readFileSync(file);
+  if (bytes.length >= 10 && bytes.toString('ascii', 0, 3) === 'GIF') return bytes.readUInt16LE(6) >= 110 && bytes.readUInt16LE(8) >= 65;
+  if (bytes.length >= 24 && bytes.toString('ascii', 1, 4) === 'PNG') return bytes.readUInt32BE(16) >= 110 && bytes.readUInt32BE(20) >= 65;
+  return true;
+}
+
+for (const stem of Object.keys(index)) {
+  const computer = /^컴퓨터활용능력-[12]급$/.test(stem);
+  const civil = /공무원|^psat-|^군무원|^경찰|^소방공개|^해양경찰/.test(stem);
+  if (!computer && !civil) continue;
+  const file = new URL(`../.exam-sources/pools/${stem}.json`, import.meta.url);
+  if (!fs.existsSync(file)) continue;
+  const category = computer ? 'computer' : 'civil';
+  const catalog = {};
+  for (const paper of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+    const originalRows = computer
+      ? [...(computerDirectRows[paper.exam_id] ?? []), ...(spreadsheetVisualRows[paper.exam_id] ?? []), ...(specificRows[paper.exam_id] ?? [])]
+      : [...visualReviewedRows(paper.exam_id), ...directReviewedRows(paper.exam_id), ...(priority[stem]?.[paper.exam_id] ?? [])];
+    for (const question of paper.questions) {
+      const sourceKey = `${paper.exam_id}:${question.number}`;
+      const sourceText = question.originalText || question.text || '';
+      const visualReview = computer ? (visualRows[sourceKey] ?? []).map(row => [question.number, ...row]) : visualReviewedRows(paper.exam_id).filter(row => row[0] === question.number);
+      const rows = [...visualReview, ...originalRows.filter(row => row[0] === question.number)];
+      if (!rows.length) continue;
+      const images = (question.images ?? []).map(imagePath).filter(Boolean);
+      // Full-page civil scans are useful only for an explicitly reviewed diagram.
+      const paths = [...new Set(images.filter(path => (path.startsWith('/cbt-images/') || (visualReview.length && figureCue.test(sourceText))) && readableSize(path)))].slice(0, 2);
+      if (!paths.length || (!figureCue.test(sourceText) && !visualReview.some(row => visualExplanation.test(row[3] ?? '')))) continue;
+      const examples = catalog[sourceKey] ??= [];
+      for (const [, bits, originalTitle, body] of rows) {
+        if (!bits?.some(bit => bit <= 1) || !originalTitle || !body || body.length < 16) continue;
+        const topic = computer ? topicAliases[originalTitle] ?? originalTitle : originalTitle;
+        if (examples.some(example => example.topic === topic)) continue;
+        examples.push({ topic, explanation: body, paths });
+        linkedStems[category].add(stem);
+        if (examples.length >= 4) break;
+      }
+      if (!examples.length) delete catalog[sourceKey];
+    }
+  }
+  if (!Object.keys(catalog).length) continue;
+  const id = index[stem].id;
+  manifest[id] = Object.keys(catalog).length;
+  fs.writeFileSync(new URL(`${id}.json`, output), JSON.stringify(catalog));
+  totals[category].questions += Object.keys(catalog).length;
+  totals[category].figures += Object.values(catalog).flat().length;
+}
+fs.writeFileSync(new URL('../lib/study-visual-index.json', import.meta.url), JSON.stringify(manifest, null, 2) + '\n');
+for (const [category, counts] of Object.entries(totals)) console.log(category, { ...counts, pools: linkedStems[category].size });

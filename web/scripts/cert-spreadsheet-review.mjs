@@ -401,7 +401,7 @@ const topicConcepts = topicBank.map(line => {
 
 // Remaining question-specific review from the archived figures (including low-quality OCR)
 // and the original option text. The invalid question is recorded in the audit separately.
-const specificRows = {};
+export const specificRows = {};
 function fact(refs,name,body,answer='',alternate='',bits=[0,1,2,3,4,5]) {
   for(const ref of refs.split(' ')){
     const [id,num]=ref.split(':');

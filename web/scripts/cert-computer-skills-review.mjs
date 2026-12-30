@@ -6,7 +6,7 @@ import { reviewDatabase } from './cert-database-review.mjs';
 import { spreadsheetVisualRows } from './cert-spreadsheet-visual-review.mjs';
 import { computerDirectRows } from './cert-computer-direct-review.mjs';
 
-const topicAliases = {
+export const topicAliases = {
   '운영 체제목적': '운영체제의 목적과 성능 지표',
   '폴더의': '폴더 속성',
   '파일복사': '파일 복사와 이동',

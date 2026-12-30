@@ -1,0 +1,1 @@
+{"uh20160625:7":[{"topic":"베이즈 정리와 불량품 출처","explanation":"공장 A에서 생산량이 N_A이고 불량률이 p_A이면 전체 불량품 중 A의 불량품 비율은 N_Ap_A/ΣNᵢpᵢ이다. 각 공장 생산량과 불량률을 곱하여 비교한다.","paths":["/cbt-images/uh/uh20160625/uh20160625m7c1.gif"]},{"topic":"베이즈 정리","explanation":"베이즈 정리는 P(A|D)=P(A)P(D|A)/P(D)로 결과가 주어졌을 때 원인 집단의 조건부확률을 구한다.","paths":["/cbt-images/uh/uh20160625/uh20160625m7c1.gif"]}]}

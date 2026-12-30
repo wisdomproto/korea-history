@@ -1,0 +1,34 @@
+.visual{margin:16px 0 20px;padding:16px;border:1px solid #d5ded8;border-radius:12px;background:#f7faf7;color:#263d35;min-width:0;break-inside:avoid}
+.title{font-weight:800;font-size:16px;line-height:1.35;color:#285d4d;margin-bottom:12px}
+.visual p{margin:10px 0 0;font-size:14px;line-height:1.65;color:#33483d;overflow-wrap:anywhere}
+.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.flowItem{display:flex;align-items:center;gap:8px;flex:1 1 110px;min-width:0}
+.arrow{color:#b47436;font-weight:850;font-size:21px;flex-shrink:0}
+.node{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid #9fb9ab;background:white;border-radius:8px;padding:9px 8px;min-height:60px;flex:1;text-align:center;line-height:1.45}
+.node strong{font-size:14px;color:#235545}
+.node small{font-size:12px;color:#52685c}
+.tableScroll{overflow:auto;max-width:100%}
+.exampleTable{width:100%;border-collapse:collapse;table-layout:auto;background:white;font-size:13px;line-height:1.4}
+.exampleTable th,.exampleTable td{padding:9px 8px;border:1px solid #cbd9d0;text-align:center;vertical-align:middle}
+.exampleTable th{background:#dcebe2;color:#214b3d;font-weight:800}
+.exampleTable td[data-highlight=true]{background:#fff0bd;color:#714a13;font-weight:800}
+.formula{margin-top:12px;padding:10px 12px;border-radius:6px;background:white;border-left:3px solid #3e7962;color:#194936;font-size:14px;font-weight:750;overflow-wrap:anywhere}
+.barChart{display:grid;gap:10px;background:#fff;border:1px solid #d5ded8;padding:13px;border-radius:7px}.barRow{display:grid;grid-template-columns:42px minmax(0,1fr) 32px;gap:9px;align-items:center;font-size:13px}.barTrack{background:#eef3ee;height:20px;border-radius:3px;overflow:hidden}.bar{height:100%;background:#5b927b;border-radius:3px}.barRow strong{color:#244837;text-align:right}
+.images{display:flex;flex-direction:column;align-items:center;gap:8px}
+.images a{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;background:white;border:1px solid #e0e5df;border-radius:7px;padding:10px}
+.images img{display:block;max-width:100%;min-width:min(280px,100%);max-height:440px;object-fit:contain;width:auto;height:auto;margin:0 auto!important}
+.citation{margin-top:7px;font-size:12px;color:#326455}
+.citation a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.chapterVisual{display:flex;align-items:stretch;gap:14px;margin:0 0 18px;break-inside:avoid;min-width:0}
+.illustration{flex:0 1 210px;align-self:flex-start;margin:0;border:1px solid #d5ded8;border-radius:10px;overflow:hidden;background:#fff;min-width:0}
+.illustration img{display:block;width:100%;aspect-ratio:1;object-fit:contain;background:#fff}
+.illustration figcaption{padding:8px 10px;background:#f5f8f5;display:flex;flex-direction:column;gap:3px;font-size:12px;line-height:1.5;color:#52685c}.illustration figcaption strong{color:#285d4d;font-size:12px}
+.chapterMap{flex:1;min-width:0;border:1px solid #d5ded8;background:#f7faf7;border-radius:10px;padding:13px;display:flex;flex-direction:column;gap:12px}
+.mapTitle{display:flex;flex-direction:column;gap:4px;border-bottom:2px solid #82a99a;padding:3px 5px 11px;text-align:center}.mapTitle span{font-size:12px;font-weight:650;color:#5e7769}.mapTitle strong{font-size:17px;line-height:1.4;color:#285d4d}
+.mapGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mapPoint{min-width:0;background:#fff;border:1px solid #d2dfd7;border-radius:8px;padding:10px;position:relative}.pointTitle{display:flex;align-items:baseline;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#285d4d}.pointTitle strong{font-size:14px;line-height:1.4}.pointTitle small{font-size:11px;color:#65786d;white-space:nowrap}.mapPoint p{margin:6px 0 0;font-size:13px;line-height:1.55;color:#34483d;overflow-wrap:anywhere}.chapterMap[data-layout=calculation] .mapPoint{border-left:3px solid #4f9282}.chapterMap[data-layout=comparison] .mapPoint{border-top:3px solid #ba9351}.chapterMap[data-layout=concepts] .mapPoint{border-top:2px solid #81ac9a}
+.chapterVisual:has(.illustration):not(:has(.chapterMap)) .illustration{flex-basis:240px;max-width:100%}
+@media(max-width:720px){.chapterVisual{flex-direction:column}.illustration{flex-basis:auto;max-width:240px;width:100%;align-self:center}.mapGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.mapGrid{grid-template-columns:1fr}.chapterMap{padding:10px}.mapPoint{padding:9px}}
+@media(max-width:600px){.visual{padding:12px}.title{font-size:15px}.flowItem{flex-basis:95px}.node{padding:7px 5px}.node strong{font-size:13px}.exampleTable th,.exampleTable td{padding:7px 5px;font-size:12px}.visual p,.formula{font-size:13px}.images a{padding:5px}}
+@media print{.visual{background:#fff;padding:3mm;margin:3mm 0;border-radius:0;break-inside:avoid}.images img{max-height:75mm}.exampleTable th,.exampleTable td{font-size:9pt;padding:1.5mm}.visual p{font-size:9pt}.formula{font-size:9pt}.citation{font-size:8pt}.node strong{font-size:9pt}.node small{font-size:8pt}}
+@media print{.chapterVisual{flex-direction:row;gap:3mm;margin:3mm 0}.illustration{flex-basis:40mm;max-width:40mm}.chapterMap{padding:2mm}.mapPoint{padding:2mm}.mapPoint p,.pointTitle strong{font-size:9pt}.mapTitle strong{font-size:11pt}.mapTitle span,.pointTitle small,.illustration figcaption{font-size:8pt}}

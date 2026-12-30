@@ -1,0 +1,97 @@
+// Each position identifies a distinct, subject-specific panel in the generated
+// educational illustration sheets. Captions describe the scene, not test facts.
+type Illustration = { sheet: string; panel: number; alt: string };
+const picture = (sheet: string, panel: number, alt: string): Illustration => ({ sheet, panel, alt });
+
+const subjectPictures: [RegExp, Illustration][] = [
+  [/공직선거법/, picture("law", 1, "투표소와 투표함")],
+  [/헌법/, picture("law", 2, "헌법과 국가기관의 법적 구조")],
+  [/행정법/, picture("law", 3, "행정기관에서 처분 서류를 검토하는 장면")],
+  [/형사소송법|형법/, picture("law", 4, "법원의 형사재판 장면")],
+  [/경찰학|(?:^|-)수사(?:-|$)/, picture("law", 5, "증거와 수사 기록을 확인하는 장면")],
+  [/교정학/, picture("law", 6, "교정시설과 교정공무원")],
+  [/국제법/, picture("law", 7, "국제 협약을 논의하는 외교 대표")],
+  [/노동법/, picture("law", 8, "근로자와 사용자 사이의 계약 및 협의")],
+  [/관세법/, picture("law", 9, "수출입 화물 검사와 통관 서류")],
+  [/행정학/, picture("administration", 1, "공공정책을 논의하는 회의")],
+  [/지방세법|세법/, picture("administration", 6, "지방세 관련 부동산과 세무 서류")],
+  [/회계/, picture("administration", 4, "장부와 복식부기용 계산기")],
+  [/경제학|(?:^|-)사회(?:구|유공자)?(?:-|$)/, picture("administration", 5, "시장 거래와 경제 활동")],
+  [/사회복지/, picture("administration", 7, "가족과 상담하는 사회복지사")],
+  [/교육학/, picture("administration", 8, "교사와 학습자의 수업 활동")],
+  [/직업상담/, picture("administration", 9, "진로와 취업 상담")],
+  [/수학/, picture("science", 1, "좌표평면과 수학 그래프")],
+  [/통계학|자료해석/, picture("humanities", 9, "통계표와 막대그래프의 비교")],
+  [/과학|물리/, picture("science", 3, "진자와 용수철을 이용하는 물리 실험")],
+  [/화학공학/, picture("science", 6, "반응기, 분리 장치와 연결 배관")],
+  [/공업화학|화학/, picture("science", 4, "화학 실험용 유리 기구와 분자 모형")],
+  [/생물/, picture("science", 5, "현미경으로 관찰하는 동물 세포와 식물 세포")],
+  [/전기기기/, picture("science", 8, "회전자와 고정자를 포함한 전기 모터")],
+  [/전기이론/, picture("science", 7, "전지와 저항을 연결한 회로 실험")],
+  [/전자공학/, picture("science", 9, "회로기판과 전자 부품")],
+  [/무선공학|통신이론/, picture("engineering", 6, "안테나와 무선 신호 전파")],
+  [/네트워크보안|정보보호|정보시스템보안/, picture("computer", 5, "컴퓨터 데이터 보호와 잠금 장치")],
+  [/컴퓨터.*일반/, picture("computer", 1, "CPU, 메모리와 저장장치가 있는 컴퓨터 내부")],
+  [/건축계획/, picture("engineering", 1, "건축 평면도와 건축물 모형")],
+  [/응용역학/, picture("engineering", 2, "하중을 받은 보와 지점 지지 구조")],
+  [/건축구조|토목설계/, picture("engineering", 3, "구조물의 트러스와 철근")],
+  [/기계설계|기계일반/, picture("engineering", 4, "기어, 축과 베어링")],
+  [/자동차구조/, picture("engineering", 5, "자동차 엔진과 동력 전달 장치")],
+  [/환경공학/, picture("engineering", 8, "수처리 시설과 정화 과정")],
+  [/조경/, picture("engineering", 9, "공원 설계와 식재 계획")],
+  [/임업경영/, picture("agriculture", 1, "산림 자원 조사와 나무의 지름 측정")],
+  [/조림/, picture("agriculture", 2, "묘목 육성과 단계별 조림")],
+  [/식용작물/, picture("agriculture", 3, "벼와 곡물의 생육")],
+  [/재배학/, picture("agriculture", 4, "토양 단면과 작물의 뿌리")],
+  [/지적전산|지적측량/, picture("agriculture", 5, "필지 경계와 토지 측량")],
+  [/지적법규/, picture("agriculture", 6, "지적도와 토지 행정 서류")],
+  [/자료조직/, picture("humanities", 5, "도서관의 서가와 도서 분류")],
+  [/정보봉사/, picture("humanities", 6, "도서관 이용자의 정보 검색")],
+  [/간호관리/, picture("health", 1, "간호 인력의 병동 관리")],
+  [/지역사회간호/, picture("health", 2, "가정 방문 건강 관리")],
+  [/공중보건|보건행정/, picture("health", 3, "지역사회 위생과 공중보건 활동")],
+  [/의료관계법규/, picture("health", 4, "의료기관의 기록과 행정 절차")],
+  [/응급처치/, picture("health", 5, "교육용 마네킹을 활용한 심폐소생술 훈련")],
+  [/소방관계법규/, picture("health", 6, "소방 시설과 소방대 활동")],
+  [/소방학/, picture("health", 7, "연소의 기본 요소인 열, 연료와 공기")],
+  [/안전관리/, picture("health", 8, "산업 현장 기계 보호 장치와 안전 점검")],
+  [/재난관리/, picture("health", 9, "재난 대응과 대피 조정")],
+  [/선박일반/, picture("agriculture", 8, "선박의 선체와 내부 구획")],
+  [/항해/, picture("agriculture", 7, "항해용 나침반과 해도")],
+  [/우편/, picture("humanities", 7, "우체국의 우편물 분류와 발송")],
+  [/금융상식/, picture("humanities", 8, "은행 예금과 금융 상품")],
+  [/국어/, picture("humanities", 1, "국어의 문장 구성과 독해 학습")],
+  [/영어/, picture("humanities", 2, "영어 문장과 의사소통 학습")],
+  [/한국사/, picture("humanities", 4, "한국사의 유물과 역사 기록을 살펴보는 장면")],
+  [/언어논리|상황판단/, picture("humanities", 3, "문서와 조건의 논리적 관계 분석")],
+];
+
+export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (/^컴퓨터활용능력-/.test(stem)) {
+    if (certSubject === "데이터베이스 일반") return picture("computer", 9, "관계형 데이터베이스의 연결된 테이블");
+    if (certSubject === "스프레드시트 일반") {
+      if (/함수|수식|참조/.test(unitTitle)) return picture("computer", 7, "스프레드시트에서 조회 조건과 결과 셀을 비교하는 장면");
+      if (/분석|차트|매크로/.test(unitTitle)) return picture("computer", 8, "피벗 테이블과 차트를 이용한 자료 분석");
+      return picture("computer", 6, "스프레드시트의 셀과 선택 범위");
+    }
+    if (/운영체제|Windows|파일/.test(unitTitle)) return picture("computer", 2, "운영체제의 파일과 폴더 관리");
+    if (/멀티미디어|영상|그래픽/.test(unitTitle)) return picture("computer", 3, "래스터 픽셀과 벡터 곡선의 표현");
+    if (/네트워크|인터넷|통신/.test(unitTitle)) return picture("computer", 4, "라우터를 중심으로 연결된 네트워크");
+    if (/보안|암호/.test(unitTitle)) return picture("computer", 5, "데이터 암호화와 정보 보호");
+    return picture("computer", 1, "컴퓨터의 내부 구성 장치");
+  }
+  if (/행정학/.test(stem)) {
+    if (/조직|인사/.test(unitTitle)) return picture("administration", 2, "조직 내 구성원과 팀 사이의 관계");
+    if (/예산|재무/.test(unitTitle)) return picture("administration", 3, "정부 재무와 예산 관리");
+  }
+  if (/과학/.test(stem)) {
+    if (/생물|유전|생명/.test(unitTitle)) return picture("science", 5, "생물의 세포 모형");
+    if (/화학|물질|반응/.test(unitTitle)) return picture("science", 4, "물질의 분자 구조와 화학 실험");
+  }
+  if (/통계학/.test(stem) && /확률|분포/.test(unitTitle)) return picture("science", 2, "주사위와 공을 선택하는 확률 실험");
+  return subjectPictures.find(([pattern]) => pattern.test(stem))?.[1];
+}
+
+export function illustrationPath(illustration: Illustration) {
+  return `/study-illustrations/${illustration.sheet}-${String(illustration.panel).padStart(2, "0")}.webp`;
+}

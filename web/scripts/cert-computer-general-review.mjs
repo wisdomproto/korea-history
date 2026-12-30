@@ -221,7 +221,7 @@ group('멀티미디어와 그래픽',String.raw`
 \bVRML\b|가상\s*현실.*언어|멀티미디어.*저작\s*도구|Authoring	VRML은 웹에서 3차원 가상 장면을 표현하기 위해 개발된 과거의 마크업 형식이며 멀티미디어 저작 도구는 여러 매체 자료를 결합하고 상호작용을 구성한다.
 `);
 // The empty OCR images below were checked against the contact sheet and source choices.
-const visualRows = {
+export const visualRows = {
  'c120110320:13': [[[5],'Windows 시스템 정보','Windows 로고 키+Pause는 Windows XP에서 시스템 등록 정보를 열며 모든 창을 최소화하는 기능과 구분한다.']],
  'c120040215:19': [[[0,2,3,4,5],'네트워크 드라이브','네트워크 드라이브 연결은 다른 컴퓨터의 공유 자원에 로컬 드라이브 문자로 접근하는 기능이다. 그림 ③은 Windows 98의 네트워크 드라이브 아이콘이다.']],
  'c120020915:11': [[[0,2,3,4,5],'Windows 접근성 기능','Windows 98의 내게 필요한 옵션 아이콘은 휠체어 그림이다. 이 회차의 문항은 당시 모두 정답 처리되었으므로 특정 보기를 정답으로 암기하지 않는다.']],

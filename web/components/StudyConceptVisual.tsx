@@ -1,0 +1,119 @@
+import { useState, type ReactNode } from "react";
+import styles from "./study-visual.module.css";
+import { chapterIllustration, illustrationPath } from "@/lib/study-illustrations";
+
+export type SourceVisual = { topic: string; explanation: string; paths: string[] };
+export type VisualCatalog = Record<string, SourceVisual[]>;
+type Diagram = {
+  id: string;
+  subject: RegExp;
+  topic: RegExp;
+  title: string;
+  steps?: string[];
+  table?: string[][];
+  bars?: { label: string; value: number }[];
+  highlights?: string[];
+  formula?: string;
+  explanation: string;
+};
+
+const diagrams: Diagram[] = [
+  { id: "memory", subject: /^컴퓨터활용능력/, topic: /^(?:캐시 메모리|CPU 구성|주기억장치)$/, title: "CPU에서 저장장치까지", steps: ["CPU\n연산·제어", "캐시\n빠른 임시 저장", "RAM\n실행 중인 데이터", "SSD·HDD\n파일 장기 저장"], explanation: "CPU에 가까울수록 빠르고 용량은 작아지는 경향이 있다. 캐시는 자주 사용하는 데이터를 보관해 CPU와 RAM의 속도 차이를 줄인다." },
+  { id: "binary", subject: /^컴퓨터활용능력/, topic: /^(?:진법 변환|2진수|십진수)$/, title: "2진수의 자리값", table: [["자리값", "8", "4", "2", "1"], ["2진수", "1", "0", "1", "1"], ["계산", "8", "0", "2", "1"]], highlights: ["8", "2", "1"], formula: "1011₂ = 8 + 2 + 1 = 11₁₀", explanation: "각 비트에 2의 거듭제곱을 곱해 합한다. 8진수는 3비트씩, 16진수는 4비트씩 묶는다." },
+  { id: "crypto", subject: /^컴퓨터활용능력/, topic: /^(?:대칭키 암호화|대칭키와 공개키 암호화|공개키 암호화)$/, title: "같은 키와 서로 다른 키", table: [["방식", "암호화", "복호화"], ["대칭키", "공유 키 K", "공유 키 K"], ["공개키", "수신자 공개키", "수신자 개인키"]], highlights: ["공유 키 K", "수신자 개인키"], explanation: "대칭키는 같은 키를 사용해 빠르게 처리한다. 공개키 방식은 별개의 키를 사용하며 공개키를 이용한 암호화와 개인키를 이용한 복호화가 가능하다." },
+  { id: "network", subject: /^컴퓨터활용능력/, topic: /^(?:네트워크 토폴로지|통신망의 범위|네트워크 장비|라우터|브리지)$/, title: "장치와 연결 계층", table: [["장치", "판단 기준", "역할"], ["리피터", "신호", "신호 재생"], ["스위치·브리지", "MAC 주소", "프레임 전달"], ["라우터", "IP 주소", "다른 네트워크 연결"]], highlights: ["MAC 주소", "IP 주소"], explanation: "네트워크 장비는 전달할 데이터의 계층과 주소의 종류로 구분하면 시험 선택지를 비교하기 쉽다." },
+  { id: "excel-reference", subject: /^컴퓨터활용능력/, topic: /^(?:셀 참조·절대 참조|혼합 참조|상대 참조|절대 참조|셀 참조|참조 방식)$/, title: "수식을 오른쪽 아래로 한 칸 복사", table: [["원래 참조", "이동 후", "고정 위치"], ["A1", "B2", "없음"], ["$A$1", "$A$1", "열과 행"], ["A$1", "B$1", "행"], ["$A1", "$A2", "열"]], highlights: ["$A$1", "B$1", "$A2"], explanation: "$가 붙은 열 또는 행은 수식을 복사해도 움직이지 않는다. 수식이 들어간 셀이 이동한 방향만큼 고정되지 않은 참조가 변한다." },
+  { id: "lookup", subject: /^컴퓨터활용능력/, topic: /^(?:VLOOKUP(?: 함수)?|HLOOKUP(?: 함수)?|조회 함수)$/, title: "VLOOKUP으로 코드의 단가 찾기", table: [["A (코드)", "B (품목)", "C (단가)"], ["101", "펜", "800"], ["102", "노트", "1,500"], ["103", "책", "5,000"]], highlights: ["102", "1,500"], formula: "=VLOOKUP(102, A2:C4, 3, FALSE) → 1,500", explanation: "첫 열에서 102를 정확히 찾고 그 행의 세 번째 열을 반환한다. FALSE는 정확한 일치이며 TRUE는 근사 일치이다." },
+  { id: "index-match", subject: /^컴퓨터활용능력/, topic: /^(?:INDEX 함수|MATCH 함수|INDEX와 MATCH)$/, title: "MATCH로 위치를 찾고 INDEX로 값을 읽기", table: [["위치", "A (이름)", "B (점수)"], ["1", "가영", "70"], ["2", "나영", "85"], ["3", "다영", "90"]], highlights: ["나영", "85"], formula: '=INDEX(B2:B4,MATCH("나영",A2:A4,0)) → 85', explanation: "MATCH가 나영의 상대 위치 2를 반환한다. INDEX는 B2:B4의 두 번째 값을 읽는다." },
+  { id: "string", subject: /^컴퓨터활용능력/, topic: /^(?:LEFT 함수|RIGHT 함수|MID 함수|문자열 추출 함수)$/, title: "문자열을 위치로 잘라 내기", table: [["위치", "1", "2", "3", "4", "5", "6"], ["문자", "A", "B", "C", "1", "2", "3"]], highlights: ["C", "1"], formula: '=MID("ABC123",3,2) → "C1"', explanation: "LEFT는 왼쪽부터, RIGHT는 오른쪽부터, MID는 시작 위치와 문자 수를 지정해 문자를 추출한다." },
+  { id: "round", subject: /^컴퓨터활용능력/, topic: /^(?:ROUND 함수|ROUNDUP 함수|ROUNDDOWN 함수|TRUNC 함수|INT 함수|반올림 함수)$/, title: "소수 처리 함수 비교", table: [["수식", "결과"], ["ROUND(12.67,0)", "13"], ["ROUNDDOWN(12.67,0)", "12"], ["ROUNDUP(12.67,0)", "13"], ["INT(-12.67)", "-13"], ["TRUNC(-12.67)", "-12"]], highlights: ["-13", "-12"], explanation: "INT는 작은 쪽 정수로 내리며 TRUNC는 소수 자릿수를 버린다. 음수가 포함된 문제에서 두 결과가 다르다." },
+  { id: "count", subject: /^컴퓨터활용능력/, topic: /^(?:COUNT 함수|COUNTA 함수|COUNTBLANK 함수|AVERAGE 함수)$/, title: "숫자·문자·빈 셀을 구분하기", table: [["A1", "A2", "A3", "A4"], ["10", "합격", "", "30"]], highlights: ["10", "30"], formula: "COUNT(A1:A4)=2 · COUNTA(A1:A4)=3 · AVERAGE(A1:A4)=20", explanation: "COUNT는 숫자 셀, COUNTA는 비어 있지 않은 셀을 센다. AVERAGE는 범위의 빈 셀과 텍스트를 제외한 숫자의 평균을 반환한다." },
+  { id: "if", subject: /^컴퓨터활용능력/, topic: /^(?:IF(?: 함수| 함수 조건식)?|IF 함수 조건식|조건 함수)$/, title: "IF의 조건에 따른 결과", table: [["A (점수)", "조건 A2≥60", "B (결과)"], ["75", "참", "합격"], ["45", "거짓", "불합격"]], highlights: ["합격", "불합격"], formula: '=IF(A2>=60,"합격","불합격")', explanation: "첫 번째 인수는 조건, 두 번째는 참일 때의 값, 세 번째는 거짓일 때의 값이다." },
+  { id: "countif", subject: /^컴퓨터활용능력/, topic: /^(?:COUNTIF(?: 함수)?|SUMIF(?: 함수)?|조건부 집계|SUMIFS(?: 함수)?|COUNTIFS(?: 함수)?)$/, title: "조건에 맞는 셀만 세거나 더하기", table: [["A (품목)", "B (수량)"], ["펜", "3"], ["책", "2"], ["펜", "5"]], highlights: ["펜", "3", "5"], formula: '=COUNTIF(A2:A4,"펜") → 2  /  =SUMIF(A2:A4,"펜",B2:B4) → 8', explanation: "COUNTIF는 해당 조건을 만족하는 셀의 개수, SUMIF는 해당 행의 지정된 수치를 더한다." },
+  { id: "filter", subject: /^컴퓨터활용능력/, topic: /^(?:고급 필터|고급 필터 조건식|고급 필터 조건 범위)$/, title: "고급 필터의 AND와 OR", table: [["이름", "점수", "조건 의미"], ["김*", ">=80", "김으로 시작 AND 80 이상"], ["이*", "", "또는 이로 시작"]], highlights: ["AND", "OR"], explanation: "같은 조건 행에 넣은 조건은 AND로 결합된다. 서로 다른 조건 행은 OR로 결합된다." },
+  { id: "pivot", subject: /^컴퓨터활용능력/, topic: /^(?:피벗 테이블|피벗테이블|부분합)$/, title: "행·열·값으로 데이터 요약", table: [["지역", "서울", "부산", "총합"], ["2025", "10", "5", "15"], ["2026", "12", "7", "19"], ["총합", "22", "12", "34"]], highlights: ["총합", "34"], explanation: "행에는 연도, 열에는 지역, 값에는 판매량 합계를 넣은 예이다. 피벗 테이블은 원본 값 자체를 바꾸지 않고 데이터를 집계한다." },
+  { id: "conditional-format", subject: /^컴퓨터활용능력/, topic: /^(?:조건부 서식|조건부서식|데이터 막대)$/, title: "값은 그대로 두고 표시만 변경", table: [["이름", "점수"], ["가영", "75"], ["나영", "95"], ["다영", "82"]], highlights: ["95"], formula: "조건부 서식: 셀 값 ≥ 90", explanation: "조건에 맞는 나영의 점수 셀만 강조된다. 표시 서식이 변경되어도 실제 셀 값은 95로 유지된다." },
+  { id: "bars", subject: /^컴퓨터활용능력/, topic: /^(?:막대·세로 막대 차트|차트 원본 데이터|차트 유형|차트 목적·종류 선택|차트 계열)$/, title: "막대형 차트로 항목별 크기 비교", bars: [{ label: "서울", value: 35 }, { label: "부산", value: 24 }, { label: "대전", value: 18 }], explanation: "가로 막대형 차트는 항목별 수치를 길이로 비교한다. 계열은 함께 그려지는 값의 묶음이고 범주는 비교 항목이다. 비율 관계는 원형, 시간에 따른 추세는 꺾은선형이 적합할 수 있다." },
+  { id: "macro", subject: /^컴퓨터활용능력/, topic: /^(?:매크로 기록|매크로 실행|매크로 기록과 이름|매크로)$/, title: "기록한 작업을 다시 실행하는 과정", steps: ["기록 시작", "셀 선택·서식 지정", "기록 중지", "매크로 실행"], explanation: "절대 참조 방식은 기록 당시 주소를 대상으로 하고 상대 참조 방식은 실행 시작 셀에 대한 상대적 위치를 이용한다." },
+  { id: "database-key", subject: /^컴퓨터활용능력/, topic: /^(?:참조 무결성|기본 키와 후보 키|테이블 관계|관계형 모델)$/, title: "기본 키와 외래 키 연결", table: [["고객 테이블 (기본 키)", "주문 테이블 (외래 키)", "관계"], ["고객ID 101", "주문 1·주문 2 (고객ID 101)", "1 : N"], ["고객ID 102", "주문 3 (고객ID 102)", "고객 한 명의 주문"]], highlights: ["고객ID 101", "1 : N"], explanation: "고객 테이블의 기본 키는 유일하다. 주문 테이블의 외래 키는 같은 고객을 여러 번 참조할 수 있지만 존재하지 않는 고객 키를 참조할 수 없다." },
+  { id: "sql", subject: /^컴퓨터활용능력/, topic: /^(?:SQL 조건식|SQL SELECT|SELECT(?: 문| 쿼리)?|SQL DISTINCT|쿼리 작성)$/, title: "SELECT가 데이터를 추출하는 순서", steps: ["FROM\n원본 테이블", "WHERE\n조건으로 행 선택", "SELECT\n열 선택·집계", "ORDER BY\n결과 정렬"], formula: "SELECT 이름 FROM 학생 WHERE 점수 >= 80 ORDER BY 이름;", explanation: "학생 테이블에서 점수가 80 이상인 행만 남기고 이름을 선택해 이름 순으로 정렬한다." },
+  { id: "access", subject: /^컴퓨터활용능력/, topic: /^(?:Access 개체|폼 작성|보고서 작성|쿼리 작성)$/, title: "Access의 주요 개체", steps: ["테이블\n자료 저장", "쿼리\n검색·계산", "폼\n입력·편집", "보고서\n정리·출력"], explanation: "폼과 보고서는 테이블이나 쿼리를 레코드 원본으로 이용한다. 매크로나 VBA는 반복 작업을 자동화한다." },
+  { id: "access-mask", subject: /^컴퓨터활용능력/, topic: /^(?:입력 마스크|입력마스크)$/, title: "입력 마스크의 필수·선택 자리", table: [["기호", "입력 종류", "필수 여부"], ["0", "숫자", "필수"], ["9", "숫자 또는 공백", "선택"], ["L", "문자", "필수"], ["?", "문자", "선택"]], highlights: ["필수"], formula: "000-0000 → 123-4567", explanation: "입력 마스크는 입력 형식과 허용되는 자릿수를 제어한다. 표시 형식은 저장된 데이터를 어떻게 보여 줄지 결정한다." },
+  { id: "admin-act", subject: /행정법/, topic: /^(?:행정행위의 효력|공정력|존속력|행정행위의 하자|취소와 철회|취소·철회)/, title: "행정행위의 하자와 사후 처리", table: [["구분", "발생 시점", "핵심"], ["무효", "행위 성립 때", "중대·명백한 하자, 처음부터 효력 없음"], ["취소", "행위 성립 때", "하자 있는 행위의 효력 제거"], ["철회", "행위 성립 이후", "적법한 행위의 장래 효력 제거"]], explanation: "취소와 철회는 원인이 행위 성립 전후 어디에 있는지 구별한다. 개별 법령에 따른 예외와 효력 범위도 함께 확인한다." },
+  { id: "admin-procedure", subject: /행정법/, topic: /^(?:행정절차|사전통지|의견청취|청문|이유제시)/, title: "처분 전 의견을 듣고 이유를 제시하는 과정", steps: ["처분의 사전통지", "의견제출·청문 등", "처분 결정", "처분 이유 제시"], explanation: "불이익 처분의 대상자가 방어할 기회를 갖도록 사전통지와 의견청취를 실시한다. 법령상 예외, 청문이 필요한 경우 및 이유제시의 예외를 함께 구별한다." },
+  { id: "admin-remedy", subject: /행정법/, topic: /^(?:행정심판|행정소송|취소소송|행정쟁송)/, title: "처분을 다투는 두 절차", table: [["구분", "행정심판", "행정소송"], ["심리 기관", "행정심판위원회 등", "법원"], ["판단 대상", "위법·부당", "위법성 중심"], ["결과", "재결", "판결"]], explanation: "처분을 다투는 행정심판과 행정소송은 심리 기관 및 판단 방식이 다르다. 예외적으로 심판을 먼저 거쳐야 하는 경우와 각각의 제기 기간을 확인한다." },
+  { id: "admin-compensation", subject: /행정법/, topic: /^(?:국가배상|손실보상|국가배상의 성립)/, title: "손해의 원인에 따른 구제", table: [["구분", "국가배상", "손실보상"], ["원인", "위법한 공무 수행 등", "적법한 공권력 행사"], ["핵심", "손해의 전보", "특별한 희생에 대한 보상"]], explanation: "국가배상에서 위법한 행위와 손해의 관계를 검토하고, 손실보상에서는 적법한 공권력 행사로 발생한 특별한 희생인지 검토한다." },
+  { id: "policy", subject: /행정학/, topic: /^(?:정책과정|정책의제|정책 결정|정책집행|정책 평가)/, title: "정책 과정의 흐름", steps: ["의제 설정", "정책 결정", "정책 집행", "정책 평가", "환류"], explanation: "정책 평가에서 확인한 성과와 문제점은 다음 의제 설정·결정에 반영된다. 실제 과정은 순환하거나 중첩될 수 있다." },
+  { id: "organization", subject: /행정학/, topic: /^(?:조직구조|매트릭스구조|기능구조|사업구조)/, title: "조직 구조의 비교", table: [["구조", "부서 구분", "특징"], ["기능 구조", "전문 기능", "전문화·규모의 경제"], ["사업 구조", "제품·사업·지역", "단위별 책임성"], ["매트릭스 구조", "기능과 사업", "이중 명령 체계"]], explanation: "부서의 편성 기준이 무엇이며 한 구성원에게 둘 이상의 책임 관계가 생기는지를 비교한다." },
+  { id: "budget", subject: /행정학/, topic: /^(?:예산제도|품목별 예산|성과주의 예산|영기준예산|계획예산)/, title: "예산 제도의 관점", table: [["제도", "중점"], ["품목별", "무엇에 얼마를 지출하는가"], ["성과주의", "무엇을 얼마나 달성하는가"], ["계획예산", "목표와 사업·비용의 연계"], ["영기준", "사업의 필요성을 원점에서 심사"]], explanation: "각 제도의 핵심 질문을 구분하면 장점과 관리상 한계가 연결된다." },
+  { id: "crime", subject: /형법/, topic: /^(?:범죄의 성립|구성요건|위법성|책임론|책임의 본질)/, title: "범죄 성립의 세 단계", steps: ["구성요건 해당성", "위법성", "책임"], explanation: "범죄 성립 여부는 구성요건에 해당하는지, 위법성 조각 사유가 없는지, 행위자에게 책임을 물을 수 있는지 순서대로 검토한다." },
+  { id: "criminal-process", subject: /형사소송법/, topic: /^(?:형사소송의 구조|형사절차|수사절차|공소 제기|공판절차)/, title: "형사절차의 기본 흐름", steps: ["수사", "공소 제기", "공판·증거조사", "판결", "상소·확정"], explanation: "수사 단계의 피의자와 공소 제기 후의 피고인을 구별한다. 각 단계의 권리와 법원의 심사 절차가 달라진다." },
+  { id: "evidence", subject: /형사소송법/, topic: /^(?:증거능력|증명력|자백의 보강법칙|전문법칙)/, title: "증거의 자격과 평가", steps: ["증거 제출", "증거능력 검토", "증거조사", "증명력 평가"], explanation: "증거능력은 증거로 사용할 수 있는 법적 자격이고 증명력은 사실 인정에 기여하는 정도다. 자백 보강법칙과 전문법칙 등 별도의 제한도 적용될 수 있다." },
+  { id: "welfare", subject: /사회복지/, topic: /^(?:사회보장제도|사회보험|공공부조|사회서비스)/, title: "사회보장의 세 유형", table: [["제도", "주요 특징", "예시"], ["사회보험", "보험료·위험 분산", "국민연금"], ["공공부조", "국가·지자체의 최저생활 보장", "국민기초생활보장"], ["사회서비스", "돌봄·상담·재활 등 서비스", "장애인 활동지원"]], explanation: "사회보험은 사회적 위험에 보험 방식으로 대응하고, 공공부조는 생활이 어려운 사람을 지원한다. 사회서비스는 삶의 질에 필요한 서비스를 제공한다." },
+  { id: "korean", subject: /국어/, topic: /^(?:품사 분류|품사의 분류|품사 체계|문장 성분|문장성분)/, title: "품사와 문장 성분", table: [["문장", "민수가", "책을", "읽는다"], ["품사", "명사+조사", "명사+조사", "동사"], ["문장 성분", "주어", "목적어", "서술어"]], explanation: "품사는 단어를 분류한 것이며 문장 성분은 문장에서 맡는 역할이다. 조사는 앞 단어의 문법적 관계를 나타낸다." },
+  { id: "english", subject: /영어/, topic: /^(?:동사의 문형|문장 형식|문장 구조|5형식|수동태)/, title: "능동문과 수동문의 구조", table: [["구조", "주어", "동사", "목적어·그 외"], ["능동", "The chef", "cooks", "the meal"], ["수동", "The meal", "is cooked", "by the chef"]], highlights: ["is cooked"], explanation: "수동태는 능동문의 목적어를 주어로 만들고 be + 과거분사 구조를 사용한다. 시제에 따라 be 동사의 형태가 달라진다." },
+  { id: "ohm", subject: /전기|전자|물리|회로/, topic: /^(?:옴의 법칙|직렬회로|병렬회로|저항의 직렬|저항의 병렬)/, title: "직렬과 병렬 저항의 비교", table: [["구분", "직렬 연결", "병렬 연결"], ["전류", "모든 저항에 동일", "분기별로 달라짐"], ["전압", "저항별로 분배", "모든 분기에 동일"], ["합성저항", "R₁ + R₂", "1 / (1/R₁ + 1/R₂)"]], formula: "V = I × R", explanation: "직렬에서는 전류가 일정하고 병렬에서는 분기 양단의 전압이 일정하다. 합성저항을 구한 다음 옴의 법칙을 적용한다." },
+  { id: "mechanics", subject: /역학|기계|토목|건축구조/, topic: /^(?:힘의 평형|정적 평형|지점 반력|지점반력|집중 모멘트와 반력)/, title: "평면 구조물의 평형 조건", steps: ["자유물체도\n하중·지점 표시", "반력 방향 가정", "힘의 평형\nΣFx=0, ΣFy=0", "모멘트 평형\nΣM=0"], explanation: "구조물을 분리해 작용하는 힘과 모멘트를 표시한 후 평형식을 적용한다. 계산한 반력이 음수이면 처음 가정한 방향과 반대다." },
+  { id: "economics", subject: /경제학|경제/, topic: /^(?:수요와 공급|시장균형|수요·공급|수요의 법칙|공급의 법칙)/, title: "가격과 거래량의 변화", table: [["가격", "수요량", "공급량"], ["2,000원", "30", "10"], ["3,000원", "20", "20"], ["4,000원", "10", "30"]], highlights: ["3,000원", "20"], explanation: "다른 조건이 일정할 때 수요량과 공급량이 같아지는 가격에서 시장이 균형을 이룬다. 이 예에서는 3,000원에서 20개가 거래된다." },
+  { id: "stats", subject: /통계|수학|자료해석/, topic: /^(?:산술평균|가중평균|평균·합계|평균의 계산)/, title: "가중평균으로 합계부터 계산하기", table: [["집단", "인원", "평균 점수", "점수 합계"], ["A", "10", "80", "800"], ["B", "30", "60", "1,800"], ["전체", "40", "65", "2,600"]], highlights: ["65", "2,600"], formula: "(10×80 + 30×60) ÷ (10+30) = 65", explanation: "집단별 크기가 서로 다를 때 전체 평균은 집단 평균의 단순 평균이 아니라 집단별 합계를 합쳐 전체 인원으로 나눈 값이다." },
+];
+
+export function diagramFor(stem: string, topic: string) {
+  return diagrams.find(diagram => diagram.subject.test(stem) && diagram.topic.test(topic));
+}
+
+export function ConceptDiagram({ diagram }: { diagram: Diagram }) {
+  return <figure className={styles.visual}>
+    <figcaption className={styles.title}>{diagram.title}</figcaption>
+    {diagram.steps && <div className={styles.flow}>{diagram.steps.map((step, index) => <div className={styles.flowItem} key={step}>{index > 0 && <span aria-hidden="true" className={styles.arrow}>→</span>}<div className={styles.node}>{step.split("\n").map((line, i) => i === 0 ? <strong key={i}>{line}</strong> : <small key={i}>{line}</small>)}</div></div>)}</div>}
+    {diagram.table && <div className={styles.tableScroll}><table className={styles.exampleTable}><thead><tr>{diagram.table[0].map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead><tbody>{diagram.table.slice(1).map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j} data-highlight={diagram.highlights?.includes(cell) || undefined}>{cell}</td>)}</tr>)}</tbody></table></div>}
+    {diagram.bars && <div className={styles.barChart} aria-label="항목별 수치 비교">{diagram.bars.map(item => <div key={item.label} className={styles.barRow}><span>{item.label}</span><div className={styles.barTrack}><div className={styles.bar} style={{width: `${100 * item.value / Math.max(...diagram.bars!.map(bar => bar.value))}%`}} /></div><strong>{item.value}</strong></div>)}</div>}
+    {diagram.formula && <div className={styles.formula}>{diagram.formula}</div>}
+    <p>{diagram.explanation}</p>
+  </figure>;
+}
+
+export function SourceFigure({ figure, cdn, citation }: { figure: SourceVisual; cdn: string; citation: ReactNode }) {
+  const [failed, setFailed] = useState<string[]>([]);
+  return <figure className={styles.visual}>
+    <figcaption className={styles.title}>기출 그림으로 이해하기</figcaption>
+    <div className={styles.images}>{figure.paths.map(path => {
+      const src = path.startsWith("/cbt-images/") ? cdn + path : path;
+      return <a key={path} href={src} target="_blank" rel="noopener noreferrer" aria-label={`${figure.topic} 기출 이미지 확대`}>{failed.includes(path) ? <span>원본 이미지 열기 ↗</span> : <img src={src} alt={`${figure.topic} 관련 기출 자료`} loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, path])} />}</a>;
+    })}</div>
+    <p>{figure.explanation}</p>
+    <div className={styles.citation}>{citation}</div>
+  </figure>;
+}
+
+type ChapterPoint = { name: string; body: string; count: number };
+
+export function ChapterConceptMap({ stem, subject, title, points, showIllustration, showMap }: {
+  stem: string;
+  subject?: string;
+  title: string;
+  points: ChapterPoint[];
+  showIllustration: boolean;
+  showMap: boolean;
+}) {
+  const illustration = showIllustration ? chapterIllustration(stem, title, subject) : undefined;
+  const [failed, setFailed] = useState<string[]>([]);
+  const path = illustration ? illustrationPath(illustration) : undefined;
+  const showPicture = illustration && path && !failed.includes(path);
+  if (!showPicture && (!showMap || !points.length)) return null;
+  const quantitative = /수식|계산|함수|측량|통계|역학|회로|재료|물리|화학|전기|수학/.test(title);
+  const comparison = /비교|분류|유형|종류|특징|구조|제도/.test(title);
+  return <section className={styles.chapterVisual} aria-label={`${title} 학습 도식`}>
+    {showPicture && <figure className={styles.illustration}>
+      <img src={path} alt={illustration.alt} loading="lazy" decoding="async" onError={() => setFailed(previous => [...previous, path])} />
+      <figcaption><strong>학습 삽화</strong><span>{illustration.alt}</span></figcaption>
+    </figure>}
+    {showMap && points.length > 0 && <div className={styles.chapterMap} data-layout={quantitative ? "calculation" : comparison ? "comparison" : "concepts"}>
+      <div className={styles.mapTitle}><span>{quantitative ? "풀이에 필요한 주요 개념" : comparison ? "비교하며 기억하기" : "단원의 주요 개념"}</span><strong>{title}</strong></div>
+      <div className={styles.mapGrid}>{points.map(point => <div key={point.name} className={styles.mapPoint}>
+        <div className={styles.pointTitle}><strong>{point.name}</strong>{point.count > 0 && <small>{point.count}문항</small>}</div>
+        <p>{point.body}</p>
+      </div>)}</div>
+    </div>}
+  </section>;
+}
