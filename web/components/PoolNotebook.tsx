@@ -15,6 +15,7 @@ import { BlankToken } from "./BlankToken";
 import challengeStyles from "./blank-challenge.module.css";
 import { poolAlternative } from "@/lib/blank-answer";
 import {commonLanguageCardKey} from "@/lib/common-language";
+import {certificateSections, certificateSectionFor, certificateSectionPool} from "@/lib/cert-sections";
 
 type Props = {
   stem: string;
@@ -62,6 +63,31 @@ function position(mask: number) {
 export default function PoolNotebook(props: Props) {
   const [pool, setPool] = useState<PoolData>();
   const [error, setError] = useState(false);
+  const options = useMemo(() => props.category === "cert" ? certificateSections(props.stem) : [], [props.category, props.stem]);
+  const [section, setSection] = useState(() => options[0]?.id ?? "");
+  useEffect(() => {
+    if (!pool || pool.stem !== props.stem || !options.length) return;
+    function restoreSection() {
+      if (!pool) return;
+      const params = new URLSearchParams(location.search);
+      const requested = params.get("section");
+      const paper = pool.dates.findIndex(([id]) => id === (params.get("paper") ?? params.get("quizPaper")));
+      const number = Number(params.get("no") ?? params.get("quizNo"));
+      setSection(requested === "all" ? "" : options.some(option => option.id === requested) ? requested! : certificateSectionFor(pool, paper, number) ?? options[0].id);
+    }
+    restoreSection();
+    window.addEventListener("popstate", restoreSection);
+    return () => window.removeEventListener("popstate", restoreSection);
+  }, [pool, options, props.stem]);
+  const activeSection = options.some(option => option.id === section) ? section : "";
+  const scopedPool = useMemo(() => pool?.stem === props.stem ? activeSection ? certificateSectionPool(pool, activeSection) : pool : undefined, [pool, activeSection, props.stem]);
+  function selectSection(value: string) {
+    const url = new URL(location.href);
+    url.searchParams.set("section", value || "all");
+    for (const key of ["paper", "no", "concept", "unit", "quizPaper", "quizNo"]) url.searchParams.delete(key);
+    window.history.pushState(null, "", url);
+    setSection(value);
+  }
   useEffect(() => {
     const ac = new AbortController();
     async function load() {
@@ -87,8 +113,8 @@ export default function PoolNotebook(props: Props) {
   }, [props.id, props.stem]);
   return (
     <main className={`${shell.course} ${styles.wrap}`}>
-      {pool ? (
-        <Book {...props} pool={pool} />
+      {scopedPool ? (
+        <Book key={`${props.stem}:${activeSection}`} {...props} pool={scopedPool} certOptions={options} certSection={activeSection} selectCertSection={selectSection} />
       ) : error ? (
         <p>
           노트를 불러오지 못했습니다.{" "}
@@ -108,16 +134,18 @@ function Book({
   id,
   reference,
   history,
-  title, exam, examHome, subjects, category, theory,legacyTopics,
-}: Props & { pool: PoolData }) {
+  title, exam, examHome, subjects, category, theory,legacyTopics, certOptions, certSection, selectCertSection,
+}: Props & { pool: PoolData; certOptions: ReturnType<typeof certificateSections>; certSection: string; selectCertSection: (value: string) => void }) {
   const [mode, setMode] = useState<View>("core");
   const [tocOpen,setTocOpen] = useState(true);
   useEffect(()=>{setTocOpen(!window.matchMedia("(max-width:900px)").matches)},[]);
-  const grouped = category === "civil";
-  const units = useMemo(() => grouped ? groupPoolConcepts(pool) : pool.concepts.map(concept => ({
+  const selectedCertTitle = certOptions.find(option => option.id === certSection)?.title;
+  const certUnitSubject = pool.stem.startsWith("컴퓨터활용능력-") && selectedCertTitle ? `컴활-${selectedCertTitle}` : undefined;
+  const grouped = category === "civil" || !!certUnitSubject;
+  const units = useMemo(() => grouped ? groupPoolConcepts(pool, certUnitSubject) : pool.concepts.map(concept => ({
     id:concept[0], title:concept[0], concepts:[concept], questions:concept[2].length,
     drills:concept[1].filter(note=>note[7]!=="summary").length,
-  })),[pool,grouped]);
+  })),[pool,grouped,certUnitSubject]);
   const unitByConcept = useMemo(()=>new Map(units.flatMap(unit=>unit.concepts.map(([name])=>[name,unit.id] as const))),[units]);
   const [unitId,setUnitId] = useState(grouped?units[0]?.id??"":"");
   const [concept, setConcept] = useState("");
@@ -420,23 +448,26 @@ function Book({
   const unitCount = grouped?"단원":"개념";
   const quizRows = useMemo(()=>{
     const directlyReviewed=new Set(list.flatMap(([,notes])=>notes.map(note=>`${note[3]}:${note[4]}`)));
-    const rows=Array.from(new Map(list.flatMap(([, ,refs])=>refs).map(([p,n])=>[`${p}:${n}`,[p,n] as [number,number]])).values());
+    const references = list.flatMap(([, ,refs])=>refs.map(([p,n])=>[p,n] as [number,number]));
+    if(certOptions.length && !query && !unitId && !origin) references.push(...pool.unlinked.filter(([p,n])=>!pool.invalidQuestions?.some(([invalidPaper,invalidNumber])=>p===invalidPaper&&n===invalidNumber)));
+    const rows=Array.from(new Map(references.map(([p,n])=>[`${p}:${n}`,[p,n] as [number,number]])).values());
     return rows.sort((a,b)=>Number(directlyReviewed.has(`${b[0]}:${b[1]}`))-Number(directlyReviewed.has(`${a[0]}:${a[1]}`))||a[0]-b[0]||a[1]-b[1]);
-  },[list]);
+  },[list,certOptions.length,query,unitId,origin,pool.unlinked,pool.invalidQuestions]);
   const filteredQuiz = quizRows.filter(([p])=>sourceMatches(p)&&(!year||pool.dates[p][1].startsWith(year)));
-  const chosenQuiz = quiz&&sourceMatches(quiz[0])&&(!year||pool.dates[quiz[0]][1].startsWith(year))?quiz:filteredQuiz[0];
+  const chosenQuiz = quiz&&sourceMatches(quiz[0])&&(!year||pool.dates[quiz[0]][1].startsWith(year))&&(!certSection||certificateSectionFor(pool,quiz[0],quiz[1])===certSection)?quiz:filteredQuiz[0];
   const quizIndex = chosenQuiz ? filteredQuiz.findIndex(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1]) : -1;
   return (
     <>
       <div className={shell.intro} data-screen-only>
         <div><Link href={category==="civil"?"/civil-notes":"/certificates"}>{category==="civil"?"공무원 요약노트":"자격증 요약노트"}</Link>　/　<Link href={examHome}>{exam}</Link>
-          <h1>{title} {common?"통합 ":""}요약노트</h1>
+          <h1>{selectedCertTitle ?? title} {common?"통합 ":""}요약노트</h1>
           <div className={`${shell.subjects} ${styles.subjects}`}>
-            <select aria-label="과목 변경" value={base+"/notes"} onChange={e=>location.assign(e.target.value)}>{subjects.map(sub=><option key={sub.href} value={sub.href}>{sub.label}</option>)}</select>
+            {(subjects.length>1 || !certOptions.length) && <select aria-label="과목 변경" value={base+"/notes"} onChange={e=>location.assign(e.target.value)}>{subjects.map(sub=><option key={sub.href} value={sub.href}>{sub.label}</option>)}</select>}
+            {!!certOptions.length && <select aria-label="시험 세부 과목" value={certSection} onChange={e=>selectCertSection(e.target.value)}><option value="">전체 시험 과목</option>{certOptions.map(option=><option key={option.id} value={option.id}>{option.title}</option>)}</select>}
             <Link href={(pool.sources?.find(source=>source.stem===sourceFilter)?.base??base)+"/exam"}>{common?"시험 기출문제":"전체 기출문제"}</Link>
           </div>
         </div>
-        <div className={shell.stats}><NotebookBuddy theme={category}/><div>기출 개념 <b>{pool.concepts.length.toLocaleString()}개</b> · 빈칸 <b>{Object.values(progress).filter(Boolean).length} / {pool.meta.drills??pool.meta.cards}</b><br/>{[...pool.dates].sort((a,b)=>a[1].localeCompare(b[1]))[0]?.[1].slice(0,4)}~{[...pool.dates].sort((a,b)=>b[1].localeCompare(a[1]))[0]?.[1].slice(0,4)} 기출 <b>{pool.meta.questions}문항</b></div></div>
+        <div className={shell.stats}><NotebookBuddy theme={category}/><div>기출 개념 <b>{pool.concepts.length.toLocaleString()}개</b> · 빈칸 <b>{certSection ? pool.concepts.reduce((sum,[name,notes])=>sum+notes.filter(note=>note[7]!=="summary"&&progress[cardKey(name,note)]===true).length,0) : Object.values(progress).filter(Boolean).length} / {pool.meta.drills??pool.meta.cards}</b><br/>{[...pool.dates].sort((a,b)=>a[1].localeCompare(b[1]))[0]?.[1].slice(0,4)}~{[...pool.dates].sort((a,b)=>b[1].localeCompare(a[1]))[0]?.[1].slice(0,4)} 기출 <b>{pool.meta.questions}문항</b></div></div>
       </div>
       <div className={shell.layout} data-toc-open={tocOpen}>
         <aside className={shell.toc} data-screen-only id="pool-concept-toc" hidden={!tocOpen}>
@@ -473,18 +504,18 @@ function Book({
               }}>{source.label}</button>)}
             </div>
           </section>}
-          {reference&&!theory&&<div className={styles.reference} data-screen-only><Link href={base+"/notes?view=reference"}>단원별 기본 이론 ↗</Link></div>}
+          {reference&&!theory&&!certUnitSubject&&<div className={styles.reference} data-screen-only><Link href={base+"/notes?view=reference"}>단원별 기본 이론 ↗</Link></div>}
       {(mode==="core"||mode==="summary")&&<p className={styles.caption} data-screen-only>
         기출 {pool.meta.questions.toLocaleString()}문항 중{" "}
         {pool.meta.linked.toLocaleString()}문항 연결 · 발문·지문·선지에 같은
         개념이 여러 번 나와도 한 문항으로 셉니다.{" "}
+        {pool.invalidQuestions?.some(([p,n])=>pool.unlinked.some(([up,un])=>p===up&&n===un)) && "원문 오류로 전원 정답 처리된 문항은 빈칸 및 기출 훈련에서 제외했습니다. "}
         {pool.meta.unread > 0
-          ? "이미지 " +
+          ? (certSection ? "전체 시험 기준 이미지 " : "이미지 ") +
             pool.meta.unread.toLocaleString() +
             "건은 문자 자료만으로 확인하기 어려워 원본 문제와 함께 확인하세요. "
           : ""}
-        기출 당시 정답과 학습 범위를 기준으로 정리했습니다. 법령·기준은 시험 연도를
-        확인하세요.
+        {pool.stem.startsWith("컴퓨터활용능력-") ? <>공개 기출 당시의 Windows·Office 버전에 따라 기능과 메뉴가 다를 수 있습니다. {selectedCertTitle === "컴퓨터 일반" && "2027년부터 Windows 11과 AI 기초 활용이 출제기준에 반영됩니다. "}<a href="https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=320236" target="_blank" rel="noopener noreferrer">2027~2029 출제기준</a>도 함께 확인하세요.</> : <>기출 당시 정답과 학습 범위를 기준으로 정리했습니다. 법령·기준은 시험 연도를 확인하세요.</>}
       </p>}
       {mode === "quiz" ? (
         <div className={shell.practice}>
@@ -530,7 +561,7 @@ function Book({
             <span>{list.length}개 개념</span>
           </div>
           {mode === "summary" && grouped ? (
-            <StudyPaper exam={exam} subject={title} chapter={selectedIndex?String(selectedIndex).padStart(2,"0"):undefined} heading={unitTitle}>
+            <StudyPaper exam={exam} subject={selectedCertTitle ?? title} chapter={selectedIndex?String(selectedIndex).padStart(2,"0"):undefined} heading={unitTitle}>
               {!query.trim()&&!origin&&theory?.[unitId]?.map(part=><section key={part.title}>
                 <h3 className={paperStyles.sectionTitle}>{part.title} · 기본 이론</h3>
                 <div className={shell.body} dangerouslySetInnerHTML={{__html:part.html}}/>

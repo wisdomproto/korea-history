@@ -1,0 +1,51 @@
+import type { PoolData } from "./pool-notes";
+
+type Section = { id: string; title: string };
+type Curriculum = { width: number; sections: Section[]; order?: (date: string) => number[] };
+
+const sections = (titles: string[]) => titles.map((title, index) => ({ id: `s${index + 1}`, title }));
+const curricula: Record<string, Curriculum> = {
+  "컴퓨터활용능력-1급": { width: 20, sections: sections(["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]) },
+  "컴퓨터활용능력-2급": { width: 20, sections: sections(["컴퓨터 일반", "스프레드시트 일반"]) },
+  "정보처리기사": { width: 20, sections: sections(["소프트웨어 설계", "소프트웨어 개발", "데이터베이스 구축", "프로그래밍 언어 활용", "정보시스템 구축관리"]) },
+  "산업안전기사": { width: 20, sections: sections(["안전관리론 (산업재해 예방 및 안전보건교육)", "인간공학 및 시스템안전공학", "기계위험방지기술", "전기위험방지기술", "화학설비위험방지기술", "건설안전기술"]) },
+  "전기기사": { width: 20, sections: sections(["전기자기학", "전력공학", "전기기기", "회로이론 및 제어공학", "전기설비기술기준"]) },
+  "산업안전산업기사": { width: 20, sections: sections(["산업안전관리론", "인간공학 및 시스템안전공학", "기계위험방지기술", "전기 및 화학설비위험방지기술", "건설안전기술"]) },
+  "전기산업기사": { width: 20, sections: sections(["전기자기학", "전력공학", "전기기기", "회로이론", "전기설비기술기준"]) },
+  "소방설비기사전기분야": { width: 20, sections: sections(["소방원론", "소방전기일반", "소방관계법규", "소방전기시설의 구조 및 원리"]) },
+  "소방설비기사기계분야": { width: 20, sections: sections(["소방원론", "소방유체역학", "소방관계법규", "소방기계시설의 구조 및 원리"]) },
+  "건설안전기사": { width: 20, sections: sections(["산업안전관리론", "산업심리 및 교육", "인간공학 및 시스템안전공학", "건설시공학", "건설재료학", "건설안전기술"]) },
+  "위험물산업기사": { width: 20, sections: sections(["일반화학", "화재예방과 소화방법", "위험물의 성질과 취급"]) },
+  "공인중개사-1차": { width: 40, sections: sections(["부동산학개론", "민법 및 민사특별법"]) },
+  "공인중개사-2차": {
+    width: 40,
+    sections: sections(["공인중개사법령 및 중개실무", "부동산공법", "부동산공시법령 및 부동산 관련 세법"]),
+    order: date => date < "2017-01-01" ? [0, 2, 1] : [0, 1, 2],
+  },
+};
+
+export function certificateSections(stem: string): Section[] {
+  return curricula[stem]?.sections ?? [];
+}
+
+export function certificateSectionFor(pool: Pick<PoolData, "stem" | "dates">, paper: number, number: number) {
+  const curriculum = curricula[pool.stem];
+  const date = pool.dates[paper]?.[1];
+  if (!curriculum || !date || !Number.isInteger(number) || number < 1) return undefined;
+  const block = Math.floor((number - 1) / curriculum.width);
+  return curriculum.sections[curriculum.order ? curriculum.order(date)[block] : block]?.id;
+}
+
+export function certificateSectionPool(pool: PoolData, section: string): PoolData {
+  if (!certificateSections(pool.stem).some(item => item.id === section)) return pool;
+  const matches = (paper: number, number: number) => certificateSectionFor(pool, paper, number) === section;
+  const concepts: PoolData["concepts"] = pool.concepts.flatMap(([name, notes, refs]) => {
+    const selectedRefs = refs.filter(([paper, number]) => matches(paper, number));
+    const selectedNotes = notes.filter(note => matches(note[3], note[4]));
+    return selectedRefs.length ? [[name, selectedNotes, selectedRefs]] : [];
+  });
+  const unlinked = pool.unlinked.filter(([paper, number]) => matches(paper, number));
+  const linked = new Set(concepts.flatMap(([, , refs]) => refs.map(([paper, number]) => `${paper}:${number}`))).size;
+  const cards = concepts.flatMap(([, notes]) => notes);
+  return { ...pool, concepts, unlinked, meta: { ...pool.meta, questions: linked + unlinked.length, linked, concepts: concepts.length, cards: cards.length, drills: cards.filter(note => note[7] !== "summary").length } };
+}

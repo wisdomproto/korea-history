@@ -5,6 +5,24 @@ import type { PoolData } from "./pool-notes";
 type Rule = [title: string, terms: string];
 type Curriculum = [subject: RegExp, units: Rule[]];
 const curricula: Curriculum[] = [
+  [/^컴활-컴퓨터 일반$/, [
+    ["컴퓨터 구조·자료 표현", "CPU|프로세서|기억장치|기억 장치|메모리|캐시|레지스터|입출력|디스크|진수|코드|자료 표현|논리회로|버스|펌웨어|BIOS|ROM|RAM|저장|압축"],
+    ["운영체제와 Windows", "Windows|윈도우|운영체제|파일|폴더|탐색기|작업 표시줄|제어판|설정|바로 가기|휴지통|단축키|시스템|장치 관리자"],
+    ["멀티미디어·소프트웨어", "멀티미디어|영상|음성|사운드|이미지|그래픽|픽셀|비트맵|벡터|소프트웨어|프로그램|언어|코덱|JPEG|MPEG|GIF|PNG|인공지능"],
+    ["네트워크·인터넷", "네트워크|통신|인터넷|프로토콜|TCP|UDP|IP|DNS|HTTP|FTP|LAN|라우터|모뎀|웹|전자우편|클라우드"],
+    ["정보보안과 시스템 관리", "보안|암호|악성|바이러스|방화벽|백업|복구|해킹|전자 서명|인증|개인정보|피싱|스팸|공격|감염"]]],
+  [/^컴활-스프레드시트 일반$/, [
+    ["통합문서·입력·셀 서식", "통합문서|워크시트|셀 서식|셀 편집|입력|표시 형식|행|열|붙여넣기|페이지|인쇄|확대|단축키|시트|창|보호"],
+    ["수식·셀 참조와 오류", "수식|참조|연산자|오류|이름 정의|배열|절대|상대|혼합|계산"],
+    ["함수", "함수|SUM|COUNT|AVERAGE|IF|LOOKUP|INDEX|MATCH|ROUND|LEFT|RIGHT|MID|DATE|TIME|TEXT|RANK|SUBTOTAL|MAX|MIN|OFFSET|AND|OR"],
+    ["데이터 관리·분석", "정렬|필터|유효성|부분합|피벗|목표값|해 찾기|시나리오|데이터 표|통합|조건부|외부 데이터|중복|통계"],
+    ["차트·매크로·VBA", "차트|그래프|계열|범례|축|매크로|VBA|Visual Basic|프로시저|사용자 정의|모듈|개체|이벤트|컨트롤"]]],
+  [/^컴활-데이터베이스 일반$/, [
+    ["관계형 데이터베이스·테이블", "관계형|데이터베이스|테이블|필드|레코드|기본키|외래키|정규화|무결성|관계|인덱스|데이터 형식|속성|유효성"],
+    ["쿼리와 SQL", "쿼리|SQL|SELECT|WHERE|JOIN|GROUP BY|ORDER BY|HAVING|INSERT|UPDATE|DELETE|매개 변수|크로스탭|조인"],
+    ["폼·컨트롤", "폼|컨트롤|하위 폼|콤보|목록 상자|텍스트 상자|레코드 원본|컨트롤 원본"],
+    ["보고서·출력", "보고서|그룹화|정렬|페이지|인쇄|머리글|바닥글|레이블"],
+    ["매크로·모듈·자동화", "매크로|VBA|모듈|프로시저|이벤트|함수|DoCmd|개체|가져오기|내보내기"]]],
   [/^공직선거법/, [
     ["선거의 기본원칙과 선거권", "선거권|피선거권|선거원칙|선거제도|선거일|선거기간|선거$|공정선거|선거의 공정|용어의 정의"],
     ["선거구와 의석 배분", "선거구|의석|득표율|의원정수|비례대표|선거구역"],
@@ -454,8 +472,8 @@ function subjectOf(stem: string) {
   return stem.replace(/^9급-(국가직|지방직)-공무원-(서울시-)?|^경찰공무원순경-|^소방공무원[^-]*-|^계리직-?공무원-/, "").replace(/-공통$/, "");
 }
 
-export function groupPoolConcepts(pool: Pick<PoolData,"stem"|"concepts">): PoolUnit[] {
-  const subject = subjectOf(pool.stem);
+export function groupPoolConcepts(pool: Pick<PoolData,"stem"|"concepts">, subjectOverride?: string): PoolUnit[] {
+  const subject = subjectOverride ?? subjectOf(pool.stem);
   const curriculum = curricula.find(([pattern]) => pattern.test(subject));
   if (!curriculum) return [];
   const [, rules] = curriculum;

@@ -23,6 +23,7 @@ export type PoolData = {
   meta: Omit<Meta, "id"> & {drills?: number;sourceText?:number};
   concepts: [string, PoolNote[], PoolRef[]][];
   unlinked: [number, number][];
+  invalidQuestions?: [number, number][];
   sources?: {stem:string; label:string; base:string; storageId:string}[];
   paperSources?: number[];
   legacyProgress?: Record<string, [string,string][]>;

@@ -7581,10 +7581,11 @@
   "images": 1008,
   "ocr": 943,
   "unread": 65,
-  "linked": 2150,
-  "concepts": 311,
-  "cards": 495,
+  "linked": 3480,
+  "concepts": 763,
+  "cards": 1089,
   "rounds": 58,
+  "drills": 459,
   "id": "a6164a3dd0d90c9a"
  },
  "컴퓨터활용능력-2급": {
@@ -7593,10 +7594,11 @@
   "images": 774,
   "ocr": 681,
   "unread": 93,
-  "linked": 1523,
-  "concepts": 256,
-  "cards": 397,
+  "linked": 2519,
+  "concepts": 580,
+  "cards": 733,
   "rounds": 63,
+  "drills": 280,
   "id": "ad070f9c21b64192"
  },
  "콘크리트기사": {

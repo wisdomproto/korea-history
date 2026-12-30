@@ -1,0 +1,6055 @@
+{
+ "c120190302:53": {
+  "title": "테이블 관계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120180901:53": {
+  "title": "쿼리 작성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120180303:54": {
+  "title": "유효성 검사",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120170902:53": {
+  "title": "참조 무결성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120170902:54": {
+  "title": "매개 변수 쿼리",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120170902:57": {
+  "title": "LIKE 패턴",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120170304:47": {
+  "title": "레이블 보고서",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120170304:50": {
+  "title": "폼 작성",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120170304:57": {
+  "title": "입력 마스크",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120170304:59": {
+  "title": "필드 속성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120161022:45": {
+  "title": "보고서 페이지 배치",
+  "choices": [
+   3
+  ]
+ },
+ "c120160625:42": {
+  "title": "텍스트 상자 값과 캡션",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120160625:48": {
+  "title": "페이지 번호",
+  "choices": [
+   4
+  ]
+ },
+ "c120160625:49": {
+  "title": "레이블 마법사의 문자 배치",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120160625:52": {
+  "title": "SELECT 구문",
+  "choices": [
+   2
+  ]
+ },
+ "c120160625:53": {
+  "title": "유효성 검사",
+  "choices": [
+   2
+  ]
+ },
+ "c120160625:55": {
+  "title": "폼 작성",
+  "choices": [
+   1,
+   3
+  ]
+ },
+ "c120160625:58": {
+  "title": "인덱스",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120160305:44": {
+  "title": "RDBMS 제품",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120160305:56": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120160305:58": {
+  "title": "시작 화면 설정",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120160305:59": {
+  "title": "구버전 피벗 보기",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120151017:44": {
+  "title": "RDBMS 제품",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120151017:50": {
+  "title": "SQL 그룹 집계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120151017:56": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120151017:57": {
+  "title": "개체명과 VBA 식별자",
+  "choices": [
+   3
+  ]
+ },
+ "c120151017:58": {
+  "title": "캡션과 식별 이름",
+  "choices": [
+   2
+  ]
+ },
+ "c120151017:60": {
+  "title": "폼 작성",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120150627:42": {
+  "title": "DDL 테이블 구조",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120150627:47": {
+  "title": "캡션과 식별 이름",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120150627:48": {
+  "title": "인쇄 설정",
+  "choices": [
+   1,
+   3
+  ]
+ },
+ "c120150627:58": {
+  "title": "SELECT 구문",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120150627:59": {
+  "title": "조인",
+  "choices": [
+   1
+  ],
+  "finalChoices": {
+   "2": {
+    "title": "조인",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "조인",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "조인",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120150307:43": {
+  "title": "통합 쿼리",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120150307:44": {
+  "title": "조건부 서식",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120150307:50": {
+  "title": "Access·Excel 가져오기 세부",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120150307:53": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   3
+  ]
+ },
+ "c120150307:54": {
+  "title": "폼 데이터 입력 설정",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120150307:60": {
+  "title": "도메인 집계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120141018:42": {
+  "title": "레이블 마법사의 문자 배치",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120141018:49": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1,
+   3
+  ]
+ },
+ "c120141018:52": {
+  "title": "필드 속성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120141018:56": {
+  "title": "폼 작성",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120140628:41": {
+  "title": "이벤트",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120140628:48": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1
+  ]
+ },
+ "c120140628:51": {
+  "title": "매개 변수 쿼리",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120140628:55": {
+  "title": "모달과 팝업",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120140628:59": {
+  "title": "구버전 피벗 보기",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120140308:52": {
+  "title": "LIKE 패턴",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120140308:55": {
+  "title": "입력 마스크",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120140308:56": {
+  "title": "필드 속성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120131019:41": {
+  "title": "입력 마스크",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120131019:45": {
+  "title": "레코드 이동 상수",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120131019:47": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   1,
+   2,
+   4
+  ],
+  "finalChoices": {
+   "3": {
+    "title": "날짜 표시 형식",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120131019:55": {
+  "title": "인쇄 설정",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120131019:56": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120130622:42": {
+  "title": "VBA 변수 선언",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120130622:43": {
+  "title": "DBMS 기능",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120130622:45": {
+  "title": "입력 마스크",
+  "choices": [
+   3
+  ],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   }
+  }
+ },
+ "c120130622:51": {
+  "title": "레이블 마법사의 문자 배치",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120130622:55": {
+  "title": "연결 원본의 수정과 삭제",
+  "choices": [
+   4
+  ]
+ },
+ "c120130622:58": {
+  "title": "조인",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120130309:42": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120130309:43": {
+  "title": "액세스 키",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120130309:45": {
+  "title": "테이블 구조 편집",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120130309:48": {
+  "title": "폼 데이터 입력 설정",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120130309:54": {
+  "title": "Access 개체",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120130309:56": {
+  "title": "DBA 역할",
+  "choices": [
+   2
+  ]
+ },
+ "c120120922:50": {
+  "title": "폼 작성",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120120922:54": {
+  "title": "크로스탭 쿼리",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120120922:56": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120120922:60": {
+  "title": "DBMS 기능",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120120616:44": {
+  "title": "교대 배경색",
+  "choices": [
+   4
+  ]
+ },
+ "c120120616:46": {
+  "title": "폼 작성",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120120616:49": {
+  "title": "관계형 모델",
+  "choices": [
+   1
+  ]
+ },
+ "c120120616:53": {
+  "title": "SQL 언어 종류",
+  "choices": [
+   2
+  ]
+ },
+ "c120120616:57": {
+  "title": "매개 변수 쿼리",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120120317:41": {
+  "title": "레코드 검색과 이동",
+  "choices": [
+   2
+  ]
+ },
+ "c120120317:42": {
+  "title": "SQL 언어 종류",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120120317:44": {
+  "title": "하위 쿼리",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120120317:49": {
+  "title": "보고서 구역",
+  "choices": [
+   2
+  ]
+ },
+ "c120120317:50": {
+  "title": "페이지 번호",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120120317:53": {
+  "title": "개체명과 VBA 식별자",
+  "choices": [
+   2
+  ]
+ },
+ "c120120317:56": {
+  "title": "참조 무결성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120120317:57": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120120317:59": {
+  "title": "연결 원본의 수정과 삭제",
+  "choices": [
+   4
+  ]
+ },
+ "c120111016:44": {
+  "title": "조건부 서식 적용 순서",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120111016:45": {
+  "title": "INSERT 추가",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120111016:46": {
+  "title": "폼 작성",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120111016:47": {
+  "title": "표시 형식",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120111016:53": {
+  "title": "테이블 관계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120111016:57": {
+  "title": "보고서 페이지 배치",
+  "choices": [
+   1
+  ]
+ },
+ "c120110710:42": {
+  "title": "하위 폼 연결 필드",
+  "choices": [
+   1
+  ]
+ },
+ "c120110710:43": {
+  "title": "보고서 그룹화",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120110710:44": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120110710:51": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   3,
+   4
+  ],
+  "finalChoices": {
+   "1": {
+    "title": "날짜 표시 형식",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "날짜 표시 형식",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120110710:53": {
+  "title": "관계형 모델",
+  "choices": [
+   2
+  ]
+ },
+ "c120110710:56": {
+  "title": "고급 정규형",
+  "choices": [
+   2
+  ]
+ },
+ "c120110320:45": {
+  "title": "INSERT 추가",
+  "choices": [
+   1
+  ]
+ },
+ "c120110320:46": {
+  "title": "인쇄 설정",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120110320:47": {
+  "title": "유효성 검사",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120110320:48": {
+  "title": "무결성 종류",
+  "choices": [
+   3
+  ]
+ },
+ "c120110320:50": {
+  "title": "실행 쿼리",
+  "choices": [
+   1,
+   3
+  ]
+ },
+ "c120110320:51": {
+  "title": "데이터 독립성과 중복",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120110320:54": {
+  "title": "보고서 작성",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120110320:59": {
+  "title": "문자열 함수",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120101017:41": {
+  "title": "폼 작성",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120101017:43": {
+  "title": "조건·계산 함수",
+  "choices": [
+   1,
+   3
+  ],
+  "finalChoices": {
+   "2": {
+    "title": "조건·계산 함수",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120101017:47": {
+  "title": "LIKE 패턴",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120101017:50": {
+  "title": "DBMS 기능",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120101017:55": {
+  "title": "보고서 작성",
+  "choices": [
+   3
+  ]
+ },
+ "c120100606:42": {
+  "title": "보고서 페이지 배치",
+  "choices": [
+   1
+  ]
+ },
+ "c120100606:47": {
+  "title": "인덱스",
+  "choices": [
+   4
+  ]
+ },
+ "c120100606:49": {
+  "title": "인쇄 설정",
+  "choices": [
+   4
+  ]
+ },
+ "c120100606:53": {
+  "title": "DBMS 기능",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120100606:55": {
+  "title": "유효성 검사",
+  "choices": [
+   2
+  ]
+ },
+ "c120100606:58": {
+  "title": "SQL 조건식",
+  "choices": [
+   1
+  ]
+ },
+ "c120100606:59": {
+  "title": "SELECT 구문",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120100606:60": {
+  "title": "LIKE 패턴",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120100321:46": {
+  "title": "참조 무결성",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120100321:47": {
+  "title": "DBA 역할",
+  "choices": [
+   1
+  ]
+ },
+ "c120100321:49": {
+  "title": "SQL 그룹 집계",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120100321:51": {
+  "title": "입력 마스크",
+  "choices": [
+   3
+  ],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   }
+  }
+ },
+ "c120100321:52": {
+  "title": "이벤트",
+  "choices": [
+   1,
+   3
+  ]
+ },
+ "c120100321:56": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120100321:60": {
+  "title": "쿼리 작성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120091018:47": {
+  "title": "이벤트",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120091018:54": {
+  "title": "DoCmd 개체",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120091018:56": {
+  "title": "연결 원본의 수정과 삭제",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120091018:57": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120091018:58": {
+  "title": "보고서 페이지 배치",
+  "choices": [
+   3
+  ]
+ },
+ "c120091018:59": {
+  "title": "바운드 컨트롤 편집",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120090726:42": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120090726:47": {
+  "title": "데이터 모델 종류",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120090726:51": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120090726:56": {
+  "title": "DBMS 기능",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120090726:57": {
+  "title": "폼 구역",
+  "choices": [
+   3
+  ]
+ },
+ "c120090726:58": {
+  "title": "Access 개체",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120090419:42": {
+  "title": "탭 순서",
+  "choices": [
+   1
+  ]
+ },
+ "c120090419:44": {
+  "title": "무결성 종류",
+  "choices": [
+   3
+  ]
+ },
+ "c120090419:46": {
+  "title": "조회 목록",
+  "choices": [
+   4
+  ]
+ },
+ "c120090419:48": {
+  "title": "테이블 관계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120090419:50": {
+  "title": "바운드 컨트롤 편집",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120090419:56": {
+  "title": "관계형 모델",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120090419:59": {
+  "title": "인덱스",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120090215:44": {
+  "title": "조회 목록",
+  "choices": [
+   4
+  ]
+ },
+ "c120090215:55": {
+  "title": "조인",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120090215:56": {
+  "title": "인쇄 설정",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120090215:58": {
+  "title": "DoCmd 개체",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120090215:60": {
+  "title": "폼 작성",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120081012:52": {
+  "title": "조인",
+  "choices": [
+   1
+  ]
+ },
+ "c120081012:54": {
+  "title": "도메인 집계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120081012:55": {
+  "title": "참조 무결성",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120081012:58": {
+  "title": "하위 폼 연결 필드",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120080803:42": {
+  "title": "하위 폼 연결 필드",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120080803:43": {
+  "title": "보고서 구역",
+  "choices": [
+   2
+  ]
+ },
+ "c120080803:49": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120080803:52": {
+  "title": "테이블 구조 편집",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120080803:55": {
+  "title": "페이지 번호",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120080803:56": {
+  "title": "데이터 독립성과 중복",
+  "choices": [
+   3
+  ]
+ },
+ "c120080803:59": {
+  "title": "DBMS 기능",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120080518:48": {
+  "title": "입력 마스크",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120080518:52": {
+  "title": "DBMS 기능",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120080518:53": {
+  "title": "이벤트",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120080518:54": {
+  "title": "인쇄 설정",
+  "choices": [
+   3
+  ]
+ },
+ "c120080518:55": {
+  "title": "기본 키와 후보 키",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120080518:56": {
+  "title": "INSERT 추가",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120080518:60": {
+  "title": "쿼리 결과의 편집 가능성",
+  "choices": [
+   2
+  ]
+ },
+ "c120080224:43": {
+  "title": "SQL 그룹 집계",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120080224:46": {
+  "title": "페이지 번호",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120080224:52": {
+  "title": "조건부 서식 적용 순서",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120071007:42": {
+  "title": "보고서 페이지 배치",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120071007:44": {
+  "title": "출력 컨트롤 확장",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120071007:45": {
+  "title": "폼 편집과 잠금",
+  "choices": [
+   3
+  ]
+ },
+ "c120071007:47": {
+  "title": "DoCmd 개체",
+  "choices": [
+   1
+  ]
+ },
+ "c120071007:54": {
+  "title": "입력 마스크",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120071007:56": {
+  "title": "컨트롤 디자인",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120071007:60": {
+  "title": "ER 모델",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120070701:41": {
+  "title": "SQL 조건식",
+  "choices": [
+   2
+  ]
+ },
+ "c120070701:43": {
+  "title": "ER 모델",
+  "choices": [
+   2
+  ]
+ },
+ "c120070701:44": {
+  "title": "출력 컨트롤 확장",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120070701:47": {
+  "title": "중복 표시 제어",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120070701:49": {
+  "title": "실행 쿼리",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120070701:51": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120070701:54": {
+  "title": "테이블 관계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120070701:57": {
+  "title": "유효성 검사",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120070506:41": {
+  "title": "정규화",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120070506:42": {
+  "title": "폼 구역",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120070506:45": {
+  "title": "관계형 모델",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120070506:49": {
+  "title": "탭 순서",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120070506:52": {
+  "title": "인쇄 설정",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120070506:54": {
+  "title": "인덱스",
+  "choices": [
+   1
+  ]
+ },
+ "c120070211:46": {
+  "title": "누적 합계",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120070211:48": {
+  "title": "이벤트",
+  "choices": [
+   2
+  ]
+ },
+ "c120070211:49": {
+  "title": "연결 원본의 수정과 삭제",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120070211:50": {
+  "title": "탭 순서",
+  "choices": [
+   1
+  ]
+ },
+ "c120070211:56": {
+  "title": "페이지 번호",
+  "choices": [
+   1,
+   3,
+   4
+  ],
+  "finalChoices": {
+   "2": {
+    "title": "페이지 번호",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120070211:59": {
+  "title": "무결성 종류",
+  "choices": [
+   3
+  ]
+ },
+ "c120070211:60": {
+  "title": "정규화",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120060924:42": {
+  "title": "PrintOut 인쇄 옵션",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120060924:44": {
+  "title": "폼 창과 순환 속성",
+  "choices": [
+   3
+  ]
+ },
+ "c120060924:45": {
+  "title": "DBA 역할",
+  "choices": [
+   2
+  ]
+ },
+ "c120060924:50": {
+  "title": "쿼리 작성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120060924:51": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120060924:57": {
+  "title": "SQL 그룹 집계",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120060723:45": {
+  "title": "참조 무결성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120060723:46": {
+  "title": "캡션과 식별 이름",
+  "choices": [
+   1,
+   2,
+   3
+  ],
+  "finalChoices": {
+   "4": {
+    "title": "캡션과 식별 이름",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120060723:47": {
+  "title": "보고서 구역",
+  "choices": [
+   3
+  ]
+ },
+ "c120060723:49": {
+  "title": "SQL 언어 종류",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120060723:53": {
+  "title": "컨트롤 배치와 이동",
+  "choices": [
+   3
+  ]
+ },
+ "c120060723:54": {
+  "title": "통합 쿼리",
+  "choices": [
+   1
+  ]
+ },
+ "c120060723:56": {
+  "title": "페이지 번호",
+  "choices": [
+   2,
+   3,
+   4
+  ],
+  "finalChoices": {
+   "1": {
+    "title": "페이지 번호",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120060723:57": {
+  "title": "연결 원본의 수정과 삭제",
+  "choices": [
+   3
+  ]
+ },
+ "c120060723:59": {
+  "title": "이벤트",
+  "choices": [
+   1
+  ]
+ },
+ "c120060514:41": {
+  "title": "조인",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120060514:43": {
+  "title": "SQL 그룹 집계",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120060514:49": {
+  "title": "개체명과 VBA 식별자",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120060514:51": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120060514:52": {
+  "title": "하위 폼",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120060514:55": {
+  "title": "SQL 언어 종류",
+  "choices": [
+   4
+  ]
+ },
+ "c120060514:59": {
+  "title": "컨트롤 원본",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120060219:41": {
+  "title": "입력 마스크",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120060219:43": {
+  "title": "VBA 제어문",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120060219:47": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120060219:49": {
+  "title": "인덱스",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120060219:50": {
+  "title": "속성 시트의 탭",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120060219:56": {
+  "title": "유효성 검사",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120060219:57": {
+  "title": "테이블 구조 편집",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120060219:58": {
+  "title": "집계 함수",
+  "choices": [
+   4
+  ]
+ },
+ "c120060219:60": {
+  "title": "LIKE 패턴",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120051009:41": {
+  "title": "보고서 작성",
+  "choices": [
+   1,
+   3
+  ]
+ },
+ "c120051009:47": {
+  "title": "조건부 서식",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120051009:56": {
+  "title": "테이블 관계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120050724:41": {
+  "title": "참조 무결성",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120050724:42": {
+  "title": "Access 개체",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120050724:44": {
+  "title": "레코드 집합",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120050724:53": {
+  "title": "카티션 곱",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120050724:56": {
+  "title": "컨트롤 원본",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120050724:59": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120050724:60": {
+  "title": "테이블 편집",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120050515:41": {
+  "title": "보고서 작성",
+  "choices": [
+   2
+  ]
+ },
+ "c120050515:43": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120050515:46": {
+  "title": "유효성 검사",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120050515:49": {
+  "title": "데이터베이스 접속 기술",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120050515:51": {
+  "title": "컨트롤 배치와 이동",
+  "choices": [
+   3
+  ]
+ },
+ "c120050515:53": {
+  "title": "보고서 구역",
+  "choices": [
+   1
+  ]
+ },
+ "c120050515:54": {
+  "title": "구버전 자동 보고서",
+  "choices": [
+   2
+  ]
+ },
+ "c120050515:56": {
+  "title": "참조 무결성",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120050515:57": {
+  "title": "카티션 곱",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120050220:42": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120050220:44": {
+  "title": "폼 작성",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120050220:46": {
+  "title": "테이블 구조 편집",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120050220:48": {
+  "title": "실행 쿼리",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120050220:52": {
+  "title": "속성 시트의 탭",
+  "choices": [
+   1
+  ]
+ },
+ "c120050220:53": {
+  "title": "누적 합계",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120050220:54": {
+  "title": "VBA 변수 선언",
+  "choices": [
+   1,
+   4
+  ]
+ },
+ "c120050220:59": {
+  "title": "폼 편집과 잠금",
+  "choices": [
+   3
+  ]
+ },
+ "c120041003:41": {
+  "title": "개체명과 VBA 식별자",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120041003:45": {
+  "title": "VBA 제어문",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120041003:47": {
+  "title": "실행 쿼리",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120041003:48": {
+  "title": "레코드 검색과 이동",
+  "choices": [
+   1,
+   3
+  ]
+ },
+ "c120041003:54": {
+  "title": "폼 작성",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120040801:43": {
+  "title": "SQL 그룹 집계",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120040801:48": {
+  "title": "조인",
+  "choices": [
+   1
+  ]
+ },
+ "c120040801:56": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120040502:42": {
+  "title": "폼 구역",
+  "choices": [
+   4
+  ]
+ },
+ "c120040502:43": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   1,
+   2,
+   4
+  ],
+  "finalChoices": {
+   "3": {
+    "title": "날짜 표시 형식",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120040502:44": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120040502:45": {
+  "title": "매개 변수 쿼리",
+  "choices": [
+   1,
+   2,
+   4
+  ],
+  "finalChoices": {
+   "3": {
+    "title": "매개 변수 쿼리",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120040502:46": {
+  "title": "보고서 페이지 배치",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120040502:47": {
+  "title": "SQL 언어 종류",
+  "choices": [
+   3
+  ]
+ },
+ "c120040502:52": {
+  "title": "통합 쿼리",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120040502:55": {
+  "title": "기본 키와 후보 키",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120040502:56": {
+  "title": "SELECT 구문",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120040502:59": {
+  "title": "정규화",
+  "choices": [
+   2
+  ]
+ },
+ "c120040215:41": {
+  "title": "날짜 표시 형식",
+  "choices": [
+   1,
+   2,
+   4
+  ],
+  "finalChoices": {
+   "3": {
+    "title": "날짜 표시 형식",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120040215:45": {
+  "title": "개체명과 VBA 식별자",
+  "choices": [
+   2,
+   3
+  ]
+ },
+ "c120040215:51": {
+  "title": "테이블 관계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120040215:53": {
+  "title": "도메인 집계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120040215:56": {
+  "title": "Access·Excel 가져오기 세부",
+  "choices": [
+   2
+  ]
+ },
+ "c120040215:60": {
+  "title": "누적 합계",
+  "choices": [
+   1,
+   3,
+   4
+  ]
+ },
+ "c120030928:42": {
+  "title": "참조 무결성",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120030928:46": {
+  "title": "도메인 집계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120030928:60": {
+  "title": "보고서 구역",
+  "choices": [
+   3
+  ]
+ },
+ "c120030713:41": {
+  "title": "UPDATE 수정",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120030713:42": {
+  "title": "필드 데이터 형식",
+  "choices": [
+   1,
+   2,
+   4
+  ]
+ },
+ "c120030713:43": {
+  "title": "도메인 집계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120030713:53": {
+  "title": "컨트롤 원본",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120030713:58": {
+  "title": "SELECT 구문",
+  "choices": [
+   1,
+   2
+  ],
+  "finalChoices": {
+   "3": {
+    "title": "SELECT 구문",
+    "kind": "image-worked-context"
+   },
+   "4": {
+    "title": "SELECT 구문",
+    "kind": "image-worked-context"
+   }
+  }
+ },
+ "c120030504:42": {
+  "title": "중복 표시 제어",
+  "choices": [
+   3,
+   4
+  ]
+ },
+ "c120030504:46": {
+  "title": "폼 편집과 잠금",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120030504:50": {
+  "title": "보고서 페이지 배치",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120030504:51": {
+  "title": "유효성 검사",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120030504:52": {
+  "title": "인덱스",
+  "choices": [
+   4
+  ]
+ },
+ "c120030504:53": {
+  "title": "SQL 언어 종류",
+  "choices": [
+   4
+  ]
+ },
+ "c120030504:56": {
+  "title": "탭 순서",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120030504:57": {
+  "title": "하위 폼",
+  "choices": [
+   4
+  ]
+ },
+ "c120030209:41": {
+  "title": "그림 표시 속성",
+  "choices": [
+   3
+  ]
+ },
+ "c120030209:42": {
+  "title": "연결 원본의 수정과 삭제",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120030209:45": {
+  "title": "SQL 언어 종류",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120030209:47": {
+  "title": "입력 마스크",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120030209:49": {
+  "title": "ER 모델",
+  "choices": [
+   1,
+   2
+  ]
+ },
+ "c120030209:52": {
+  "title": "구버전 자동 보고서",
+  "choices": [
+   1
+  ]
+ },
+ "c120030209:59": {
+  "title": "인덱스",
+  "choices": [
+   2,
+   3,
+   4
+  ]
+ },
+ "c120020915:42": {
+  "title": "기본 키와 후보 키",
+  "choices": [
+   1,
+   2,
+   3
+  ]
+ },
+ "c120020915:43": {
+  "title": "조인",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120020915:44": {
+  "title": "카티션 곱",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120020915:49": {
+  "title": "폼 작성",
+  "choices": [
+   2,
+   4
+  ]
+ },
+ "c120020915:56": {
+  "title": "테이블 관계",
+  "choices": [
+   1,
+   2,
+   3,
+   4
+  ]
+ },
+ "c120200704:42": {
+  "title": "입력 마스크",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "입력 마스크",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120200704:43": {
+  "title": "정규화",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "정규화",
+    "kind": "distractor-reviewed"
+   },
+   "3": {
+    "title": "정규화",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "정규화",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120200704:44": {
+  "title": "테이블 관계",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "테이블 관계",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120200704:50": {
+  "title": "DoCmd 개체",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "DoCmd 개체",
+    "kind": "original-context-reviewed"
+   },
+   "2": {
+    "title": "DoCmd 개체",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "DoCmd 개체",
+    "kind": "original-context-reviewed"
+   },
+   "4": {
+    "title": "DoCmd 개체",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120200704:56": {
+  "title": "모달과 팝업",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "모달과 팝업",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "모달과 팝업",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120200229:47": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "보고서 그룹화",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120200229:49": {
+  "title": "LIKE 패턴",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "LIKE 패턴",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120200229:53": {
+  "title": "Access·Excel 가져오기 세부",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "Access·Excel 가져오기 세부",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120190831:43": {
+  "title": "데이터 독립성과 중복",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "데이터 독립성과 중복",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "데이터 독립성과 중복",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120190831:57": {
+  "title": "필드 속성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "필드 속성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120190302:50": {
+  "title": "크로스탭 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "크로스탭 쿼리",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120190302:52": {
+  "title": "SQL 조건식",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 조건식",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120190302:60": {
+  "title": "보고서 작성",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "보고서 작성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120180901:50": {
+  "title": "보고서 작성",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "보고서 작성",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120180303:44": {
+  "title": "무결성 종류",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "무결성 종류",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "무결성 종류",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120180303:47": {
+  "title": "조건부 서식의 데이터 막대",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "조건부 서식의 데이터 막대",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "조건부 서식의 데이터 막대",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120180303:52": {
+  "title": "문자열 함수",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "문자열 함수",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120170902:45": {
+  "title": "필드 속성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "필드 속성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120170902:48": {
+  "title": "보고서 마법사 집계",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "보고서 마법사 집계",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120170902:49": {
+  "title": "중복 표시 제어",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "중복 표시 제어",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120170902:52": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120170902:59": {
+  "title": "조건부 서식 적용 순서",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조건부 서식 적용 순서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120170304:49": {
+  "title": "조건부 서식 적용 순서",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조건부 서식 적용 순서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120170304:56": {
+  "title": "구버전 피벗 보기",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "구버전 피벗 보기",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120161022:41": {
+  "title": "ER 모델",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "ER 모델",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120161022:42": {
+  "title": "SQL 언어 종류",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 언어 종류",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120160625:43": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "distractor-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120160625:50": {
+  "title": "테이블 관계",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "테이블 관계",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120160305:50": {
+  "title": "테이블 편집",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "테이블 편집",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120160305:53": {
+  "title": "Access·Excel 가져오기 세부",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "Access·Excel 가져오기 세부",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "Access·Excel 가져오기 세부",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120151017:43": {
+  "title": "데이터 모델 종류",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "데이터 모델 종류",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120150627:43": {
+  "title": "DoCmd와 Undo",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "DoCmd와 Undo",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "DoCmd와 Undo",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "DoCmd와 Undo",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120150627:44": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120150627:52": {
+  "title": "스키마와 설계",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "스키마와 설계",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120150627:57": {
+  "title": "긴 텍스트와 통화 범위",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "긴 텍스트와 통화 범위",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "긴 텍스트와 통화 범위",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120150307:46": {
+  "title": "구버전 디자인 단축키",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "구버전 디자인 단축키",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120150307:51": {
+  "title": "무결성 종류",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "무결성 종류",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "무결성 종류",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120150307:59": {
+  "title": "인덱스",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "인덱스",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "인덱스",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120141018:50": {
+  "title": "탭 순서",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "탭 순서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120140628:44": {
+  "title": "정규화",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "정규화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120140628:47": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120140628:52": {
+  "title": "문자열 함수",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "문자열 함수",
+    "kind": "distractor-reviewed"
+   },
+   "1": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120140628:57": {
+  "title": "유효성 검사",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "유효성 검사",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120140308:43": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120140308:47": {
+  "title": "보고서 마법사 레이아웃",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "보고서 마법사 레이아웃",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "보고서 마법사 레이아웃",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "보고서 마법사 레이아웃",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "보고서 마법사 레이아웃",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120140308:54": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120131019:43": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120131019:58": {
+  "title": "폼 데이터 입력 설정",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "폼 데이터 입력 설정",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "폼 데이터 입력 설정",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120130622:41": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120130622:56": {
+  "title": "요약 보고서 구성",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "요약 보고서 구성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120130309:47": {
+  "title": "외부 데이터",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "외부 데이터",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120130309:52": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120130309:57": {
+  "title": "Recordset과 Connection 구별",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "Recordset과 Connection 구별",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120120922:49": {
+  "title": "ER 모델",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "ER 모델",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120120616:52": {
+  "title": "그림 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "그림 표시 속성",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120120616:56": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120120317:55": {
+  "title": "중복 표시 제어",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "중복 표시 제어",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120120317:60": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120111016:48": {
+  "title": "입출력 화면과 보안",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입출력 화면과 보안",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "입출력 화면과 보안",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "입출력 화면과 보안",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120111016:50": {
+  "title": "하위 폼",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "하위 폼",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "하위 폼",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120111016:55": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120111016:56": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120110710:57": {
+  "title": "레코드 원본과 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120110320:41": {
+  "title": "폼 작성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "폼 작성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120110320:43": {
+  "title": "그룹 조건 오류 방지",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "그룹 조건 오류 방지",
+    "kind": "source-error-reviewed"
+   },
+   "2": {
+    "title": "그룹 조건 오류 방지",
+    "kind": "source-error-reviewed"
+   },
+   "3": {
+    "title": "그룹 조건 오류 방지",
+    "kind": "source-error-reviewed"
+   },
+   "4": {
+    "title": "그룹 조건 오류 방지",
+    "kind": "source-error-reviewed"
+   }
+  }
+ },
+ "c120110320:52": {
+  "title": "ER 모델",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "ER 모델",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "ER 모델",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120101017:46": {
+  "title": "테이블 편집",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   },
+   "2": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   },
+   "4": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120101017:49": {
+  "title": "보고서 구역",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "보고서 구역",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120101017:57": {
+  "title": "입출력 화면과 보안",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "입출력 화면과 보안",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120100606:44": {
+  "title": "보고서 구역",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "보고서 구역",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "보고서 구역",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120100606:54": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120100321:42": {
+  "title": "레코드 원본과 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120100321:53": {
+  "title": "레코드 원본과 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120100321:57": {
+  "title": "레이블 보고서",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "레이블 보고서",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120100321:58": {
+  "title": "폼 작성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "폼 작성",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "폼 작성",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120091018:44": {
+  "title": "모달과 팝업",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "모달과 팝업",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120091018:46": {
+  "title": "크로스탭 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "크로스탭 쿼리",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "크로스탭 쿼리",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120091018:51": {
+  "title": "데이터베이스 정의",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "데이터베이스 정의",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120091018:60": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120090726:52": {
+  "title": "차트 보고서",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "차트 보고서",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "차트 보고서",
+    "kind": "original-context-reviewed"
+   },
+   "4": {
+    "title": "차트 보고서",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120090726:53": {
+  "title": "컨트롤 원본",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "컨트롤 원본",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120090419:53": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120090419:58": {
+  "title": "DoCmd 개체",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "DoCmd 개체",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "DoCmd 개체",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120090215:47": {
+  "title": "ER 모델",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "ER 모델",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120090215:51": {
+  "title": "출력 컨트롤 확장",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "출력 컨트롤 확장",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "출력 컨트롤 확장",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "출력 컨트롤 확장",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120090215:53": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "보고서 그룹화",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120081012:43": {
+  "title": "페이지 번호",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "페이지 번호",
+    "kind": "original-context-reviewed"
+   },
+   "2": {
+    "title": "페이지 번호",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "페이지 번호",
+    "kind": "original-context-reviewed"
+   },
+   "4": {
+    "title": "페이지 번호",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120081012:46": {
+  "title": "테이블 편집",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   },
+   "2": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   },
+   "4": {
+    "title": "테이블 편집",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120080803:44": {
+  "title": "레코드 집합",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "레코드 집합",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120080803:48": {
+  "title": "차트 보고서",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "차트 보고서",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "차트 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120080803:54": {
+  "title": "그림 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "그림 표시 속성",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120080518:41": {
+  "title": "입출력 화면과 보안",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "입출력 화면과 보안",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120080518:46": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120080518:47": {
+  "title": "컨트롤 디자인",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "컨트롤 디자인",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120080518:59": {
+  "title": "조건부 서식",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조건부 서식",
+    "kind": "distractor-reviewed"
+   },
+   "3": {
+    "title": "조건부 서식",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "조건부 서식",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120080224:49": {
+  "title": "레코드 집합",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "레코드 집합",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120080224:53": {
+  "title": "폼 작성",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "폼 작성",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120080224:54": {
+  "title": "다단 보고서",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "다단 보고서",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "다단 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120080224:60": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120071007:49": {
+  "title": "다단 보고서",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "다단 보고서",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "다단 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120071007:51": {
+  "title": "입출력 화면과 보안",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입출력 화면과 보안",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120071007:53": {
+  "title": "외부 데이터",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "외부 데이터",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120070701:53": {
+  "title": "보고서 구역",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "보고서 구역",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120070701:56": {
+  "title": "레이블 보고서",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "레이블 보고서",
+    "kind": "original-context-reviewed"
+   },
+   "4": {
+    "title": "레이블 보고서",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120070506:43": {
+  "title": "테이블 구조 편집",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "테이블 구조 편집",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120070506:50": {
+  "title": "요약 보고서 구성",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "요약 보고서 구성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120070506:51": {
+  "title": "레이블 보고서",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "레이블 보고서",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "레이블 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120070506:53": {
+  "title": "속성 시트의 탭",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "속성 시트의 탭",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120070211:42": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120070211:43": {
+  "title": "SQL 그룹 집계",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 그룹 집계",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "SQL 그룹 집계",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120070211:53": {
+  "title": "매크로 출력·이동",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "매크로 출력·이동",
+    "kind": "original-context-reviewed"
+   },
+   "2": {
+    "title": "매크로 출력·이동",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "매크로 출력·이동",
+    "kind": "original-context-reviewed"
+   },
+   "4": {
+    "title": "매크로 출력·이동",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120060924:48": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120060924:56": {
+  "title": "테이블 구조 편집",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "테이블 구조 편집",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "테이블 구조 편집",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120060924:58": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120060924:60": {
+  "title": "레코드 원본과 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120060723:44": {
+  "title": "폼 테두리 스타일",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "폼 테두리 스타일",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "폼 테두리 스타일",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "폼 테두리 스타일",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "폼 테두리 스타일",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120060723:48": {
+  "title": "차트 보고서",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "차트 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120060514:56": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120060219:42": {
+  "title": "데이터베이스 접속 기술",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "데이터베이스 접속 기술",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "데이터베이스 접속 기술",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "데이터베이스 접속 기술",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120060219:44": {
+  "title": "데이터베이스 정의",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "데이터베이스 정의",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "데이터베이스 정의",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "데이터베이스 정의",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120060219:51": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120060219:55": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120051009:51": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120051009:53": {
+  "title": "매크로 출력·이동",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "매크로 출력·이동",
+    "kind": "distractor-reviewed"
+   },
+   "2": {
+    "title": "매크로 출력·이동",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "매크로 출력·이동",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120050724:46": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120050724:50": {
+  "title": "레이블 보고서",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "레이블 보고서",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "레이블 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120050724:58": {
+  "title": "조인",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "조인",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120050515:42": {
+  "title": "날짜 및 변환 함수",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "날짜 및 변환 함수",
+    "kind": "distractor-reviewed"
+   },
+   "3": {
+    "title": "날짜 및 변환 함수",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120050515:47": {
+  "title": "외부 데이터",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "외부 데이터",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120041003:43": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120041003:44": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120041003:49": {
+  "title": "테이블 구조 편집",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "테이블 구조 편집",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120040801:41": {
+  "title": "컨트롤 디자인",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "컨트롤 디자인",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120040801:44": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120040801:49": {
+  "title": "구버전 디자인 단축키",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "구버전 디자인 단축키",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "구버전 디자인 단축키",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "구버전 디자인 단축키",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "구버전 디자인 단축키",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120040801:58": {
+  "title": "보고서 마법사 레이아웃",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "보고서 마법사 레이아웃",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "보고서 마법사 레이아웃",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120040801:60": {
+  "title": "폼과 데이터시트 필터",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "폼과 데이터시트 필터",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120040502:41": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "내보내기 형식 구별",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120040502:50": {
+  "title": "하위 폼",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "하위 폼",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120040215:43": {
+  "title": "컨트롤 디자인",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "컨트롤 디자인",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120040215:44": {
+  "title": "DoCmd 개체",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "DoCmd 개체",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120040215:50": {
+  "title": "레코드 집합",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "레코드 집합",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "레코드 집합",
+    "kind": "original-context-reviewed"
+   },
+   "2": {
+    "title": "레코드 집합",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120040215:58": {
+  "title": "통합 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "통합 쿼리",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120040215:59": {
+  "title": "조인",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조인",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "조인",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030928:41": {
+  "title": "표시 형식과 값 변환",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "표시 형식과 값 변환",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "표시 형식과 값 변환",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030928:45": {
+  "title": "인덱스",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "인덱스",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030928:47": {
+  "title": "레이블 보고서",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "레이블 보고서",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "레이블 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030928:50": {
+  "title": "외부 데이터",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "외부 데이터",
+    "kind": "distractor-reviewed"
+   },
+   "4": {
+    "title": "외부 데이터",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120030928:51": {
+  "title": "DBMS 기능",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "DBMS 기능",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030928:57": {
+  "title": "VBA 이벤트와 보고서 조건",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120030713:47": {
+  "title": "DoCmd 개체",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "DoCmd 개체",
+    "kind": "original-context-reviewed"
+   },
+   "3": {
+    "title": "DoCmd 개체",
+    "kind": "original-context-reviewed"
+   }
+  }
+ },
+ "c120030713:57": {
+  "title": "출력 컨트롤 확장",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "출력 컨트롤 확장",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "출력 컨트롤 확장",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "출력 컨트롤 확장",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030504:45": {
+  "title": "레코드 원본과 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "source-error-reviewed"
+   }
+  }
+ },
+ "c120030504:47": {
+  "title": "데이터 독립성과 중복",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "데이터 독립성과 중복",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "데이터 독립성과 중복",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030504:55": {
+  "title": "페이지 번호",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "페이지 번호",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120030504:58": {
+  "title": "VBA 이벤트와 보고서 조건",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "source-error-reviewed"
+   },
+   "3": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "source-error-reviewed"
+   },
+   "4": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "source-error-reviewed"
+   }
+  }
+ },
+ "c120030504:59": {
+  "title": "Recordset과 Connection 구별",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "Recordset과 Connection 구별",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030209:43": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "보고서 그룹화",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120030209:53": {
+  "title": "조회 목록",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "조회 목록",
+    "kind": "distractor-reviewed"
+   }
+  }
+ },
+ "c120030209:58": {
+  "title": "통합 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "통합 쿼리",
+    "kind": "context-reviewed"
+   },
+   "2": {
+    "title": "통합 쿼리",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "통합 쿼리",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120020915:45": {
+  "title": "레코드 원본과 표시 속성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "레코드 원본과 표시 속성",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120020915:51": {
+  "title": "다단 보고서",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "다단 보고서",
+    "kind": "context-reviewed"
+   },
+   "3": {
+    "title": "다단 보고서",
+    "kind": "context-reviewed"
+   },
+   "4": {
+    "title": "다단 보고서",
+    "kind": "context-reviewed"
+   }
+  }
+ },
+ "c120020915:52": {
+  "title": "구버전 디자인 단축키",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "구버전 디자인 단축키",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120200704:48": {
+  "title": "SQL 그룹 집계",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 그룹 집계",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "SQL 그룹 집계",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "SQL 그룹 집계",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "SQL 그룹 집계",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120200704:51": {
+  "title": "중복을 제거한 개수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120200229:48": {
+  "title": "SQL 그룹 집계",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 그룹 집계",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "SQL 그룹 집계",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "SQL 그룹 집계",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "SQL 그룹 집계",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120200229:50": {
+  "title": "무결성 종류",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "무결성 종류",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "무결성 종류",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "무결성 종류",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "무결성 종류",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120200229:51": {
+  "title": "입력 마스크",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "3": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   }
+  }
+ },
+ "c120200229:52": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120190831:42": {
+  "title": "레코드 이동 상수",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "레코드 이동 상수",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "레코드 이동 상수",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "레코드 이동 상수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120190831:51": {
+  "title": "UPDATE 수정",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "UPDATE 수정",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "UPDATE 수정",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "UPDATE 수정",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120180901:43": {
+  "title": "입력 마스크",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "3": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   }
+  }
+ },
+ "c120180901:46": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120180901:57": {
+  "title": "SQL 조건식",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 조건식",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "SQL 조건식",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "SQL 조건식",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120180303:59": {
+  "title": "폼 화면 속성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "폼 화면 속성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "폼 화면 속성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "폼 화면 속성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120170304:41": {
+  "title": "레코드 이동 상수",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "레코드 이동 상수",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "레코드 이동 상수",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "레코드 이동 상수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120170304:48": {
+  "title": "보고서 그룹화",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "보고서 그룹화",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "보고서 그룹화",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "보고서 그룹화",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "보고서 그룹화",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120170304:52": {
+  "title": "LIKE 패턴",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "LIKE 패턴",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "LIKE 패턴",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "LIKE 패턴",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "LIKE 패턴",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120170304:58": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120161022:55": {
+  "title": "입력 마스크",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "3": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   }
+  }
+ },
+ "c120160625:41": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "내보내기 형식 구별",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120160625:51": {
+  "title": "통합 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120160625:57": {
+  "title": "문자열 함수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120160625:59": {
+  "title": "조건부 서식",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120160305:49": {
+  "title": "중복을 제거한 개수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "중복을 제거한 개수",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120151017:42": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120150627:53": {
+  "title": "페이지 번호",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "페이지 번호",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "페이지 번호",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "페이지 번호",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "페이지 번호",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120150627:56": {
+  "title": "입력 마스크",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "3": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   }
+  }
+ },
+ "c120141018:58": {
+  "title": "LIKE 패턴",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "LIKE 패턴",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "LIKE 패턴",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120140628:45": {
+  "title": "인쇄 설정",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "인쇄 설정",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "인쇄 설정",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120140628:50": {
+  "title": "SQL 조건식",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 조건식",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "SQL 조건식",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "SQL 조건식",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "SQL 조건식",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120131019:51": {
+  "title": "쿼리 작성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "쿼리 작성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "쿼리 작성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "쿼리 작성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "쿼리 작성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120131019:54": {
+  "title": "내보내기 형식 구별",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "내보내기 형식 구별",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120131019:57": {
+  "title": "조건부 서식",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "조건부 서식",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120130622:47": {
+  "title": "하위 폼",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "하위 폼",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "하위 폼",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "하위 폼",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "하위 폼",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120130309:60": {
+  "title": "Access Val 함수",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "Access Val 함수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120120922:41": {
+  "title": "문자열 함수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120120317:43": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120111016:42": {
+  "title": "중복을 제거한 개수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "중복을 제거한 개수",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "중복을 제거한 개수",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "중복을 제거한 개수",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "중복을 제거한 개수",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120111016:54": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120111016:58": {
+  "title": "통합 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120110710:46": {
+  "title": "LIKE 패턴",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "LIKE 패턴",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "LIKE 패턴",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120110710:48": {
+  "title": "입력 마스크",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "2": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "3": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   },
+   "4": {
+    "title": "입력 마스크",
+    "kind": "mask-rule-context"
+   }
+  }
+ },
+ "c120110710:52": {
+  "title": "조인",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조인",
+    "kind": "image-worked-context"
+   },
+   "2": {
+    "title": "조인",
+    "kind": "image-worked-context"
+   },
+   "3": {
+    "title": "조인",
+    "kind": "image-worked-context"
+   },
+   "4": {
+    "title": "조인",
+    "kind": "image-worked-context"
+   }
+  }
+ },
+ "c120110710:60": {
+  "title": "VBA 이벤트와 보고서 조건",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 이벤트와 보고서 조건",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120101017:53": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120100606:46": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120100321:44": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120090726:43": {
+  "title": "Access Val 함수",
+  "choices": [],
+  "finalChoices": {
+   "4": {
+    "title": "Access Val 함수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120090726:46": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120090419:51": {
+  "title": "여러 컨트롤의 조건부 서식",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "여러 컨트롤의 조건부 서식",
+    "kind": "image-worked-context"
+   },
+   "2": {
+    "title": "여러 컨트롤의 조건부 서식",
+    "kind": "image-worked-context"
+   },
+   "3": {
+    "title": "여러 컨트롤의 조건부 서식",
+    "kind": "image-worked-context"
+   },
+   "4": {
+    "title": "여러 컨트롤의 조건부 서식",
+    "kind": "image-worked-context"
+   }
+  }
+ },
+ "c120090419:54": {
+  "title": "통합 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "통합 쿼리",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120090419:55": {
+  "title": "문자열 함수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "문자열 함수",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120090215:43": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120090215:57": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120081012:41": {
+  "title": "날짜 함수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "날짜 함수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120081012:50": {
+  "title": "SELECT 구문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SELECT 구문",
+    "kind": "image-worked-context"
+   },
+   "2": {
+    "title": "SELECT 구문",
+    "kind": "image-worked-context"
+   },
+   "3": {
+    "title": "SELECT 구문",
+    "kind": "image-worked-context"
+   },
+   "4": {
+    "title": "SELECT 구문",
+    "kind": "image-worked-context"
+   }
+  }
+ },
+ "c120080803:45": {
+  "title": "매크로 출력·이동",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "매크로 출력·이동",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "매크로 출력·이동",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "매크로 출력·이동",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "매크로 출력·이동",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120080803:53": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120080803:58": {
+  "title": "조건·계산 함수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "조건·계산 함수",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "조건·계산 함수",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "조건·계산 함수",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "조건·계산 함수",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120080518:51": {
+  "title": "VBA Mid 문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA Mid 문",
+    "kind": "image-worked-context"
+   },
+   "2": {
+    "title": "VBA Mid 문",
+    "kind": "image-worked-context"
+   }
+  }
+ },
+ "c120080224:50": {
+  "title": "필드 수치형과 범위",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "필드 수치형과 범위",
+    "kind": "version-context-reviewed"
+   },
+   "2": {
+    "title": "필드 수치형과 범위",
+    "kind": "version-context-reviewed"
+   },
+   "3": {
+    "title": "필드 수치형과 범위",
+    "kind": "version-context-reviewed"
+   },
+   "4": {
+    "title": "필드 수치형과 범위",
+    "kind": "version-context-reviewed"
+   }
+  }
+ },
+ "c120070701:58": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120070701:60": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120070506:58": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120060924:43": {
+  "title": "서식 도구 모음",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "서식 도구 모음",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "서식 도구 모음",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120051009:46": {
+  "title": "하위 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120050724:51": {
+  "title": "폼 화면 속성",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "폼 화면 속성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120050515:50": {
+  "title": "집계 함수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "집계 함수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120050220:45": {
+  "title": "VBA 컨트롤 참조",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "VBA 컨트롤 참조",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 컨트롤 참조",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120050220:47": {
+  "title": "크로스탭 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "크로스탭 쿼리",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "크로스탭 쿼리",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "크로스탭 쿼리",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "크로스탭 쿼리",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120050220:57": {
+  "title": "날짜 함수",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "날짜 함수",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "날짜 함수",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "날짜 함수",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "날짜 함수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120050220:58": {
+  "title": "SQL 언어 종류",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "SQL 언어 종류",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "SQL 언어 종류",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "SQL 언어 종류",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "SQL 언어 종류",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120041003:50": {
+  "title": "집계 함수",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "집계 함수",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120041003:53": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120041003:57": {
+  "title": "카티션 곱",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "카티션 곱",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "카티션 곱",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "카티션 곱",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "카티션 곱",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120030928:48": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120030928:52": {
+  "title": "VBA 컨트롤 참조",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "VBA 컨트롤 참조",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 컨트롤 참조",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120030928:53": {
+  "title": "하위 쿼리",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "2": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "3": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   },
+   "4": {
+    "title": "하위 쿼리",
+    "kind": "source-table-calculation-context"
+   }
+  }
+ },
+ "c120030713:52": {
+  "title": "참조 무결성",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "2": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "참조 무결성",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ },
+ "c120030504:54": {
+  "title": "VBA 제어문",
+  "choices": [],
+  "finalChoices": {
+   "1": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "2": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "3": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   },
+   "4": {
+    "title": "VBA 제어문",
+    "kind": "calculation-context-reviewed"
+   }
+  }
+ },
+ "c120020915:54": {
+  "title": "이벤트",
+  "choices": [],
+  "finalChoices": {
+   "2": {
+    "title": "이벤트",
+    "kind": "expression-context-reviewed"
+   },
+   "3": {
+    "title": "이벤트",
+    "kind": "expression-context-reviewed"
+   },
+   "4": {
+    "title": "이벤트",
+    "kind": "expression-context-reviewed"
+   }
+  }
+ }
+}

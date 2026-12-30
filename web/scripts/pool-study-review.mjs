@@ -36,6 +36,7 @@ import { civilInvestigationExtraDirect, civilInvestigationExtraVisual } from './
 import { civilTaxScienceDirect, civilTaxScienceVisual } from './civil-tax-science-review.mjs';
 import { civilLanguageVisual } from './civil-language-visual.mjs';
 import { shareReadingSkill } from './civil-reading-skills.mjs';
+import { reviewComputerSkills } from './cert-computer-skills-review.mjs';
 export const visualReviewedRows = id => [...(civilVisualReviewed[id]??[]), ...(civilHistoryVisual[id]??[]), ...(civilTaxScienceVisual[id]??[]), ...(civilInvestigationExtraVisual[id]??[]), ...(civilWelfareExtraVisual[id]??[]), ...(civilCriminalProcedureExtraVisual[id]??[]), ...shareReadingSkill(id,civilLanguageVisual[id]??[]), ...(engineering.civilEngineeringVisual?.[id]??[]), ...(science.civilScienceVisual?.[id]??[]), ...(lawSocial.civilLawSocialVisual?.[id]??[])];
 export const directReviewedRows = id => [...shareReadingSkill(id,civilLanguageDirect[id]??[]), ...(civilHistoryDirect[id]??[]), ...(civilForestryDirect[id]??[]), ...(civilEducationDirect[id]??[]), ...(civilSocialDirect[id]??[]), ...(civilLibraryDirect[id]??[]), ...(civilAdminDirect[id]??[]), ...(civilAdminLawDirect[id]??[]), ...(civilFinanceDirect[id]??[]), ...(civilCustomsDirect[id]??[]), ...(civilMiscDirect[id]??[]), ...(civilPublicLawDirect[id]??[]), ...(civilPoliceDirect[id]??[]), ...(civilFireExtraDirect[id]??[]), ...(civilCriminalProcedureExtraDirect[id]??[]), ...(civilWelfareExtraDirect[id]??[]), ...(civilInvestigationExtraDirect[id]??[]), ...(civilTaxScienceDirect[id]??[]), ...(engineering.civilEngineeringDirect?.[id]??[]), ...(science.civilScienceDirect?.[id]??[]), ...(lawSocial.civilLawSocialDirect?.[id]??[])];
 const reviewedRows = id => [...(reviewed[id]??[]), ...visualReviewedRows(id), ...directReviewedRows(id)];
@@ -326,6 +327,13 @@ function dataAnalysisTopic(name){
 
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
 
+  if(addConcepts&&/^컴퓨터활용능력-[12]급$/.test(pool.stem)){
+    const review=reviewComputerSkills(papers);
+    const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,separateSections:true});
+    result.pool.invalidQuestions=papers.flatMap((paper,p)=>paper.questions.filter(q=>/^문제 오류로 모두 맞는걸로 처리한 문제입니다\.?$/.test(q.text?.trim()??'')).map(q=>[p,q.number]));
+    return result;
+  }
+
   if(addConcepts&&/행정법총론(?:구)?$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>civilAdminLawReasons[`${paper.exam_id}:${q.number}`]))){
     return reviewCompleteSubjectPool(pool,papers,civilAdminLawDirect,administrativeLawTopic);
   }
@@ -525,13 +533,13 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
   return {pool:{...pool,meta,concepts,unlinked},stats};
 }
 
-function reviewCompleteSubjectPool(pool,papers,direct,topicFor){
+function reviewCompleteSubjectPool(pool,papers,direct,topicFor,{allowMissing=false,separateSections=false}={}){
   const groups=new Map();
   const stats={checked:pool.concepts.reduce((sum,[,notes])=>sum+notes.length,0),drill:0,summary:0,added:0,removed:0,reasons:{}};
   const links=new Set();
   for(const [p,paper] of papers.entries()){
     const byNumber=new Map();
-    for(const row of direct[paper.exam_id]){
+    for(const row of direct[paper.exam_id]??[]){
       const rows=byNumber.get(row[0])??[];
       rows.push(row);byNumber.set(row[0],rows);
     }
@@ -543,7 +551,7 @@ function reviewCompleteSubjectPool(pool,papers,direct,topicFor){
         const groupKey=key(topic);
         let group=groups.get(groupKey);
         if(!group){group={name:topic,notes:new Map(),refs:new Map()};groups.set(groupKey,group);}
-        const sig=signature(body,answer,other);
+        const sig=(separateSections?`${Math.floor((q.number-1)/20)}:`:'')+signature(body,answer,other);
         if(!group.notes.has(sig)){
           const note=[body,answer,other,p,q.number,''];
           if(summary)note[7]='summary';
@@ -558,7 +566,7 @@ function reviewCompleteSubjectPool(pool,papers,direct,topicFor){
   }
   const concepts=[...groups.values()].map(group=>[group.name,[...group.notes.values()],[...group.refs.values()]]).sort((a,b)=>b[2].length-a[2].length||a[0].localeCompare(b[0],'ko'));
   const unlinked=papers.flatMap((paper,p)=>paper.questions.filter(q=>!links.has(`${p}:${q.number}`)).map(q=>[p,q.number]));
-  if(unlinked.length)throw Error(`Reviewed questions without concepts: ${pool.stem}`);
+  if(unlinked.length&&!allowMissing)throw Error(`Reviewed questions without concepts: ${pool.stem}`);
   const previousSignatures=new Set(pool.concepts.flatMap(([name,notes])=>notes.map(note=>`${key(name)}:${signature(note[0],note[1],note[2])}`)));
   const currentSignatures=new Set(concepts.flatMap(([name,notes])=>notes.map(note=>`${key(name)}:${signature(note[0],note[1],note[2])}`)));
   stats.added=[...currentSignatures].filter(sig=>!previousSignatures.has(sig)).length;
