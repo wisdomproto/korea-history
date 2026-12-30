@@ -1,6 +1,7 @@
 import { apiGet, apiPost } from '../../../lib/axios';
 import type {
   DashboardData,
+  LiveBannerData,
   DailyData,
   PresetsData,
   SearchConsoleData,
@@ -8,6 +9,10 @@ import type {
 } from '../types/analytics.types';
 
 const BASE = '/analytics';
+
+export function fetchLiveBanners() {
+  return apiGet<LiveBannerData | null>(`${BASE}/banners/live`);
+}
 
 export async function fetchSearchConsole(start: string, end: string): Promise<SearchConsoleData | null> {
   return apiGet<SearchConsoleData | null>(`${BASE}/search-console?start=${start}&end=${end}`);

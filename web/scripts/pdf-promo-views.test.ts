@@ -21,7 +21,7 @@ test('counts only continuous visible exposure or a quick click, once per banner'
   }
   const globals = {
     document: doc, IntersectionObserver: Observer,
-    window: { gtag: (_: string, name: string) => events.push(name) },
+    window: { location: { hostname: 'gcnote.co.kr' }, gtag: (_: string, name: string) => events.push(name) },
   };
   for (const [key, value] of Object.entries(globals)) {
     const previous = Object.getOwnPropertyDescriptor(globalThis, key);
@@ -65,9 +65,23 @@ test('counts only continuous visible exposure or a quick click, once per banner'
     addEventListener: (name: string, fn: (event: unknown) => void) => listeners.set(name, fn),
     removeEventListener: (name: string) => listeners.delete(name),
   } as unknown as HTMLAnchorElement;
-  observePromo(quick, 'right');
+  const dispose = observePromo(quick, 'right');
   intersect(1);
   listeners.get('click')!({ button: 0, isTrusted: true });
   tick();
-  assert.deepEqual(events, ['pdf_banner_view_inline', 'pdf_banner_view_right']);
+  listeners.get('click')!({ button: 0, isTrusted: false });
+  listeners.get('auxclick')!({ button: 2, isTrusted: true });
+  assert.deepEqual(events, ['pdf_banner_view_inline', 'pdf_banner_view_right', 'pdf_banner_click_right']);
+  dispose();
+  assert.equal(listeners.size, 0);
+
+  const disposeLeft = observePromo(quick, 'left');
+  intersect(1);
+  tick();
+  listeners.get('auxclick')!({ button: 1, isTrusted: true });
+  assert.deepEqual(events.slice(3), ['pdf_banner_view_left', 'pdf_banner_click_left']);
+  disposeLeft();
+  globals.window.location.hostname = 'localhost';
+  observePromo(quick, 'inline');
+  assert.equal(listeners.size, 0);
 });

@@ -10,6 +10,14 @@ import {
 
 const router = Router();
 
+router.get('/banners/live', async (_req, res, next) => {
+  try {
+    res.set('Cache-Control', 'private, no-store');
+    if (!ga4.isConfigured()) return res.json({ success: true, data: null });
+    res.json({ success: true, data: await ga4.getLiveBanners() });
+  } catch (err) { next(err); }
+});
+
 // GET /api/analytics/dashboard?start=YYYY-MM-DD&end=YYYY-MM-DD
 router.get('/dashboard', async (req, res, next) => {
   try {

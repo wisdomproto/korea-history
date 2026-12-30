@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { addDays, koreaToday } from '../../src/features/analytics/dashboardDates.js';
-import BannerClicksCard from '../../src/features/analytics/components/BannerClicksCard.js';
-import { summarizeBannerClicks } from './banner-clicks.js';
+import BannerClicksCard, { LiveBannerCard } from '../../src/features/analytics/components/BannerClicksCard.js';
+import { readLiveBanners, summarizeBannerClicks } from './banner-clicks.js';
 
 const row = (dimensions: string[], ...metrics: number[]) => ({
   dimensionValues: dimensions.map(value => ({ value })),
@@ -73,4 +73,31 @@ test('CTR uses measured clicks only, includes view-only days and does not averag
 test('report dates roll over at midnight in Korea and span year boundaries', () => {
   assert.equal(koreaToday(new Date('2026-12-31T15:00:00Z')), '2027-01-01');
   assert.equal(addDays('2027-01-01', -6), '2026-12-26');
+});
+
+test('live reports isolate placement clicks and use one 30-minute window even if site totals fail', async () => {
+  const requests: { minuteRanges: unknown; dimensionFilter?: unknown }[] = [];
+  const client = {
+    async runRealtimeReport(request: typeof requests[number]) {
+      requests.push(request);
+      if (!request.dimensionFilter) throw Error('site unavailable');
+      return [{ rows: [
+        row(['pdf_banner_view_inline'], 20), row(['pdf_banner_view_right'], 30),
+        row(['click'], 57), row(['pdf_banner_click_right'], 1), row(['pdf_banner_click_inline'], 2),
+      ] }];
+    },
+  } as unknown as Parameters<typeof readLiveBanners>[0];
+  const data = await readLiveBanners(client, 'properties/test');
+  assert.equal(requests.length, 2);
+  for (const q of requests) assert.deepEqual(q.minuteRanges, [{ startMinutesAgo: 29, endMinutesAgo: 0 }]);
+  assert.equal(data.clicks, 3);
+  assert.equal(data.impressions, 50);
+  assert.equal(data.placements.left.clicks, 0);
+  assert.equal(data.placements.right.clicks, 1);
+  assert.equal(data.site, null);
+  const html = renderToStaticMarkup(createElement(LiveBannerCard, { data, failed: true, refreshing: false }));
+  assert.match(html, /6\.00%/);
+  assert.match(html, /마지막으로 확인한 수치/);
+  assert.match(html, /최근 30분/);
+  assert.doesNotMatch(html, /활성 사용자/);
 });

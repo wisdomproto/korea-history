@@ -1,7 +1,7 @@
 import { BetaAnalyticsDataClient } from '@google-analytics/data';
 import type { BannerClicks } from '../../src/features/analytics/types/analytics.types.js';
 import { addDays, koreaToday } from '../../src/features/analytics/dashboardDates.js';
-import { readBannerClicks } from './banner-clicks.js';
+import { readBannerClicks, readLiveBanners } from './banner-clicks.js';
 import { config } from '../config.js';
 import fs from 'fs';
 import path from 'path';
@@ -912,6 +912,21 @@ export async function getPWAEvents(
 }
 
 // ─── Dashboard (all-in-one) ───
+
+let pendingLive: ReturnType<typeof readLiveBanners> | undefined;
+
+export async function getLiveBanners() {
+  const key = 'banners:live';
+  const result = getCached<Awaited<ReturnType<typeof readLiveBanners>>>(key);
+  if (result) return result;
+  pendingLive ??= readLiveBanners(getClient(), getPropertyId())
+    .then(data => {
+      setCache(key, data, 15_000);
+      return data;
+    })
+    .finally(() => { pendingLive = undefined; });
+  return pendingLive;
+}
 
 export async function getDashboard(
   startDate: string,

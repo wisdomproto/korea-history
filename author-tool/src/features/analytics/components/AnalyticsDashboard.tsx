@@ -1,8 +1,8 @@
 import { useState, useCallback } from 'react';
-import { useDashboard, useRefreshDashboard } from '../hooks/useAnalytics';
+import { useDashboard, useLiveBanners, useRefreshDashboard } from '../hooks/useAnalytics';
 import type { DateRange } from '../types/analytics.types';
 import DatePresetBar from './DatePresetBar';
-import BannerClicksCard from './BannerClicksCard';
+import BannerClicksCard, { LiveBannerCard } from './BannerClicksCard';
 import { addDays, koreaToday } from '../dashboardDates';
 import NsmHeroCard from './NsmHeroCard';
 import ChannelGroupCard from './ChannelGroupCard';
@@ -53,6 +53,7 @@ function NotConfigured() {
 export default function AnalyticsDashboard() {
   const [range, setRange] = useState<DateRange>(getDefault7d);
   const { data, isLoading, error } = useDashboard(range.startDate, range.endDate);
+  const live = useLiveBanners();
   const refreshDashboard = useRefreshDashboard();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -81,6 +82,7 @@ export default function AnalyticsDashboard() {
       />
 
       <div className="p-4 space-y-3">
+        <LiveBannerCard data={live.data} failed={live.isError} refreshing={live.isFetching} />
         <AdTriggerAlert />
         {isToday && (
           <div className="text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">

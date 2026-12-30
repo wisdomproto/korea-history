@@ -3,32 +3,34 @@ export type PromoPosition = "inline" | "left" | "right";
 // A banner can be scrolled into view repeatedly. Count once per mounted slot
 // and route, even if the user switches tabs or resizes the window.
 export function observePromo(link: HTMLAnchorElement, position: PromoPosition) {
+  // GA4 Realtime cannot filter by hostname, link URL or link classes.
+  if (!["gcnote.co.kr", "www.gcnote.co.kr"].includes(window.location.hostname)) return () => {};
   let inView = false;
   let finished = false;
   let timer: ReturnType<typeof setTimeout> | undefined;
   const visible = () => document.visibilityState === "visible" && !document.querySelector("dialog[open]");
 
-  function cleanup() {
+  function stopViewing() {
     finished = true;
     clearTimeout(timer);
     observer?.disconnect();
     document.removeEventListener("visibilitychange", update);
     document.removeEventListener("toggle", update, true);
     document.removeEventListener("close", update, true);
-    link.removeEventListener("click", onClick);
-    link.removeEventListener("auxclick", onClick);
   }
 
   function record() {
     if (finished || !visible()) return;
-    cleanup();
-    // GA4 Enhanced Measurement already sends the outbound click.
+    stopViewing();
     window.gtag?.("event", "pdf_banner_view_" + position);
   }
 
   function onClick(event: MouseEvent) {
     // An immediate interaction also confirms exposure before the timer fires.
-    if (event.isTrusted && (event.button === 0 || event.button === 1)) record();
+    if (!event.isTrusted || (event.button !== 0 && event.button !== 1) || !visible()) return;
+    record();
+    // Only the live report uses this event. Period reports use the outbound link.
+    window.gtag?.("event", "pdf_banner_click_" + position);
   }
 
   function update() {
@@ -50,5 +52,9 @@ export function observePromo(link: HTMLAnchorElement, position: PromoPosition) {
   document.addEventListener("close", update, true);
   link.addEventListener("click", onClick);
   link.addEventListener("auxclick", onClick);
-  return cleanup;
+  return () => {
+    stopViewing();
+    link.removeEventListener("click", onClick);
+    link.removeEventListener("auxclick", onClick);
+  };
 }

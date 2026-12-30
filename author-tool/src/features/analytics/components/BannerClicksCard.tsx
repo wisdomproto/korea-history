@@ -1,4 +1,4 @@
-import type { BannerClicks, BannerMetrics, DateRange } from '../types/analytics.types';
+import type { BannerClicks, BannerMetrics, DateRange, LiveBannerData } from '../types/analytics.types';
 
 const locations = [
   ['inline', '본문 가로 배너', 'bg-blue-600'],
@@ -55,13 +55,69 @@ function StatsTable({ rows, showMeasured, title }: {
   );
 }
 
+export function LiveBannerCard({ data, failed, refreshing }: {
+  data: LiveBannerData | null | undefined;
+  failed: boolean;
+  refreshing: boolean;
+}) {
+  const updated = data && new Date(data.checkedAt).toLocaleTimeString('ko-KR', {
+    timeZone: 'Asia/Seoul', hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit',
+  });
+  return (
+    <section aria-label="PDF 광고 배너 실시간 통계" className="rounded-xl border border-emerald-200 bg-white p-4">
+      <div className="flex flex-wrap items-center gap-2">
+        <h3 className="text-sm font-extrabold">PDF 광고 배너</h3>
+        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2 py-1 text-xs font-bold text-emerald-800">
+          <span className={`h-2 w-2 rounded-full ${failed ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+          실시간 · 최근 30분
+        </span>
+        <span className="ml-auto text-xs tabular-nums text-gray-500">
+          {updated && `${updated} 기준 · `}{refreshing ? '갱신 중…' : '30초마다 갱신'}
+        </span>
+      </div>
+      {failed && <p role="alert" className="mt-2 text-xs text-amber-800">
+        실시간 조회에 실패했어요. {data && '마지막으로 확인한 수치예요. '}잠시 후 자동으로 다시 시도해요.
+      </p>}
+      {data ? (
+        <>
+          <div className="my-3 grid items-center gap-4 xl:grid-cols-2">
+            <div>
+              <dl className="grid grid-cols-3 gap-2 rounded-lg bg-emerald-50 px-3 py-4 text-emerald-950">
+                {([['노출', data.impressions.toLocaleString()], ['클릭', data.clicks.toLocaleString()], ['클릭률', ctr(data)]] as const)
+                  .map(([label, value]) => (
+                    <div key={label} className="text-center">
+                      <dt className="text-xs font-medium">{label}</dt>
+                      <dd className="mt-1 text-lg font-extrabold tabular-nums md:text-2xl">{value}</dd>
+                    </div>
+                  ))}
+              </dl>
+              {data.site && <p className="mt-2 text-center text-xs text-gray-600">
+                같은 시간 사이트 전체 · 활성 사용자 <b>{data.site.activeUsers.toLocaleString()}명</b> · 페이지 조회 <b>{data.site.pageViews.toLocaleString()}회</b>
+              </p>}
+            </div>
+            <div className="min-w-0">
+              <StatsTable title="배너 위치" showMeasured={false} rows={locations.flatMap(([id, label, color]) =>
+                id === 'unknown' ? [] : [{ label, color, stats: data.placements[id] }])} />
+            </div>
+          </div>
+          <p className="text-xs leading-relaxed text-gray-500">
+            날짜 선택과 관계없이 최근 30분을 표시해요. 배너가 화면에 50% 이상 1초간 보이거나 클릭될 때 위치별로 한 번씩 집계해요.
+          </p>
+        </>
+      ) : !failed && <p className="mt-3 text-xs text-gray-500">
+        {data === null ? 'GA4 연동이 필요해요.' : '실시간 통계를 불러오는 중…'}
+      </p>}
+    </section>
+  );
+}
+
 export default function BannerClicksCard({ data, range }: { data: BannerClicks | null; range: DateRange }) {
   const { startDate, endDate } = range;
   const showMeasured = !!data && data.clicks !== data.measuredClicks;
   return (
     <section aria-label="PDF 광고 배너 성과" className="rounded-xl border border-gray-200 bg-white p-4">
       <div className="flex flex-wrap items-center gap-2">
-        <h3 className="text-sm font-extrabold">PDF 광고 배너 성과</h3>
+        <h3 className="text-sm font-extrabold">PDF 광고 배너 · 선택 기간</h3>
         <span className="rounded bg-blue-50 px-2 py-1 text-xs font-medium text-blue-800">스마트스토어 · 한능검 2권 세트</span>
         <span className="ml-auto text-xs tabular-nums text-gray-500">
           {startDate}{startDate !== endDate && ' ~ ' + endDate}
@@ -116,8 +172,8 @@ export default function BannerClicksCard({ data, range }: { data: BannerClicks |
             </details>
           )}
           <div className="mt-2 space-y-1 text-xs leading-relaxed text-gray-500">
-            <p>페이지마다 배너가 50% 이상 1초간 보이거나 그 전에 클릭되면 노출 1회로 집계해요.</p>
-            <p>클릭률 = 집계 대상 클릭 ÷ 노출 × 100. 노출 기록이 없으면 —로 표시해요. GA4 반영에는 시간이 걸릴 수 있어요.</p>
+            <p>클릭률 = 집계 대상 클릭 ÷ 노출 × 100. 노출 기록이 없으면 —로 표시해요.</p>
+            <p>기간별 통계는 GA4 처리에 몇 시간이 걸릴 수 있어요. 최신 수치는 위 실시간 통계에서 확인하세요.</p>
           </div>
         </>
       )}

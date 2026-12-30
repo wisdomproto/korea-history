@@ -105,6 +105,12 @@ export interface BannerMetrics {
   impressions: number;
 }
 
+export interface LiveBannerData extends BannerMetrics {
+  placements: Record<'inline' | 'left' | 'right', BannerMetrics>;
+  site: { activeUsers: number; pageViews: number } | null;
+  checkedAt: string;
+}
+
 export interface BannerClicks extends BannerMetrics {
   users: number;
   placements: Record<'inline' | 'left' | 'right' | 'unknown', BannerMetrics>;

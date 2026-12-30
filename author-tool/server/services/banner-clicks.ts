@@ -1,12 +1,54 @@
 import type { BetaAnalyticsDataClient, protos } from '@google-analytics/data';
-import type { BannerClicks, BannerMetrics } from '../../src/features/analytics/types/analytics.types.js';
+import type { BannerClicks, BannerMetrics, LiveBannerData } from '../../src/features/analytics/types/analytics.types.js';
 
 type Report = protos.google.analytics.data.v1beta.IRunReportResponse;
 
-// Enhanced Measurement already records these links. Do not add a second click event.
+// Period reports use only GA4's outbound clicks. Realtime has no linkUrl dimension.
 const product = 'https://smartstore.naver.com/skykid/products/13981369086';
 const positions = ['inline', 'left', 'right'] as const;
 const viewEvent = (position: string) => 'pdf_banner_view_' + position;
+const clickEvent = (position: string) => 'pdf_banner_click_' + position;
+const empty = (): BannerMetrics => ({ clicks: 0, measuredClicks: 0, impressions: 0 });
+
+export async function readLiveBanners(
+  client: BetaAnalyticsDataClient, property: string,
+): Promise<LiveBannerData> {
+  const range = { property, minuteRanges: [{ startMinutesAgo: 29, endMinutesAgo: 0 }] };
+  const [events, site] = await Promise.all([
+    client.runRealtimeReport({
+      ...range,
+      dimensions: [{ name: 'eventName' }],
+      metrics: [{ name: 'eventCount' }],
+      dimensionFilter: { filter: {
+        fieldName: 'eventName',
+        inListFilter: { values: positions.flatMap(p => [viewEvent(p), clickEvent(p)]) },
+      } },
+    }, { timeout: 6000 }),
+    // A separate unfiltered query counts visitors once across all pages.
+    client.runRealtimeReport({
+      ...range, metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }],
+    }, { timeout: 6000 }).then(([report]) => {
+      const values = report.rows?.[0]?.metricValues;
+      return { activeUsers: Number(values?.[0]?.value ?? 0), pageViews: Number(values?.[1]?.value ?? 0) };
+    }).catch(() => null),
+  ]);
+  const placements = { inline: empty(), left: empty(), right: empty() };
+  const total = empty();
+  for (const row of events[0].rows ?? []) {
+    const name = row.dimensionValues?.[0]?.value;
+    const count = Number(row.metricValues?.[0]?.value ?? 0);
+    const position = positions.find(p => name === viewEvent(p) || name === clickEvent(p));
+    if (!position) continue;
+    for (const stats of [placements[position], total]) {
+      if (name === viewEvent(position)) stats.impressions += count;
+      else {
+        stats.clicks += count;
+        stats.measuredClicks += count;
+      }
+    }
+  }
+  return { ...total, placements, site, checkedAt: new Date().toISOString() };
+}
 
 export async function readBannerClicks(
   client: BetaAnalyticsDataClient, property: string, startDate: string, endDate: string,
@@ -57,7 +99,6 @@ export function summarizeBannerClicks(reports: Report[]): BannerClicks {
   const [total, breakdown, topPages, views] = reports;
   if (!total || !breakdown || !topPages || !views) throw new Error('Incomplete banner report');
   const metrics = total.rows?.[0]?.metricValues;
-  const empty = (): BannerMetrics => ({ clicks: 0, measuredClicks: 0, impressions: 0 });
   const placements = { inline: empty(), left: empty(), right: empty(), unknown: empty() };
   const days = new Map<string, BannerMetrics>();
   const totals = empty();

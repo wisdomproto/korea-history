@@ -1,6 +1,7 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   fetchDashboard,
+  fetchLiveBanners,
   fetchDailyTrend,
   fetchPresets,
   fetchSearchConsole,
@@ -8,6 +9,17 @@ import {
   refreshCache,
   type DailyScope,
 } from '../api/analytics.api';
+
+export function useLiveBanners() {
+  return useQuery({
+    queryKey: ['analytics', 'banners', 'live'],
+    queryFn: fetchLiveBanners,
+    staleTime: 15_000,
+    refetchInterval: 30_000,
+    refetchIntervalInBackground: false,
+    retry: 1,
+  });
+}
 
 export function useDashboard(startDate: string, endDate: string) {
   return useQuery({
