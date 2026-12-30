@@ -9,7 +9,7 @@ import tacticalCoast from "@/lib/imjin-tactical-coast.json";
 import {coastWindows, COAST_URL, COAST_Y_SCALE} from "@/lib/atlas-coast";
 import {battles} from "./Campaign";
 import {BattleControls, BattleOverlay, hasBattleScene} from "./BattleScene";
-import CampaignStrength from "./CampaignStrength";
+import CampaignStrength,{ImjinScore} from "./CampaignStrength";
 import css from "./campaign-film.module.css";
 
 type XY = [number, number];
@@ -393,8 +393,8 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
       <div className={css.progress}><input type="range" min="0" max={battles.length-1} step="1" value={index} aria-label="전황 시점" aria-valuetext={`${b.date} ${b.title}`} onChange={e=>jump(Number(e.target.value))}/><span>{index+1} / {battles.length}</span></div>
     </div>
     <div className={css.scene}>
-      <CampaignStrength index={index} progress={battleProgress}/>
       {traveling?<div className={css.battlePhase}><span>지역 전황</span><strong>{b.focus} 방면으로 이동 중</strong></div>:showBattle?<BattleControls index={index} progress={battleProgress} onReplay={replayBattle} onPhase={seekBattle}/>:combat&&<div className={css.battlePhase}><span>전황 지도</span><strong>{b.focus} 전투 지역</strong><button onClick={()=>{setSceneMode("battle");setWide(false);}}>전투 지역 확대 ↗</button></div>}
+      <div className={css.liveMap}>
       <svg className={css.map} viewBox={`${camera.x} ${camera.y} ${camera.width} ${camera.height}`} role="img" aria-label={`${b.date} ${b.title} ${showBattle&&!traveling?"실제 지형 확대 및 전투 배치":"전황 개략도"}`}>
         <defs>
           <mask id="film-land"><image href="/history-map/east-asia-land-mask.png" width={MAP_WIDTH} height={MAP_HEIGHT}/></mask>
@@ -494,6 +494,8 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
           <g transform={`translate(${local.x} ${local.y}) scale(${tacticalScale})`}><BattleOverlay index={index} progress={battleProgress}/></g>
         </g>}
       </svg>
+      <ImjinScore index={index} progress={battleProgress}/>
+      </div>
       <div className={css.sceneTop}>
         <span className={css.date}>{b.date} <small>음력·기간</small></span>
         <div className={css.sides}><span><i style={{background:colors.B}}/>조선·명</span><span><i style={{background:colors.R}}/>일본군 장악 범위(추정)</span><span><i style={{background:colors.G}}/>피란</span></div>
@@ -502,6 +504,7 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
       <div className={css.caption}><span>{stage[index]}</span><h3>{done?"노량 해전과 전쟁 종결":b.title}</h3><p>{b.summary.replace(/\n/g," ")}</p></div>
       <div className={css.attribution}>Mapzen{showBattle&&(localWater||localCoast)&&<> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">© OpenStreetMap 기여자</a></>} · {showBattle?"현대 지형 위 전투 배치 개략도":"전황 추정 영역"}</div>
     </div>
+    <CampaignStrength index={index} progress={battleProgress}/>
     <div className={css.commanders} aria-label="주요 장수와 전투 부대">
       {forces[index].map(force=><article key={force.name} style={{borderLeftColor:colors[force.side]}}>
         <small>{force.side==="R"?"일본군":force.side==="B"?"조선·명군":"조선 조정"} · {force.role}</small>

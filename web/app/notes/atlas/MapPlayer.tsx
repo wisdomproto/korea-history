@@ -111,7 +111,7 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
         <div className={css.progress}><input type="range" min={0} max={stages.length-1} value={index} aria-label="전황 시점" aria-valuetext={stage.title} onChange={e=>jump(Number(e.target.value))}/><span>{index+1} / {stages.length}</span></div>
       </div>
       <div className={css.scene}>
-        {!scoreboard&&<div className={css.sceneTop} style={{paddingRight:12}}>
+        {(!scoreboard||legend)&&<div className={css.sceneTop} style={{paddingRight:12}}>
           <span className={css.date}>{stage.date} {lunar&&<small>음력</small>}</span>
           <div className={css.sides}>{legend}</div>
         </div>}

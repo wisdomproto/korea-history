@@ -1,5 +1,6 @@
 "use client";
 
+import {HistoricScore,LossNotes,byungjaForces} from "./HistoricScore";
 import MapPlayer,{type PlayerProps} from "./MapPlayer";
 import {drawCampaign,loadTerrain} from "./byungja-map";
 import {stages} from "./byungja-stages";
@@ -14,8 +15,10 @@ export default function ByungjaFilm(props:PlayerProps){
   const stage=stages[index];
   return <>
     <MapPlayer {...props} title="병자호란" years="1636 — 1637" stages={stages} lunar
+      scoreboard={progress=><HistoricScore war="byungja" index={index} progress={progress} forces={byungjaForces[index]}/>}
       loadTerrain={loadTerrain} drawCampaign={drawCampaign}
       legend={<><span><i style={{background:"#185e9b"}}/>조선군</span><span><i style={{background:"#ae3929"}}/>청군</span><span><i style={{background:"#b57a12"}}/>왕실</span></>}>
+      <LossNotes war="byungja"/>
       <div className={css.commanders}>
         {[stage.joseon,stage.qing].map(([name,role],i)=><article key={name} style={{borderLeftColor:i?"#ae3929":"#185e9b"}}><small>{i?"청":"조선"}</small><strong>{name}</strong><p>{role}</p></article>)}
       </div>

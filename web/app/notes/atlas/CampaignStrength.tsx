@@ -1,3 +1,4 @@
+import {HistoricScore,LossNotes} from "./HistoricScore";
 import css from "./campaign-film.module.css";
 import {campaignLosses, lossProgress, remainingStrength} from "./campaign-losses";
 
@@ -24,11 +25,27 @@ const records: Record<number,RecordInfo> = {
   12:{title:"노량 해전",blue:{value:"약 370척",scope:"조선 판옥선 70여 + 명 병선 300여"},red:{value:"500여 척",scope:"일본 구원 함대"},note:"조명 연합군 수치는 2023년 군사사 연구의 추정치로 판옥선과 명나라 병선을 합산했습니다. 조선 수군 보조선 등의 총수와는 구별됩니다.",sources:[{name:"군사(2023) · 노량해전의 조명연합수군 규모",url:"https://journal.kci.go.kr/imhc/archive/articlePdf?artiId=ART002939312#page=30"},{name:"국립중앙도서관 · 노량해전",url:"https://www.nl.go.kr/NL/contents/N20103000000.do?schIdSub=CO0000004149&schM=contView"}]},
 };
 
+function forceValue(index:number,side:"B"|"R",strength:Strength,progress:number){
+  const loss=campaignLosses[index]?.[side];
+  if(!loss||!lossProgress(progress))return strength.value;
+  if(progress>=1&&loss.finalLabel)return loss.finalLabel;
+  return (loss.approximate?"약 ":"")+remainingStrength(loss,progress).toLocaleString("ko-KR")+loss.unit;
+}
+
+export function ImjinScore({index,progress}:{index:number;progress:number}){
+  const {blue,red}=records[index];
+  const ally=index===7||index===12?"조명 연합군":index===2?"평양 군민":index===4?"조선 판옥선":"조선군";
+  const enemy=index===10?"일본 입항 선단":index===1||index===2?"일본 출정 병력":"일본군";
+  return <HistoricScore war="imjin" index={index} progress={progress} forces={[
+    forceValue(index,"B",blue,progress),forceValue(index,"R",red,progress),ally,enemy,
+  ]}/>;
+}
+
 function StrengthCard({index,side,strength,progress}:{index:number;side:"B"|"R";strength:Strength;progress:number}){
   const loss=campaignLosses[index]?.[side];
   const fraction=lossProgress(progress);
   const changing=!!loss&&fraction>0;
-  const value=loss&&changing?(progress>=1&&loss.finalLabel?loss.finalLabel:`${loss.approximate?"약 ":""}${remainingStrength(loss,progress).toLocaleString("ko-KR")}${loss.unit}`):strength.value;
+  const value=forceValue(index,side,strength,progress);
   const retained=loss?100*(1-(1-loss.remaining/loss.initial)*fraction):100;
   return <article className={side==="B"?css.blueStrength:css.redStrength}>
     <span>{side==="R"?"일본군":index===7||index===12?"조명 연합군":"조선군"}</span><strong>{value}</strong>
@@ -41,14 +58,16 @@ function StrengthCard({index,side,strength,progress}:{index:number;side:"B"|"R";
 export default function CampaignStrength({index,progress}:{index:number;progress:number}){
   const record=records[index];
   return <section className={css.strength} aria-label={`${record.title} 양측 전력 규모`}>
-    <div className={css.strengthCards}>
+    <details className={css.strengthSource} key={index}>
+      <summary><span>{record.title} · 병력과 함선</span><span>수치 근거 ▾</span></summary>
+      <div className={css.strengthCards}>
       <StrengthCard index={index} side="B" strength={record.blue} progress={progress}/>
       <StrengthCard index={index} side="R" strength={record.red} progress={progress}/>
     </div>
-    <details className={css.strengthSource} key={index}>
-      <summary><span>{record.title} · 기록된 규모</span><span>수치 근거 ▾</span></summary>
+
       <p>{record.note} 전투 중 숫자와 부대 아이콘의 변화는 전후 기록을 시간에 배분한 개략 연출입니다. 잔여 수치는 알려진 피해 또는 퇴각 기록을 반영한 것으로 실제 생존·전투 가능 규모는 다를 수 있습니다.{[0,7,9].includes(index)&&" 성벽 붕괴와 화재는 함락을 표현한 학습용 시각 연출입니다."}</p>
       <div>{[...record.sources,...(index===8?[encyclopedia("E0062859","한국민족문화대백과사전 · 행주대첩")]:[])].map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.name} ↗</a>)}</div>
     </details>
+    <LossNotes war="imjin"/>
   </section>;
 }
