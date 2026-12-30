@@ -39,6 +39,7 @@ import { civilLanguageVisual } from './civil-language-visual.mjs';
 import { shareReadingSkill } from './civil-reading-skills.mjs';
 import { reviewComputerSkills } from './cert-computer-skills-review.mjs';
 import { reviewBeautyCertification } from './cert-beauty-review.mjs';
+import { reviewIndustrialSafety } from './cert-industrial-safety-review.mjs';
 import * as certificateSectionsModule from '../lib/cert-sections.ts';
 const { certificateSectionFor } = certificateSectionsModule.default ?? certificateSectionsModule;
 export const visualReviewedRows = id => [...(civilVisualReviewed[id]??[]), ...(civilHistoryVisual[id]??[]), ...(civilTaxScienceVisual[id]??[]), ...(civilInvestigationExtraVisual[id]??[]), ...(civilWelfareExtraVisual[id]??[]), ...(civilCriminalProcedureExtraVisual[id]??[]), ...shareReadingSkill(id,civilLanguageVisual[id]??[]), ...(engineering.civilEngineeringVisual?.[id]??[]), ...(science.civilScienceVisual?.[id]??[]), ...(lawSocial.civilLawSocialVisual?.[id]??[])];
@@ -330,6 +331,18 @@ function dataAnalysisTopic(name){
 }
 
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
+
+  if(addConcepts&&pool.stem==='산업안전기사'){
+    const review=reviewIndustrialSafety(papers);
+    const invalidQuestions=papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류로.*(?:정답|답안)/.test(q.text??'')).map(q=>[p,q.number]));
+    for(const [p,n] of invalidQuestions){
+      const id=papers[p].exam_id;
+      review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
+    }
+    const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
+    result.pool.invalidQuestions=invalidQuestions;
+    return result;
+  }
 
   if(addConcepts&&/^미용사(?:일반|피부|네일)$/.test(pool.stem)){
     const review=reviewBeautyCertification(pool.stem,papers);

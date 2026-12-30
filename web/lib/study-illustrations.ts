@@ -67,6 +67,40 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "산업안전기사") {
+    const subject = certSubject ?? "";
+    if (/산업재해 예방/.test(subject)) {
+      if (/교육|심리/.test(unitTitle)) return picture("industrial-management", 3, "작업 전 안전교육을 진행하는 감독자와 근로자");
+      if (/재해 원인|예방 이론/.test(unitTitle)) return picture("industrial-management", 2, "작업장 위험 통제와 보호구의 예시");
+      return picture("industrial-management", 1, "작업장 안전점검을 수행하는 안전관리자");
+    }
+    if (/인간공학/.test(subject)) {
+      if (/작업부하|근골격/.test(unitTitle)) return picture("industrial-management", 6, "모형을 활용한 중량물 취급 자세의 비교");
+      if (/시스템|정보|신뢰도|위험성/.test(unitTitle)) return picture("industrial-management", 5, "산업 제어판과 표시장치를 확인하는 작업자");
+      return picture("industrial-management", 4, "모니터와 의자를 배치한 인체공학 작업공간");
+    }
+    if (/기계/.test(subject)) {
+      if (/프레스|전단기/.test(unitTitle)) return picture("industrial-management", 8, "기계 프레스와 방호 구조");
+      if (/운반|하역|양중/.test(unitTitle)) return picture("industrial-management", 9, "컨베이어와 기계 방호장치");
+      return picture("industrial-management", 7, "기계 회전부와 보호 가드");
+    }
+    if (/전기/.test(subject)) {
+      if (/작업|정비/.test(unitTitle)) return picture("industrial-engineering", 2, "전기설비 스위치를 잠그는 잠금장치 모형");
+      if (/정전기|감전/.test(unitTitle)) return picture("industrial-engineering", 3, "전기설비와 전선 점검에 사용하는 측정기");
+      return picture("industrial-engineering", 1, "전기 분전반의 차단기와 배선");
+    }
+    if (/화학/.test(subject)) {
+      if (/환기|누출/.test(unitTitle)) return picture("industrial-engineering", 5, "국소배기 후드와 산업용 환기 덕트");
+      if (/위험물|연소|화재/.test(unitTitle)) return picture("industrial-engineering", 6, "위험물 보관시설과 용기");
+      return picture("industrial-engineering", 4, "화학 공정의 용기·배관과 압력방출장치");
+    }
+    if (/건설/.test(subject)) {
+      if (/굴착|토질/.test(unitTitle)) return picture("industrial-engineering", 9, "굴착 구간의 흙막이 지지 구조");
+      if (/양중|기계|운반/.test(unitTitle)) return picture("industrial-engineering", 8, "건설 현장의 타워크레인과 출입 통제 구역");
+      return picture("industrial-engineering", 7, "건설 현장 비계와 작업발판 구조");
+    }
+    return picture("industrial-management", 1, "작업 현장의 안전점검");
+  }
   if (/^미용사(?:일반|피부|네일)$/.test(stem)) {
     const topic = `${certSubject ?? ""} ${unitTitle}`;
     if (/공중보건|공중위생|소독|멸균|법규/.test(topic)) return picture("beauty-tools", 1, "소독 및 위생 관리를 위한 미용 도구");
