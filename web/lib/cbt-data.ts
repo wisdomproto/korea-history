@@ -8,6 +8,7 @@
  */
 
 import { mergeNational, nationalExam } from "./national-exams";
+import civilQuestionCorrections from "./civil-question-corrections.json";
 
 const R2_PUBLIC_URL =
   process.env.R2_PUBLIC_URL || "https://pub-777d764118c647a2a715fb0b17072419.r2.dev";
@@ -140,6 +141,10 @@ export async function getCbtExam(stem: string, examId: string): Promise<CbtExamD
       return null;
     }
     const data = (await res.json()) as CbtExamData;
+    data.questions = data.questions.map(question => {
+      const correction = (civilQuestionCorrections as Record<string, {choices: CbtChoice[]; correct_answer: number; text?: string}>)[question.question_id];
+      return correction ? {...question, text: correction.text ?? question.text, choices: correction.choices, correct_answer: correction.correct_answer} : question;
+    });
     return rewriteImageUrls(data);
   } catch (err) {
     console.error(`[CBT] exam ${stem}/${examId} fetch error:`, err);

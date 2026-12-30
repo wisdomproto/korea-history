@@ -5,12 +5,14 @@ const root='.exam-sources/pools/',out='public/exam-pools/';
 const indexPath='lib/pool-index.json';
 const index=JSON.parse(fs.readFileSync(indexPath,'utf8'));
 const selected=new Set(process.argv.slice(2));
+const corrections=JSON.parse(fs.readFileSync('lib/civil-question-corrections.json','utf8').replace(/^\uFEFF/,''));
 const report={version:1,pools:0,questions:0,choices:0,checked:0,drill:0,summary:0,added:0,removed:0,reasons:{},byPool:{}};
 for(const [stem,meta] of Object.entries(index)){
   if(selected.size&&!selected.has(stem))continue;
   const path=out+meta.id+'.gz';
   const before=JSON.parse(gunzipSync(fs.readFileSync(path)));
   const papers=JSON.parse(fs.readFileSync(root+stem+'.json','utf8'));
+  for(const paper of papers)paper.questions=paper.questions.map(q=>corrections[q.question_id]?{...q,text:corrections[q.question_id].text??q.text,choices:corrections[q.question_id].choices,correct_answer:corrections[q.question_id].correct_answer}:q);
   const {pool,stats}=reviewPoolStudy(before,papers);
   if(pool.dates.length!==papers.length||pool.dates.some(([id],i)=>id!==papers[i].exam_id)||pool.meta.questions!==papers.reduce((n,p)=>n+p.questions.length,0))throw Error('source mismatch: '+stem);
   fs.writeFileSync(path+'.part',gzipSync(JSON.stringify(pool),{level:6}));

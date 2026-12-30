@@ -535,6 +535,6 @@ function reviewCompleteSubjectPool(pool,papers,direct,topicFor){
   const currentSignatures=new Set(concepts.flatMap(([name,notes])=>notes.map(note=>`${key(name)}:${signature(note[0],note[1],note[2])}`)));
   stats.added=[...currentSignatures].filter(sig=>!previousSignatures.has(sig)).length;
   stats.removed=[...previousSignatures].filter(sig=>!currentSignatures.has(sig)).length;
-  const meta={...pool.meta,concepts:concepts.length,cards:stats.drill+stats.summary,drills:stats.drill,linked:links.size};
+  const meta={...pool.meta,choices:papers.reduce((sum,paper)=>sum+paper.questions.reduce((count,q)=>count+q.choices.length,0),0),concepts:concepts.length,cards:stats.drill+stats.summary,drills:stats.drill,linked:links.size};
   return {pool:{...pool,concepts,unlinked,meta},stats};
 }

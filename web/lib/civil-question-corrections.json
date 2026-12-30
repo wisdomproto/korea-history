@@ -1,0 +1,125 @@
+{
+  "cu20210417-17": {
+    "source": "https://cbtnow.kr/시험/9급-국가직-직업상담·심리학개론/2021년/",
+    "choices": [
+      {
+        "number": 1,
+        "text": "교과목: 내담자가 선호하는 직무와 근로환경을 확인한다.",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "역할모델: 내담자가 추구하는 이상적 자아를 확인한다.",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "준비도: 개인이 통제할 수 없는 환경을 확인한다.",
+        "is_correct": true,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "명언: 내담자의 생애에서 중요한 주제가 무엇인지 확인한다.",
+        "is_correct": false,
+        "images": null
+      }
+    ],
+    "correct_answer": 3
+  },
+  "cx20230408-5": {
+    "source": "https://cbtnow.kr/시험/9급-국가직-통계학개론/2023년/",
+    "text": "어느 회사에서 경력에 따라 연봉에 차이가 있는지 알아보기 위해 1년 미만, 1년 이상 3년 미만, 3년 이상의 경력을 가진 직원을 각각 100명씩 임의추출하여 연봉(단위:만 원)을 조사한 결과 다음과 같은 분할표를 얻었다.“경력에 따른 연봉에 차이는 없다.”라는 가정하에서 구한 기대도수에 대한 설명으로 옳지 않은 것은?",
+    "choices": [
+      {
+        "number": 1,
+        "text": "기대도수와 관측도수 차의 절댓값의 최솟값은 0이다.",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "기대도수와 관측도수 차의 절댓값의 최댓값은 30이다.",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "기대도수의 최솟값은 10이다.",
+        "is_correct": true,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "기대도수의 최댓값은 30이다.",
+        "is_correct": false,
+        "images": null
+      }
+    ],
+    "correct_answer": 3
+  },
+  "we20180407-2": {
+    "source": "https://cbtnow.kr/시험/9급-국가직-경제학개론/2018년/",
+    "text": "어느 기업의 총비용함수가 TC(Q)=20Q²-15Q+4500일 때, 평균비용을 최소화하는 생산량은? (단, Q는 생산량이다)",
+    "choices": [
+      {
+        "number": 1,
+        "text": "10",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "15",
+        "is_correct": true,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "20",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "25",
+        "is_correct": false,
+        "images": null
+      }
+    ],
+    "correct_answer": 2
+  },
+  "we20180407-7": {
+    "source": "https://cbtnow.kr/시험/9급-국가직-경제학개론/2018년/",
+    "text": "기업 A는 차별화된 전통주를 독점적으로 생산하여 판매하고 있다. 이 제품에 대한 수요곡선은 Qd=-3P+480으로 표현된다. 기업 A가 판매수입을 극대화하기 위해 책정해야 하는 전통주 1병당 가격은? (단, P는 만원 단위로 표시된 1병당 가격이다)",
+    "choices": [
+      {
+        "number": 1,
+        "text": "50",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "60",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "70",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "80",
+        "is_correct": true,
+        "images": null
+      }
+    ],
+    "correct_answer": 4
+  }
+}
