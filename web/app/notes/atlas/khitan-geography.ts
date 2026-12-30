@@ -1,14 +1,5 @@
-import {mapProject} from "@/lib/history-map";
+import {ease,mix,project,type XY} from "./goryeo-geometry";
 import {stages} from "./khitan-stages";
-
-export type XY=[number,number];
-export const clamp=(n:number)=>Math.min(1,Math.max(0,n));
-export function ease(t:number, start=0, end=1) {
-  const u=clamp((t-start)/(end-start));
-  return u*u*(3-2*u);
-}
-export const mix=([x,y]:XY,[u,v]:XY,t:number):XY=>[x+(u-x)*t,y+(v-y)*t];
-export const project=(lon:number,lat:number)=>mapProject({lon,lat});
 
 // Approximate historical sites, projected onto the same relief as the atlas.
 export const sites={

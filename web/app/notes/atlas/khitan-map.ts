@@ -1,7 +1,8 @@
-import {clamp, ease, mix, position, project, sites, type XY, type Site} from "./khitan-geography";
+import {position, sites, type Site} from "./khitan-geography";
+import {clamp, ease, mix, project, type XY} from "./goryeo-geometry";
 import {khitanCounters, stages} from "./khitan-stages";
-import {landscape, riverLabels, type Terrain} from "./khitan-terrain";
-export {loadTerrain} from "./khitan-terrain";
+import {landscape, riverLabels, type Terrain} from "./goryeo-terrain";
+export {loadTerrain} from "./goryeo-terrain";
 
 type Box={x:number;y:number;w:number;h:number};
 const format=new Intl.NumberFormat("ko-KR");

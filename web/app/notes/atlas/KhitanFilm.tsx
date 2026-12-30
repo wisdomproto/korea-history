@@ -7,7 +7,7 @@ import {khitanCounters, overview, stages} from "./khitan-stages";
 import css from "./campaign-film.module.css";
 import atlas from "./atlas.module.css";
 import score from "./war-numbers.module.css";
-import styles from "./khitan.module.css";
+import styles from "./goryeo.module.css";
 
 const figures = [
   "1차 침입 때 거란은 80만 대군이라고 내세웠습니다. 양측의 실제 병력은 분명하지 않아 병력 비교 막대를 생략했습니다.",

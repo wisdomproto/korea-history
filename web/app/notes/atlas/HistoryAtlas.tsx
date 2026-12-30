@@ -13,6 +13,8 @@ import ByungjaFilm from "./ByungjaFilm";
 import KoreanWarFilm from "./KoreanWarFilm";
 import KhitanFilm from "./KhitanFilm";
 import {stages as khitanStages, khitanSceneFor} from "./khitan-stages";
+import MongolFilm from "./MongolFilm";
+import {stages as mongolStages, mongolSceneFor} from "./mongol-stages";
 import {stages as warStages} from "./korean-war-stages";
 import {stages as byungjaStages} from "./byungja-stages";
 import EventNavigator from "./EventNavigator";
@@ -60,6 +62,14 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   const current = event?.year === year ? event : undefined;
   const start=battles.findIndex(b=>b.anchor===current?.id);
   const requested=Number(params.get("battle"))-1;
+  const mongolScene=mongolSceneFor(current?.id,requested);
+  const isMongol=mongolScene>=0&&params.get("battle")!=="off";
+  function moveMongol(n:number){
+    const scene=mongolStages[n];
+    const event=scene.events.find(id=>id===current?.id)??scene.events[0];
+    const note=events.some(e=>e.id===event)?unit.id:"s2-06";
+    update({note,event,year:noteTarget(note,event).year,period:"고려",battle:n+1,phase:null,source:null});
+  }
   const khitanScene=khitanSceneFor(current?.id,requested);
   const isKhitan=khitanScene>=0&&params.get("battle")!=="off"&&(unit.id==="s2-03"||requested>=0);
   function moveKhitan(n:number){
@@ -87,14 +97,16 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   const warScene=warStages[requested]?requested:warIndex;
   const byungjaScene=byungjaStages[requested]?requested:0;
   function showTimeline(){
-    const scene=isKhitan?khitanScene:isWar?warScene:isByungja?byungjaScene:index;
+    const scene=isMongol?mongolScene:isKhitan?khitanScene:isWar?warScene:isByungja?byungjaScene:index;
     update({battle:"off",resumeBattle:scene+1,phase:null});
   }
   // Several scenes share one event, so the event ID alone cannot restore them.
   const saved=Number(params.get("resumeBattle"))-1;
   // Events after the armistice still belong with the final scene.
   const nearbyWar=warIndex>=0?warIndex:year>=1951?warStages.length-1:0;
-  const campaign=khitanScene>=0||unit.id==="s2-03"
+  const campaign=mongolScene>=0||unit.id==="s2-06"
+    ? {name:"고려·몽골 전쟁",scenes:mongolStages,open:moveMongol,scene:Math.max(0,mongolSceneFor(current?.id,saved))}
+    : khitanScene>=0||unit.id==="s2-03"
     ? {name:"고려·거란 전쟁",scenes:khitanStages,open:moveKhitan,scene:Math.max(0,khitanSceneFor(current?.id,saved))}
     : warIndex>=0||unit.id==="s7-06"
     ? {name:"6·25 전쟁",scenes:warStages,open:moveWar,scene:warStages[saved]?.events.includes(current?.id??"")?saved:nearbyWar}
@@ -213,7 +225,7 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       {returnTo && <Link className={styles.back} href={returnTo}>← 풀던 문제로</Link>}
     </LessonHeader>
     <div className={styles.workspace}>
-      {isKhitan||isByungja||isWar?null:battle?(film?null:<>
+      {isMongol||isKhitan||isByungja||isWar?null:battle?(film?null:<>
         <button className={styles.returnEvent} onClick={()=>setFilm(true)}>▶ 전황 애니메이션 보기</button>
         <CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={showTimeline}/>
       </>):<>
@@ -254,7 +266,8 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       </div>
       </>}
       <div className={styles.workbench}>
-        {isKhitan?<KhitanFilm index={khitanScene} move={moveKhitan} exit={showTimeline}/>:
+        {isMongol?<MongolFilm index={mongolScene} move={moveMongol} exit={showTimeline}/>:
+        isKhitan?<KhitanFilm index={khitanScene} move={moveKhitan} exit={showTimeline}/>:
         isWar?<KoreanWarFilm index={warScene} move={moveWar} exit={showTimeline}/>:
         isByungja?<ByungjaFilm index={byungjaScene} move={moveByungja} exit={showTimeline}/>:<>
         {battle&&film?<CampaignFilm index={index} move={move} exit={showTimeline} openDetail={()=>setFilm(false)}/>:<AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
