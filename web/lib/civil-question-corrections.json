@@ -189,5 +189,72 @@
     ],
     "correct_answer": 2,
     "source": "https://gosi24.com/wp-content/uploads/2026/09/2025-%EA%B5%AD%EA%B0%80%EA%B3%B5%EB%AC%B4%EC%9B%905%EA%B8%89-%EC%99%B8%EA%B5%90%EA%B4%80%ED%9B%84%EB%B3%B4%EC%9E%90-1%EC%B0%A8-%EC%B5%9C%EC%A2%85%EC%A0%95%EB%8B%B5.pdf#page=2"
+  },
+  "pa20140315-9": {
+    "text": "「사법경찰관리집무규칙」상 송치서류 편철과 관련된 설명으로 적절하지 않은 것은 모두 몇 개인가?",
+    "images": [
+      {
+        "url": "https://pub-777d764118c647a2a715fb0b17072419.r2.dev/cbt-images/pa/pa20140315/pa20140315m10.gif",
+        "local_path": "images\\pa\\pa20140315\\pa20140315m10.gif"
+      }
+    ],
+    "choices": [
+      {
+        "number": 1,
+        "text": "2개",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "3개",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "4개",
+        "is_correct": true,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "5개",
+        "is_correct": false,
+        "images": null
+      }
+    ],
+    "correct_answer": 3
+  },
+  "pa20140315-10": {
+    "text": "「범죄수사규칙」상 장물수배서와 관련하여 그 연결이 옳은 것은?",
+    "images": null,
+    "choices": [
+      {
+        "number": 1,
+        "text": "특별장물수배서 – 청색용지 – 수사본부를 설치하고 수사하고 있는 사건",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "중요장물수배서 – 흑색용지 – 수사본부를 설치하지 않은 사건이외의 중요사건",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "보통장물수배서 – 청색용지 – 수사본부를 설치하고 수사하고 있는 사건",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "특별중요장물수배서 – 홍색용지 – 수사본부를 설치하고 수사하고 있는 사건",
+        "is_correct": true,
+        "images": null
+      }
+    ],
+    "correct_answer": 4
   }
 }

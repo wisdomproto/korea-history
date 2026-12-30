@@ -343,8 +343,8 @@ export default function NationalNotebook({course,base,examLabel="9급 국가직 
               const item=units[ref.unitIndex].questions[ref.questionIndex];
               return <div key={ref.id+":"+ref.number} className={s.printExample}>
                 <b>{ref.year}년 {ref.printed}번 · {ref.label}</b>
-                {item&&<><p>{item.question.content}</p>{item.question.passage&&<p>{item.question.passage}</p>}{item.question.imageUrl&&<img src={item.question.imageUrl} loading="lazy" alt="기출 지문 자료"/>}
-                  <ol>{item.question.choices.slice(0,item.question.choiceCount??item.question.choices.length).map((choice,i)=><li key={i}>{choice}{item.question.choiceImages?.[i]&&<img src={item.question.choiceImages[i]!} loading="lazy" alt={`${i+1}번 선택지 자료`}/>}</li>)}</ol>
+                {item&&<><p>{item.question.content}</p>{item.question.passage&&<p>{item.question.passage}</p>}{(item.question.imageUrls??(item.question.imageUrl?[item.question.imageUrl]:[])).map((src,index)=><img key={src} src={src} loading="lazy" alt={`기출 지문 자료 ${index+1}`}/>)}
+                  <ol>{item.question.choices.slice(0,item.question.choiceCount??item.question.choices.length).map((choice,i)=><li key={i}>{choice}{(item.question.choiceImageUrls?.[i]??(item.question.choiceImages?.[i]?[item.question.choiceImages[i]!]:[])).map((src,index)=><img key={src} src={src} loading="lazy" alt={`${i+1}번 선택지 자료 ${index+1}`}/>)}</li>)}</ol>
                   <p><b>정답 {item.question.correctAnswer}번</b> {item.question.explanation}</p>
                 </>}
               </div>;

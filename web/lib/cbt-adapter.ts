@@ -63,7 +63,8 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     choiceTexts[0], choiceTexts[1], choiceTexts[2], choiceTexts[3], choiceTexts[4],
   ];
 
-  // 선지 이미지: 첫 이미지의 URL만 사용 (한능검은 string|null 배열)
+  // Keep the first image for existing callers and retain every source image.
+  const choiceImageUrls = q.choices.map((c) => [...new Set(c.images?.map(image => image.url) ?? [])]);
   const choiceImages: (string | null)[] = q.choices.map((c) =>
     c.images && c.images.length > 0 ? c.images[0].url : null,
   );
@@ -75,9 +76,9 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     "ㄷ. 강도가 베개로 피해자의 머리 부분을 약 3분간 누르던 중 피해자가 저항을 멈추고 사지가 늘어졌음에도 계속하여 누른 행위에는 살해의 고의가 인정될 수 있다.",
     "ㄹ. 하나의 부작위가 작위에 의한 법익 침해와 동등한 형법적 가치가 있는 것이어서 범죄의 실행 행위로 평가 받을 만한 것이라면 작위에 의한 실행 행위와 동일하게 부작위범으로 처벌할 수 있다.",
   ].join("\n\n") : undefined;
-  const psat = /^(qd|qe)(20\d{2})\d{4}-(\d+)$/.exec(q.question_id);
+  const psat = /^(qd|qe|qc)(20\d{2})\d{4}-(\d+)$/.exec(q.question_id);
   const missingSharedPassage = psat && q.text.includes("공통지문 문제")
-    ? {url: `https://alltests.ai.kr/psat/${psat[2]}-g5-${psat[1] === "qd" ? "verbal" : "data"}${psat[2] === "2013" ? "-2" : ""}/`, originalNumber: Number(psat[3])}
+    ? {url: `https://alltests.ai.kr/psat/${psat[2]}-g5-${psat[1] === "qd" ? "verbal" : psat[1] === "qe" ? "data" : "situation"}${psat[2] === "2013" ? "-2" : ""}/${psat[1] === "qc" ? `#q${Number(psat[3]) - 1}` : ""}`, originalNumber: Number(psat[3])}
     : undefined;
   return {
     id: hashId(q.question_id),
@@ -85,8 +86,10 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     questionNumber: q.number,
     content: q.text || "",
     imageUrl: !correctedPassage && q.images && q.images.length > 0 ? q.images[0].url : undefined,
+    imageUrls: correctedPassage ? undefined : [...new Set(q.images?.map(image => image.url) ?? [])],
     choices,
     choiceImages,
+    choiceImageUrls,
     correctAnswer: q.correct_answer,
     passage: correctedPassage ?? q.originalText,
     fullQuestionImage: !correctedPassage && !!q.originalText,

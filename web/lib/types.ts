@@ -34,12 +34,14 @@ export interface Question {
   content: string;
   passage?: string;
   imageUrl?: string;
+  imageUrls?: string[];
   fullQuestionImage?: boolean;
   officialCorrection?: boolean;
   /** Linked 고급 item outside the complete exams available for review. */
   archiveSource?: string;
   choices: [string, string, string, string, string];
   choiceImages?: (string | null)[];
+  choiceImageUrls?: string[][];
   correctAnswer: number; // 1-5
   points: number;
   era: Era;

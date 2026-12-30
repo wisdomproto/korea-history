@@ -206,14 +206,17 @@ export default function QuestionCard({
 
       {/* Passage image */}
       <PassageViewer src={question.imageUrl} passage={question.passage} label={`${question.answerSource ? question.content : "제"+(examNumber??"")+"회"} ${question.questionNumber}번 문제 자료`} fullQuestion={question.fullQuestionImage} />
+      {question.imageUrls?.filter(src => src !== question.imageUrl).map((src, index) => (
+        <PassageViewer key={src} src={src} label={`${question.questionNumber}번 추가 자료 ${index + 1}`} />
+      ))}
 
       {/* Choices */}
-      <div className={question.fullQuestionImage && !question.choices.some(Boolean) ? "grid grid-cols-4 gap-2 mb-4" : "space-y-2 mb-4"}>
+      <div className={question.fullQuestionImage && !question.choices.some(Boolean) && !question.choiceImages?.some(Boolean) ? "grid grid-cols-4 gap-2 mb-4" : "space-y-2 mb-4"}>
         {question.choices.slice(0,question.choiceCount).map((choice, i) => {
           const choiceNum = i + 1;
           const isChoiceCorrect = choiceNum === question.correctAnswer;
           const isSelected = selected === choiceNum;
-          const choiceImage = question.choiceImages?.[i];
+          const choiceImages = question.choiceImageUrls?.[i] ?? (question.choiceImages?.[i] ? [question.choiceImages[i]!] : []);
 
           let btnClass = "choice-btn";
           let badgeClass = "choice-badge choice-badge-default";
@@ -246,21 +249,22 @@ export default function QuestionCard({
           return (
             <button
               key={i}
-              style={!choice && !choiceImage ? {justifyContent:"center",gap:2,padding:"10px 0"} : undefined}
+              style={!choice && !choiceImages.length ? {justifyContent:"center",gap:2,padding:"10px 0"} : undefined}
               onClick={() => handleSelect(choiceNum)}
               disabled={revealed}
               aria-pressed={isSelected} className={`${btnClass} ${graded?extraClass:""}`}
             >
               <div className={badgeClass}>{badgeContent}</div>
-              <div className={choice || choiceImage ? "flex-1 min-w-0" : "sr-only"}>
-                {choiceImage && (
+              <div className={choice || choiceImages.length ? "flex-1 min-w-0" : "sr-only"}>
+                {choiceImages.map((src, index) => (
                   <img
-                    src={choiceImage}
-                    alt={`보기 ${choiceNum}`}
-                    className="mb-2 max-h-[120px] rounded-lg"
+                    key={src}
+                    src={src}
+                    alt={`보기 ${choiceNum}${choiceImages.length > 1 ? ` 자료 ${index + 1}` : ""}`}
+                    className="mb-2 max-w-full max-h-[240px] object-contain rounded-lg"
                     loading="lazy"
                   />
-                )}
+                ))}
                 <span className={`text-[15px] leading-[22px] ${textClass}`}>
                   {choice}
                 </span>
