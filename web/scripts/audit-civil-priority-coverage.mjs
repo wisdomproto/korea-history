@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const root = '.exam-sources/pools/';
-const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론','회계원리','지방세법','관세법개론','간호관리','지역사회간호학','공중보건','보건행정','의료관계법규','응용역학개론','토목설계'];
+const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론','회계원리','지방세법','관세법개론','간호관리','지역사회간호학','공중보건','보건행정','의료관계법규','응용역학개론','토목설계','건축계획','건축구조','전기이론','전기기기','기계일반','기계설계','재배학개론','식용작물','조림','임업경영'];
 const selected = process.argv.filter(arg => subjects.includes(arg));
 const wanted = selected.length ? selected : subjects;
 const aliases = {'컴퓨터일반':['계리직공무원-컴퓨터-일반.json'],'간호관리':['9급-지방직-공무원-서울시-간호관리8급.json'],'지역사회간호학':['9급-지방직-공무원-서울시-지역사회간호.json']};
@@ -63,7 +63,10 @@ function optionReasons(q, record) {
 function studyReasons(record) {
   const reasons = [...new Set(record.reasons)];
   const useful = reasons.filter(reason => !/^(?:(?:[①②③④⑤]|\d번|이 (?:선지|보기)|해당 (?:선지|보기))(?:은|는|이|가)?\s*)?(?:정답이다|오답이다|맞다|틀리다|옳다|옳지 않다|해당하지 않는다|계산 결과와 다르다|정답이 아니다)\.?$/.test(reason.trim()) && !reason.endsWith(' 에서 구한 결과와 다르다.'));
-  return useful.length ? useful : reasons;
+  // Numerical distractors and bare statements of mismatch belong to the
+  // question explanations. Keep the worked solution in the study notes.
+  const standalone = useful.filter(reason => !/^(?:계산(?:값| 결과)?|산출값|수치|정답값|단위|부호)?\s*(?:불일치(?:이다)?|오류(?:이다)?|다르다|틀리다)\.?$/u.test(reason.trim()) && !/^(?:[\d,.~%㎡㎥ha원년일개본시간분]+\s*)+(?:은|는|이|가)\s*(?:계산(?:값| 결과|과정)?|제시(?:된)?\s*(?:값|수치|조건|기준)|시험(?:의)?\s*기준|정답|실제(?:값| 증가율)?)[^.]*\.$/u.test(reason.trim()) && !/^(?:.+?)\s*(?:은|는|이|가)\s*(?:이 문항의|제시된|시험 당시|해당)\s*(?:기준|정답|조합|묶음|수치|형태)(?:에|과|와|이|가)\s*(?:해당하지 않는다|일치하지 않는다|맞지 않는다|다르다)\.$/u.test(reason.trim()));
+  return standalone.length ? standalone : useful.length ? useful : reasons;
 }
 const totals = Object.fromEntries(stems.map(stem => [stem, {questions:0, choices:0, reviewed:0, reviewedChoices:0, duplicates:0}]));
 const errors = [], pending = [], explanations = {}, rows = {};
