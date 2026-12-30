@@ -43,6 +43,8 @@ import fs from 'node:fs';
 
 const criminalRowsFile = new URL('./civil-criminal-law-reviewed-rows.json', import.meta.url);
 const criminalRows = fs.existsSync(criminalRowsFile) ? JSON.parse(fs.readFileSync(criminalRowsFile, 'utf8')) : {};
+const priorityRowsFile = new URL('./civil-priority-reviewed-rows.json', import.meta.url);
+const priorityRows = fs.existsSync(priorityRowsFile) ? JSON.parse(fs.readFileSync(priorityRowsFile, 'utf8')) : {};
 const welfareRowsFile = new URL('./civil-social-welfare-reviewed-rows.json', import.meta.url);
 const welfareRows = fs.existsSync(welfareRowsFile) ? JSON.parse(fs.readFileSync(welfareRowsFile, 'utf8')) : {};
 const procedureRowsFile = new URL('./civil-criminal-procedure-reviewed-rows.json', import.meta.url);
@@ -308,6 +310,10 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
     return reviewCompleteSubjectPool(pool,papers,criminalRows,name=>name);
   }
 
+  const reviewedPriorityRows = priorityRows[pool.stem];
+  if(addConcepts&&reviewedPriorityRows&&papers.every(paper=>paper.questions.every(q=>reviewedPriorityRows[paper.exam_id]?.some(row=>row[0]===q.number)))){
+    return reviewCompleteSubjectPool(pool,papers,reviewedPriorityRows,name=>name);
+  }
   if(addConcepts&&/사회복지학개론$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>welfareRows[paper.exam_id]?.some(row=>row[0]===q.number)))){
     return reviewCompleteSubjectPool(pool,papers,welfareRows,name=>name);
   }

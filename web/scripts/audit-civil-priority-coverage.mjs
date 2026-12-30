@@ -1,0 +1,99 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+
+const root = '.exam-sources/pools/';
+const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론'];
+const selected = process.argv.filter(arg => subjects.includes(arg));
+const wanted = selected.length ? selected : subjects;
+const stems = fs.readdirSync(root).filter(name => !name.startsWith('관세사-') && wanted.some(subject => name.endsWith('-'+subject+'.json') || name.endsWith('-'+subject+'구.json') || (subject === '컴퓨터일반' && name === '계리직공무원-컴퓨터-일반.json')));
+const reviews = new Map();
+function review(stem, id, number, answer, topic, reasons, term, alternative, prompt) {
+  const key = `${stem}:${id}:${number}`;
+  if (reviews.has(key)) throw Error(`Duplicate review ${key}`);
+  if (!topic || !Array.isArray(reasons) || reasons.some(reason => !reason?.trim())) throw Error(`Incomplete review ${key}`);
+  reviews.set(key,{answer,topic,reasons,term,alternative,prompt});
+}
+const reviewModules = fs.readdirSync(new URL('.',import.meta.url)).filter(name => /^civil-priority-.*\.mjs$/.test(name));
+for (const name of reviewModules) {
+  try { (await import(new URL(name,import.meta.url).href)).default(review); }
+  catch (error) {
+    if (process.argv.includes('--publish') || !(error instanceof SyntaxError)) throw error;
+    console.log(`Review module still being written: ${name}`);
+  }
+}
+const normalize = text => String(text ?? '').normalize('NFC').replace(/[「」｢｣]/g, '').replace(/[‘’']/g, '').replace(/[”]/g, '').replace(/\s+/g, '').trim();
+const digest = new Map();
+function images(items) {
+  return (items ?? []).map(item => {
+    const path = root + 'ocr/' + item.url.split('/').at(-1);
+    if (!digest.has(path)) digest.set(path, createHash('sha256').update(fs.readFileSync(path)).digest('hex'));
+    return digest.get(path);
+  });
+}
+function signature(q) {
+  return JSON.stringify([normalize(q.text), images(q.images), q.correct_answer, q.choices.map(c => [normalize(c.text), images(c.images)])]);
+}
+const all = stems.flatMap(stem => JSON.parse(fs.readFileSync(root + stem, 'utf8')).flatMap(paper => paper.questions.map(q => ({stem, paper:paper.exam_id, q, key:`${stem.slice(0,-5)}:${paper.exam_id}:${q.number}`, signature:signature(q)}))));
+const verifiedSignatures = new Map();
+for (const entry of all) if (reviews.has(entry.key)) verifiedSignatures.set(entry.signature, reviews.get(entry.key));
+// Combination questions use the statement-by-statement review in the correct
+// option; the other choices explain which required statements were omitted.
+function optionReasons(q, record) {
+  const statements = q.choices.every(choice => !choice.text || /^[\sㄱ-ㅎ㉠-㉻①-⑳O○X×0-9,·()\-–→개명없음]+$/iu.test(choice.text)) && (q.images?.length || /(?:모두|몇 개|몇개|묶|조합|나열|순서|연결)/.test(q.text ?? ''));
+  if (!statements) return record.reasons;
+  const correct = q.choices.find(choice => choice.number === q.correct_answer);
+  const required = correct?.text?.match(/[ㄱ-ㅎ㉠-㉻]/g) ?? [];
+  return q.choices.map(choice => {
+    if (choice.number === q.correct_answer) return record.reasons.join(' ');
+    const selected = choice.text?.match(/[ㄱ-ㅎ㉠-㉻]/g) ?? [];
+    const missing = required.filter(label => !selected.includes(label));
+    const extra = selected.filter(label => !required.includes(label));
+    if (required.length && selected.length && required.length === selected.length && !missing.length && !extra.length) {
+      return `순서가 다릅니다. 올바른 순서는 ${correct.text}입니다. ${record.reasons.join(' ')}`;
+    }
+    if (required.length && selected.length && (missing.length || extra.length)) {
+      return [missing.length ? `${missing.join(', ')}이 빠져 있습니다.` : '', extra.length ? `${extra.join(', ')}은 이 문항에서 선택할 진술이 아닙니다.` : '', `정답 조합은 ${correct.text}입니다. ${record.reasons.join(' ')}`].filter(Boolean).join(' ');
+    }
+    return `이 문항의 정답은 ${correct?.text || `${q.correct_answer}번`}입니다. ${record.reasons.join(' ')}`;
+  });
+}
+// Retain standalone learning content while keeping choice-only feedback in the
+// exam explanations. Worked calculations and historical-law caveats stay in the notes.
+function studyReasons(record) {
+  const reasons = [...new Set(record.reasons)];
+  const useful = reasons.filter(reason => !/^(?:(?:[①②③④⑤]|\d번|이 (?:선지|보기)|해당 (?:선지|보기))(?:은|는|이|가)?\s*)?(?:정답이다|오답이다|맞다|틀리다|옳다|옳지 않다|해당하지 않는다|계산 결과와 다르다|정답이 아니다)\.?$/.test(reason.trim()));
+  return useful.length ? useful : reasons;
+}
+const totals = Object.fromEntries(stems.map(stem => [stem, {questions:0, choices:0, reviewed:0, reviewedChoices:0, duplicates:0}]));
+const errors = [], pending = [], explanations = {}, rows = {};
+for (const {stem,paper,q,key,signature} of all) {
+  const counts = totals[stem];
+  counts.questions++; counts.choices += q.choices.length;
+  const direct = reviews.get(key);
+  const record = direct ?? verifiedSignatures.get(signature);
+  if (!record) { pending.push({stem, key, question:q.text, images: [...(q.images??[]),...q.choices.flatMap(c=>c.images??[])].map(i=>i.url)}); continue; }
+  if (!direct) counts.duplicates++;
+  if (q.correct_answer !== record.answer || q.choices.length !== record.reasons.length) errors.push(`${key}: source key mismatch`);
+  if (record.term || record.alternative || record.prompt) {
+    if (!record.term || !record.alternative || record.term === record.alternative || record.prompt.split('___').length !== 2 || record.prompt.replace('___',record.term).split(record.term).length !== 2) errors.push(`${key}: invalid blank`);
+  }
+  counts.reviewed++; counts.reviewedChoices += record.reasons.length;
+  if (explanations[q.question_id]) errors.push(`${key}: duplicate question ID`);
+  explanations[q.question_id] = {answer:record.answer,reasons:optionReasons(q,record)};
+  const poolRows = rows[stem.slice(0,-5)] ??= {};
+  const target = poolRows[paper] ??= [];
+  for (const reason of studyReasons(record)) target.push([q.number,[0,1,2,3,4,5],record.topic,reason,'','','summary']);
+  if (record.term) target.push([q.number,[0],record.topic,record.prompt.replace('___',record.term),record.term,record.alternative]);
+}
+fs.writeFileSync('.exam-sources/civil-priority-coverage.json', JSON.stringify({totals,pending,errors},null,2));
+console.log(JSON.stringify({totals,pending:pending.length,errors},null,2));
+if (errors.length) process.exitCode=1;
+else if(process.argv.includes('--publish')) {
+  if(pending.length) throw Error(`${pending.length} questions still require review`);
+  const explanationPath = 'lib/civil-priority-reviewed-explanations.json';
+  const rowsPath = 'scripts/civil-priority-reviewed-rows.json';
+  const priorExplanations = fs.existsSync(explanationPath) ? JSON.parse(fs.readFileSync(explanationPath,'utf8')) : {};
+  const priorRows = fs.existsSync(rowsPath) ? JSON.parse(fs.readFileSync(rowsPath,'utf8')) : {};
+  fs.writeFileSync(explanationPath,JSON.stringify({...priorExplanations,...explanations})+'\n');
+  fs.writeFileSync(rowsPath,JSON.stringify({...priorRows,...rows})+'\n');
+}

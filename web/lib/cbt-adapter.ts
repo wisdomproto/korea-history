@@ -10,6 +10,7 @@ import civilEnglishReviews from "./civil-english-reviewed-explanations.json";
 import civilAdminLawReviews from "./civil-admin-law-reviewed-explanations.json";
 import civilAdminScienceReviews from "./civil-admin-science-reviewed-explanations.json";
 import civilCriminalLawReviews from "./civil-criminal-law-reviewed-explanations.json";
+import civilPriorityReviews from "./civil-priority-reviewed-explanations.json";
 import civilWelfareReviews from "./civil-social-welfare-reviewed-explanations.json";
 import civilProcedureReviews from "./civil-criminal-procedure-reviewed-explanations.json";
 import nationalKoreanReviews from "./national-korean-question-reviews.json";
@@ -48,7 +49,8 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
   const criminalReview=(civilCriminalLawReviews as Record<string,{answer:number;reasons:string[]}>)[q.question_id];
   const procedureReview=(civilProcedureReviews as Record<string,{answer:number;reasons:string[]}>)[q.question_id];
   const welfareReview=(civilWelfareReviews as Record<string,{answer:number;reasons:string[]}>)[q.question_id];
-  const corrected=welfareReview?.answer===q.correct_answer?welfareReview.reasons:procedureReview?.answer===q.correct_answer?procedureReview.reasons:criminalReview?.answer===q.correct_answer?criminalReview.reasons:scienceReview?.answer===q.correct_answer?scienceReview.reasons:lawReview?.answer===q.correct_answer?lawReview.reasons:reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
+  const priorityReview=(civilPriorityReviews as Record<string,{answer:number;reasons:string[]}>)[q.question_id];
+  const corrected=priorityReview?.answer===q.correct_answer?priorityReview.reasons:welfareReview?.answer===q.correct_answer?welfareReview.reasons:procedureReview?.answer===q.correct_answer?procedureReview.reasons:criminalReview?.answer===q.correct_answer?criminalReview.reasons:scienceReview?.answer===q.correct_answer?scienceReview.reasons:lawReview?.answer===q.correct_answer?lawReview.reasons:reviewed?.answer===q.correct_answer?reviewed.reasons:undefined;
   const koreanReview=(civilKoreanReviews as Record<string,string>)[q.question_id]
     ?? (nationalKoreanReviews as Record<string,{summary:string}>)[nationalId+":"+q.number]?.summary;
   const englishReview=(civilEnglishReviews as Record<string,string>)[q.question_id];
