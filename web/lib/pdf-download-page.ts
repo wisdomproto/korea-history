@@ -1,0 +1,77 @@
+// Standalone response: never expose order fragments to site analytics, ads or the router.
+import { randomBytes } from "node:crypto";
+
+const delivery = "https://gcnote-delivery-production.up.railway.app";
+const books = [
+  ["summary", "한국사 요약노트", 284, "summary"],
+  ["review", "초압축 암기노트", 33, "cram"],
+] as const;
+
+export function pdfDownloadPage(kind: "order" | "trial") {
+  const nonce = randomBytes(18).toString("base64");
+  const prefix = kind === "trial" ? "/trial" : "";
+  // Native form downloads stream from the issuing service without a Vercel file-size limit.
+  const forms = books.map(([slug, title, pages, cover]) => `
+    <form method="post" action="${delivery}${prefix}/files/${slug}" autocomplete="off">
+      <img class="cover" src="/brand/history-${cover}.png" alt="" width="76" height="108">
+      <div><h2>${title}</h2><small>PDF · ${pages}쪽</small></div>
+      <button disabled aria-label="${title} 다운로드"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>다운로드</button>
+    </form>`).join("");
+  const html = `<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>내 PDF 내려받기 · 기출노트</title>
+<script nonce="${nonce}">
+  (() => {
+    const key = location.hash.slice(1);
+    if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+    if (!/^[A-Za-z0-9_-]{43}$/.test(key)) return;
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("notice").textContent = "두 권을 각각 내려받아 기기에 저장해 주세요.";
+      for (const form of document.forms) {
+        form.addEventListener("formdata", e => e.formData.set("token", key));
+        form.querySelector("button").disabled = false;
+      }
+    }, {once:true});
+  })();
+</script>
+<link rel="icon" href="/favicon-32.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7fc;color:#101e40;font:16px/1.55 system-ui,"Malgun Gothic",sans-serif;word-break:keep-all}
+main{width:min(100% - 36px,660px);margin:clamp(26px,7vh,76px) auto 32px}
+.logo{display:block;width:126px;height:auto;margin:0 0 42px -4px}
+.label{color:#164ada;font-size:14px;font-weight:750}h1,h2{letter-spacing:-.05em;line-height:1.3}
+h1{font-size:clamp(28px,5vw,38px);margin:7px 0 12px}p,small,footer{color:#53647d}
+p{margin:0 0 26px}h2{font-size:20px;margin:0 0 5px}small,footer{font-size:14px}
+form{display:flex;align-items:center;gap:20px;padding:22px 24px;background:white;border:1px solid #dce5f5;border-radius:18px;margin:14px 0;box-shadow:0 4px 16px #10337306}
+.cover{display:block;width:76px;height:auto;border-radius:3px;box-shadow:0 4px 11px #152a5924}
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-weight:700;cursor:pointer;border:none;background:#194fe4;color:white;padding:12px 18px;margin-left:auto;border-radius:12px}
+button:hover:enabled{background:#1238af}button:disabled{background:#e7edf6;color:#596a83;cursor:default}
+footer{margin-top:26px;border-top:1px solid #d8e2ef;padding-top:18px}
+@media(max-width:535px){form{display:grid;grid-template-columns:72px 1fr;gap:12px 16px;padding:18px}.cover{grid-row:span 2;width:72px}button{margin:0;width:100%;padding:10px 6px;font-size:15px}h2{font-size:18px}.logo{margin-bottom:32px}}
+</style>
+</head>
+<body><main>
+<img class="logo" src="/brand/wordmark.svg" alt="기출노트" width="126" height="35">
+<div class="label">한능검 심화 · PDF 2권 세트${kind === "trial" ? " · 운영자 테스트" : ""}</div>
+<h1>내 PDF 내려받기</h1>
+<p id="notice">메일에 있는 ‘내 PDF 두 권 다운로드하기’ 버튼으로 다시 열어 주세요.</p>
+<noscript>다운로드하려면 자바스크립트를 켜고 메일의 링크를 다시 열어 주세요.</noscript>
+${forms}
+<footer>본인 학습용 PDF입니다. 파일과 메일의 개인 다운로드 링크를 공유하지 마세요.<br>
+${kind === "trial" ? "테스트 링크는 발급 후 24시간 동안 유효합니다." : "다운로드 기한은 발송 메일에서 확인해 주세요."}</footer>
+</main></body></html>`;
+  return new Response(html, {
+    headers: {
+      "Content-Type": "text/html; charset=utf-8",
+      "Cache-Control": "private, no-store",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Robots-Tag": "noindex, nofollow",
+      "Content-Security-Policy": `default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; form-action ${delivery}; frame-ancestors 'none'; base-uri 'none'`,
+    },
+  });
+}
