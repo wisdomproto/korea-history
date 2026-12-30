@@ -2,6 +2,8 @@ import { useState, useCallback } from 'react';
 import { useDashboard, useRefreshDashboard } from '../hooks/useAnalytics';
 import type { DateRange } from '../types/analytics.types';
 import DatePresetBar from './DatePresetBar';
+import BannerClicksCard from './BannerClicksCard';
+import { addDays, koreaToday } from '../dashboardDates';
 import NsmHeroCard from './NsmHeroCard';
 import ChannelGroupCard from './ChannelGroupCard';
 import FunnelCard from './FunnelCard';
@@ -20,13 +22,8 @@ import SearchConsoleCard from './SearchConsoleCard';
 import AdTriggerAlert from './AdTriggerAlert';
 
 function getDefault7d(): DateRange {
-  const today = new Date();
-  const start = new Date(today);
-  start.setDate(start.getDate() - 6);
-  return {
-    startDate: start.toISOString().split('T')[0],
-    endDate: today.toISOString().split('T')[0],
-  };
+  const today = koreaToday();
+  return { startDate: addDays(today, -6), endDate: today };
 }
 
 function Skeleton() {
@@ -72,7 +69,7 @@ export default function AnalyticsDashboard() {
   if (!isLoading && data === null) return <NotConfigured />;
 
   const isToday = range.startDate === range.endDate &&
-    range.startDate === new Date().toISOString().split('T')[0];
+    range.startDate === koreaToday();
 
   return (
     <div className="h-full overflow-y-auto bg-gray-50">
@@ -116,6 +113,7 @@ export default function AnalyticsDashboard() {
           <>
             {/* ⭐ v3 마케팅 전략 인사이트 — NSM + Counter + Funnel + PESO */}
             <NsmHeroCard data={data.overview} />
+            <BannerClicksCard data={data.bannerClicks} range={range} />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <ChannelGroupCard channels={data.channels} campaigns={data.campaigns} />

@@ -1,4 +1,7 @@
 import { BetaAnalyticsDataClient } from '@google-analytics/data';
+import type { BannerClicks } from '../../src/features/analytics/types/analytics.types.js';
+import { addDays, koreaToday } from '../../src/features/analytics/dashboardDates.js';
+import { readBannerClicks } from './banner-clicks.js';
 import { config } from '../config.js';
 import fs from 'fs';
 import path from 'path';
@@ -92,6 +95,7 @@ export interface PWAFunnelData {
 }
 
 export interface DashboardData {
+  bannerClicks: BannerClicks | null;
   overview: KpiData;
   channels: ChannelData[];
   topPages: PageData[];
@@ -174,7 +178,7 @@ export function isConfigured(): boolean {
 // ─── Helpers ───
 
 function getCacheTtl(startDate: string, endDate: string): number {
-  const today = new Date().toISOString().split('T')[0];
+  const today = koreaToday();
   if (startDate === today && endDate === today) return 0;
   return 60 * 60 * 1000;
 }
@@ -183,26 +187,10 @@ function getComparisonDates(
   startDate: string,
   endDate: string
 ): { prevStart: string; prevEnd: string } {
-  const start = new Date(startDate + 'T00:00:00');
-  const end = new Date(endDate + 'T00:00:00');
-  const today = new Date().toISOString().split('T')[0];
-
-  if (startDate === today && endDate === today) {
-    const yesterday = new Date();
-    yesterday.setDate(yesterday.getDate() - 1);
-    const yd = yesterday.toISOString().split('T')[0];
-    return { prevStart: yd, prevEnd: yd };
-  }
-
-  const diffMs = end.getTime() - start.getTime();
-  const diffDays = Math.round(diffMs / (1000 * 60 * 60 * 24));
-  const prevEnd = new Date(start);
-  prevEnd.setDate(prevEnd.getDate() - 1);
-  const prevStart = new Date(prevEnd);
-  prevStart.setDate(prevStart.getDate() - diffDays);
+  const days = (Date.parse(endDate) - Date.parse(startDate)) / 86400000 + 1;
   return {
-    prevStart: prevStart.toISOString().split('T')[0],
-    prevEnd: prevEnd.toISOString().split('T')[0],
+    prevStart: addDays(startDate, -days),
+    prevEnd: addDays(startDate, -1),
   };
 }
 
@@ -946,7 +934,15 @@ export async function getDashboard(
       getSearchKeywords(startDate, endDate),
     ]);
 
+  // Run after the dashboard fan-out to stay within GA4's concurrency quota.
+  const bannerClicks = await readBannerClicks(getClient(), getPropertyId(), startDate, endDate)
+    .catch(() => {
+      console.warn('[GA4] PDF banner report unavailable');
+      return null;
+    });
+
   const result: DashboardData = {
+    bannerClicks,
     overview,
     channels,
     topPages,
@@ -960,6 +956,6 @@ export async function getDashboard(
   };
 
   const ttl = getCacheTtl(startDate, endDate);
-  if (ttl > 0) setCache(cacheKey, result, ttl);
+  if (ttl > 0 && bannerClicks) setCache(cacheKey, result, ttl);
   return result;
 }

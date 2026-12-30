@@ -99,7 +99,16 @@ export interface SearchConsoleData {
   cachedAt?: string;
 }
 
+export interface BannerClicks {
+  clicks: number;
+  users: number;
+  placements: { inline: number; left: number; right: number; unknown: number };
+  daily: { date: string; clicks: number }[];
+  pages: { path: string; clicks: number }[];
+}
+
 export interface DashboardData {
+  bannerClicks: BannerClicks | null;
   overview: KpiData;
   channels: ChannelData[];
   topPages: PageData[];
