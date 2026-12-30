@@ -8,8 +8,11 @@ import tacticalWater from "@/lib/imjin-tactical-water.json";
 import tacticalCoast from "@/lib/imjin-tactical-coast.json";
 import {coastWindows, COAST_URL, COAST_Y_SCALE} from "@/lib/atlas-coast";
 import {battles} from "./Campaign";
-import {BattleControls, BattleOverlay, hasBattleScene} from "./BattleScene";
+import {BattleControls, BattleLeaders, BattleOverlay, hasBattleScene} from "./BattleScene";
 import CampaignStrength,{ImjinScore} from "./CampaignStrength";
+import CampaignMapKey from "./CampaignMapKey";
+import ImjinLocator from "./ImjinLocator";
+import {pastOutlines,reached,territoryAt} from "./imjin-territory";
 import css from "./campaign-film.module.css";
 
 type XY = [number, number];
@@ -22,51 +25,7 @@ const project = (name: string): XY => {
 const points = (names: string) => names.split(" ").map(project);
 const path = (p: XY[]) => "M" + p.map(xy => xy.join(",")).join("L");
 const provinces = studyRegions(1592)?.features ?? [];
-// Schematic envelopes of Japanese advances and areas of military control.
-// The vertices follow the same clockwise order in each period so the front
-// can expand and recede. They are approximate historical teaching boundaries.
-const territory = (outline: XY[]) => outline.map(([lon,lat]) => mapProject({lon,lat}));
-const landing = territory([
-  [129.7,34.8],[129.25,34.8],[128.95,34.85],[128.83,35.02],
-  [128.84,35.18],[128.91,35.31],[129.02,35.38],[129.13,35.4],
-  [129.23,35.36],[129.3,35.29],[129.38,35.22],[129.45,35.13],
-  [129.52,35.05],[129.6,34.95],
-]);
-const inland = territory([
-  [130.1,34.6],[129.0,34.45],[128.12,34.6],[128.02,35.25],
-  [127.82,35.9],[127.76,36.36],[127.62,36.7],[127.65,37.13],
-  [128.03,37.2],[128.45,36.93],[128.8,36.8],[129.31,36.54],
-  [129.75,36.15],[130.15,35.4],
-]);
-const peak = territory([
-  [130.1,34.5],[129.1,34.35],[127.92,34.55],[127.84,35.32],
-  [127.69,35.93],[127.23,36.68],[126.29,37.47],[125.42,38.55],
-  [125.32,39.3],[125.96,39.48],[126.95,39.4],[127.64,40.28],
-  [129.28,40.15],[130.3,37.35],
-]);
-const capital = territory([
-  [130.1,34.5],[129.1,34.35],[127.92,34.55],[127.84,35.32],
-  [127.69,35.93],[127.23,36.68],[126.32,37.32],[126.48,37.73],
-  [126.9,37.94],[127.45,37.78],[128.0,37.56],[128.6,37.33],
-  [129.7,37.05],[130.3,35.7],
-]);
-const coastal = territory([
-  [130.15,34.4],[129.3,34.15],[127.45,34.25],[127.35,34.67],
-  [127.56,34.98],[127.95,35.02],[128.38,35.23],[128.75,35.36],
-  [129.04,35.58],[129.35,35.73],[129.58,35.75],[129.78,35.55],
-  [130.04,35.3],[130.25,34.8],
-]);
-const reinvasion = territory([
-  [130.1,34.45],[129.0,34.25],[127.08,34.25],[126.55,34.75],
-  [126.73,35.36],[126.88,35.97],[126.79,36.42],[126.98,36.85],
-  [127.29,36.95],[127.91,36.6],[128.49,36.51],[129.18,36.21],
-  [129.8,35.98],[130.22,35.17],
-]);
-const withdrawn = coastal.map(() => project("부산진"));
-const reached = [landing, inland, peak, peak, peak, peak, peak, capital, capital, coastal, reinvasion, coastal, coastal];
-function territoryAt(from: XY[], to: XY[], t: number): XY[] {
-  return from.map(([x,y],i) => [x+(to[i][0]-x)*t, y+(to[i][1]-y)*t]);
-}
+const withdrawn = reached[0].map(() => project("부산진"));
 // The inland edge of each occupation envelope supplies the illustrative front.
 // Formations move with the interpolated edge, on opposite sides of it.
 function frontFormations(outline: XY[], unit: number) {
@@ -279,6 +238,11 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
   const localCoast=coastKey?tacticalCoast[coastKey]:undefined;
   const shore=coastFor?.(nearLocal?local.x-30:0,nearLocal?local.y-30:0,nearLocal?local.width+60:MAP_WIDTH,nearLocal?local.height+60:MAP_HEIGHT);
   const front = frontFormations(occupied,units);
+  const past=pastOutlines[index];
+  const historyLayer=past&&<g clipPath="url(#film-joseon)" opacity={.32+.68*strategyOpacity}>
+    <path d={past} fill="#cf9769" fillOpacity=".7"/>
+    <path d={past} fill="url(#film-hatching)"/>
+  </g>;
   useEffect(() => {
     const controller = new AbortController();
     fetch(COAST_URL, {signal: controller.signal})
@@ -405,7 +369,8 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
           {shore&&<clipPath id="film-shore"><path d={shore} clipRule="evenodd"/></clipPath>}
           {shore&&strategyOpacity>0&&<clipPath id="film-sea"><path d={`M0 0H${MAP_WIDTH}V${MAP_HEIGHT}H0Z${shore}`} clipRule="evenodd"/></clipPath>}
           <clipPath id="film-joseon">{provinces.map(p=><path key={p.name} d={p.d}/>)}</clipPath>
-          <pattern id="film-hatching" patternUnits="userSpaceOnUse" width="11" height="11"><path d="M-3 3L3 -3M0 11L11 0M8 14L14 8" stroke="#a83d33" strokeWidth="1" opacity=".24"/></pattern>
+          <pattern id="film-hatching" patternUnits="userSpaceOnUse" width="16" height="16" patternTransform={`scale(${units})`}><path d="M-1 17L17 -1" stroke="#874326" strokeWidth="1.6" opacity=".54"/></pattern>
+          {nearLocal&&localCoast&&<clipPath id="film-local-land"><path d={localCoast.land} clipRule="evenodd"/></clipPath>}
         </defs>
         <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="#8bb9cd"/>
         <image href="/history-map/hd/waves.svg" width={MAP_WIDTH} height={MAP_HEIGHT} opacity={.7*(1-zoomFraction)}/>
@@ -413,9 +378,9 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
           <rect width={MAP_WIDTH} height={MAP_HEIGHT} fill="#e7dfbd"/>
           {provinces.map(p => <path key={p.name} d={p.d} fill="#b9d5c7" stroke="#769e97" strokeWidth={Math.min(1,units)} strokeOpacity=".45"/>)}
           <image href="/history-map/hd/hills.svg" width={MAP_WIDTH} height={MAP_HEIGHT} opacity={.42*(1-zoomFraction)}/>
-          <g opacity={strategyOpacity}>
-            <path d={path(occupied)+"Z"} fill="#ef9274" fillOpacity=".9" stroke="#a74f3d" strokeWidth="2.4" strokeLinejoin="round"/>
-            <path d={path(occupied)+"Z"} fill="url(#film-hatching)"/>
+          {historyLayer}
+          <g opacity={strategyOpacity} clipPath="url(#film-joseon)">
+            <path d={path(occupied)+"Z"} fill="#e97c5c" fillOpacity=".93" stroke="#a74f3d" strokeWidth="2.4" strokeLinejoin="round"/>
           </g>
           {nearLocal&&localWater&&<g opacity={zoomFraction}>
             <path d={localWater.rivers} fill="none" stroke="#81adc0" strokeWidth={tacticalScale*3} strokeLinecap="round" strokeLinejoin="round"/>
@@ -426,6 +391,7 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
         {nearLocal&&localCoast&&<g opacity={zoomFraction}>
           <rect x={localCoast.bounds[0]} y={localCoast.bounds[1]} width={localCoast.bounds[2]} height={localCoast.bounds[3]} fill="#8bb9cd"/>
           <path d={localCoast.land} fill="#b9d5c7" fillRule="evenodd" stroke="#517d86" strokeWidth={tacticalScale*1.5} strokeLinejoin="round"/>
+          <g clipPath="url(#film-local-land)">{historyLayer}</g>
         </g>}
         <g opacity={strategyOpacity}>
         <g clipPath={shore?"url(#film-shore)":undefined} mask={shore?undefined:"url(#film-land)"}>
@@ -498,11 +464,14 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
           <g transform={`translate(${local.x} ${local.y}) scale(${tacticalScale})`}><BattleOverlay index={index} progress={battleProgress}/></g>
         </g>}
       </svg>
+      {showBattle&&!traveling&&<BattleLeaders index={index}/>}
+      {!wide&&<ImjinLocator coastFor={coastFor} provinces={provinces} index={index} camera={camera} occupied={occupied}/>}
       <ImjinScore index={index} progress={preview?0:battleProgress} travel={travel}/>
       </div>
+      <CampaignMapKey enemy="일본"/>
       <div className={css.sceneTop}>
         <span className={css.date}>{b.date} <small>음력·기간</small></span>
-        <div className={css.sides}><span><i style={{background:colors.B}}/>조선·명</span><span><i style={{background:colors.R}}/>일본군 장악 범위(추정)</span><span><i style={{background:colors.G}}/>피란</span></div>
+        <div className={css.sides}><span><i style={{background:colors.B}}/>조선·명</span><span><i style={{background:colors.R}}/>일본군</span><span><i style={{background:colors.G}}/>피란</span></div>
       </div>
       <button className={css.zoom} onClick={()=>{if(showBattle){setSceneMode("map");setWide(true);}else if(combat&&wide){setSceneMode("battle");setWide(false);}else {setSceneMode("map");setWide(v=>!v);}}} aria-pressed={wide}>{showBattle?"전체 전황":wide?combat?"전투 확대":"지역 전황":"전체 전황"}</button>
       <div className={css.caption}><span>{stage[index]}</span><h3>{done?"노량 해전과 전쟁 종결":b.title}</h3><p>{b.summary.replace(/\n/g," ")}</p></div>
@@ -517,7 +486,7 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
     </div>
     <div className={css.controls}>
       <label className={css.select}><span>전투 선택</span><select value={index} onChange={e=>jump(Number(e.target.value))}>{battles.map((item,i)=><option key={item.title} value={i}>{item.date} · {item.title}</option>)}</select></label>
-      <div className={css.disclaimer}>색칠된 영역과 부대 배치는 진출·장악 범위 및 주요 부대를 추정한 학습용 전황도입니다. 부대 표식의 수는 병력이나 함선 수를 뜻하지 않습니다. <a href="https://contents.history.go.kr/data/pdf/eh/eh_n0440_0010.pdf#page=2" target="_blank" rel="noreferrer">임진왜란 초기 전황</a> · <a href="https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_30&levelId=kc_i305500" target="_blank" rel="noreferrer">정유재란</a></div>
+      <div className={css.disclaimer}>사선은 일본군이 물러난 뒤에도 남는 누적 침입 범위입니다. 금색 테두리는 지금 보는 지역입니다. 육상 전선은 학습용 개략도이며 부대 표식 수는 실제 병력이나 함선 수와 다릅니다. <a href="https://contents.history.go.kr/data/pdf/eh/eh_n0440_0010.pdf#page=2" target="_blank" rel="noreferrer">임진왜란 초기 전황</a> · <a href="https://contents.history.go.kr/mobile/kc/view.do?code=kc_age_30&levelId=kc_i305500" target="_blank" rel="noreferrer">정유재란</a></div>
     </div>
   </section>;
 }

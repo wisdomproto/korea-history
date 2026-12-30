@@ -2,7 +2,7 @@ import {ease,project,type XY} from "./goryeo-geometry";
 import {flanks} from "./mongol-geography";
 import {across,advances,controlAt,movingFront,reached,type Front} from "./mongol-front";
 import type {Terrain} from "./goryeo-terrain";
-import {makeOverview,paintHistory} from "./goryeo-overview";
+import {makeOverview,paintHistory} from "./campaign-overview";
 
 type Context=CanvasRenderingContext2D;
 function outline(front:Front){
@@ -22,7 +22,7 @@ function region(points:XY[]){
   return p;
 }
 export function makeTerritory(terrain:Terrain){
-  const overview=makeOverview(terrain,advances.map(({front})=>outline(front).area));
+  const overview=makeOverview(terrain.coast.wide,terrain.goryeo,advances.map(({front})=>outline(front).area),"mongol");
   // Mask the mainland campaigns out of Ganghwa even in a close-up.
   const mainland=new Path2D();
   mainland.rect(0,0,1600,1783);

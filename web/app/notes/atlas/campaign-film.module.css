@@ -52,5 +52,14 @@
 @media(max-width:600px){.strengthCards strong{font-size:18px}.strengthCards .lossNote{font-size:10px}}
 
 .liveMap{position:relative;isolation:isolate;background:#0c2131;container-type:inline-size}
+.locator{position:absolute;right:0;top:0;width:120px;height:164px;pointer-events:none}
+.leaders{position:absolute;top:14px;left:clamp(166px,28cqw + 22px,215px);right:124px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.leaders span{background:#e2f2f8;color:#235471;border:1.5px solid #3974a2;border-radius:6px;padding:5px 8px;line-height:1.3;font-size:clamp(11px,1.8cqw,15px);font-weight:800;text-align:center;word-break:keep-all;flex:0 1 190px}
+.leaders span+span{background:#ffe3d7;color:#943e2e;border-color:#b65d48}
+@container (max-width:540px){
+  .locator{width:94px;height:124px}
+  .leaders{left:8px;right:8px;top:126px}
+  .leaders span{font-size:clamp(10px,3.1cqw,13px);padding:4px}
+}
 .liveMap .map{height:clamp(450px,63vh,630px);aspect-ratio:auto}
 @container (max-width:540px){.liveMap .map{height:clamp(475px,138cqw,640px)}}

@@ -2,7 +2,7 @@
 
 import {useRef} from "react";
 import MapPlayer, {type PlayerProps} from "./MapPlayer";
-import GoryeoMapKey from "./GoryeoMapKey";
+import CampaignMapKey from "./CampaignMapKey";
 import {drawCampaign, loadTerrain} from "./khitan-map";
 import {khitanCounters, overview, stages} from "./khitan-stages";
 import css from "./campaign-film.module.css";
@@ -47,7 +47,7 @@ export default function KhitanFilm(props:PlayerProps) {
     <MapPlayer {...props} jumpRef={jump} title="고려·거란 전쟁" years="993 — 1019" stages={stages}
       duration={10000} transition={2200} transitionInOverview="includeSteps"
       loadTerrain={loadTerrain} drawCampaign={drawCampaign}
-      mapKey={<GoryeoMapKey enemy="거란"/>}
+      mapKey={<CampaignMapKey enemy="거란"/>}
       scoreboard={(t,travel,previous)=><Tally index={index} t={t} travel={travel} previous={previous}/>}>
       <section className={score.panel} aria-label="병력 자료">
         <details>

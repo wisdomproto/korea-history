@@ -3,7 +3,7 @@ import {landscape,loadTerrain as goryeoTerrain,picture,riverLabels} from "./gory
 import {position,sites,type Site} from "./mongol-geography";
 import {across as alongFront,fieldAt,fighting} from "./mongol-front";
 import {makeTerritory,territoryFrame} from "./mongol-territory";
-import {locator} from "./goryeo-overview";
+import {locator} from "./campaign-overview";
 import {civilianCaptives,mongolCounters,stages} from "./mongol-stages";
 
 export async function loadTerrain(){

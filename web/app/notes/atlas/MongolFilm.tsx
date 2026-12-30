@@ -2,7 +2,7 @@
 
 import {Fragment,useRef} from "react";
 import MapPlayer,{type PlayerProps} from "./MapPlayer";
-import GoryeoMapKey from "./GoryeoMapKey";
+import CampaignMapKey from "./CampaignMapKey";
 import {drawCampaign,loadTerrain} from "./mongol-map";
 import {mongolCounters,overview,stages} from "./mongol-stages";
 import css from "./campaign-film.module.css";
@@ -46,7 +46,7 @@ export default function MongolFilm(props:PlayerProps){
     <MapPlayer {...props} jumpRef={jump} title="고려·몽골 전쟁" years="1231 — 1273" stages={stages}
       duration={10600} transition={2300} transitionInOverview="includeSteps"
       loadTerrain={loadTerrain} drawCampaign={drawCampaign}
-      mapKey={<GoryeoMapKey enemy={stage.resistance?"삼별초":"몽골"} divided={divided}/>}
+      mapKey={<CampaignMapKey enemy={stage.resistance?"삼별초":"몽골"} divided={divided}/>}
       scoreboard={(t,travel,previous)=><Tally index={index} t={t} travel={travel} previous={previous}/>}>
       <section className={score.panel} aria-label="병력과 사상자 자료">
         <details>

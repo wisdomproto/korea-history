@@ -314,6 +314,11 @@ export function BattleControls({index,progress,onReplay,onPhase}:{index:number;p
   const phase=progress<.23?0:progress<.62?1:2;
   return <div className={css.battlePhase} aria-label="전투 전개 애니메이션"><span>전투 개략 배치</span><strong>{battle.phases[phase]}</strong><div className={css.phaseSteps}>{battle.phases.map((label,i)=><button key={label} onClick={()=>onPhase(i)} aria-pressed={i===phase} title={label}>{i+1}</button>)}</div><button onClick={onReplay}>↻ 전투 재생</button></div>;
 }
+export function BattleLeaders({index}:{index:number}){
+  const battle=battles[index];
+  if(!battle)return null;
+  return <div className={css.leaders}><span>{battle.blue}</span><span>{battle.red}</span></div>;
+}
 export function BattleOverlay({index,progress}:{index:number;progress:number}){
   const battle=battles[index];
   if(!battle)return null;
@@ -322,7 +327,5 @@ export function BattleOverlay({index,progress}:{index:number;progress:number}){
       {naval?<Naval battle={battle} t={progress} index={index}/>:<Land battle={battle} t={progress} index={index}/>}
       {index===5&&<text x="380" y="64" fontSize="17" fontWeight="900" textAnchor="middle" fill="#24454a" stroke="#fff7dc" strokeWidth="3" paintOrder="stroke">한산도 앞바다</text>}
       {index===11&&<text x="380" y="64" fontSize="17" fontWeight="900" textAnchor="middle" fill="#24454a" stroke="#fff7dc" strokeWidth="3" paintOrder="stroke">울돌목</text>}
-      <g transform="translate(16 15)"><rect width="228" height="34" rx="6" fill="#e2f2f8" stroke={colors.B} strokeWidth="2"/><text x="114" y="22" textAnchor="middle" fill="#235471" fontSize="15" fontWeight="800">{battle.blue}</text></g>
-      <g transform="translate(516 15)"><rect width="228" height="34" rx="6" fill="#ffe3d7" stroke={colors.R} strokeWidth="2"/><text x="114" y="22" textAnchor="middle" fill="#943e2e" fontSize="15" fontWeight="800">{battle.red}</text></g>
   </g>;
 }

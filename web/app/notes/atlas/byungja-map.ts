@@ -2,6 +2,8 @@ import {coastWindows,COAST_URL,COAST_Y_SCALE} from "@/lib/atlas-coast";
 import {studyRegions} from "@/lib/study-regions";
 import {MAP_HEIGHT,MAP_WIDTH,mapProject} from "@/lib/history-map";
 import {point,stages,type Place} from "./byungja-stages";
+import {crossingPosition,north,qingReach,qingTerritory} from "./byungja-front";
+import {locator,makeOverview} from "./campaign-overview";
 
 type XY=[number,number];
 const files={
@@ -30,7 +32,8 @@ export async function loadTerrain(){
   const shores=await fetch(COAST_URL).then(async response=>{
     if(!response.ok)throw Error("지도 데이터를 불러올 수 없습니다.");
     const coast=coastWindows(new Uint8Array(await response.arrayBuffer()),COAST_Y_SCALE);
-    return {overview:new Path2D(coast(110,510,1110,760)),local:new Path2D(coast(610,910,279,245))};
+    return {overview:new Path2D(coast(110,510,1110,760)),local:new Path2D(coast(610,910,279,245)),
+      country:new Path2D(coast(0,300,1600,1400))};
   });
   // The regional coastline omits narrow channels. Keep the enlarged waterways
   // in map coordinates so drawing and troop placement use the same footprint.
@@ -46,10 +49,13 @@ export async function loadTerrain(){
       else water.quadraticCurveTo(...p,...mix(p,points[i+1],.5));
     });
   }
-  return {images,provinces,shores,water,base:document.createElement("canvas"),key:""};
+  const country=new Path2D();
+  for(const province of provinces)country.addPath(province);
+  const overview=makeOverview(shores.country,provinces,[],"joseon");
+  return {images,provinces,shores,water,country,overview,base:document.createElement("canvas"),key:""};
 }
 
-export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType<typeof loadTerrain>>,index:number,t:number,previous:number,travel:number,wide:boolean){
+export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType<typeof loadTerrain>>,index:number,t:number,previous:number,travel:number,wide:boolean,previousT=1){
   const ctx=canvas.getContext("2d")!;
   const width=canvas.clientWidth,height=canvas.clientHeight;
   if(!width||!height)return;
@@ -59,7 +65,17 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType
     canvas.height=Math.round(height*ratio);
   }
   const stage=stages[index],last=stages[previous];
-  const center=mix(point(last.place),point(stage.place),ease((travel-.22)/.55));
+  // Leave room for Gaeseong below the casualty counter and for the siege
+  // beside the inset on narrow screens. Pan both endpoints on the same curve.
+  function focus(i:number):XY {
+    const [x,y]=point(stages[i].place);
+    if(width<height*1.55){
+      if(i===1)return [x-3,y-14];
+      if(i===4)return [x+6,y-3.5];
+    }
+    return [x,y];
+  }
+  const center=mix(focus(previous),focus(index),ease((travel-.22)/.55));
   const regional=Math.min(245,Math.max(96,last.width,stage.width));
   const span=travel<.3?last.width+(regional-last.width)*ease(travel/.3):regional+(stage.width-regional)*ease((travel-.72)/.28);
   const scale=Math.min(width,height)/ (wide?470:span);
@@ -91,17 +107,24 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType
     ctx.drawImage(images.south,600,1000,200,200);
     ctx.drawImage(images.northeast,800,800,200,200);
     ctx.drawImage(images.southeast,800,1000,200,200);
-    if(!wide&&span<160){
-      const river=ctx.createLinearGradient(770,0,783,0);
-      river.addColorStop(0,"#94bdcf");river.addColorStop(1,"#94bdcf00");
-      ctx.globalAlpha=clamp((160-span)/60);ctx.lineWidth=.86;ctx.lineJoin="round";
-      ctx.strokeStyle=river;ctx.stroke(water);
-    }
     ctx.restore();
     base.width=canvas.width;base.height=canvas.height;
     base.getContext("2d")!.drawImage(canvas,0,0);
     terrain.key=key;
   }else ctx.drawImage(base,0,0,width,height);
+  const reach=qingReach(index,t,previous,travel,previousT);
+  const paint=qingTerritory(terrain.overview,reach,index,t);
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  ctx.clip(shore,"evenodd");
+  ctx.clip(terrain.country);
+  paint(ctx,scale);
+  if(!wide&&span<160){
+    const river=ctx.createLinearGradient(770,0,783,0);
+    river.addColorStop(0,"#94bdcf");river.addColorStop(1,"#94bdcf00");
+    ctx.globalAlpha=clamp((160-span)/60);ctx.lineWidth=.86;ctx.lineJoin="round";
+    ctx.strokeStyle=river;ctx.stroke(water);
+  }
+  ctx.restore();
   const size=Math.min(44,width*.079,height*.095)*(wide?.62:1);
   const onLand=([px,py]:XY)=>{
     const u=(px-x)/scale*ratio,v=(py-y)/scale*ratio;
@@ -133,17 +156,16 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType
       if(onLand(pos)||side==="royal")icon(side,pos,i===0?size*1.15:size*.82);
     }
   }
-  const north:Place[]=["의주","안주","평양","황주","개성","파주","홍제원","한양","남한산성"];
   if(index===0){
-    route(north.slice(0,4),"qing",t,5);
+    route(north.slice(0,4),"qing",reach.main/3,5);
     const [a,b]=at("의주");
     icon("fort",[a+size,b],size*1.35);
     icon("joseon",[a+size*1.5,b+size*.35]);
   }else{
-    route(index===1?north.slice(0,7):north,"qing",index===1?(4+2*ease(t*1.7))/6:1,index===1?5:0);
+    route(index===1?north.slice(0,7):north,"qing",reach.main/(index===1?6:8),index===1?5:0);
   }
   if(index===1){
-    if(t>.38)route(["홍제원","양천"],"qing",ease((t-.38)*5),1);
+    if(reach.west>0)route(["홍제원","양천"],"qing",reach.west,1);
     route(["한양","강화도"],"royal",ease(t*2.7),1);
     route(["한양","남한산성"],"royal",ease((t-.45)*2),1);
   }
@@ -196,10 +218,10 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType
       if(onLand(pos)&&t<.91)icon("joseon",pos,size*.8);
     }
     for(let i=0;i<4;i++){
-      const f=ease((t-i*.055)*1.25);
-      const pos=f<.6?mix(crossing[0],crossing[1],f/.6):mix(crossing[1],fort,(f-.6)/.4);
+      const d=crossingPosition(t-i*.055);
+      const pos=d<1?mix(crossing[0],crossing[1],d):mix(crossing[1],fort,d-1);
       pos[1]+=(i-1.5)*size*.55;
-      if(onLand(pos)&&Math.abs(f-.6)>.12)icon("qing",pos,size*.72);
+      if(onLand(pos)&&(d<.8||d>1.3))icon("qing",pos,size*.72);
       else {ctx.fillStyle="#993c29";ctx.beginPath();ctx.arc(...pos,4,0,Math.PI*2);ctx.fill();}
     }
     if(t>.74)icon("fire",fort,size*1.9*ease((t-.74)*6));
@@ -210,6 +232,7 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType
     for(let i=-2;i<=2;i++)icon("qing",[a+i*size*.78,b+size*1.55],size*.8);
     route(["남한산성","삼전도"],"royal",ease((t-.15)*1.75),1);
   }
+  const inset=wide?null:locator(ctx,terrain.overview,paint,width<=540,[cx,cy],[width/scale,height/scale],width);
   const labels=wide?["의주","평양","개성","강화도","한양",index>=2&&index!==5?stage.place:"남한산성"] as Place[]:stage.labels;
   const font=Math.max(13,size*.4);
   ctx.font="bold "+font+"px sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
@@ -218,8 +241,9 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Awaited<ReturnType
     const [a,b]=at(label);
     const focus=label===stage.place;
     const offset=wide&&focus?size*1.35:!wide&&focus&&index>=2&&index<=4?size*3.55:size*.95;
-    const baseline=b+(label==="한양"||label==="개성"||(!wide&&label==="삼전도")?-offset:offset);
+    let baseline=b+(label==="한양"||label==="개성"||(!wide&&label==="삼전도")?-offset:offset);
     if(baseline<10||baseline>height-10||a<12||a>width-12)continue;
+    if(inset&&baseline-font<inset.h&&a+ctx.measureText(label).width/2>=inset.x)baseline=inset.h+font;
     ctx.strokeStyle="#fffae9";ctx.fillStyle=focus?"#92381f":"#203e42";
     ctx.strokeText(label,a,baseline);ctx.fillText(label,a,baseline);
   }

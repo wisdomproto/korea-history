@@ -2,7 +2,7 @@ import {advanceProgress, advances, khitanFront, position, sites, type Site} from
 import {clamp, ease, mix, project, type XY} from "./goryeo-geometry";
 import {khitanCounters, stages} from "./khitan-stages";
 import {landscape, loadTerrain as loadGoryeo, riverLabels} from "./goryeo-terrain";
-import {locator,makeOverview,paintHistory} from "./goryeo-overview";
+import {locator,makeOverview,paintHistory} from "./campaign-overview";
 
 function sweptArea(from:XY,to:XY){
   const area=new Path2D();
@@ -17,7 +17,7 @@ export async function loadTerrain(){
   const country=new Path2D();
   for(const region of terrain.goryeo)country.addPath(region);
   // Leave room for the camera frame on both sides of the Yalu.
-  const overview=makeOverview(terrain,advances.map(a=>sweptArea(a.from,a.to)),84);
+  const overview=makeOverview(terrain.coast.wide,terrain.goryeo,advances.map(a=>sweptArea(a.from,a.to)),"khitan");
   return {...terrain,country,overview};
 }
 type Terrain=Awaited<ReturnType<typeof loadTerrain>>;
