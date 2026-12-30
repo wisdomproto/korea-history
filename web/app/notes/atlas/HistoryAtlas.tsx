@@ -76,6 +76,23 @@ export default function HistoryAtlas({units, returnTo}: Props) {
     update({note:"s3-08",event:b.anchor,year:b.anchor==="pyongyang-recovery"?1593:b.year,
       period:"조선 전기",battle:n+1,phase:null,source:null});
   }
+  const warScene=warStages[requested]?requested:warIndex;
+  const byungjaScene=byungjaStages[requested]?requested:0;
+  function showTimeline(){
+    const scene=isWar?warScene:isByungja?byungjaScene:index;
+    update({battle:"off",resumeBattle:scene+1,phase:null});
+  }
+  // Several scenes share one event, so the event ID alone cannot restore them.
+  const saved=Number(params.get("resumeBattle"))-1;
+  // Events after the armistice still belong with the final scene.
+  const nearbyWar=warIndex>=0?warIndex:year>=1951?warStages.length-1:0;
+  const campaign=warIndex>=0||unit.id==="s7-06"
+    ? {name:"6·25 전쟁",scenes:warStages,open:moveWar,scene:warStages[saved]?.events.includes(current?.id??"")?saved:nearbyWar}
+    : current?.id==="byungja"||unit.id==="s3-09"
+    ? {name:"병자호란",scenes:byungjaStages,open:moveByungja,scene:byungjaStages[saved]?saved:0}
+    : start>=0||unit.id==="s3-08"
+    ? {name:"임진왜란",scenes:battles,open:move,scene:battles[saved]&&battles[saved].anchor===current?.id?saved:Math.max(0,start)}
+    : null;
   const reference = current && references[current.id];
   function switchView(view:View) {
     if (view === "map") return;
@@ -129,6 +146,7 @@ export default function HistoryAtlas({units, returnTo}: Props) {
 
   function update(data: Record<string, string | number | null>) {
     const url = new URL(window.location.href);
+    if ("battle" in data && !("resumeBattle" in data)) url.searchParams.delete("resumeBattle");
     for (const [key, value] of Object.entries(data)) {
       if (value === null) url.searchParams.delete(key);
       else url.searchParams.set(key, String(value));
@@ -187,12 +205,17 @@ export default function HistoryAtlas({units, returnTo}: Props) {
     <div className={styles.workspace}>
       {isByungja||isWar?null:battle?(film?null:<>
         <button className={styles.returnEvent} onClick={()=>setFilm(true)}>▶ 전황 애니메이션 보기</button>
-        <CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={()=>update({battle:"off",phase:null})}/>
+        <CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={showTimeline}/>
       </>):<>
-      {unit.id==="s3-09"&&<button className={styles.returnEvent} onClick={()=>moveByungja(0)}>병자호란 전황 탐색 · {byungjaStages.length}개 시점 →</button>}
-      {(unit.id==="s7-06"||warIndex>=0)&&<button className={styles.returnEvent} onClick={()=>moveWar(Math.max(0,warIndex))}>6·25 전쟁 전황 탐색 · {warStages.length}개 시점 →</button>}
-      {(unit.id==="s3-08"||start>=0)&&<button className={styles.returnEvent} onClick={()=>move(Math.max(0,start))}>임진왜란 전황 탐색 · 13개 시점 →</button>}
       <div id="historical-timeline" className={styles.timelineSection} data-expanded={byYear}>
+        {campaign&&<button type="button" className={styles.resumeCampaign} onClick={()=>{
+          setFilm(true);
+          campaign.open(campaign.scene);
+          document.getElementById("historical-timeline")?.parentElement?.scrollIntoView({block:"start"});
+        }}>
+          <strong>▶ {campaign.name} 전황 {params.get("battle")==="off"?"돌아가기":"보기"}</strong>
+          <span>{campaign.scene+1}/{campaign.scenes.length} · {campaign.scenes[campaign.scene].title}</span>
+        </button>}
         <EventNavigator events={events} current={current} year={year} onSelect={selectEvent} compact={byYear}
           tools={<div className={styles.timelineTools}>
             <select value={period} aria-label="시대 선택" onChange={e=>choosePeriod(e.target.value)}>
@@ -221,9 +244,9 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       </div>
       </>}
       <div className={styles.workbench}>
-        {isWar?<KoreanWarFilm index={warStages[requested]?requested:warIndex} move={moveWar} exit={()=>update({battle:"off",phase:null})}/>:
-        isByungja?<ByungjaFilm index={byungjaStages[requested]?requested:0} move={moveByungja} exit={()=>update({battle:"off",phase:null})}/>:<>
-        {battle&&film?<CampaignFilm index={index} move={move} exit={()=>update({battle:"off",phase:null})} openDetail={()=>setFilm(false)}/>:<AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
+        {isWar?<KoreanWarFilm index={warScene} move={moveWar} exit={showTimeline}/>:
+        isByungja?<ByungjaFilm index={byungjaScene} move={moveByungja} exit={showTimeline}/>:<>
+        {battle&&film?<CampaignFilm index={index} move={move} exit={showTimeline} openDetail={()=>setFilm(false)}/>:<AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
           unitTitle={unit.title} onSelect={selectEvent} kingLesson={isKings}/>}
         {battle?<CampaignDetail battle={battle} phase={phase} film={film} setPhase={n=>{setFilm(false);update({phase:n})}}/>:<aside className={styles.detail} aria-label="사건 설명">
           <div className={styles.detailTop}><div className={styles.yearLabel}>

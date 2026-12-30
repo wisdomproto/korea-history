@@ -189,3 +189,9 @@
   .mapMode button {font-size:12px}
   .mapAttribution {bottom:46px}
 }
+.workspace{scroll-margin-top:calc(var(--lesson-content-top,165px) + 8px)}
+.resumeCampaign{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:11px 15px;margin:0 0 8px;background:var(--pine);color:white;border:0;border-radius:10px;text-align:left;font-size:14px;line-height:1.5}
+.resumeCampaign:hover{background:#153f38}
+.resumeCampaign strong{white-space:nowrap}
+.resumeCampaign span{color:#d0ebe4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}
+@media(max-width:520px){.resumeCampaign{font-size:13px;padding:10px;gap:8px}}
