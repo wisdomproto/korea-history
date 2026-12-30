@@ -11,6 +11,8 @@ import {battles,CampaignTime,CampaignDetail} from "./Campaign";
 import CampaignFilm from "./CampaignFilm";
 import ByungjaFilm from "./ByungjaFilm";
 import KoreanWarFilm from "./KoreanWarFilm";
+import KhitanFilm from "./KhitanFilm";
+import {stages as khitanStages, khitanSceneFor} from "./khitan-stages";
 import {stages as warStages} from "./korean-war-stages";
 import {stages as byungjaStages} from "./byungja-stages";
 import EventNavigator from "./EventNavigator";
@@ -58,6 +60,12 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   const current = event?.year === year ? event : undefined;
   const start=battles.findIndex(b=>b.anchor===current?.id);
   const requested=Number(params.get("battle"))-1;
+  const khitanScene=khitanSceneFor(current?.id,requested);
+  const isKhitan=khitanScene>=0&&params.get("battle")!=="off"&&(unit.id==="s2-03"||requested>=0);
+  function moveKhitan(n:number){
+    const event=khitanStages[n].event;
+    update({note:"s2-03",event,year:noteTarget("s2-03",event).year,period:"고려",battle:n+1,phase:null,source:null});
+  }
   const isByungja=current?.id==="byungja"&&params.get("battle")!=="off";
   const warIndex=warStages.findIndex(s=>s.events.includes(current?.id??""));
   const isWar=warIndex>=0&&params.get("battle")!=="off"&&(unit.id==="s7-06"||requested>=0);
@@ -79,14 +87,16 @@ export default function HistoryAtlas({units, returnTo}: Props) {
   const warScene=warStages[requested]?requested:warIndex;
   const byungjaScene=byungjaStages[requested]?requested:0;
   function showTimeline(){
-    const scene=isWar?warScene:isByungja?byungjaScene:index;
+    const scene=isKhitan?khitanScene:isWar?warScene:isByungja?byungjaScene:index;
     update({battle:"off",resumeBattle:scene+1,phase:null});
   }
   // Several scenes share one event, so the event ID alone cannot restore them.
   const saved=Number(params.get("resumeBattle"))-1;
   // Events after the armistice still belong with the final scene.
   const nearbyWar=warIndex>=0?warIndex:year>=1951?warStages.length-1:0;
-  const campaign=warIndex>=0||unit.id==="s7-06"
+  const campaign=khitanScene>=0||unit.id==="s2-03"
+    ? {name:"고려·거란 전쟁",scenes:khitanStages,open:moveKhitan,scene:Math.max(0,khitanSceneFor(current?.id,saved))}
+    : warIndex>=0||unit.id==="s7-06"
     ? {name:"6·25 전쟁",scenes:warStages,open:moveWar,scene:warStages[saved]?.events.includes(current?.id??"")?saved:nearbyWar}
     : current?.id==="byungja"||unit.id==="s3-09"
     ? {name:"병자호란",scenes:byungjaStages,open:moveByungja,scene:byungjaStages[saved]?saved:0}
@@ -203,7 +213,7 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       {returnTo && <Link className={styles.back} href={returnTo}>← 풀던 문제로</Link>}
     </LessonHeader>
     <div className={styles.workspace}>
-      {isByungja||isWar?null:battle?(film?null:<>
+      {isKhitan||isByungja||isWar?null:battle?(film?null:<>
         <button className={styles.returnEvent} onClick={()=>setFilm(true)}>▶ 전황 애니메이션 보기</button>
         <CampaignTime index={index} move={move} phase={phase} setPhase={n=>update({phase:n})} exit={showTimeline}/>
       </>):<>
@@ -244,7 +254,8 @@ export default function HistoryAtlas({units, returnTo}: Props) {
       </div>
       </>}
       <div className={styles.workbench}>
-        {isWar?<KoreanWarFilm index={warScene} move={moveWar} exit={showTimeline}/>:
+        {isKhitan?<KhitanFilm index={khitanScene} move={moveKhitan} exit={showTimeline}/>:
+        isWar?<KoreanWarFilm index={warScene} move={moveWar} exit={showTimeline}/>:
         isByungja?<ByungjaFilm index={byungjaScene} move={moveByungja} exit={showTimeline}/>:<>
         {battle&&film?<CampaignFilm index={index} move={move} exit={showTimeline} openDetail={()=>setFilm(false)}/>:<AtlasMap year={battle?.year??year} battle={battle} phase={phase} event={current} events={events}
           unitTitle={unit.title} onSelect={selectEvent} kingLesson={isKings}/>}
