@@ -4065,10 +4065,11 @@
   "images": 14,
   "ocr": 14,
   "unread": 0,
-  "linked": 292,
-  "concepts": 174,
-  "cards": 275,
+  "linked": 420,
+  "concepts": 164,
+  "cards": 182,
   "rounds": 7,
+  "drills": 98,
   "id": "40a13d91cc8521c7"
  },
  "미용사일반": {
@@ -4077,10 +4078,11 @@
   "images": 56,
   "ocr": 27,
   "unread": 29,
-  "linked": 1477,
-  "concepts": 569,
-  "cards": 933,
+  "linked": 1920,
+  "concepts": 268,
+  "cards": 515,
   "rounds": 32,
+  "drills": 162,
   "id": "72a884b108528085"
  },
  "미용사피부": {
@@ -4089,10 +4091,11 @@
   "images": 20,
   "ocr": 19,
   "unread": 1,
-  "linked": 588,
-  "concepts": 277,
-  "cards": 467,
+  "linked": 780,
+  "concepts": 216,
+  "cards": 360,
   "rounds": 13,
+  "drills": 232,
   "id": "f97668e3b6a9e597"
  },
  "바리스타-2급": {

@@ -162,7 +162,8 @@ function Book({
   const [tocOpen,setTocOpen] = useState(true);
   useEffect(()=>{setTocOpen(!window.matchMedia("(max-width:900px)").matches)},[]);
   const selectedCertTitle = certOptions.find(option => option.id === certSection)?.title;
-  const certUnitSubject = pool.stem.startsWith("컴퓨터활용능력-") && selectedCertTitle ? `컴활-${selectedCertTitle}` : undefined;
+  const beauty = /^미용사(?:일반|피부|네일)$/.test(pool.stem);
+  const certUnitSubject = selectedCertTitle ? pool.stem.startsWith("컴퓨터활용능력-") ? `컴활-${selectedCertTitle}` : beauty ? `미용-${selectedCertTitle}` : undefined : undefined;
   const grouped = category === "civil" || !!certUnitSubject;
   const units = useMemo(() => grouped ? groupPoolConcepts(pool, certUnitSubject) : pool.concepts.map(concept => ({
     id:concept[0], title:concept[0], concepts:[concept], questions:concept[2].length,
@@ -362,9 +363,9 @@ function Book({
     </div>;
   }
   function visualSpotlight() {
-    const supported = category === "civil" || pool.stem.startsWith("컴퓨터활용능력-");
+    const supported = category === "civil" || pool.stem.startsWith("컴퓨터활용능력-") || beauty;
     if (!featuredVisuals.length && (!supported || !list.length)) return null;
-    const showIllustration = supported && visualReady && !studyVisuals.some(item => item.figure);
+    const showIllustration = supported && visualReady && (beauty || !studyVisuals.some(item => item.figure));
     const showMap = supported && !featuredVisuals.some(item => item.diagram);
     const points = list.flatMap(([name, notes, refs]) => {
       const note = notes.find(item => item[7] === "summary" && item[0].length <= 180) ?? notes.find(item => item[0].length <= 180) ?? notes[0];
@@ -536,7 +537,7 @@ function Book({
           <h1>{selectedCertTitle ?? title} {common?"통합 ":""}요약노트</h1>
           <div className={`${shell.subjects} ${styles.subjects}`}>
             {(subjects.length>1 || !certOptions.length) && <select aria-label="과목 변경" value={base+"/notes"} onChange={e=>location.assign(e.target.value)}>{subjects.map(sub=><option key={sub.href} value={sub.href}>{sub.label}</option>)}</select>}
-            {!!certOptions.length && <select aria-label="시험 세부 과목" value={certSection} onChange={e=>selectCertSection(e.target.value)}><option value="">전체 시험 과목</option>{certOptions.map(option=><option key={option.id} value={option.id}>{option.title}</option>)}</select>}
+            {!!certOptions.length && <select aria-label={beauty ? "학습 분야" : "시험 세부 과목"} value={certSection} onChange={e=>selectCertSection(e.target.value)}><option value="">{beauty ? "전체 학습 분야" : "전체 시험 과목"}</option>{certOptions.map(option=><option key={option.id} value={option.id}>{option.title}</option>)}</select>}
             <Link href={(pool.sources?.find(source=>source.stem===sourceFilter)?.base??base)+"/exam"}>{common?"시험 기출문제":"전체 기출문제"}</Link>
           </div>
         </div>
@@ -583,12 +584,12 @@ function Book({
         {pool.meta.linked.toLocaleString()}문항 연결 · 발문·지문·선지에 같은
         개념이 여러 번 나와도 한 문항으로 셉니다.{" "}
         {pool.invalidQuestions?.some(([p,n])=>pool.unlinked.some(([up,un])=>p===up&&n===un)) && "원문 오류로 전원 정답 처리된 문항은 빈칸 및 기출 훈련에서 제외했습니다. "}
-        {pool.meta.unread > 0
+        {beauty ? `원본 기출 이미지 ${pool.meta.images.toLocaleString()}건을 검토했습니다. ` : pool.meta.unread > 0
           ? (certSection ? "전체 시험 기준 이미지 " : "이미지 ") +
             pool.meta.unread.toLocaleString() +
             "건은 문자 자료만으로 확인하기 어려워 원본 문제와 함께 확인하세요. "
           : ""}
-        {pool.stem.startsWith("컴퓨터활용능력-") ? <>공개 기출 당시의 Windows·Office 버전에 따라 기능과 메뉴가 다를 수 있습니다. {selectedCertTitle === "컴퓨터 일반" && "2027년부터 Windows 11과 AI 기초 활용이 출제기준에 반영됩니다. "}<a href="https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=320236" target="_blank" rel="noopener noreferrer">2027~2029 출제기준</a>도 함께 확인하세요.</> : <>기출 당시 정답과 학습 범위를 기준으로 정리했습니다. 법령·기준은 시험 연도를 확인하세요.</>}
+        {pool.stem.startsWith("컴퓨터활용능력-") ? <>공개 기출 당시의 Windows·Office 버전에 따라 기능과 메뉴가 다를 수 있습니다. {selectedCertTitle === "컴퓨터 일반" && "2027년부터 Windows 11과 AI 기초 활용이 출제기준에 반영됩니다. "}<a href="https://license.korcham.net/customer/materialview.do?cd=01&flag=0103&num=320236" target="_blank" rel="noopener noreferrer">2027~2029 출제기준</a>도 함께 확인하세요.</> : beauty ? <>필기시험 60문항을 기출 당시 학습 분야별로 정리했습니다. 현재 법령과 시술 기준은 시험 연도에 따라 달라질 수 있습니다. <a href={pool.stem === "미용사일반" ? "https://www.q-net.or.kr/pageLink.do?jmCd=7937&link=cst%2FcstReport&mcrtrNo=1346" : pool.stem === "미용사피부" ? "https://www.q-net.or.kr/pageLink.do?jmCd=7947&link=cst%2FcstReport&mcrtrNo=1348" : "https://www.q-net.or.kr/pageLink.do?jmCd=7957&link=cst%2FcstReport&mcrtrNo=1343"} target="_blank" rel="noopener noreferrer">Q-Net 2027~2031 출제기준</a></> : <>기출 당시 정답과 학습 범위를 기준으로 정리했습니다. 법령·기준은 시험 연도를 확인하세요.</>}
       </p>}
       {mode === "quiz" ? (
         <div className={shell.practice}>

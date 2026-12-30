@@ -13,9 +13,13 @@ const figureCue = /(?:아래|다음|주어진|제시된)\s*(?:의\s*)?(?:그림|
 const visualExplanation = /그래프|차트|회로|도표|도식|구조도|단면|모멘트도|피스톤|전압|전류|파형|지도에서|축의|연결 구조|행렬|테이블|쿼리|셀 참조|그림\s*(?:의|에서|은)/;
 const output = new URL('../public/study-visuals/', import.meta.url);
 fs.mkdirSync(output, { recursive: true });
-const manifest = {};
-const totals = { computer: { questions: 0, figures: 0 }, civil: { questions: 0, figures: 0 } };
-const linkedStems = { computer: new Set(), civil: new Set() };
+const selectedStems = new Set(process.argv.slice(2));
+const manifest = selectedStems.size ? read('../lib/study-visual-index.json') : {};
+const totals = { computer: { questions: 0, figures: 0 }, civil: { questions: 0, figures: 0 }, beauty: { questions: 0, figures: 0 } };
+const linkedStems = { computer: new Set(), civil: new Set(), beauty: new Set() };
+
+// Attached figures are inspected individually. Text passages remain linked through their source question.
+const beautyFigures = new Set(['jc20090927:4','jc20090927:9','jc20090329:44','jc20080203:11','jc20070401:11','jc20050717:15','jc20041010:1','jc20080330:2','jm20111009:19','jc20101003:1','jc20090329:15','jc20080203:13','jc20080203:15','k420141116:20']);
 
 function imagePath(image) {
   const url = image?.url ?? '';
@@ -36,14 +40,35 @@ function readableSize(path) {
 }
 
 for (const stem of Object.keys(index)) {
+  if (selectedStems.size && !selectedStems.has(stem)) continue;
   const computer = /^컴퓨터활용능력-[12]급$/.test(stem);
   const civil = /공무원|^psat-|^군무원|^경찰|^소방공개|^해양경찰/.test(stem);
-  if (!computer && !civil) continue;
+  const beauty = /^미용사(?:일반|피부|네일)$/.test(stem);
+  if (!computer && !civil && !beauty) continue;
   const file = new URL(`../.exam-sources/pools/${stem}.json`, import.meta.url);
   if (!fs.existsSync(file)) continue;
-  const category = computer ? 'computer' : 'civil';
+  const category = computer ? 'computer' : beauty ? 'beauty' : 'civil';
   const catalog = {};
-  for (const paper of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+  const papers = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const beautyRows = beauty ? (await import('./cert-beauty-review.mjs')).reviewBeautyCertification(stem, papers).rows : {};
+  for (const paper of papers) {
+    if (beauty) {
+      for (const question of paper.questions) {
+        const key = `${paper.exam_id}:${question.number}`;
+        if (!beautyFigures.has(key)) continue;
+        const correctChoice = question.choices.find(choice => choice.number === question.correct_answer);
+        const paths = [...new Set([...(question.images ?? []), ...(correctChoice?.images ?? [])].map(imagePath).filter(Boolean))];
+        const rows = (beautyRows[paper.exam_id] ?? []).filter(row => row[0] === question.number && (row[1]?.includes(1) || (!question.images?.length && correctChoice?.images?.length && row[1]?.includes(correctChoice.number + 1))));
+        if (!paths.length || !rows.length) continue;
+        const figures = [];
+        for (const [, , topic, explanation] of rows) {
+          if (!topic || !explanation || explanation.length < 16 || figures.some(figure => figure.topic === topic)) continue;
+          figures.push({topic, explanation, paths});
+        }
+        if (figures.length) { catalog[key] = figures.slice(0, 4); linkedStems.beauty.add(stem); }
+      }
+      continue;
+    }
     const originalRows = computer
       ? [...(computerDirectRows[paper.exam_id] ?? []), ...(spreadsheetVisualRows[paper.exam_id] ?? []), ...(specificRows[paper.exam_id] ?? [])]
       : [...visualReviewedRows(paper.exam_id), ...directReviewedRows(paper.exam_id), ...(priority[stem]?.[paper.exam_id] ?? [])];

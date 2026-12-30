@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import { reviewPoolStudy } from "./pool-study-review.mjs";
-import { studyUnit } from "../lib/national-study-policy.ts";
+import * as studyPolicy from "../lib/national-study-policy.ts";
+const { studyUnit } = studyPolicy.default ?? studyPolicy;
 import { reviewed } from "./reviewed-pools.mjs";
 import { gzipSync } from "node:zlib";
 import { createHash } from "node:crypto";

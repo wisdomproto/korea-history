@@ -67,6 +67,28 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (/^미용사(?:일반|피부|네일)$/.test(stem)) {
+    const topic = `${certSubject ?? ""} ${unitTitle}`;
+    if (/공중보건|공중위생|소독|멸균|법규/.test(topic)) return picture("beauty-tools", 1, "소독 및 위생 관리를 위한 미용 도구");
+    if (/해부생리|피부 구조|피부의 구조/.test(topic)) return picture("beauty-basics", 4, "피부의 층과 구조를 보여 주는 모형");
+    if (/화장품 원료|제형|유화/.test(topic)) return picture("beauty-tools", 4, "화장품의 수상과 유상을 나타낸 모형");
+    if (/화장품|마스크|팩/.test(topic)) return picture("beauty-tools", 5, "피부 관리용 마스크와 도포 도구");
+    if (/피부미용기기/.test(topic)) return picture("beauty-tools", 6, "피부미용 관리 기구");
+    if (/피부학|피부미용학/.test(topic)) return /마사지|테크닉|신체/.test(topic) ? picture("beauty-basics", 6, "피부미용 매뉴얼 테크닉 실습") : /클렌징/.test(topic) ? picture("beauty-basics", 5, "화장솜을 사용하는 클렌징") : picture("beauty-basics", 4, "피부의 층과 구조를 보여 주는 모형");
+    if (stem === "미용사네일") {
+      if (/아크릴|인조|연장/.test(unitTitle)) return picture("beauty-tools", 8, "아크릴 네일 브러시와 파우더");
+      if (/젤|팁/.test(unitTitle)) return picture("beauty-basics", 9, "젤 네일 도포 도구와 경화 램프");
+      if (/관리|도구/.test(unitTitle)) return picture("beauty-basics", 8, "파일과 인조 네일 팁을 활용한 쉐입 연습");
+      return picture("beauty-basics", 7, "손톱 단면 구조 모형");
+    }
+    if (stem === "미용사피부") return picture("beauty-basics", 4, "피부 구조의 교육용 단면 모형");
+    if (/모발|두피|샴푸/.test(unitTitle)) return picture("beauty-basics", 2, "모발 표면의 겹쳐진 모표피 구조");
+    if (/퍼머|펌|웨이브/.test(unitTitle)) return picture("beauty-tools", 2, "퍼머 로드와 모발 블로킹 연습");
+    if (/드라이|스타일링/.test(unitTitle)) return picture("beauty-tools", 3, "헤어드라이어와 라운드 브러시");
+    if (/컬러|염색|탈색/.test(unitTitle)) return picture("beauty-basics", 3, "다양한 모발 색상을 비교하는 헤어 컬러 차트");
+    if (/손발|네일/.test(unitTitle)) return picture("beauty-basics", 8, "네일 파일과 연습용 팁");
+    return picture("beauty-basics", 1, "미용 가위와 빗을 이용한 커트 연습");
+  }
   if (/^컴퓨터활용능력-/.test(stem)) {
     if (certSubject === "데이터베이스 일반") return picture("computer", 9, "관계형 데이터베이스의 연결된 테이블");
     if (certSubject === "스프레드시트 일반") {

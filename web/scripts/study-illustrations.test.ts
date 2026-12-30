@@ -11,11 +11,11 @@ import type { PoolData } from '../lib/pool-notes';
 
 const read = (id: string): PoolData => JSON.parse(zlib.gunzipSync(fs.readFileSync(new URL(`../public/exam-pools/${id}.gz`, import.meta.url))).toString());
 
-test('all civil and computer curriculum units have a matching illustration asset', () => {
+test('all civil, computer and beauty curriculum units have a matching illustration asset', () => {
   let units = 0, pools = 0;
   const missing: string[] = [];
   function check(pool: PoolData, section?: string) {
-    const grouped = groupPoolConcepts(pool, section ? `컴활-${section}` : undefined);
+    const grouped = groupPoolConcepts(pool, section ? `${pool.stem.startsWith('미용사') ? '미용' : '컴활'}-${section}` : undefined);
     for (const unit of grouped.length ? grouped : [{title: '전체 개념'}]) {
       units++;
       const picture = chapterIllustration(pool.stem, unit.title, section);
@@ -25,7 +25,7 @@ test('all civil and computer curriculum units have a matching illustration asset
     pools++;
   }
   for (const [stem, meta] of Object.entries(index)) {
-    if (/^컴퓨터활용능력-[12]급$/.test(stem)) {
+    if (/^컴퓨터활용능력-[12]급$|^미용사(?:일반|피부|네일)$/.test(stem)) {
       const pool = read(meta.id);
       for (const section of certificateSections(stem)) check(certificateSectionPool(pool, section.id), section.title);
     } else if (/공무원|^psat-|^군무원|^경찰|^소방공개|^해양경찰/.test(stem) && meta.cards) check(read(meta.id));

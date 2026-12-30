@@ -1,4 +1,5 @@
-import { studyUnit } from '../lib/national-study-policy.ts';
+import * as studyPolicy from '../lib/national-study-policy.ts';
+const { studyUnit } = studyPolicy.default ?? studyPolicy;
 import { skills } from './pool-cues.mjs';
 import { more } from './pool-extra.mjs';
 import { mechanics } from './pool-mechanics.mjs';
@@ -37,6 +38,9 @@ import { civilTaxScienceDirect, civilTaxScienceVisual } from './civil-tax-scienc
 import { civilLanguageVisual } from './civil-language-visual.mjs';
 import { shareReadingSkill } from './civil-reading-skills.mjs';
 import { reviewComputerSkills } from './cert-computer-skills-review.mjs';
+import { reviewBeautyCertification } from './cert-beauty-review.mjs';
+import * as certificateSectionsModule from '../lib/cert-sections.ts';
+const { certificateSectionFor } = certificateSectionsModule.default ?? certificateSectionsModule;
 export const visualReviewedRows = id => [...(civilVisualReviewed[id]??[]), ...(civilHistoryVisual[id]??[]), ...(civilTaxScienceVisual[id]??[]), ...(civilInvestigationExtraVisual[id]??[]), ...(civilWelfareExtraVisual[id]??[]), ...(civilCriminalProcedureExtraVisual[id]??[]), ...shareReadingSkill(id,civilLanguageVisual[id]??[]), ...(engineering.civilEngineeringVisual?.[id]??[]), ...(science.civilScienceVisual?.[id]??[]), ...(lawSocial.civilLawSocialVisual?.[id]??[])];
 export const directReviewedRows = id => [...shareReadingSkill(id,civilLanguageDirect[id]??[]), ...(civilHistoryDirect[id]??[]), ...(civilForestryDirect[id]??[]), ...(civilEducationDirect[id]??[]), ...(civilSocialDirect[id]??[]), ...(civilLibraryDirect[id]??[]), ...(civilAdminDirect[id]??[]), ...(civilAdminLawDirect[id]??[]), ...(civilFinanceDirect[id]??[]), ...(civilCustomsDirect[id]??[]), ...(civilMiscDirect[id]??[]), ...(civilPublicLawDirect[id]??[]), ...(civilPoliceDirect[id]??[]), ...(civilFireExtraDirect[id]??[]), ...(civilCriminalProcedureExtraDirect[id]??[]), ...(civilWelfareExtraDirect[id]??[]), ...(civilInvestigationExtraDirect[id]??[]), ...(civilTaxScienceDirect[id]??[]), ...(engineering.civilEngineeringDirect?.[id]??[]), ...(science.civilScienceDirect?.[id]??[]), ...(lawSocial.civilLawSocialDirect?.[id]??[])];
 const reviewedRows = id => [...(reviewed[id]??[]), ...visualReviewedRows(id), ...directReviewedRows(id)];
@@ -327,6 +331,11 @@ function dataAnalysisTopic(name){
 
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
 
+  if(addConcepts&&/^미용사(?:일반|피부|네일)$/.test(pool.stem)){
+    const review=reviewBeautyCertification(pool.stem,papers);
+    return reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
+  }
+
   if(addConcepts&&/^컴퓨터활용능력-[12]급$/.test(pool.stem)){
     const review=reviewComputerSkills(papers);
     const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,separateSections:true});
@@ -533,7 +542,7 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
   return {pool:{...pool,meta,concepts,unlinked},stats};
 }
 
-function reviewCompleteSubjectPool(pool,papers,direct,topicFor,{allowMissing=false,separateSections=false}={}){
+function reviewCompleteSubjectPool(pool,papers,direct,topicFor,{allowMissing=false,separateSections=false,sectionFor}={}){
   const groups=new Map();
   const stats={checked:pool.concepts.reduce((sum,[,notes])=>sum+notes.length,0),drill:0,summary:0,added:0,removed:0,reasons:{}};
   const links=new Set();
@@ -551,7 +560,8 @@ function reviewCompleteSubjectPool(pool,papers,direct,topicFor,{allowMissing=fal
         const groupKey=key(topic);
         let group=groups.get(groupKey);
         if(!group){group={name:topic,notes:new Map(),refs:new Map()};groups.set(groupKey,group);}
-        const sig=(separateSections?`${Math.floor((q.number-1)/20)}:`:'')+signature(body,answer,other);
+        const section=sectionFor?.(pool,p,q.number)??(separateSections?Math.floor((q.number-1)/20):undefined);
+        const sig=(section===undefined?'':`${section}:`)+signature(body,answer,other);
         if(!group.notes.has(sig)){
           const note=[body,answer,other,p,q.number,''];
           if(summary)note[7]='summary';

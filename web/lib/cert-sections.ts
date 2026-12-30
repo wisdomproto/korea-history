@@ -1,12 +1,16 @@
 import type { PoolData } from "./pool-notes";
+import beautyNailSections from "./beauty-nail-section-map.json";
 
 type Section = { id: string; title: string };
-type Curriculum = { width: number; sections: Section[]; order?: (date: string) => number[] };
+type Curriculum = { width?: number; ends?: number[]; sections: Section[]; order?: (date: string) => number[] };
 
 const sections = (titles: string[]) => titles.map((title, index) => ({ id: `s${index + 1}`, title }));
 const curricula: Record<string, Curriculum> = {
   "컴퓨터활용능력-1급": { width: 20, sections: sections(["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]) },
   "컴퓨터활용능력-2급": { width: 20, sections: sections(["컴퓨터 일반", "스프레드시트 일반"]) },
+  "미용사일반": { ends: [20,30,40,50,60], sections: sections(["미용이론", "공중보건학", "소독학", "피부학·화장품학", "공중위생관리법규"]) },
+  "미용사피부": { ends: [18,27,34,40,47,55,60], sections: sections(["피부미용학", "피부학", "해부생리학", "피부미용기기학", "화장품학", "공중위생학", "공중위생관리법규"]) },
+  "미용사네일": { ends: [7,14,21,28,35,50,60], sections: sections(["공중보건학", "소독학", "피부학", "공중위생관리법규", "화장품학", "네일미용개론", "네일미용기술"]) },
   "정보처리기사": { width: 20, sections: sections(["소프트웨어 설계", "소프트웨어 개발", "데이터베이스 구축", "프로그래밍 언어 활용", "정보시스템 구축관리"]) },
   "산업안전기사": { width: 20, sections: sections(["안전관리론 (산업재해 예방 및 안전보건교육)", "인간공학 및 시스템안전공학", "기계위험방지기술", "전기위험방지기술", "화학설비위험방지기술", "건설안전기술"]) },
   "전기기사": { width: 20, sections: sections(["전기자기학", "전력공학", "전기기기", "회로이론 및 제어공학", "전기설비기술기준"]) },
@@ -32,7 +36,11 @@ export function certificateSectionFor(pool: Pick<PoolData, "stem" | "dates">, pa
   const curriculum = curricula[pool.stem];
   const date = pool.dates[paper]?.[1];
   if (!curriculum || !date || !Number.isInteger(number) || number < 1) return undefined;
-  const block = Math.floor((number - 1) / curriculum.width);
+  if (pool.stem === "미용사네일") {
+    const mixed = (beautyNailSections as Record<string, number[]>)[pool.dates[paper][0]];
+    if (mixed) return curriculum.sections[mixed[number - 1] - 1]?.id;
+  }
+  const block = curriculum.ends ? curriculum.ends.findIndex(end => number <= end) : Math.floor((number - 1) / curriculum.width!);
   return curriculum.sections[curriculum.order ? curriculum.order(date)[block] : block]?.id;
 }
 
