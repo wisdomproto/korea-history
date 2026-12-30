@@ -1,3 +1,8 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { observePromo, type PromoPosition } from "@/lib/pdf-promo-views";
 import styles from "./PdfPromo.module.css";
 
 const store = "https://smartstore.naver.com/skykid/products/13981369086";
@@ -19,11 +24,20 @@ function StoreLink() {
   </span>;
 }
 
-const linkProps = { href: store, target: "_blank", rel: "noopener noreferrer" };
+function usePromoLink(position: PromoPosition, style: string) {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const path = usePathname();
+  useEffect(() => {
+    if (ref.current) return observePromo(ref.current, position);
+  }, [path, position]);
+  // GA4 linkClasses distinguishes tracked links from clicks before view tracking.
+  return { ref, className: `pdf-v1-${position} ${style}`, href: store, target: "_blank", rel: "noopener noreferrer" };
+}
 
 export default function PdfPromo({ className = "" }: { className?: string }) {
+  const linkProps = usePromoLink("inline", styles.banner);
   return <aside className={`${styles.slot} ${className}`} aria-label="기출노트 PDF 광고">
-    <a {...linkProps} className={styles.banner} aria-label="한능검 심화 한국사 요약노트 284쪽과 초압축 암기노트 33쪽 PDF 두 권 세트 9,900원, 네이버 스마트스토어에서 보기 (새 창)">
+    <a {...linkProps} aria-label="한능검 심화 한국사 요약노트 284쪽과 초압축 암기노트 33쪽 PDF 두 권 세트 9,900원, 네이버 스마트스토어에서 보기 (새 창)">
       <span className={styles.pair} aria-hidden="true">
         <Cover edition="summary"/><Cover edition="cram"/>
       </span>
@@ -39,7 +53,9 @@ export default function PdfPromo({ className = "" }: { className?: string }) {
 
 export function BookRail({ edition }: { edition: Edition }) {
   const book = books[edition];
-  return <a {...linkProps} className={`${styles.rail} ${edition === "cram" ? styles.gold : ""}`}
+  const linkProps = usePromoLink(edition === "cram" ? "right" : "left",
+    `${styles.rail} ${edition === "cram" ? styles.gold : ""}`);
+  return <a {...linkProps}
     aria-label={`한능검 심화 ${book.title} ${book.pages}쪽 포함 PDF 두 권 세트 9,900원, 네이버 스마트스토어에서 보기 (새 창)`}>
     <span className={styles.tag}>한능검 심화</span>
     <strong>{book.line}</strong>

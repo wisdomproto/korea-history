@@ -99,11 +99,16 @@ export interface SearchConsoleData {
   cachedAt?: string;
 }
 
-export interface BannerClicks {
+export interface BannerMetrics {
   clicks: number;
+  measuredClicks: number;
+  impressions: number;
+}
+
+export interface BannerClicks extends BannerMetrics {
   users: number;
-  placements: { inline: number; left: number; right: number; unknown: number };
-  daily: { date: string; clicks: number }[];
+  placements: Record<'inline' | 'left' | 'right' | 'unknown', BannerMetrics>;
+  daily: (BannerMetrics & { date: string })[];
   pages: { path: string; clicks: number }[];
 }
 
