@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const root = '.exam-sources/pools/';
-const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론','회계원리','지방세법','관세법개론','간호관리','지역사회간호학','공중보건','보건행정','의료관계법규','응용역학개론','토목설계','건축계획','건축구조','전기이론','전기기기','기계일반','기계설계','재배학개론','식용작물','조림','임업경영','노동법개론','직업상담심리학개론','통계학개론','경제학개론','국제법개론','공직선거법','자료조직개론','정보봉사개론','전자공학개론','무선공학개론'];
+const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론','회계원리','지방세법','관세법개론','간호관리','지역사회간호학','공중보건','보건행정','의료관계법규','응용역학개론','토목설계','건축계획','건축구조','전기이론','전기기기','기계일반','기계설계','재배학개론','식용작물','조림','임업경영','노동법개론','직업상담심리학개론','통계학개론','경제학개론','국제법개론','공직선거법','자료조직개론','정보봉사개론','전자공학개론','무선공학개론','통신이론','네트워크보안','정보시스템보안','안전관리론','재난관리론','환경공학개론','화학','화학공학일반','공업화학','조경학'];
 const selected = process.argv.filter(arg => subjects.includes(arg));
 const wanted = selected.length ? selected : subjects;
 const aliases = {'컴퓨터일반':['계리직공무원-컴퓨터-일반.json'],'간호관리':['9급-지방직-공무원-서울시-간호관리8급.json'],'지역사회간호학':['9급-지방직-공무원-서울시-지역사회간호.json']};
@@ -35,7 +35,7 @@ function signature(q) {
   return JSON.stringify([normalize(q.text), images(q.images), q.correct_answer, q.choices.map(c => [normalize(c.text), images(c.images)])]);
 }
 const corrections = JSON.parse(fs.readFileSync('lib/civil-question-corrections.json','utf8').replace(/^\uFEFF/,''));
-const correctQuestion = q => corrections[q.question_id] ? {...q, text:corrections[q.question_id].text??q.text, choices:corrections[q.question_id].choices, correct_answer:corrections[q.question_id].correct_answer} : q;
+const correctQuestion = q => corrections[q.question_id] ? {...q, text:corrections[q.question_id].text??q.text,images:corrections[q.question_id].images===undefined?q.images:corrections[q.question_id].images, choices:corrections[q.question_id].choices, correct_answer:corrections[q.question_id].correct_answer} : q;
 const all = stems.flatMap(stem => JSON.parse(fs.readFileSync(root + stem, 'utf8')).flatMap(paper => paper.questions.map(correctQuestion).map(q => ({stem, paper:paper.exam_id, q, key:`${stem.slice(0,-5)}:${paper.exam_id}:${q.number}`, signature:signature(q)}))));
 const verifiedSignatures = new Map();
 for (const entry of all) if (reviews.has(entry.key)) verifiedSignatures.set(entry.signature, reviews.get(entry.key));

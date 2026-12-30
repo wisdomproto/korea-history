@@ -92,11 +92,19 @@ async function remoteManifest(stem: string): Promise<CbtCategoryManifest | null>
       console.warn(`[CBT] manifest ${stem} → ${res.status}`);
       return null;
     }
-    return (await res.json()) as CbtCategoryManifest;
+    const manifest = (await res.json()) as CbtCategoryManifest;
+    manifest.exams = manifest.exams.map(correctExamDate);
+    return manifest;
   } catch (err) {
     console.error(`[CBT] manifest ${stem} fetch error:`, err);
     return null;
   }
+}
+
+// The source mistyped the month as 26. Seoul's 2016-369 notice confirms June 25.
+function correctExamDate<T extends CbtExamMeta>(exam: T): T {
+  if (exam.exam_id !== "v920162625") return exam;
+  return {...exam, date: "2016-06-25", label: exam.label.replace("1970-01-01", "2016-06-25")};
 }
 
 /**
@@ -140,10 +148,10 @@ export async function getCbtExam(stem: string, examId: string): Promise<CbtExamD
       console.warn(`[CBT] exam ${stem}/${examId} → ${res.status}`);
       return null;
     }
-    const data = (await res.json()) as CbtExamData;
+    const data = correctExamDate((await res.json()) as CbtExamData);
     data.questions = data.questions.map(question => {
-      const correction = (civilQuestionCorrections as Record<string, {choices: CbtChoice[]; correct_answer: number; text?: string}>)[question.question_id];
-      return correction ? {...question, text: correction.text ?? question.text, choices: correction.choices, correct_answer: correction.correct_answer} : question;
+      const correction = (civilQuestionCorrections as Record<string, {choices: CbtChoice[]; correct_answer: number; text?: string; images?: CbtImage[] | null}>)[question.question_id];
+      return correction ? {...question, text: correction.text ?? question.text, images: correction.images === undefined ? question.images : correction.images, choices: correction.choices, correct_answer: correction.correct_answer} : question;
     });
     return rewriteImageUrls(data);
   } catch (err) {

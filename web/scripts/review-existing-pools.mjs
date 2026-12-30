@@ -12,8 +12,10 @@ for(const [stem,meta] of Object.entries(index)){
   const path=out+meta.id+'.gz';
   const before=JSON.parse(gunzipSync(fs.readFileSync(path)));
   const papers=JSON.parse(fs.readFileSync(root+stem+'.json','utf8'));
-  for(const paper of papers)paper.questions=paper.questions.map(q=>corrections[q.question_id]?{...q,text:corrections[q.question_id].text??q.text,choices:corrections[q.question_id].choices,correct_answer:corrections[q.question_id].correct_answer}:q);
+  for(const paper of papers)paper.questions=paper.questions.map(q=>corrections[q.question_id]?{...q,text:corrections[q.question_id].text??q.text,images:corrections[q.question_id].images===undefined?q.images:corrections[q.question_id].images,choices:corrections[q.question_id].choices,correct_answer:corrections[q.question_id].correct_answer}:q);
   const {pool,stats}=reviewPoolStudy(before,papers);
+  // Seoul notice 2016-369: the source month 26 was a typo for June.
+  pool.dates=pool.dates.map(([id,date])=>[id,id==='v920162625'?'2016-06-25':date]);
   if(pool.dates.length!==papers.length||pool.dates.some(([id],i)=>id!==papers[i].exam_id)||pool.meta.questions!==papers.reduce((n,p)=>n+p.questions.length,0))throw Error('source mismatch: '+stem);
   fs.writeFileSync(path+'.part',gzipSync(JSON.stringify(pool),{level:6}));
   fs.renameSync(path+'.part',path);

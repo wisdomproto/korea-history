@@ -121,5 +121,37 @@
       }
     ],
     "correct_answer": 4
+  },
+  "qu20170617-6": {
+    "source": "https://www.law.go.kr/lsInfoP.do?efYd=20170622&lsiSeq=192445",
+    "text": "「원자력시설 등의 방호 및 방사능 방재 대책법」상 방사능방재훈련에 대한 내용이다. ㉠, ㉡에 들어갈 말은? (순서대로 ㉠, ㉡)\n\n원자력안전위원회는 (㉠)마다 (㉡)으로 정하는 바에 따라 관계 중앙행정기관이 함께 참여하는 방사능방재훈련을 실시하여야 한다.",
+    "images": null,
+    "choices": [
+      {
+        "number": 1,
+        "text": "2년, 원자력안전법",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "3년, 대통령령",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "5년, 대통령령",
+        "is_correct": true,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "7년, 원자력안전법",
+        "is_correct": false,
+        "images": null
+      }
+    ],
+    "correct_answer": 3
   }
 }
