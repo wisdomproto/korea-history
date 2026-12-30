@@ -1,27 +1,35 @@
-import {ease,mix,type XY} from "./goryeo-geometry";
+import {ease,mix,project,type XY} from "./goryeo-geometry";
 import {landscape,loadTerrain as goryeoTerrain,picture,riverLabels} from "./goryeo-terrain";
-import {flanks,position,sites,type Site} from "./mongol-geography";
+import {position,sites,type Site} from "./mongol-geography";
+import {across as alongFront,fieldAt,fighting} from "./mongol-front";
+import {makeTerritory,territoryFrame,locator} from "./mongol-territory";
 import {civilianCaptives,mongolCounters,stages} from "./mongol-stages";
 
 export async function loadTerrain(){
   const [base,army,art]=await Promise.all([
     goryeoTerrain(true),picture("/goryeo-mongol/units.webp"),picture("/goryeo-mongol/people.webp")
   ]);
-  return {...base,army,art};
+  return {...base,army,art,territory:makeTerritory(base)};
 }
 type Terrain=Awaited<ReturnType<typeof loadTerrain>>;
 const gold="#ffe39c",sky="#b9e5ff",vermilion="#ffbc94";
 const fmt=new Intl.NumberFormat("ko-KR");
+const handover:Partial<Record<typeof stages[number]["id"],string>>={
+  capital:"몽골 주력군 · 안북부로 남진",
+  transfer:"1차 침입 · 화의 뒤 몽골군 철수",
+  cheoin:"강화 천도 뒤 2차 침입",
+  blocks:"처인성 전투 뒤 철수 → 1235년 재침",
+  pagoda:"3차 침입 · 경상도까지 남진",
+  coast:"1239년 철수 → 1247년 재침",
+  chungju:"1248년 철수 → 1253년 재침",
+  sangju:"1254년 초 철수 → 7월 재침",
+  peace:"6차 침입 · 강화도 주변 압박"
+};
 const add=([x,y]:XY,dx:number,dy:number):XY=>[x+dx,y+dy];
 const dist=(a:XY,b:XY)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const tau=Math.PI*2;
-const paths={
-  guiju:[sites.의주],capital:[sites.의주,sites.안북부],cheoin:[sites.개경,sites.한양,sites.광주성],
-  pagoda:[sites.개경,sites.충주성,sites.대구],coast:[sites.서경,sites.황주],
-  chungju:[sites.서경,sites.춘주,sites.원주],sangju:[sites.개경,sites.충주성]
-};
 
-export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:number,t:number,previous:number,travel:number,wide:boolean){
+export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:number,t:number,previous:number,travel:number,wide:boolean,previousT=1){
   const w=canvas.clientWidth,h=canvas.clientHeight;
   if(!w||!h)return;
   const dpr=Math.min(2,devicePixelRatio);
@@ -31,7 +39,7 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
   const c=canvas.getContext("2d")!;
   c.setTransform(dpr,0,0,dpr,0,0);
   const stage=stages[index],{id,resistance}=stage;
-  const old=position(previous,1),shot=position(index,t),slide=ease(travel);
+  const old=position(previous,previousT),shot=position(index,t),slide=ease(travel);
   const compact=w<=540;
   const location=mix(old.center,shot.center,slide);
   const span=old.span*(1-slide)+shot.span*slide+Math.min(122,dist(old.center,shot.center)*.42)*Math.sin(slide*Math.PI);
@@ -91,66 +99,17 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
     c.restore();
   }
 
-  // A broad moving front joins the invasion corridor. Coastal clips keep
-  // the islands outside the Mongol advance even when the capital is besieged.
-  const landWar=id in paths;
-  const route=landWar?paths[id as keyof typeof paths]:[];
-  const siege=id==="guiju"||id==="chungju"||id==="cheoin"||id==="sangju"||id==="capital";
+  const field=fieldAt(index,t);
+  const landWar=field&&id!=="blocks"&&id!=="peace";
+  const consecutive=travel<1&&previous+1===index;
+  const siege=fighting(id);
   const contact=ease(t,.13,.42)*(1-ease(t,.68,.92));
   const routed=(id==="guiju"||id==="cheoin"||id==="chungju")?ease(t,.66,.96):0;
-  const radius=shot.span*.38;
-  const across=(z:number,depth:number):XY=>{
-    const bend=(siege ? .51*contact:-.24)*z*z+.045*Math.sin(z*11)+.018*Math.cos(z*23);
-    const forward=depth+radius*bend;
-    return [shot.head[0]+.888*z*radius+.46*forward,shot.head[1]-.46*z*radius+.888*forward];
-  };
-  const front=Array.from({length:61},(_,i)=>across(i/30-1,0));
-  const incoming=wide||index===previous?1:ease(travel,.45,1);
+  const incoming=index===previous?1:ease(travel,.42,1);
+  const frame=territoryFrame(terrain.territory,index,t,previous,travel,previousT);
   c.save();c.translate(x,y);c.scale(scale,scale);
   c.clip(shore,"evenodd");
-  if(landWar){
-    c.save();
-    const mainland=new Path2D();
-    mainland.rect(0,0,1600,1783);
-    mainland.moveTo(701,986);mainland.bezierCurveTo(706,990,713,986,719.2,993.8);
-    mainland.bezierCurveTo(716,1000,719,1005,719,1017);
-    mainland.lineTo(681,1017);mainland.lineTo(689,996);mainland.closePath();
-    c.clip(mainland,"evenodd");
-    c.globalAlpha=incoming;
-    const pressure=new Path2D();
-    for(const point of front)pressure.lineTo(...point);
-    const edge=new Path2D(pressure);
-    const {points,depth}=flanks(front,shot.head,[...route,...shot.trail],radius);
-    for(const p of points)pressure.lineTo(...p);
-    pressure.closePath();
-    const paint=c.createLinearGradient(...shot.head,shot.head[0],shot.head[1]-depth);
-    paint.addColorStop(0,"#ce503abf");paint.addColorStop(.65,"#b23e31aa");paint.addColorStop(1,"#ad352500");
-    c.fillStyle=paint;c.fill(pressure);
-    c.lineWidth=5/scale;c.strokeStyle="#4c24169e";c.stroke(edge);
-    c.lineWidth=2.1/scale;c.strokeStyle="#ffda91";c.stroke(edge);
-    c.restore();
-  }
-  if(resistance){
-    // The island strongholds change hands separately from the mainland.
-    for(const point of [sites.강화도,sites.용장성,sites.항파두리성]){
-      const isJindo=point===sites.용장성,isJeju=point===sites.항파두리성;
-      const active=isJeju?id==="jeju"?1-ease(t,.6,.94):id==="escape"?ease(t,.69,.96):0:
-        isJindo?id==="jindo"?ease(t,.71,.92):id==="escape"?1-ease(t,.32,.58):0:
-        id==="jindo"?1-ease(t,.1,.35):0;
-      if(active>0){
-        c.save();c.fillStyle="#eea23acc";c.globalAlpha=active;
-        c.beginPath();
-        if(isJeju)c.rect(674,1420,99,65);
-        else if(isJindo){
-          c.moveTo(693,1324);c.bezierCurveTo(699,1324,703,1329,709,1333);
-          c.lineTo(706,1346);c.lineTo(680,1353);c.lineTo(678,1332);
-        }else{
-          c.moveTo(702,987);c.lineTo(719,991);c.lineTo(719,1015);c.lineTo(704,1015);
-        }
-        c.closePath();c.fill();c.restore();
-      }
-    }
-  }
+  frame.paint(c,scale);
   c.strokeStyle="#113c59";c.lineWidth=Math.max(2.6/scale,1.1);c.stroke(terrain.water);
   c.strokeStyle="#85d3e5";c.lineWidth=Math.max(1.3/scale,.59);c.stroke(terrain.water);
   c.restore();
@@ -169,7 +128,7 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
 
   c.save();c.globalAlpha=incoming;
   if(wide||!landWar||!siege||id==="capital"){
-    trace([...route,...shot.trail,shot.head].map(view),resistance?gold:landWar?vermilion:sky);
+    trace([...(landWar?field.via:shot.trail),shot.head].map(view),resistance?gold:landWar?vermilion:sky);
   }
   const deployed:XY[]=[];
   // Anchor sprites by their feet or waterline. Search a small area around a
@@ -224,7 +183,19 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
     icon(burn>.83?terrain.ruins:terrain.fort,p,s);
     fire(p,s,burn);
   }
+  // Follow the moving edge while the camera travels between battle sites.
+  if(consecutive&&frame.active){
+    const front=frame.active;
+    const fallingBack=!field||field.wave!==front.wave||id==="peace";
+    c.save();c.globalAlpha=front.opacity*(1-ease(travel,.65,1));
+    for(let i=-5;i<=5;i++){
+      const p=view(alongFront(front,i*.17,-size*.65/scale));
+      soldier(p,true,size*(i%2 ? .73 : .9),fallingBack);
+    }
+    c.restore();
+  }
   if(landWar){
+    const across=(z:number,d:number)=>alongFront(field,z,d);
     const count=wide?4:compact?4:6;
     const rout=id==="capital"?ease(t,.74,1):routed;
     const chief=id==="cheoin"&&t>.22?anchor(add(target,-size*1.65,-size*.64),size,false,size*.75):undefined;
@@ -364,6 +335,10 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
   const boxes:[number,number,number,number][]=[
     [0,0,compact?156:198,compact?132:158],[w-141,0,w,47]
   ];
+  if(!wide){
+    locator(c,terrain.territory,frame.paint,compact,[cx,cy],[w/scale,h/scale],w);
+    boxes.push([w-(compact?92:119),0,w,compact?153:196]);
+  }
   function free([a,b]:XY,rx:number,ry:number){
     return a-rx>3&&a+rx<w-3&&b-ry>5&&b+ry<h-6&&
       boxes.every(([l,u,r,d])=>a+rx<l||a-rx>r||b+ry<u||b-ry>d);
@@ -396,12 +371,12 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
     blocks:"재조대장경 · 1236~1251년",pagoda:t<.56?"경주 황룡사 9층 목탑":"황룡사 소실",
     coast:"강화도 맞은편에 주둔",chungju:t<.7?"충주성 포위 · "+Math.max(1,Math.round(70*ease(t,.04,.77)))+"일째":"70여 일 만에 철군",
     sangju:t<.64?"승려 홍지와 주민의 반격":"기록 · 전국 피랍 백성 "+fmt.format(civilianCaptives)+"여 명",
-    peace:t<.32?"1258년 · 최씨 정권 붕괴":"1259년 · 태자 왕전의 입조",
-    restore:"강화도 → 개경",jindo:"기록 · 가족과 물자를 실은 배 1천여 척",
+    peace:t<.12?"1258년 · 최씨 정권 붕괴":t<.5?"1258년 · 화주에 쌍성총관부 설치":"1259년 · 태자 왕전의 입조",
+    restore:t<.52?"1270년 · 서경에 동녕부 설치":"강화도 → 개경",jindo:"기록 · 가족과 물자를 실은 배 1천여 척",
     escape:t<.5?"진도 용장성 공방":"김통정 · 진도에서 제주로",
     jeju:t<.61?"기록 · 연합군 1만 명과 병선 160척":"1273년 · 삼별초 항쟁 종결"
   }[id];
-  tag(cue,[w/2,h-25],true);
+  tag(consecutive?handover[id]??cue:cue,[w/2,h-25],true);
   const focus=id==="escape"&&t>.74?"항파두리성":shot.target;
   const point=at(focus);
   if(visible(point,8))reserve(point,size*.65,size*.52);
@@ -444,6 +419,22 @@ export function drawCampaign(canvas:HTMLCanvasElement,terrain:Terrain,index:numb
   site(focus,true);
   const names=new Set<Site>(shot.labels);
   if(wide)for(const site of ["귀주성","서경","개경","강화도","충주성","경주","용장성","항파두리성"] as const)names.add(site);
+  function office(label:string,p:XY,dx:number){
+    if(!visible(p,5)||!free(p,4,4))return;
+    dot(p,5,"#ffd0ad");dot(p,3,"#8c1934");
+    for(const dy of [-20,16,48,-54]){
+      const q=add(p,dx,dy);
+      if(tag(label,q)){
+        line([p,mix(p,q,.47)],"#ffd4ab",1.2);
+        return;
+      }
+    }
+  }
+  if(frame.held.ssangseong>.5)office("쌍성총관부",view(project(127.24,39.53)),compact?60:78);
+  if(frame.held.dongnyeong>.5){
+    office("동녕부",at("서경"),compact?-51:-65);
+    names.delete("서경");
+  }
   if(id==="escape"&&focus==="항파두리성")names.add("용장성");
   for(const name of names)if(name!==focus)site(name);
   if(!wide)for(const [name,pos,angle] of riverLabels){

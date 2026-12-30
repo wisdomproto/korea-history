@@ -23,3 +23,15 @@ b.date { letter-spacing: -.04em; white-space: nowrap; }
 .chapters button:hover { background:#e1e5d5; }
 .chapters button[aria-current] { background:#193f53; color:white; }
 .chapters button[aria-current] span { color:#ffe2af; opacity:1; }
+.key {
+  background:#102636; color:#e9f2f5; display:flex; align-items:center; justify-content:center;
+  gap:clamp(10px,3vw,28px); font-size:12px; font-weight:700; padding:7px 6px; flex-wrap:wrap;
+}
+.key span { display:inline-flex; align-items:center; gap:5px; white-space:nowrap; }
+.key i { width:15px; height:11px; border:1px solid #ffffff60; border-radius:2px; }
+.key .front { background:#c04d38; border-bottom:2px solid #ffda91; }
+.key .visited { background:repeating-linear-gradient(135deg,#a16b57 0 3px,#f1bd94 3px 4px); }
+.key .controlled { background:#942642; border-color:#ffa28e; }
+.key .rebels { background:#eea23a; }
+.key .home { background:#4d89b6; }
+@media(max-width:540px) { .key { font-size:11px;gap:11px; } .key i { width:12px; } }
