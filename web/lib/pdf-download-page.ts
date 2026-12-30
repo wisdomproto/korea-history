@@ -7,33 +7,51 @@ const books = [
   ["review", "초압축 암기노트", 33, "cram"],
 ] as const;
 
-export function pdfDownloadPage(kind: "order" | "trial") {
+const privacyHeaders = {
+  "Cache-Control": "private, no-store",
+  "Referrer-Policy": "no-referrer",
+  "X-Content-Type-Options": "nosniff",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+
+// A fragment never reaches the GET handler. No catalog or controls in this response.
+export function linkRequired() {
   const nonce = randomBytes(18).toString("base64");
-  const prefix = kind === "trial" ? "/trial" : "";
-  // Native form downloads stream from the issuing service without a Vercel file-size limit.
-  const forms = books.map(([slug, title, pages, cover]) => `
-    <form method="post" action="${delivery}${prefix}/files/${slug}" autocomplete="off">
-      <img class="cover" src="/brand/history-${cover}.png" alt="" width="76" height="108">
-      <div><h2>${title}</h2><small>PDF · ${pages}쪽</small></div>
-      <button disabled aria-label="${title} 다운로드"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
-        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>다운로드</button>
-    </form>`).join("");
   const html = `<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>내 PDF 내려받기 · 기출노트</title>
+<title>기출노트 · 개인 링크 확인</title>
 <script nonce="${nonce}">
   (() => {
     const key = location.hash.slice(1);
-    if (location.hash || location.search) history.replaceState(null, "", location.pathname);
+    const path = location.pathname;
+    if (location.hash || location.search) history.replaceState(null, "", path);
     if (!/^[A-Za-z0-9_-]{43}$/.test(key)) return;
-    document.addEventListener("DOMContentLoaded", () => {
-      document.getElementById("notice").textContent = "두 권을 각각 내려받아 기기에 저장해 주세요.";
-      for (const form of document.forms) {
-        form.addEventListener("formdata", e => e.formData.set("token", key));
-        form.querySelector("button").disabled = false;
+    document.addEventListener("DOMContentLoaded", async () => {
+      const content = document.getElementById("content");
+      const status = document.getElementById("status");
+      status.textContent = "개인 링크를 확인하고 있어요.";
+      try {
+        const res = await fetch(path, {
+          method: "POST", body: key, cache: "no-store", credentials: "omit", redirect: "error",
+        });
+        if (res.status === 403) {
+          status.textContent = "사용할 수 없는 링크예요. 메일의 링크와 다운로드 기한을 확인해 주세요.";
+          return;
+        }
+        if (!res.ok || res.headers.get("X-Download-Access") !== "verified") throw new Error();
+        const view = await res.text();
+        document.title = "내 PDF 내려받기 · 기출노트";
+        content.innerHTML = view;
+        for (const form of document.forms) {
+          form.addEventListener("formdata", e => e.formData.set("token", key));
+          form.querySelector("button").disabled = false;
+        }
+        window.addEventListener("pagehide", () => content.replaceChildren(), {once:true});
+        window.addEventListener("pageshow", e => { if (e.persisted) location.reload(); });
+      } catch {
+        status.textContent = "지금은 확인할 수 없어요. 잠시 후 메일의 링크를 다시 열어 주세요.";
       }
     }, {once:true});
   })();
@@ -56,22 +74,55 @@ footer{margin-top:26px;border-top:1px solid #d8e2ef;padding-top:18px}
 </head>
 <body><main>
 <img class="logo" src="/brand/wordmark.svg" alt="기출노트" width="126" height="35">
-<div class="label">한능검 심화 · PDF 2권 세트${kind === "trial" ? " · 운영자 테스트" : ""}</div>
+<div id="content" aria-live="polite">
+<h1 id="status">메일의 개인 링크로 열어 주세요</h1>
+<p>주소만 입력하면 이용할 수 없어요. 기출노트에서 받은 메일의 버튼을 눌러 주세요.</p>
+<noscript>자바스크립트를 켜고 메일의 링크를 다시 열어 주세요.</noscript>
+</div>
+</main></body></html>`;
+  return new Response(html, {
+    status: 403,
+    headers: {
+      ...privacyHeaders,
+      "Content-Type": "text/html; charset=utf-8",
+      "Content-Security-Policy": `default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; connect-src 'self'; form-action ${delivery}; frame-ancestors 'none'; base-uri 'none'`,
+    },
+  });
+}
+
+export async function verifiedDownload(request: Request, kind: "download" | "trial") {
+  const deny = (status: number) => new Response(null, { status, headers: privacyHeaders });
+  if ((request.headers.has("content-length") && request.headers.get("content-length") !== "43") ||
+      request.headers.get("content-type")?.split(";")[0] !== "text/plain") return deny(403);
+  const token = await request.text();
+  if (!/^[A-Za-z0-9_-]{43}$/.test(token)) return deny(403);
+  try {
+    const access = await fetch(`${delivery}/${kind}`, {
+      method: "POST", body: new URLSearchParams({ token }), redirect: "error",
+      cache: "no-store", signal: AbortSignal.timeout(24000),
+    });
+    if (access.status !== 204) return deny(access.status === 403 ? 403 : 503);
+  } catch {
+    return deny(503);
+  }
+  const prefix = kind === "trial" ? "/trial" : "";
+  // Native form downloads stream from the issuing service without a Vercel file-size limit.
+  const forms = books.map(([slug, title, pages, cover]) => `
+    <form method="post" action="${delivery}${prefix}/files/${slug}" autocomplete="off">
+      <img class="cover" src="/brand/history-${cover}.png" alt="" width="76" height="108">
+      <div><h2>${title}</h2><small>PDF · ${pages}쪽</small></div>
+      <button disabled aria-label="${title} 다운로드"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>다운로드</button>
+    </form>`).join("");
+  const view = `<div class="label">한능검 심화 · PDF 2권 세트${kind === "trial" ? " · 운영자 테스트" : ""}</div>
 <h1>내 PDF 내려받기</h1>
-<p id="notice">메일에 있는 ‘내 PDF 두 권 다운로드하기’ 버튼으로 다시 열어 주세요.</p>
-<noscript>다운로드하려면 자바스크립트를 켜고 메일의 링크를 다시 열어 주세요.</noscript>
+<p id="notice">두 권을 각각 내려받아 기기에 저장해 주세요.</p>
 ${forms}
 <footer>본인 학습용 PDF입니다. 파일과 메일의 개인 다운로드 링크를 공유하지 마세요.<br>
 ${kind === "trial" ? "테스트 링크는 발급 후 24시간 동안 유효합니다." : "다운로드 기한은 발송 메일에서 확인해 주세요."}</footer>
-</main></body></html>`;
-  return new Response(html, {
-    headers: {
-      "Content-Type": "text/html; charset=utf-8",
-      "Cache-Control": "private, no-store",
-      "Referrer-Policy": "no-referrer",
-      "X-Content-Type-Options": "nosniff",
-      "X-Robots-Tag": "noindex, nofollow",
-      "Content-Security-Policy": `default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'nonce-${nonce}'; form-action ${delivery}; frame-ancestors 'none'; base-uri 'none'`,
-    },
+`;
+  return new Response(view, {
+    headers: { ...privacyHeaders, "Content-Type": "text/html; charset=utf-8", "X-Download-Access": "verified" },
   });
 }
