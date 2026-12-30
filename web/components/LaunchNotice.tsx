@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { LAUNCH_AT } from "@/lib/launch";
+import { PDF_STORE_URL, PDF_BUNDLE, PDF_PRICE } from "@/lib/pdf-offer";
 import { useAccount } from "./AuthProvider";
 import styles from "./LaunchNotice.module.css";
 
@@ -89,6 +90,10 @@ export default function LaunchNotice() {
           <div className={styles.prices}>
             <strong>전 과목 통합 이용권</strong>
             <div><span>6개월 <b>9,900원</b></span><span>12개월 <b>14,900원</b></span></div>
+            <a className={styles.bundle} href={PDF_STORE_URL} target="_blank" rel="noopener noreferrer"
+              aria-label={`한능검 심화 ${PDF_BUNDLE} ${PDF_PRICE}, 스마트스토어에서 보기 (새 창)`}>
+              {PDF_BUNDLE} <b>{PDF_PRICE}</b> <i aria-hidden="true">↗</i>
+            </a>
             <p>무료체험이 끝나도 자동으로 결제되지 않아요.</p>
           </div>
           <div className={styles.actions}>

@@ -63,7 +63,7 @@ export default function StorePassCard() {
       <p className="mt-1">{membershipDate(preview.premium_until)}까지 전 과목을 이용할 수 있어요.</p>
       <button onClick={() => setPreview(null)} className="mt-3 underline">다른 코드 등록</button>
     </div> : <form onSubmit={redeem}>
-      <label htmlFor="pass-code" className="mt-3 block text-sm leading-relaxed text-[#526585]">네이버 스마트스토어에서 구매한 이용권 코드를 입력하세요.</label>
+      <label htmlFor="pass-code" className="mt-3 block text-sm leading-relaxed text-[#526585]">네이버 스마트스토어 주문 후 받은 이용권 코드를 입력하세요.</label>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">
         <input id="pass-code" required maxLength={80} value={value} disabled={busy} readOnly={!!preview}
           autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="GCNT-XXXX-XXXX-XXXX-XXXX"
@@ -81,7 +81,7 @@ export default function StorePassCard() {
           <button disabled={busy} className={styles.action}>{busy ? "등록 중…" : "이 계정에 등록"}</button>
           <button type="button" disabled={busy} className="px-2 py-3" onClick={() => setPreview(null)}>취소</button>
         </div>
-      </div> : <p className="mt-3 text-xs leading-relaxed text-[#526585]">6개월·12개월 단독 및 PDF 결합 상품에 사용할 수 있어요. 남은 이용 기간에 더해지며, 만료된 경우 등록일부터 시작해요.</p>}
+      </div> : <p className="mt-3 text-xs leading-relaxed text-[#526585]">PDF 구매 혜택으로 받은 3개월권과 6개월·12개월 이용권을 등록할 수 있어요. 남은 이용 기간에 더해지며, 만료된 경우 등록일부터 시작해요.</p>}
     </form>}
   </section>;
 }

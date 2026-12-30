@@ -1,5 +1,8 @@
+export const storePassMonths = [3, 6, 12] as const;
+export type StorePassMonths = (typeof storePassMonths)[number];
+
 export interface PassPreview {
-  months: 6 | 12;
+  months: StorePassMonths;
   premium_until: string;
   applied: boolean;
 }
@@ -7,7 +10,7 @@ export interface PassPreview {
 export interface StoreOrder {
   order_no: string;
   revision: number;
-  months: 6 | 12;
+  months: StorePassMonths;
   issued_at: string;
   reissued_at: string | null;
   redeemed_at: string | null;

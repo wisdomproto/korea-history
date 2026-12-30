@@ -262,15 +262,14 @@ grant execute on function public.claim_invite(uuid), gcnote_private.claim_invite
   public.invite_status(), gcnote_private.invite_status() to authenticated;
 
 -- Smart Store passes. No client access to orders, code verifiers or operator roles.
-alter table public.membership_transactions add column if not exists purchase_months smallint
-  check (purchase_months in (6,12));
+alter table public.membership_transactions add column if not exists purchase_months smallint;
 create table if not exists gcnote_private.store_operators (
   user_id uuid primary key references auth.users(id) on delete cascade
 );
 create table if not exists gcnote_private.store_orders (
   id uuid primary key default gen_random_uuid(),
   order_no text unique not null check (order_no ~ '^[0-9]{8,30}$'),
-  months smallint not null check (months in (6,12)),
+  months smallint not null,
   code_hash bytea not null unique,
   revision integer not null default 1,
   issued_by uuid not null,
@@ -283,6 +282,14 @@ create table if not exists gcnote_private.store_orders (
   cancelled_by uuid,
   cancelled_at timestamptz
 );
+-- Replace both duration checks for existing installations as well as new ones.
+-- The 3-month code is for the PDF bundle, not a new standalone price.
+alter table public.membership_transactions
+  drop constraint if exists membership_transactions_purchase_months_check,
+  add constraint membership_transactions_purchase_months_check check (purchase_months in (3,6,12));
+alter table gcnote_private.store_orders
+  drop constraint if exists store_orders_months_check,
+  add constraint store_orders_months_check check (months in (3,6,12));
 create index if not exists store_orders_buyer_idx on gcnote_private.store_orders(redeemed_by);
 create table if not exists gcnote_private.store_attempts (
   user_id uuid primary key references auth.users(id) on delete cascade,
@@ -350,7 +357,7 @@ begin
     raw := left(raw,12)||right(raw,4);
   end if;
   if action='issue' then
-    if duration is null or duration not in (6,12) then return '{"error":"invalid"}'; end if;
+    if duration is null or duration not in (3,6,12) then return '{"error":"invalid"}'; end if;
     insert into gcnote_private.store_orders(order_no,months,code_hash,issued_by)
       values(number_text,duration,sha256(convert_to(raw,'UTF8')),actor)
       on conflict(order_no) do nothing returning * into ord;

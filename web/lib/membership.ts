@@ -1,3 +1,5 @@
+import type { StorePassMonths } from "./store-pass";
+
 export interface Membership {
   premium_until: string | null;
   is_premium: boolean;
@@ -8,7 +10,7 @@ export interface Membership {
 export interface MembershipTransaction {
   id: string;
   source: "trial" | "referral" | "purchase" | "adjustment";
-  purchase_months?: 6 | 12 | null;
+  purchase_months?: StorePassMonths | null;
   premium_until: string;
   created_at: string;
 }

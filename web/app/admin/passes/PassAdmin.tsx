@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAccount } from "@/components/AuthProvider";
 import { membershipDate } from "@/lib/membership";
-import { orderState, storeError, type StoreOrder } from "@/lib/store-pass";
+import { orderState, storeError, storePassMonths, type StorePassMonths, type StoreOrder } from "@/lib/store-pass";
 import { supabase } from "@/lib/supabase";
 import styles from "../../account/account.module.css";
 
@@ -24,7 +24,7 @@ function OrderEditor() {
   const [number, setNumber] = useState("");
   const [order, setOrder] = useState<StoreOrder | null>(null);
   const [missing, setMissing] = useState(false);
-  const [months, setMonths] = useState<6 | 12 | null>(null);
+  const [months, setMonths] = useState<StorePassMonths | null>(null);
   const [confirmed, setConfirmed] = useState(false);
   const [pending, setPending] = useState<"reissue" | "cancel" | null>(null);
   const [busy, setBusy] = useState(false);
@@ -95,10 +95,10 @@ function OrderEditor() {
     </section>
     {missing && <section className={`${styles.card} space-y-4 p-5 sm:p-7`}>
       <h2 className="text-xl font-bold">신규 코드 발급</h2>
-      <p className="text-sm">주문 {number}에 발급된 코드가 없어요. PDF 단독 상품은 발급 대상에서 제외해 주세요.</p>
-      <div className="grid grid-cols-2 gap-3">{([6,12] as const).map(n =>
+      <p className="text-sm">주문 {number}에 발급된 코드가 없어요. PDF 세트의 3개월권은 발송 승인 후 다운로드 메일에 자동으로 포함돼요. 자동 발송과 중복되지 않도록 확인한 뒤 수동 처리가 필요한 세트 주문에만 발급하세요.</p>
+      <div className="grid grid-cols-3 gap-2">{storePassMonths.map(n =>
         <button key={n} disabled={busy} aria-pressed={n === months} onClick={() => { setMonths(n); setConfirmed(false); }}
-          className={`rounded-xl border py-4 text-sm font-bold ${n === months ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200"}`}>PDF + {n}개월</button>)}</div>
+          className={`rounded-xl border py-4 text-sm font-bold ${n === months ? "border-blue-600 bg-blue-50 text-blue-700" : "border-slate-200"}`}>{n === 3 ? "PDF + 3개월" : n + "개월"}</button>)}</div>
       <label className="flex items-start gap-2 text-sm"><input className="mt-1" type="checkbox" disabled={busy || !months} checked={confirmed} onChange={e => setConfirmed(e.target.checked)} />판매자센터에서 결제 완료와 주문번호, 이용 기간을 확인했어요.</label>
       <button className={styles.action} disabled={busy || !months || !confirmed} onClick={() => void run("issue")}>{months ? `${months}개월 ` : ""}이용권 발급</button>
     </section>}

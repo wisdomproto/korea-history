@@ -5,14 +5,16 @@ declare
   op uuid:=gen_random_uuid(); buyer uuid:=gen_random_uuid(); other_user uuid:=gen_random_uuid();
   num text:=floor(random()*9000000000000000+1000000000000000)::bigint::text;
   pass jsonb; second_pass jsonb; result jsonb; code text; old_code text;
-  trial timestamptz:=now()+interval '168 hours'; expiry timestamptz;
+  trial timestamptz:=greatest(now(),timestamptz '2027-01-01 00:00+09')+interval '168 hours'; expiry timestamptz;
 begin
-  if gcnote_private.add_store_months('2026-08-31 00:30+09',6) <> '2027-02-28 00:30+09'::timestamptz
+  if gcnote_private.add_store_months('2027-11-30 15:12+09',3) <> '2028-02-29 15:12+09'::timestamptz
+    or gcnote_private.add_store_months('2026-08-31 00:30+09',6) <> '2027-02-28 00:30+09'::timestamptz
     or gcnote_private.add_store_months('2028-02-29 13:10+09',12) <> '2029-02-28 13:10+09'::timestamptz
     then raise exception 'calendar'; end if;
   insert into auth.users(id,created_at,email_confirmed_at,last_sign_in_at,is_anonymous)
     values(op,now(),now(),now(),false),(buyer,now(),now(),now(),false),(other_user,now(),now(),now(),false);
   insert into gcnote_private.store_operators values(op);
+  expiry:=gcnote_private.add_store_months(trial,3);
   set local role anon;
   if has_function_privilege('public.store_redeem(text,boolean,uuid)','execute') then raise exception 'anon'; end if;
   set local role authenticated;
@@ -24,6 +26,19 @@ begin
   exception when insufficient_privilege then null; end;
   perform set_config('request.jwt.claim.sub',op::text,true);
   if public.store_order('issue',num,0,null)->>'error' is distinct from 'invalid' then raise exception 'pdf only'; end if;
+  if public.store_order('issue',num,1,null)->>'error' is distinct from 'invalid' then raise exception 'unsupported duration'; end if;
+  pass:=public.store_order('issue',num||'4',3,null);
+  if (pass->>'months')::int is distinct from 3 or pass->>'code' is null then raise exception 'PDF issue'; end if;
+  perform set_config('request.jwt.claim.sub',buyer::text,true);
+  result:=public.store_redeem(pass->>'code',false,buyer);
+  if (result->>'premium_until')::timestamptz is distinct from expiry
+    or (select premium_until from public.get_membership()) is distinct from trial then raise exception 'PDF preview'; end if;
+  result:=public.store_redeem(pass->>'code',true,buyer);
+  if (result->>'premium_until')::timestamptz is distinct from expiry
+    or public.store_redeem(pass->>'code',true,buyer)->>'error' is distinct from 'already' then raise exception 'PDF grant'; end if;
+  perform set_config('request.jwt.claim.sub',op::text,true);
+  result:=public.store_order('cancel',num||'4',null,2);
+  if (result->>'adjusted_until')::timestamptz is distinct from trial then raise exception 'PDF cancel'; end if;
   pass:=public.store_order('issue',num,6,null);
   old_code:=pass->>'code';
   if old_code is null or public.store_order('issue',num,12,null)->>'error' is distinct from 'duplicate'

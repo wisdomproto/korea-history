@@ -38,7 +38,7 @@
 .detail { font-size:clamp(14px,1.6cqi,18px); color:#384d73; font-weight:550; }
 .detail em { margin:0 3px; font-style:normal; color:var(--blue); font-weight:800; }
 .action { margin-left:auto; align-items:center; gap:6px; }
-.action strong,.deal b { font-size:clamp(25px,3cqi,34px); font-weight:900; letter-spacing:-.045em; }
+.deal b { font-weight:900; letter-spacing:-.045em; }
 .button {
   display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:11px 17px;
   border-radius:999px; background:var(--ink); color:white; font-size:15px; font-weight:750; white-space:nowrap;
@@ -52,7 +52,7 @@
 .rail img { width:104px; margin:19px 0 18px; --tilt:-6deg; }
 .gold img { --tilt:6deg; }
 .rail small { color:#455571; font-size:13px; }
-.deal { margin:12px 0 7px; padding-top:11px; border-top:1px dashed #1d366944; width:90%; font-size:13px; }
+.deal { margin:12px 0 7px; padding-top:11px; border-top:1px dashed #1d366944; width:100%; font-size:14px; }
 .deal b { display:block; font-size:24px; }
 .rail .button { font-size:13px; padding:10px 12px; gap:4px; }
 @media screen and (min-width:1536px) and (min-height:600px) { .rails:not(.atlas) { display:block; } }
@@ -75,8 +75,8 @@ body:has([data-question-practice]) .slot:not([data-question-practice] *) { displ
   .detail { font-size:13px; }
   .detail em { display:none; }
   .detail b:first-child::after { content:""; display:block; }
-  .action { grid-column:1/-1; flex-direction:row; margin:0; gap:7px; justify-content:space-between; border-top:1px solid #173f991c; padding-top:10px; }
-  .action strong { font-size:23px; }
+  .action { grid-column:1/-1; margin:0; }
+  .action .button { width:100%; }
 }
 @container (max-width:270px) {
   .banner { display:flex; flex-direction:column; text-align:center; }

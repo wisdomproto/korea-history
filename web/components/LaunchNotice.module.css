@@ -30,6 +30,10 @@
 .prices span+span{border-left:1px solid #c7d5f0}
 .prices b{color:#1649ce;font-size:19px;font-weight:850;margin-left:4px}
 .prices p{font-size:13px}
+.bundle{display:block;width:fit-content;max-width:100%;margin:8px auto;padding:6px 14px;border-radius:10px;background:#ffedaa;color:#142e61;font-weight:750;font-size:15px;line-height:1.35}
+.bundle b{white-space:nowrap}
+.bundle i{font-style:normal;color:#1649ce}
+.bundle:hover,.bundle:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .actions,.footer{display:flex;gap:10px}
 .actions{margin-top:20px}
 .actions a{flex:1;text-align:center;border-radius:12px;border:1px solid #cad8f2;font-size:15px;font-weight:750;color:#1c4fcc;padding:13px 0}
