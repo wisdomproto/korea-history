@@ -296,6 +296,34 @@ function focusedFacts(stem,q){
   return result;
 }
 
+// Group the individually reviewed PSAT data-analysis explanations by the
+// transferable calculation or interpretation strategy, preserving every note.
+const dataAnalysisTopics = [
+  [/필요 자료|추가 ?자료|자료 부족|자료 식별/, '필요 자료 판정'],
+  [/교집합|합집합|차집합|포함배제|중복|부분집합|포함관계|벤 집합/, '집합과 중복 제거'],
+  [/가중|절사평균|혼합비율/, '가중평균과 혼합'],
+  [/산점도|원그래프|막대|그래프|점도표|도표|범례/, '표·그래프 대조'],
+  [/교차표|교차분류|행열|행·열|전이행렬|혼동행렬|인접행렬/, '교차표와 행렬'],
+  [/확률|조건부 비율|응답률|미응답|인식률|정확도|검거율|합격률|당선율|반영률|성공률|기소율|참가율/, '조건부 비율과 확률'],
+  [/조건.*(?:배정|식별|매칭|소거|분류|대응)|(?:항목|대상).*식별|복수 조건|복수 순위|나머지 매핑|선정 절차|조건별 반례|조건 교차|구획 대응|경보와 상태/, '조건 대입과 후보 소거'],
+  [/경로|시간|날짜|연비|정차|시차|일평균|기간|출생연도/, '시간·거리·기간 계산'],
+  [/단가|비용|세액|세율|할인|가격|금액|청구|임금|보상|지급|연봉|수입|매출|이익|부담금|구매력|보수와 공제|손익분기/, '금액·단가·비용 계산'],
+  [/단위당|단위.*환산|도량형|밀도|생산성|단위변환|단위 변환|종사자당|데이터 단위/, '단위당 지표와 단위 환산'],
+  [/지수|기준값|기준시점|보정계수|임곗값|임계값|기온 보정|지표 정의/, '지수와 기준값'],
+  [/누적|도수|백분위|중앙값|분포|등급|구간/, '누적자료와 분포'],
+  [/최대|최소|상한|하한|최솟값|최댓값|정수|한도|제약/, '상한·하한과 제약 계산'],
+  [/순위|승점|득실|동점|경쟁률/, '순위와 순서 조건'],
+  [/증감|증가|감소|성장률|변화율|변화폭|시계열|추세|복리|변동|순변화/, '증감률과 시계열 비교'],
+  [/역산|복원|누락|빈칸|미지수/, '미지수와 누락값 역산'],
+  [/구성비|비중|비율|배수|분모|분자|점유율|퍼센트|비례|주식 지분/, '구성비와 비율의 분모'],
+  [/평균|합계|총계|총량|합산|합계액/, '평균과 합계'],
+  [/보고서|검산|자료|표본|비교/, '자료 일치와 검산'],
+];
+
+function dataAnalysisTopic(name){
+  return dataAnalysisTopics.find(([pattern])=>pattern.test(name))?.[1]??name;
+}
+
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
 
   if(addConcepts&&/행정법총론(?:구)?$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>civilAdminLawReasons[`${paper.exam_id}:${q.number}`]))){
@@ -312,7 +340,7 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
 
   const reviewedPriorityRows = priorityRows[pool.stem];
   if(addConcepts&&reviewedPriorityRows&&papers.every(paper=>paper.questions.every(q=>reviewedPriorityRows[paper.exam_id]?.some(row=>row[0]===q.number)))){
-    return reviewCompleteSubjectPool(pool,papers,reviewedPriorityRows,name=>name);
+    return reviewCompleteSubjectPool(pool,papers,reviewedPriorityRows,pool.stem==='psat-자료해석'?dataAnalysisTopic:name=>name);
   }
   if(addConcepts&&/사회복지학개론$/.test(pool.stem)&&papers.every(paper=>paper.questions.every(q=>welfareRows[paper.exam_id]?.some(row=>row[0]===q.number)))){
     return reviewCompleteSubjectPool(pool,papers,welfareRows,name=>name);

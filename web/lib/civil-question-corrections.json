@@ -153,5 +153,41 @@
       }
     ],
     "correct_answer": 3
+  },
+  "qd20250308-35": {
+    "choices": [
+      {
+        "number": 1,
+        "text": "ㄱ",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 2,
+        "text": "ㄷ",
+        "is_correct": true,
+        "images": null
+      },
+      {
+        "number": 3,
+        "text": "ㄱ, ㄴ",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 4,
+        "text": "ㄴ, ㄷ",
+        "is_correct": false,
+        "images": null
+      },
+      {
+        "number": 5,
+        "text": "ㄱ, ㄴ, ㄷ",
+        "is_correct": false,
+        "images": null
+      }
+    ],
+    "correct_answer": 2,
+    "source": "https://gosi24.com/wp-content/uploads/2026/09/2025-%EA%B5%AD%EA%B0%80%EA%B3%B5%EB%AC%B4%EC%9B%905%EA%B8%89-%EC%99%B8%EA%B5%90%EA%B4%80%ED%9B%84%EB%B3%B4%EC%9E%90-1%EC%B0%A8-%EC%B5%9C%EC%A2%85%EC%A0%95%EB%8B%B5.pdf#page=2"
   }
 }

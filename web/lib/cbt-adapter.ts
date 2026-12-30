@@ -75,6 +75,10 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     "ㄷ. 강도가 베개로 피해자의 머리 부분을 약 3분간 누르던 중 피해자가 저항을 멈추고 사지가 늘어졌음에도 계속하여 누른 행위에는 살해의 고의가 인정될 수 있다.",
     "ㄹ. 하나의 부작위가 작위에 의한 법익 침해와 동등한 형법적 가치가 있는 것이어서 범죄의 실행 행위로 평가 받을 만한 것이라면 작위에 의한 실행 행위와 동일하게 부작위범으로 처벌할 수 있다.",
   ].join("\n\n") : undefined;
+  const psat = /^(qd|qe)(20\d{2})\d{4}-(\d+)$/.exec(q.question_id);
+  const missingSharedPassage = psat && q.text.includes("공통지문 문제")
+    ? {url: `https://alltests.ai.kr/psat/${psat[2]}-g5-${psat[1] === "qd" ? "verbal" : "data"}${psat[2] === "2013" ? "-2" : ""}/`, originalNumber: Number(psat[3])}
+    : undefined;
   return {
     id: hashId(q.question_id),
     examId: examInternalId,
@@ -88,12 +92,13 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     fullQuestionImage: !correctedPassage && !!q.originalText,
     choiceReasons: corrected??(languageReview?undefined:q.choiceReasons),
     answerSource: q.answerSource,
+    missingSharedPassage,
     choiceCount: q.choices.length,
     points: q.originalText ? 5 : 2,
     era: "근대" as Era, // CBT에는 없음 (UI에 표시되어도 의미 없으므로 dummy)
     category: "정치" as Category, // dummy
     difficulty: 2,
-    explanation: corrected?corrected.map((reason,i)=>"①②③④"[i]+" "+reason).join("\n"):
+    explanation: corrected?corrected.map((reason,i)=>"①②③④⑤"[i]+" "+reason).join("\n"):
       languageReview ?? (q.explanation && !/^\s*\d+\s*$/.test(q.explanation) ? q.explanation : undefined),
   };
 }

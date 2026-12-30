@@ -85,10 +85,11 @@ test("reviewed PSAT cases share a reusable study skill without passage trivia",(
   const papers=[{exam_id:"qd20240302",questions}];
   const pool={stem:"psat-언어논리",meta:{questions:2},dates:[["qd20240302","2024"]],concepts:[]};
   const result=reviewPoolStudy(pool,papers).pool;
-  const concept=result.concepts.find(c=>c[0]==="실험 및 조사 근거 판단");
+  const concept=result.concepts.find(c=>c[0]==="실험과 인과추론");
   assert.ok(concept);
-  assert.equal(concept[1].length,1);
+  const summaries=concept[1].filter(card=>card[7]==="summary");
+  assert.equal(summaries.length,1);
   assert.equal(concept[2].length,2);
-  assert.equal(concept[1][0][5],"");
-  assert.equal(concept[1][0][7],"summary");
+  assert.equal(summaries[0][5],"");
+  assert.ok(summaries[0][0].includes("독립변인"));
 });

@@ -48,6 +48,7 @@ export interface Question {
   explanation?: string;
   choiceReasons?: string[];
   answerSource?: string;
+  missingSharedPassage?: { url: string; originalNumber: number };
   keywords?: string[];
 }
 

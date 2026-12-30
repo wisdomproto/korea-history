@@ -199,6 +199,11 @@ export default function QuestionCard({
         {question.content}
       </p>
 
+      {question.missingSharedPassage && <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-slate-800">
+        <p>저장된 문제에 공통 지문이 빠져 있습니다. 원래 {question.missingSharedPassage.originalNumber}번 문제를 함께 확인해 주세요.</p>
+        <a className="mt-1 inline-block font-bold text-teal-800 underline" href={question.missingSharedPassage.url} target="_blank" rel="noopener noreferrer">공통 지문 열기 (외부 기출 자료) ↗</a>
+      </div>}
+
       {/* Passage image */}
       <PassageViewer src={question.imageUrl} passage={question.passage} label={`${question.answerSource ? question.content : "제"+(examNumber??"")+"회"} ${question.questionNumber}번 문제 자료`} fullQuestion={question.fullQuestionImage} />
 

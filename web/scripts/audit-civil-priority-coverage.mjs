@@ -2,17 +2,17 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 
 const root = '.exam-sources/pools/';
-const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론','회계원리','지방세법','관세법개론','간호관리','지역사회간호학','공중보건','보건행정','의료관계법규','응용역학개론','토목설계','건축계획','건축구조','전기이론','전기기기','기계일반','기계설계','재배학개론','식용작물','조림','임업경영','노동법개론','직업상담심리학개론','통계학개론','경제학개론','국제법개론','공직선거법','자료조직개론','정보봉사개론','전자공학개론','무선공학개론','통신이론','네트워크보안','정보시스템보안','안전관리론','재난관리론','환경공학개론','화학','화학공학일반','공업화학','조경학'];
+const subjects = ['헌법','경찰학개론','세법개론','회계학','교육학개론','소방학개론','소방관계법규','컴퓨터일반','정보보호론','교정학개론','회계원리','지방세법','관세법개론','간호관리','지역사회간호학','공중보건','보건행정','의료관계법규','응용역학개론','토목설계','건축계획','건축구조','전기이론','전기기기','기계일반','기계설계','재배학개론','식용작물','조림','임업경영','노동법개론','직업상담심리학개론','통계학개론','경제학개론','국제법개론','공직선거법','자료조직개론','정보봉사개론','전자공학개론','무선공학개론','통신이론','네트워크보안','정보시스템보안','안전관리론','재난관리론','환경공학개론','화학','화학공학일반','공업화학','조경학','조경계획및설계','조경계획및생태관리','지적측량','지적전산학개론','지적법규','선박일반','항해','자동차구조원리','PSAT언어논리','PSAT자료해석'];
 const selected = process.argv.filter(arg => subjects.includes(arg));
 const wanted = selected.length ? selected : subjects;
-const aliases = {'컴퓨터일반':['계리직공무원-컴퓨터-일반.json'],'간호관리':['9급-지방직-공무원-서울시-간호관리8급.json'],'지역사회간호학':['9급-지방직-공무원-서울시-지역사회간호.json']};
+const aliases = {'컴퓨터일반':['계리직공무원-컴퓨터-일반.json'],'간호관리':['9급-지방직-공무원-서울시-간호관리8급.json'],'지역사회간호학':['9급-지방직-공무원-서울시-지역사회간호.json'],'자동차구조원리':['9급-지방직-공무원-서울시-자동차구조원리유공자.json'],'PSAT언어논리':['psat-언어논리.json'],'PSAT자료해석':['psat-자료해석.json']};
 const stems = fs.readdirSync(root).filter(name => !name.startsWith('관세사-') && wanted.some(subject => name.endsWith('-'+subject+'.json') || name.endsWith('-'+subject+'구.json') || aliases[subject]?.includes(name)));
 const reviews = new Map();
-function review(stem, id, number, answer, topic, reasons, term, alternative, prompt) {
+function review(stem, id, number, answer, topic, reasons, term, alternative, prompt, study) {
   const key = `${stem}:${id}:${number}`;
   if (reviews.has(key)) throw Error(`Duplicate review ${key}`);
   if (!topic || !Array.isArray(reasons) || reasons.some(reason => !reason?.trim())) throw Error(`Incomplete review ${key}`);
-  reviews.set(key,{answer,topic,reasons,term,alternative,prompt});
+  reviews.set(key,{answer,topic,reasons,term,alternative,prompt,study});
 }
 const reviewModules = fs.readdirSync(new URL('.',import.meta.url)).filter(name => /^civil-priority-.*\.mjs$/.test(name));
 for (const name of reviewModules) {
@@ -42,6 +42,7 @@ for (const entry of all) if (reviews.has(entry.key)) verifiedSignatures.set(entr
 // Combination questions use the statement-by-statement review in the correct
 // option; the other choices explain which required statements were omitted.
 function optionReasons(q, record) {
+  if (record.study?.length && q.question_id.startsWith('qd')) return record.reasons;
   const statements = q.choices.every(choice => !choice.text || /^[\sㄱ-ㅎ㉠-㉻①-⑳O○X×0-9,·()\-–→개명없음]+$/iu.test(choice.text)) && (q.images?.length || /(?:모두|몇 개|몇개|묶|조합|나열|순서|연결)/.test(q.text ?? ''));
   if (!statements || !q.choices.some(choice => /[ㄱ-ㅎ㉠-㉻]/u.test(choice.text ?? ''))) return record.reasons;
   const correct = q.choices.find(choice => choice.number === q.correct_answer);
@@ -63,6 +64,7 @@ function optionReasons(q, record) {
 // Retain standalone learning content while keeping choice-only feedback in the
 // exam explanations. Worked calculations and historical-law caveats stay in the notes.
 function studyReasons(record) {
+  if (Array.isArray(record.study) && record.study.length) return [...new Set(record.study)];
   const reasons = [...new Set(record.reasons)];
   const useful = reasons.filter(reason => !/^(?:(?:[①②③④⑤]|\d번|이 (?:선지|보기)|해당 (?:선지|보기))(?:은|는|이|가)?\s*)?(?:정답이다|오답이다|맞다|틀리다|옳다|옳지 않다|해당하지 않는다|계산 결과와 다르다|정답이 아니다)\.?$/.test(reason.trim()) && !reason.endsWith(' 에서 구한 결과와 다르다.'));
   // Numerical distractors and bare statements of mismatch belong to the
