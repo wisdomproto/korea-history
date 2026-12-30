@@ -10,13 +10,14 @@ type Options<Terrain> = PlayerProps & {
   children?:ReactNode; duration?:number; transition?:number;
   jumpRef?:Ref<(index:number)=>void>;
   paused?:boolean;
-  scoreboard?:(progress:number)=>ReactNode;
+  scoreboard?:(progress:number,travel:number)=>ReactNode;
+  transitionInOverview?:boolean;
   loadTerrain:()=>Promise<Terrain>;
   drawCampaign:(el:HTMLCanvasElement,terrain:Terrain,index:number,t:number,previous:number,travel:number,wide:boolean)=>void;
 };
 
 export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,legend,lunar,children,
-  loadTerrain,drawCampaign,jumpRef,paused,scoreboard,duration=9600,transition=3100}:Options<Terrain>){
+  loadTerrain,drawCampaign,jumpRef,paused,scoreboard,duration=9600,transition=3100,transitionInOverview=false}:Options<Terrain>){
   const canvas=useRef<HTMLCanvasElement>(null);
   const [terrain,setTerrain]=useState<Terrain>();
   const [error,setError]=useState(false);
@@ -54,6 +55,9 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
     return ()=>{active=false;};
   },[retry,loadTerrain]);
   const moving=clock<0;
+  // The clock can reset before the URL-driven scene index reaches this component.
+  // Keep the finished tally on screen until the next scene owns the transition.
+  const leaving=playing&&moving&&previous===index;
   useEffect(()=>{
     if(paused||!terrain||(!playing&&!(moving&&manual)))return;
     let frame:number;
@@ -64,7 +68,7 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
       const value=Math.min(duration,elapsed.current+delta);
       if(value>=duration&&playing&&!single&&!last){
         setPrevious(index);
-        seek(wide?0:-transition);
+        seek(wide&&!transitionInOverview?0:-transition);
         next.current(index+1);
         return;
       }
@@ -75,7 +79,7 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
     };
     frame=requestAnimationFrame(tick);
     return ()=>cancelAnimationFrame(frame);
-  },[index,speed,playing,single,last,terrain,wide,moving,manual,paused]);
+  },[index,speed,playing,single,last,terrain,wide,moving,manual,paused,transitionInOverview]);
   useEffect(()=>{
     const el=canvas.current;
     if(!terrain||!el)return;
@@ -122,7 +126,7 @@ export default function MapPlayer<Terrain>({index,move,exit,title,years,stages,l
         </div>
         <div className={scoreboard?css.liveMap:undefined}>
         {error?<button onClick={()=>{setError(false);setRetry(retry+1);}}>지도 다시 불러오기</button>:<canvas ref={canvas} className={css.map} style={{width:"100%"}} aria-label={stage.title+" 전황도"}/>}
-        {!error&&scoreboard?.(t)}
+        {!error&&scoreboard?.(leaving?1:t,leaving?1:travel)}
         </div>
         <div className={css.caption}><span>{stage.place}</span><h3>{stage.title}</h3><p>{stage.summary}</p></div>
       </div>

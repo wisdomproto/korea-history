@@ -32,11 +32,11 @@ function forceValue(index:number,side:"B"|"R",strength:Strength,progress:number)
   return (loss.approximate?"약 ":"")+remainingStrength(loss,progress).toLocaleString("ko-KR")+loss.unit;
 }
 
-export function ImjinScore({index,progress}:{index:number;progress:number}){
+export function ImjinScore({index,progress,travel}:{index:number;progress:number;travel:number}){
   const {blue,red}=records[index];
   const ally=index===7||index===12?"조명 연합군":index===2?"평양 군민":index===4?"조선 판옥선":"조선군";
   const enemy=index===10?"일본 입항 선단":index===1||index===2?"일본 출정 병력":"일본군";
-  return <HistoricScore war="imjin" index={index} progress={progress} forces={[
+  return <HistoricScore war="imjin" index={index} progress={progress} travel={travel} forces={[
     forceValue(index,"B",blue,progress),forceValue(index,"R",red,progress),ally,enemy,
   ]}/>;
 }
@@ -68,6 +68,6 @@ export default function CampaignStrength({index,progress}:{index:number;progress
       <p>{record.note} 전투 중 숫자와 부대 아이콘의 변화는 전후 기록을 시간에 배분한 개략 연출입니다. 잔여 수치는 알려진 피해 또는 퇴각 기록을 반영한 것으로 실제 생존·전투 가능 규모는 다를 수 있습니다.{[0,7,9].includes(index)&&" 성벽 붕괴와 화재는 함락을 표현한 학습용 시각 연출입니다."}</p>
       <div>{[...record.sources,...(index===8?[encyclopedia("E0062859","한국민족문화대백과사전 · 행주대첩")]:[])].map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.name} ↗</a>)}</div>
     </details>
-    <LossNotes war="imjin"/>
+    <LossNotes war="imjin" index={index}/>
   </section>;
 }

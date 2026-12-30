@@ -3,6 +3,7 @@
 .losses b,.losses div{display:flex;align-items:center;justify-content:space-between;gap:9px;font-size:clamp(11px,2cqw,13px);font-weight:800}
 .losses b{border-bottom:1px solid #ffffff36;margin-bottom:4px;padding-bottom:5px}
 .losses small{color:#c9d5de;font-size:10px}
+.otherFront{display:block;margin-top:4px;border-top:1px solid #ffffff36;padding-top:4px;font-size:11px;text-align:center;color:#f5d794}
 .losses div{color:#ffb6a6}
 .losses div:last-child{color:#acd9ff}
 .losses strong{font-size:clamp(16px,3cqw,21px);line-height:1.35}
@@ -17,4 +18,12 @@
 .notes summary{cursor:pointer;font-weight:750}
 .notes p{padding:6px 0}
 .notes a{display:block;color:#bce1ff;text-decoration:underline;padding:3px 0}
+.notes table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:8px 0;font-size:clamp(10px,2.85vw,12px)}
+.notes caption{text-align:left;font-weight:750;margin-bottom:4px}
+.notes :is(th,td){text-align:right;padding:5px 4px;border-top:1px solid #ffffff25}
+.notes th:first-child{text-align:left;word-break:keep-all}
+.notes td{white-space:nowrap}
+.notes td span:first-child{color:#acd9ff}
+.notes td span:last-child{color:#ffb6a6}
+.notes tr[aria-current]{background:#ffffff15;color:#ffe0b0}
 @container(max-width:460px){.losses{left:7px;top:7px;padding:7px 9px;min-width:132px}.forces{padding:30px 3% 10px}.forces span{padding:3px 4px}}

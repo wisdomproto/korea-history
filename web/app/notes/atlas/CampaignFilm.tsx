@@ -247,7 +247,10 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
   const [battleOnly,setBattleOnly] = useState(false);
   const [coastFor, setCoastFor] = useState<ReturnType<typeof coastWindows>>();
   const [camera, setCamera] = useState(()=>hasBattleScene(index)?tacticalCamera(index):cameraAt(index));
-  const [traveling,setTraveling] = useState(false);
+  const [arrival,setArrival] = useState({index,travel:1});
+  // New scene props can arrive one render before the camera and battle reset.
+  const travel=arrival.index===index?arrival.travel:0;
+  const traveling=travel<1;
   const inTransit = useRef(false);
   const playback = useRef({playing,speed});
   useEffect(()=>{playback.current={playing,speed};},[playing,speed]);
@@ -263,7 +266,8 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
   const done = index === battles.length - 1 && completed;
   const combat=hasBattleScene(index);
   const showBattle=combat&&sceneMode!=="map"&&(!done||sceneMode==="battle");
-  const battleProgress=done?1:battleOnly?progress:!playing&&progress===1?.62:progress;
+  const preview=!done&&!battleOnly&&!playing&&progress===1;
+  const battleProgress=done?1:preview?.62:progress;
   const local=tacticalCamera(index);
   const nearLocal=combat&&camera.width<local.width*2&&Math.hypot(camera.x+camera.width/2-local.x-local.width/2,camera.y+camera.height/2-local.y-local.height/2)<local.width*2;
   const zoomFraction=nearLocal?Math.max(0,Math.min(1,2-camera.width/local.width)):0;
@@ -291,14 +295,14 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
     const route = regionalTransition(from,goal);
     const fromArea = occupiedRef.current;
     const toArea = done ? withdrawn : reached[index];
-    const automatic = followRoute && playback.current.playing;
+    const automatic = changingBattle && playback.current.playing;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const duration = followRoute ? (automatic ? 4000 : 2600) : 1200;
+    const duration = automatic ? 4000 : followRoute ? 2600 : 1200;
     let previous = performance.now();
     let time = 0;
     let id: number;
-    inTransit.current = followRoute && !reduced;
-    setTraveling(inTransit.current);
+    inTransit.current = (followRoute || automatic) && !reduced;
+    setArrival({index,travel:inTransit.current?0:1});
 
     const tick = (now: number) => {
       const {playing,speed} = playback.current;
@@ -308,6 +312,7 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
       const next = followRoute ? route(t) : interpolateCamera(from,goal,t);
       current.current = next;
       setCamera(next);
+      if (inTransit.current) setArrival({index,travel:t});
       // Move the front while the regional map is visible.
       const areaProgress = followRoute ? (t-.22)/.5 : t;
       const area = territoryAt(fromArea,toArea,easeCamera(areaProgress));
@@ -316,7 +321,6 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
       if (t<1) id = requestAnimationFrame(tick);
       else {
         inTransit.current = false;
-        setTraveling(false);
       }
     };
     id = requestAnimationFrame(tick);
@@ -494,7 +498,7 @@ export default function CampaignFilm({index, move, exit, openDetail}: {index: nu
           <g transform={`translate(${local.x} ${local.y}) scale(${tacticalScale})`}><BattleOverlay index={index} progress={battleProgress}/></g>
         </g>}
       </svg>
-      <ImjinScore index={index} progress={battleProgress}/>
+      <ImjinScore index={index} progress={preview?0:battleProgress} travel={travel}/>
       </div>
       <div className={css.sceneTop}>
         <span className={css.date}>{b.date} <small>음력·기간</small></span>
