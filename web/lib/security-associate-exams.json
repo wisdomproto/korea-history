@@ -1,0 +1,98 @@
+[
+  {
+    "exam_id": "security-assoc-20210327",
+    "label": "17회 정보보안산업기사 (지안에듀 수록 자료)",
+    "date": "2021-03-27",
+    "question_count": 80,
+    "pages": [
+      {
+        "from": 1,
+        "to": 10,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=231&id=438&iid=135&page=1"
+      },
+      {
+        "from": 11,
+        "to": 20,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=231&id=438&iid=135&page=2"
+      },
+      {
+        "from": 21,
+        "to": 30,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=232&id=438&iid=135&page=1"
+      },
+      {
+        "from": 31,
+        "to": 40,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=232&id=438&iid=135&page=2"
+      },
+      {
+        "from": 41,
+        "to": 50,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=233&id=438&iid=135&page=1"
+      },
+      {
+        "from": 51,
+        "to": 60,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=233&id=438&iid=135&page=2"
+      },
+      {
+        "from": 61,
+        "to": 70,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=264&id=438&iid=135&page=1"
+      },
+      {
+        "from": 71,
+        "to": 80,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=264&id=438&iid=135&page=2"
+      }
+    ]
+  },
+  {
+    "exam_id": "security-assoc-20210904",
+    "label": "18회 정보보안산업기사 (지안에듀 수록 자료)",
+    "date": "2021-09-04",
+    "question_count": 80,
+    "pages": [
+      {
+        "from": 1,
+        "to": 10,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=231&id=439&iid=135&page=1"
+      },
+      {
+        "from": 11,
+        "to": 20,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=231&id=439&iid=135&page=2"
+      },
+      {
+        "from": 21,
+        "to": 30,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=232&id=439&iid=135&page=1"
+      },
+      {
+        "from": 31,
+        "to": 40,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=232&id=439&iid=135&page=2"
+      },
+      {
+        "from": 41,
+        "to": 50,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=233&id=439&iid=135&page=1"
+      },
+      {
+        "from": 51,
+        "to": 60,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=233&id=439&iid=135&page=2"
+      },
+      {
+        "from": 61,
+        "to": 70,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=264&id=439&iid=135&page=1"
+      },
+      {
+        "from": 71,
+        "to": 80,
+        "url": "https://cbt.algisa.com/bank/exam_view.jsp?cid=264&id=439&iid=135&page=2"
+      }
+    ]
+  }
+]

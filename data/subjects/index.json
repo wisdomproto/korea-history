@@ -6046,6 +6046,19 @@
       }
     },
     {
+      "id": "subj-정보보안산업기사",
+      "slug": "정보보안산업기사",
+      "label": "정보보안산업기사",
+      "shortLabel": "정보보안산업기사",
+      "status": "live",
+      "description": "정보보안산업기사 필기",
+      "phase": 1,
+      "questionPool": {
+        "stem": "정보보안산업기사",
+        "status": "live"
+      }
+    },
+    {
       "id": "subj-정보처리기능사",
       "slug": "정보처리기능사",
       "label": "정보처리기능사",

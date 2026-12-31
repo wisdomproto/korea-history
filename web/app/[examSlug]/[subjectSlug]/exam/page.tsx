@@ -118,6 +118,7 @@ export default async function CbtRoundListPage({ params }: PageProps) {
         title={`${subject.label} 기출문제`} description={`${manifest.category.examCount}개 회차 · ${manifest.category.questionCount.toLocaleString()}문항`}/>
 
       {stem === "정보처리기능사" && <p className="mb-4 text-sm text-slate-600">2001~2011년 공개 필기 회차입니다. 회차를 선택하면 원본 기출문제 사이트로 이동합니다.</p>}
+      {stem === "정보보안산업기사" && <p className="mb-4 text-sm text-slate-600">지안에듀 공개 CBT에 수록된 2021년 2회분입니다. 회차별 과목과 원본 문항 페이지를 연결합니다.</p>}
       <RoundList items={items} />
     </div>
   );

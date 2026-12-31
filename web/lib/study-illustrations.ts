@@ -67,7 +67,7 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
-  if (stem === "정보보안기사") {
+  if (/^정보보안(?:산업)?기사$/.test(stem)) {
     const subject = certSubject ?? "";
     if (/클라우드|가상화|컨테이너/.test(unitTitle)) return picture("security-engineer", 7, "클라우드와 컨테이너의 보안 환경");
     if (/포렌식|증거/.test(unitTitle)) return picture("security-engineer", 9, "디지털 증거와 저장장치 분석");

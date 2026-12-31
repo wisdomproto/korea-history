@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect,useState} from "react";
-import {programmingCraftStudy as study} from "@/lib/programming-craft-study";
+import {programmingCraftStudy} from "@/lib/programming-craft-study";
 import Link from "next/link";
 import styles from "./programming-craft.module.css";
 
@@ -22,7 +22,16 @@ const diagrams:Record<string,{label:string;steps:string[];caption:string}>={
  security:{label:"접근 통제",steps:["신원 인증","권한 인가","자원 접근","접근 기록"],caption:"권한 부여는 최소 권한 원칙에 따라 수행한다."},
 };
 
-export default function ProgrammingCraftNotebook(){
+type StudyProps = {
+ study?: Pick<typeof programmingCraftStudy,"title"|"basis"|"sources"|"subjects">;
+ unitDiagrams?: typeof diagrams;
+ storageKey?: string;
+ backHref?: string;
+ backLabel?: string;
+ subjectImages?: Record<string,{src:string;alt:string}>;
+};
+
+export default function ProgrammingCraftNotebook({study=programmingCraftStudy,unitDiagrams=diagrams,storageKey="programming-craft-drills",backHref="/정보처리기능사/정보처리기능사/notes",backLabel="구 정보처리기능사 기출 기반 노트",subjectImages={}}:StudyProps){
  const [subjectIndex,setSubjectIndex]=useState(0);
  const [unitIndex,setUnitIndex]=useState(0);
  const [view,setView]=useState<"summary"|"blank">("summary");
@@ -34,14 +43,15 @@ export default function ProgrammingCraftNotebook(){
  const subject=study.subjects[subjectIndex],unit=subject.units[unitIndex];
  const key=unit.id+":"+questionIndex;
  const drill=unit.drills[questionIndex];
- const diagram=diagrams[unit.id];
+ const diagram=unitDiagrams[unit.id];
+ const image=subjectImages[subject.id];
  const progress=unit.drills.filter((_,i)=>scores[unit.id+":"+i]).length;
  const options=questionIndex%2?[drill.other,drill.answer]:[drill.answer,drill.other];
  useEffect(()=>{
-  try{const previous=localStorage.getItem("programming-craft-drills");if(previous)setScores(JSON.parse(previous));}catch{}
+  try{const previous=localStorage.getItem(storageKey);if(previous)setScores(JSON.parse(previous));}catch{}
   setReady(true);
- },[]);
- useEffect(()=>{if(ready)try{localStorage.setItem("programming-craft-drills",JSON.stringify(scores));}catch{}},[scores,ready]);
+ },[storageKey]);
+ useEffect(()=>{if(ready)try{localStorage.setItem(storageKey,JSON.stringify(scores));}catch{}},[scores,ready,storageKey]);
  const chooseSubject=(index:number)=>{setSubjectIndex(index);setUnitIndex(0);setQuestionIndex(0);setPicked(null);};
  const chooseUnit=(index:number)=>{setUnitIndex(index);setQuestionIndex(0);setPicked(null);};
  const chooseQuestion=(index:number)=>{setQuestionIndex(index);setPicked(null);};
@@ -53,7 +63,7 @@ export default function ProgrammingCraftNotebook(){
  return <main className={styles.course}>
   <header className={styles.hero}>
    <div><p>국가기술자격 · 현행 출제기준</p><h1>{study.title}</h1><p>{study.basis}</p>
-   <Link href="/정보처리기능사/정보처리기능사/notes">구 정보처리기능사 기출 기반 노트 ↗</Link></div>
+   <Link href={backHref}>{backLabel} ↗</Link></div>
   </header>
   <nav className={styles.subjects} aria-label="학습 영역">
    {study.subjects.map((s,i)=><button key={s.id} type="button" aria-pressed={i===subjectIndex} onClick={()=>chooseSubject(i)}>{s.title}</button>)}
@@ -77,11 +87,12 @@ export default function ProgrammingCraftNotebook(){
     </nav>
     {view==="summary"?<article className={styles.paper}>
      <h2>{unit.title}</h2>
-     <figure className={styles.diagram}>
+     {image && <img src={image.src} alt={image.alt} className="mx-auto mb-4 w-44 rounded-xl" />}
+     {diagram && <figure className={styles.diagram}>
       <figcaption>{diagram.label}</figcaption>
       <ol>{diagram.steps.map(step=><li key={step}>{step}</li>)}</ol>
       <p>{diagram.caption}</p>
-     </figure>
+     </figure>}
      {unit.summary.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
     </article>:<article className={styles.challenge}>
      <header><strong>2지선다 · 자체 학습 연습</strong><span>정답 {progress}/{unit.drills.length}</span></header>

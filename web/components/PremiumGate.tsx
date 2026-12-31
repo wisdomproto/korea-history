@@ -15,7 +15,7 @@ export function PassPrompt({ feature, destination, unavailable = false }: {
 }) {
   const { user, loading, error } = useAccount();
   const path = usePathname();
-  const subjectPath = path.match(/^(\/[^/]+\/[^/]+)\/(?:wrong-answers|notes|exam)(?:\/|$)/);
+  const subjectPath = path.match(/^(\/[^/]+\/[^/]+)\/(?:wrong-answers|notes|exam|current)(?:\/|$)/);
   const examPath = path.match(/^(\/[^/]+)\/wrong-answers$/);
   const freeHref = path.startsWith("/civil-notes") ? "/9급-국가직"
     : subjectPath ? subjectPath[1] + "/exam" : examPath ? examPath[1] : "/exam";

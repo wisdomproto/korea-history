@@ -8806,5 +8806,18 @@
   "rounds": 43,
   "drills": 354,
   "id": "00d7b1f18fbc8848"
+ },
+ "정보보안산업기사": {
+  "questions": 160,
+  "choices": 640,
+  "images": 9,
+  "ocr": 0,
+  "unread": 9,
+  "linked": 160,
+  "concepts": 200,
+  "cards": 338,
+  "rounds": 2,
+  "drills": 138,
+  "id": "ec5db87b55c8e424"
  }
 }

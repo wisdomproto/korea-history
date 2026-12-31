@@ -13868,6 +13868,44 @@
       }
     },
     {
+      "id": "cert-security-associate",
+      "slug": "정보보안산업기사",
+      "label": "정보보안산업기사",
+      "shortLabel": "정보보안산업기사",
+      "icon": "💻",
+      "category": "cert",
+      "subcategory": "cert-it",
+      "status": "live",
+      "highlight": false,
+      "featured": false,
+      "order": 323,
+      "popularityScore": 50,
+      "audience": [],
+      "subjects": {
+        "required": [],
+        "selectable": [
+          {
+            "subjectId": "subj-정보보안산업기사",
+            "status": "live",
+            "stem": "정보보안산업기사"
+          }
+        ]
+      },
+      "description": "정보보안산업기사 4과목의 공개 기출 연결과 출제기준 기반 학습.",
+      "seo": {
+        "title": "정보보안산업기사 기출 — 기출노트",
+        "description": "정보보안산업기사 기출 기반 요약노트, 빈칸 도전과 2027년 출제기준 학습.",
+        "keywords": [
+          "정보보안산업기사",
+          "정보보안산업기사 기출"
+        ]
+      },
+      "routes": {
+        "main": "/정보보안산업기사",
+        "exam": "/정보보안산업기사/exam"
+      }
+    },
+    {
       "id": "cert-information-craft",
       "slug": "정보처리기능사",
       "label": "정보처리기능사",

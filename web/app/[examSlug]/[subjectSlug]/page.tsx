@@ -124,7 +124,7 @@ export default async function SubjectLanding({ params }: PageProps) {
           id: r.exam_id,
           label: r.label.replace(manifest.category.name + " ", ""),
           href: informationCraftExamUrl(stem ?? "", r.exam_id) ?? `${baseUrl}/exam/${r.exam_id}`,
-          badge: `${r.question_count}문항${stem === "정보처리기능사" ? " · 원본" : ""}`,
+          badge: `${r.question_count}문항${stem === "정보처리기능사" || stem === "정보보안산업기사" ? " · 원본" : ""}`,
         }))
       : [];
 

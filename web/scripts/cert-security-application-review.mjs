@@ -6,6 +6,7 @@ export const securityApplicationFigures=new Set();
 export const securityApplicationReviewedImages=new Set();
 export const securityApplicationInvalid=new Set();
 const concepts=new Map(),mapping=new Map(),specific=new Map();
+export const securityApplicationConcepts=concepts;
 function bank(text) {
  for(const line of text.trim().split('\n')){
   const [id,topic,pattern,body,prompt,answer,other]=line.split('~');
