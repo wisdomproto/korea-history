@@ -1,6 +1,6 @@
 import { useState, useCallback } from 'react';
 import { useDashboard, useLiveBanners, useRefreshDashboard } from '../hooks/useAnalytics';
-import type { DateRange } from '../types/analytics.types';
+import type { Audience, DateRange } from '../types/analytics.types';
 import DatePresetBar from './DatePresetBar';
 import BannerClicksCard, { LiveBannerCard } from './BannerClicksCard';
 import { addDays, koreaToday } from '../dashboardDates';
@@ -50,10 +50,13 @@ function NotConfigured() {
   );
 }
 
+const groups = { kr: '국내', clean: '봇 의심 제외', suspect: '봇 의심', all: '전체' } as const;
+
 export default function AnalyticsDashboard() {
   const [range, setRange] = useState<DateRange>(getDefault7d);
-  const { data, isLoading, error } = useDashboard(range.startDate, range.endDate);
-  const live = useLiveBanners();
+  const [audience, setAudience] = useState<Audience>('kr');
+  const { data, isLoading, error } = useDashboard(range.startDate, range.endDate, audience);
+  const live = useLiveBanners(audience === 'kr' ? 'kr' : 'all');
   const refreshDashboard = useRefreshDashboard();
   const [isRefreshing, setIsRefreshing] = useState(false);
 
@@ -82,6 +85,29 @@ export default function AnalyticsDashboard() {
       />
 
       <div className="p-4 space-y-3">
+        <section className="rounded-xl border border-gray-200 bg-white p-4">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-1">
+            <h2 className="text-sm font-bold text-gray-900">방문자 비교</h2>
+            <span className="text-xs text-gray-500">운영 사이트 · 사용자 수 / 활성 사용자당 평균 참여 시간</span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="분석 대상">
+            {(Object.keys(groups) as Audience[]).map(key => {
+              const row = data?.audiences?.find(r => r.audience === key);
+              const sec = row?.secondsPerActiveUser ?? 0;
+              const selected = audience === key;
+              return <button key={key} type="button" aria-pressed={selected} onClick={() => setAudience(key)}
+                className={`rounded-lg border px-3 py-2 text-left tabular-nums transition-colors ${selected
+                  ? 'border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-600'
+                  : 'border-gray-200 text-gray-700 hover:bg-gray-50'}`}>
+                <span className="block text-xs font-semibold">{groups[key]}{selected && ' ✓'}</span>
+                <span className="block text-lg font-bold">{row ? row.users.toLocaleString() + '명' : '—'}</span>
+                <span className="text-xs">{row ? `${Math.floor(sec / 60)}분 ${sec % 60}초` : (isLoading ? '집계 중' : '집계 불가')}</span>
+              </button>;
+            })}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-gray-500">봇 의심은 해외에서 영어로 설정된 PC 브라우저로 직접 들어온 방문입니다. 실제 사용자도 포함될 수 있습니다.</p>
+        </section>
+        <div className="text-xs font-semibold text-gray-600">실시간 · {audience === 'kr' ? '국내' : '전체'} {audience !== 'kr' && ' (실시간은 봇 의심 구분 불가)'}</div>
         <LiveBannerCard data={live.data} failed={live.isError} refreshing={live.isFetching} />
         <AdTriggerAlert />
         {isToday && (
@@ -114,7 +140,7 @@ export default function AnalyticsDashboard() {
         ) : data ? (
           <>
             {/* ⭐ v3 마케팅 전략 인사이트 — NSM + Counter + Funnel + PESO */}
-            <NsmHeroCard data={data.overview} />
+            <NsmHeroCard data={data.overview} label={groups[audience]} />
             <BannerClicksCard data={data.bannerClicks} range={range} />
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -125,7 +151,7 @@ export default function AnalyticsDashboard() {
             <CounterMetricsCard overview={data.overview} channels={data.channels} />
 
             {/* 기존 차트 ─ 일별 트렌드 + 상세 */}
-            <DailyTrendChart />
+            <DailyTrendChart audience={audience} />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
               <ChannelChart data={data.channels} />
               <TopPagesTable data={data.topPages} />
@@ -142,7 +168,8 @@ export default function AnalyticsDashboard() {
               <VideoEventsCard data={data.videoEvents} />
               <SearchKeywordsTable data={data.searchKeywords} />
             </div>
-            <PWAEventsCard start={range.startDate} end={range.endDate} />
+            <PWAEventsCard start={range.startDate} end={range.endDate} audience={audience} />
+            <div className="text-xs text-gray-500">Google 검색 통계는 방문자 필터와 별도로 전체를 표시합니다.</div>
             <SearchConsoleCard range={range} />
           </>
         ) : null}

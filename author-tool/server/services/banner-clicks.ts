@@ -1,4 +1,6 @@
 import type { BetaAnalyticsDataClient, protos } from '@google-analytics/data';
+import type { Audience } from '../../src/features/analytics/types/analytics.types.js';
+import { audienceFilter, liveFilter } from './analytics-audience.js';
 import type { BannerClicks, BannerMetrics, LiveBannerData } from '../../src/features/analytics/types/analytics.types.js';
 
 type Report = protos.google.analytics.data.v1beta.IRunReportResponse;
@@ -12,6 +14,7 @@ const empty = (): BannerMetrics => ({ clicks: 0, measuredClicks: 0, impressions:
 
 export async function readLiveBanners(
   client: BetaAnalyticsDataClient, property: string,
+  domestic = false,
 ): Promise<LiveBannerData> {
   const range = { property, minuteRanges: [{ startMinutesAgo: 29, endMinutesAgo: 0 }] };
   const [events, site] = await Promise.all([
@@ -19,14 +22,15 @@ export async function readLiveBanners(
       ...range,
       dimensions: [{ name: 'eventName' }],
       metrics: [{ name: 'eventCount' }],
-      dimensionFilter: { filter: {
+      dimensionFilter: liveFilter(domestic, { filter: {
         fieldName: 'eventName',
         inListFilter: { values: positions.flatMap(p => [viewEvent(p), clickEvent(p)]) },
-      } },
+      } }),
     }, { timeout: 6000 }),
-    // A separate unfiltered query counts visitors once across all pages.
+    // Count visitors once across all pages in the same region.
     client.runRealtimeReport({
-      ...range, metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }],
+      ...range, dimensionFilter: liveFilter(domestic),
+      metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }],
     }, { timeout: 6000 }).then(([report]) => {
       const values = report.rows?.[0]?.metricValues;
       return { activeUsers: Number(values?.[0]?.value ?? 0), pageViews: Number(values?.[1]?.value ?? 0) };
@@ -52,11 +56,12 @@ export async function readLiveBanners(
 
 export async function readBannerClicks(
   client: BetaAnalyticsDataClient, property: string, startDate: string, endDate: string,
+  audience: Audience = 'all',
 ): Promise<BannerClicks> {
   const exact = (fieldName: string, value: string) => ({
     filter: { fieldName, stringFilter: { matchType: 'EXACT' as const, value } },
   });
-  const host = { filter: { fieldName: 'hostName', inListFilter: { values: ['gcnote.co.kr', 'www.gcnote.co.kr'] } } };
+  const host = audienceFilter(audience);
   const common = {
     dateRanges: [{ startDate, endDate }],
     dimensionFilter: {

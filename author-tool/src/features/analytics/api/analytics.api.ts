@@ -1,6 +1,6 @@
 import { apiGet, apiPost } from '../../../lib/axios';
 import type {
-  DashboardData,
+  DashboardData, Audience,
   LiveBannerData,
   DailyData,
   PresetsData,
@@ -10,8 +10,8 @@ import type {
 
 const BASE = '/analytics';
 
-export function fetchLiveBanners() {
-  return apiGet<LiveBannerData | null>(`${BASE}/banners/live`);
+export function fetchLiveBanners(audience: Audience) {
+  return apiGet<LiveBannerData | null>(`${BASE}/banners/live?audience=${audience}`);
 }
 
 export async function fetchSearchConsole(start: string, end: string): Promise<SearchConsoleData | null> {
@@ -22,8 +22,8 @@ export async function fetchGscSetup(): Promise<{ serviceAccountEmail: string | n
   return apiGet<{ serviceAccountEmail: string | null; siteUrl: string }>(`${BASE}/gsc-setup`);
 }
 
-export async function fetchDashboard(start: string, end: string): Promise<DashboardData | null> {
-  return apiGet<DashboardData | null>(`${BASE}/dashboard?start=${start}&end=${end}`);
+export async function fetchDashboard(start: string, end: string, audience: Audience): Promise<DashboardData | null> {
+  return apiGet<DashboardData | null>(`${BASE}/dashboard?start=${start}&end=${end}&audience=${audience}`);
 }
 
 export async function fetchPresets(): Promise<PresetsData> {
@@ -35,14 +35,14 @@ export type DailyScope = 'all' | 'korean-history' | 'civil-9';
 export async function fetchDailyTrend(
   start: string,
   end: string,
-  scope: DailyScope = 'all'
+  scope: DailyScope, audience: Audience
 ): Promise<DailyData[] | null> {
   const scopeParam = scope === 'all' ? '' : `&scope=${scope}`;
-  return apiGet<DailyData[] | null>(`${BASE}/daily?start=${start}&end=${end}${scopeParam}`);
+  return apiGet<DailyData[] | null>(`${BASE}/daily?start=${start}&end=${end}&audience=${audience}${scopeParam}`);
 }
 
-export async function fetchPWAEvents(start: string, end: string): Promise<PWAFunnelData | null> {
-  return apiGet<PWAFunnelData | null>(`${BASE}/pwa-events?start=${start}&end=${end}`);
+export async function fetchPWAEvents(start: string, end: string, audience: Audience): Promise<PWAFunnelData | null> {
+  return apiGet<PWAFunnelData | null>(`${BASE}/pwa-events?start=${start}&end=${end}&audience=${audience}`);
 }
 
 export async function refreshCache(): Promise<void> {

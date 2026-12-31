@@ -25,6 +25,7 @@ export default function StudySession() {
   const [questions, setQuestions] = useState<StudyQuestion[]>([]);
   const [current, setCurrent] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [busy, setBusy] = useState(false);
   const [title, setTitle] = useState("학습");
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [sessionData, setSessionData] = useState<StudySessionData | null>(null);
@@ -47,7 +48,13 @@ export default function StudySession() {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ids: session.ids }),
     })
-      .then((r) => r.json())
+      .then((r) => {
+        if (r.status === 429) {
+          setBusy(true);
+          return { questions: [] };
+        }
+        return r.json();
+      })
       .then((data) => {
         const items: StudyQuestion[] = data.questions || [];
         setQuestions(items);
@@ -85,6 +92,12 @@ export default function StudySession() {
     }
   };
 
+  if (busy) {
+    return <div className="py-20 text-center">
+      <p>문제 요청이 많아요. 잠시 후 다시 시도해 주세요.</p>
+      <button className="mt-3 text-blue-700 font-bold" onClick={() => window.location.reload()}>다시 시도</button>
+    </div>;
+  }
   if (loading) {
     return (
       <div className="py-20 text-center">

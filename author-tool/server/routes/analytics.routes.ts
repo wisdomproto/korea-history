@@ -1,3 +1,4 @@
+import { parseAudience } from '../services/analytics-audience.js';
 import { Router } from 'express';
 import * as ga4 from '../services/ga4.service.js';
 import * as gsc from '../services/gsc.service.js';
@@ -10,11 +11,11 @@ import {
 
 const router = Router();
 
-router.get('/banners/live', async (_req, res, next) => {
+router.get('/banners/live', async (req, res, next) => {
   try {
     res.set('Cache-Control', 'private, no-store');
     if (!ga4.isConfigured()) return res.json({ success: true, data: null });
-    res.json({ success: true, data: await ga4.getLiveBanners() });
+    res.json({ success: true, data: await ga4.getLiveBanners(parseAudience(req.query.audience) === 'kr') });
   } catch (err) { next(err); }
 });
 
@@ -28,7 +29,7 @@ router.get('/dashboard', async (req, res, next) => {
     if (!start || !end) {
       return res.status(400).json({ success: false, error: 'start and end query params required' });
     }
-    const data = await ga4.getDashboard(start, end);
+    const data = await ga4.getDashboard(start, end, parseAudience(req.query.audience));
     res.json({ success: true, data });
   } catch (err) { next(err); }
 });
@@ -43,7 +44,7 @@ router.get('/overview', async (req, res, next) => {
     if (!start || !end) {
       return res.status(400).json({ success: false, error: 'start and end query params required' });
     }
-    const data = await ga4.getOverview(start, end);
+    const data = await ga4.getOverview(start, end, parseAudience(req.query.audience));
     res.json({ success: true, data });
   } catch (err) { next(err); }
 });
@@ -58,7 +59,7 @@ router.get('/pwa-events', async (req, res, next) => {
     if (!start || !end) {
       return res.status(400).json({ success: false, error: 'start and end query params required' });
     }
-    const data = await ga4.getPWAEvents(start, end);
+    const data = await ga4.getPWAEvents(start, end, parseAudience(req.query.audience));
     res.json({ success: true, data });
   } catch (err) { next(err); }
 });
@@ -79,7 +80,7 @@ router.get('/daily', async (req, res, next) => {
     }
     const validScope: ga4.DailyScope =
       scope === 'korean-history' || scope === 'civil-9' ? scope : 'all';
-    const data = await ga4.getDailyTrend(start, end, validScope);
+    const data = await ga4.getDailyTrend(start, end, validScope, parseAudience(req.query.audience));
     res.json({ success: true, data });
   } catch (err) { next(err); }
 });

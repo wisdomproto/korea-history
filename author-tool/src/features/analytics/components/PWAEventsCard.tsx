@@ -1,3 +1,4 @@
+import type { Audience } from '../types/analytics.types';
 import { useEffect, useState } from 'react';
 import type { PWAFunnelData } from '../types/analytics.types';
 import { fetchPWAEvents } from '../api/analytics.api';
@@ -19,16 +20,19 @@ function envBadge(env: string): string {
   return 'bg-gray-100 text-gray-600';
 }
 
-export default function PWAEventsCard({ start, end }: { start: string; end: string }) {
+export default function PWAEventsCard({ start, end, audience }: { start: string; end: string; audience: Audience }) {
   const [data, setData] = useState<PWAFunnelData | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    let current = true;
     setLoading(true);
-    fetchPWAEvents(start, end)
-      .then((d) => setData(d))
-      .finally(() => setLoading(false));
-  }, [start, end]);
+    fetchPWAEvents(start, end, audience)
+      .then(d => { if (current) setData(d); })
+      .catch(() => { if (current) setData(null); })
+      .finally(() => { if (current) setLoading(false); });
+    return () => { current = false; };
+  }, [start, end, audience]);
 
   if (loading) {
     return (

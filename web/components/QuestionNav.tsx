@@ -102,6 +102,7 @@ export default function QuestionNav({
             return (
               <Link
                 key={num}
+                prefetch={false}
                 ref={isCurrent ? currentRef : undefined}
                 href={`/exam/${examNumber}/${num}`}
                 className={dotClass}

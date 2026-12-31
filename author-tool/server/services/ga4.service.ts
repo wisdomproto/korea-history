@@ -1,3 +1,5 @@
+import { audienceFilter } from './analytics-audience.js';
+import type { Audience, AudienceSummary } from '../../src/features/analytics/types/analytics.types.js';
 import { BetaAnalyticsDataClient } from '@google-analytics/data';
 import type { BannerClicks } from '../../src/features/analytics/types/analytics.types.js';
 import { addDays, koreaToday } from '../../src/features/analytics/dashboardDates.js';
@@ -95,6 +97,7 @@ export interface PWAFunnelData {
 }
 
 export interface DashboardData {
+  audiences: AudienceSummary[] | null;
   bannerClicks: BannerClicks | null;
   overview: KpiData;
   channels: ChannelData[];
@@ -201,18 +204,22 @@ function calcChange(current: number, previous: number): number {
 
 // ─── Query Methods ───
 
+function report(audience: Audience, options: NonNullable<Parameters<BetaAnalyticsDataClient['runReport']>[0]>) {
+  return getClient().runReport({ ...options, dimensionFilter: audienceFilter(audience, options.dimensionFilter) });
+}
+
 export async function getOverview(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<KpiData> {
-  const cacheKey = `overview:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:overview:${startDate}:${endDate}`;
   const cached = getCached<KpiData>(cacheKey);
   if (cached) return cached;
 
-  const analyticsClient = getClient();
   const property = getPropertyId();
 
-  const [response] = await analyticsClient.runReport({
+  const [response] = await report(audience, {
     property,
     dateRanges: [{ startDate, endDate }],
     metrics: [
@@ -233,7 +240,7 @@ export async function getOverview(
 
   // Comparison period
   const { prevStart, prevEnd } = getComparisonDates(startDate, endDate);
-  const [prevResponse] = await analyticsClient.runReport({
+  const [prevResponse] = await report(audience, {
     property,
     dateRanges: [{ startDate: prevStart, endDate: prevEnd }],
     metrics: [
@@ -272,13 +279,14 @@ export async function getOverview(
 
 export async function getChannelBreakdown(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<ChannelData[]> {
-  const cacheKey = `channels:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:channels:${startDate}:${endDate}`;
   const cached = getCached<ChannelData[]>(cacheKey);
   if (cached) return cached;
 
-  const [res] = await getClient().runReport({
+  const [res] = await report(audience, {
     property: getPropertyId(),
     dateRanges: [{ startDate, endDate }],
     dimensions: [{ name: 'sessionDefaultChannelGroup' }],
@@ -313,13 +321,14 @@ export async function getChannelBreakdown(
 export async function getTopPages(
   startDate: string,
   endDate: string,
-  limit: number = 10
+  limit: number = 10,
+  audience: Audience = 'all'
 ): Promise<PageData[]> {
-  const cacheKey = `pages:${startDate}:${endDate}:${limit}`;
+  const cacheKey = `${audience}:pages:${startDate}:${endDate}:${limit}`;
   const cached = getCached<PageData[]>(cacheKey);
   if (cached) return cached;
 
-  const [res] = await getClient().runReport({
+  const [res] = await report(audience, {
     property: getPropertyId(),
     dateRanges: [{ startDate, endDate }],
     dimensions: [{ name: 'pagePath' }],
@@ -341,13 +350,14 @@ export async function getTopPages(
 
 export async function getCampaigns(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<CampaignData[]> {
-  const cacheKey = `campaigns:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:campaigns:${startDate}:${endDate}`;
   const cached = getCached<CampaignData[]>(cacheKey);
   if (cached) return cached;
 
-  const [res] = await getClient().runReport({
+  const [res] = await report(audience, {
     property: getPropertyId(),
     dateRanges: [{ startDate, endDate }],
     dimensions: [
@@ -375,13 +385,14 @@ export async function getCampaigns(
 
 export async function getDeviceBreakdown(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<DeviceData[]> {
-  const cacheKey = `devices:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:devices:${startDate}:${endDate}`;
   const cached = getCached<DeviceData[]>(cacheKey);
   if (cached) return cached;
 
-  const [res] = await getClient().runReport({
+  const [res] = await report(audience, {
     property: getPropertyId(),
     dateRanges: [{ startDate, endDate }],
     dimensions: [{ name: 'deviceCategory' }],
@@ -414,13 +425,14 @@ export async function getDeviceBreakdown(
 
 export async function getHourlyPattern(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<HourlyData[]> {
-  const cacheKey = `hourly:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:hourly:${startDate}:${endDate}`;
   const cached = getCached<HourlyData[]>(cacheKey);
   if (cached) return cached;
 
-  const [res] = await getClient().runReport({
+  const [res] = await report(audience, {
     property: getPropertyId(),
     dateRanges: [{ startDate, endDate }],
     dimensions: [{ name: 'hour' }],
@@ -474,9 +486,10 @@ const SCOPE_REGEX: Record<Exclude<DailyScope, 'all'>, string> = {
 export async function getDailyTrend(
   startDate: string,
   endDate: string,
-  scope: DailyScope = 'all'
+  scope: DailyScope = 'all',
+  audience: Audience = 'all'
 ): Promise<DailyData[]> {
-  const cacheKey = `daily:${scope}:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:daily:${scope}:${startDate}:${endDate}`;
   const cached = getCached<DailyData[]>(cacheKey);
   if (cached) return cached;
 
@@ -493,7 +506,7 @@ export async function getDailyTrend(
           },
         };
 
-  const [res] = await getClient().runReport({
+  const [res] = await report(audience, {
     property: getPropertyId(),
     dateRanges: [{ startDate, endDate }],
     dimensions: [{ name: 'date' }],
@@ -538,13 +551,14 @@ const DAY_NAMES = ['일', '월', '화', '수', '목', '금', '토'];
 
 export async function getDayOfWeekPattern(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<DayOfWeekData[]> {
-  const cacheKey = `dayOfWeek:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:dayOfWeek:${startDate}:${endDate}`;
   const cached = getCached<DayOfWeekData[]>(cacheKey);
   if (cached) return cached;
 
-  const [res] = await getClient().runReport({
+  const [res] = await report(audience, {
     property: getPropertyId(),
     dateRanges: [{ startDate, endDate }],
     dimensions: [{ name: 'dayOfWeek' }],
@@ -574,9 +588,10 @@ export async function getDayOfWeekPattern(
 
 export async function getVideoEvents(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<VideoEventsData> {
-  const cacheKey = `video:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:video:${startDate}:${endDate}`;
   const cached = getCached<VideoEventsData>(cacheKey);
   if (cached) return cached;
 
@@ -587,7 +602,7 @@ export async function getVideoEvents(
   // registered in GA4 Admin (24~48h propagation) — gracefully degrade if missing.
   const tryReport = async (opts: Parameters<typeof analyticsClient.runReport>[0]) => {
     try {
-      const [r] = await analyticsClient.runReport(opts);
+      const [r] = await report(audience, opts ?? {});
       return r;
     } catch (err) {
       const msg = (err as Error).message || '';
@@ -709,16 +724,17 @@ export async function getVideoEvents(
 
 export async function getSearchKeywords(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<SearchKeywordData[]> {
-  const cacheKey = `keywords:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:keywords:${startDate}:${endDate}`;
   const cached = getCached<SearchKeywordData[]>(cacheKey);
   if (cached) return cached;
 
-  const analyticsClient = getClient();
+
   const property = getPropertyId();
 
-  const [res] = await analyticsClient.runReport({
+  const [res] = await report(audience, {
     property,
     dateRanges: [{ startDate, endDate }],
     dimensions: [
@@ -760,8 +776,9 @@ const PWA_EVENT_NAMES = [
 export async function getPWAEvents(
   startDate: string,
   endDate: string,
+  audience: Audience = 'all'
 ): Promise<PWAFunnelData> {
-  const cacheKey = `pwa:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:pwa:${startDate}:${endDate}`;
   const cached = getCached<PWAFunnelData>(cacheKey);
   if (cached) return cached;
 
@@ -772,7 +789,7 @@ export async function getPWAEvents(
     opts: Parameters<typeof analyticsClient.runReport>[0],
   ) => {
     try {
-      const [r] = await analyticsClient.runReport(opts);
+      const [r] = await report(audience, opts ?? {});
       return r;
     } catch (err) {
       const msg = (err as Error).message || '';
@@ -913,50 +930,83 @@ export async function getPWAEvents(
 
 // ─── Dashboard (all-in-one) ───
 
-let pendingLive: ReturnType<typeof readLiveBanners> | undefined;
+const pendingLive = new Map<boolean, ReturnType<typeof readLiveBanners>>();
 
-export async function getLiveBanners() {
-  const key = 'banners:live';
+export async function getLiveBanners(domestic = false) {
+  const key = 'banners:live:' + domestic;
   const result = getCached<Awaited<ReturnType<typeof readLiveBanners>>>(key);
   if (result) return result;
-  pendingLive ??= readLiveBanners(getClient(), getPropertyId())
-    .then(data => {
-      setCache(key, data, 15_000);
-      return data;
-    })
-    .finally(() => { pendingLive = undefined; });
-  return pendingLive;
+  let pending = pendingLive.get(domestic);
+  if (!pending) {
+    pending = readLiveBanners(getClient(), getPropertyId(), domestic)
+      .then(data => {
+        setCache(key, data, 15_000);
+        return data;
+      })
+      .finally(() => { pendingLive.delete(domestic); });
+    pendingLive.set(domestic, pending);
+  }
+  return pending;
+}
+
+async function audienceSummary(startDate: string, endDate: string) {
+  const key = `audiences:${startDate}:${endDate}`;
+  const cached = getCached<AudienceSummary[]>(key);
+  if (cached) return cached;
+  const groups: Audience[] = ['kr', 'clean', 'suspect', 'all'];
+  const [batch] = await getClient().batchRunReports({
+    property: getPropertyId(),
+    requests: groups.map(group => ({
+      dateRanges: [{ startDate, endDate }],
+      dimensionFilter: audienceFilter(group),
+      metrics: [{ name: 'totalUsers' }, { name: 'userEngagementDuration' }, { name: 'activeUsers' }],
+    })),
+  }, { timeout: 8000 });
+  if (batch.reports?.length !== groups.length) throw Error('Incomplete GA4 segments');
+  const rows = groups.map((audience, i) => {
+    const metrics = batch.reports?.[i].rows?.[0]?.metricValues;
+    const active = Number(metrics?.[2]?.value || 0);
+    return { audience, users: Number(metrics?.[0]?.value || 0),
+      secondsPerActiveUser: active ? Math.round(Number(metrics?.[1]?.value || 0) / active) : 0 };
+  });
+  setCache(key, rows, getCacheTtl(startDate, endDate) || 60_000);
+  return rows;
 }
 
 export async function getDashboard(
   startDate: string,
-  endDate: string
+  endDate: string,
+  audience: Audience = 'all'
 ): Promise<DashboardData> {
-  const cacheKey = `dashboard:${startDate}:${endDate}`;
+  const cacheKey = `${audience}:dashboard:${startDate}:${endDate}`;
   const cached = getCached<DashboardData>(cacheKey);
   if (cached) return cached;
 
-  const [overview, channels, topPages, campaigns, devices, hourly, dayOfWeek, videoEvents, searchKeywords] =
+  const [overview, channels, topPages, campaigns, devices, hourly, dayOfWeek] =
     await Promise.all([
-      getOverview(startDate, endDate),
-      getChannelBreakdown(startDate, endDate),
-      getTopPages(startDate, endDate),
-      getCampaigns(startDate, endDate),
-      getDeviceBreakdown(startDate, endDate),
-      getHourlyPattern(startDate, endDate),
-      getDayOfWeekPattern(startDate, endDate),
-      getVideoEvents(startDate, endDate),
-      getSearchKeywords(startDate, endDate),
+      getOverview(startDate, endDate, audience),
+      getChannelBreakdown(startDate, endDate, audience),
+      getTopPages(startDate, endDate, 10, audience),
+      getCampaigns(startDate, endDate, audience),
+      getDeviceBreakdown(startDate, endDate, audience),
+      getHourlyPattern(startDate, endDate, audience),
+      getDayOfWeekPattern(startDate, endDate, audience),
     ]);
+  const [videoEvents, searchKeywords, audiences] = await Promise.all([
+    getVideoEvents(startDate, endDate, audience),
+    getSearchKeywords(startDate, endDate, audience),
+    audienceSummary(startDate, endDate).catch(() => null),
+  ]);
 
   // Run after the dashboard fan-out to stay within GA4's concurrency quota.
-  const bannerClicks = await readBannerClicks(getClient(), getPropertyId(), startDate, endDate)
+  const bannerClicks = await readBannerClicks(getClient(), getPropertyId(), startDate, endDate, audience)
     .catch(() => {
       console.warn('[GA4] PDF banner report unavailable');
       return null;
     });
 
   const result: DashboardData = {
+    audiences,
     bannerClicks,
     overview,
     channels,
@@ -971,6 +1021,6 @@ export async function getDashboard(
   };
 
   const ttl = getCacheTtl(startDate, endDate);
-  if (ttl > 0 && bannerClicks) setCache(cacheKey, result, ttl);
+  if (ttl > 0 && bannerClicks && audiences) setCache(cacheKey, result, ttl);
   return result;
 }

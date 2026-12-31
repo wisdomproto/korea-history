@@ -1,3 +1,4 @@
+import type { Audience } from '../types/analytics.types';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   fetchDashboard,
@@ -10,10 +11,10 @@ import {
   type DailyScope,
 } from '../api/analytics.api';
 
-export function useLiveBanners() {
+export function useLiveBanners(audience: Audience) {
   return useQuery({
-    queryKey: ['analytics', 'banners', 'live'],
-    queryFn: fetchLiveBanners,
+    queryKey: ['analytics', 'banners', 'live', audience],
+    queryFn: () => fetchLiveBanners(audience),
     staleTime: 15_000,
     refetchInterval: 30_000,
     refetchIntervalInBackground: false,
@@ -21,10 +22,10 @@ export function useLiveBanners() {
   });
 }
 
-export function useDashboard(startDate: string, endDate: string) {
+export function useDashboard(startDate: string, endDate: string, audience: Audience) {
   return useQuery({
-    queryKey: ['analytics', 'dashboard', startDate, endDate],
-    queryFn: () => fetchDashboard(startDate, endDate),
+    queryKey: ['analytics', 'dashboard', startDate, endDate, audience],
+    queryFn: () => fetchDashboard(startDate, endDate, audience),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
     enabled: !!(startDate && endDate),
@@ -34,11 +35,11 @@ export function useDashboard(startDate: string, endDate: string) {
 export function useDailyTrend(
   startDate: string,
   endDate: string,
-  scope: DailyScope = 'all'
+  scope: DailyScope, audience: Audience
 ) {
   return useQuery({
-    queryKey: ['analytics', 'daily', startDate, endDate, scope],
-    queryFn: () => fetchDailyTrend(startDate, endDate, scope),
+    queryKey: ['analytics', 'daily', startDate, endDate, scope, audience],
+    queryFn: () => fetchDailyTrend(startDate, endDate, scope, audience),
     staleTime: 5 * 60 * 1000,
     refetchOnWindowFocus: false,
     enabled: !!(startDate && endDate),

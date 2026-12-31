@@ -1,3 +1,4 @@
+import type { Audience } from '../types/analytics.types';
 import { useState } from 'react';
 import { useDailyTrend } from '../hooks/useAnalytics';
 import type { DailyData } from '../types/analytics.types';
@@ -71,7 +72,7 @@ function getMetricValue(d: DailyData, metric: Metric): number {
   return d[metric];
 }
 
-export default function DailyTrendChart() {
+export default function DailyTrendChart({ audience }: { audience: Audience }) {
   const [period, setPeriod] = useState<Period>('7d');
   const [metric, setMetric] = useState<Metric>('pageViews');
   const [offset, setOffset] = useState(0); // 0 = current, -1 = prev week/month, etc.
@@ -85,7 +86,7 @@ export default function DailyTrendChart() {
   // Don't allow navigating into the future
   const isLatest = offset === 0;
 
-  const { data, isLoading } = useDailyTrend(startDate, endDate, scope);
+  const { data, isLoading } = useDailyTrend(startDate, endDate, scope, audience);
   const config = METRIC_CONFIG[metric];
 
   // Reset offset when period changes

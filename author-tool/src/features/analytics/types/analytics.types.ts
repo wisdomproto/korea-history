@@ -119,6 +119,7 @@ export interface BannerClicks extends BannerMetrics {
 }
 
 export interface DashboardData {
+  audiences: AudienceSummary[] | null;
   bannerClicks: BannerClicks | null;
   overview: KpiData;
   channels: ChannelData[];
@@ -130,4 +131,10 @@ export interface DashboardData {
   videoEvents: VideoEventsData;
   searchKeywords: SearchKeywordData[];
   cachedAt?: string;
+}
+export type Audience = 'kr' | 'all' | 'clean' | 'suspect';
+export interface AudienceSummary {
+  audience: Audience;
+  users: number;
+  secondsPerActiveUser: number;
 }

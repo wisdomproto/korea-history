@@ -33,20 +33,17 @@ function ChangeIndicator({ value, suffix = '%' }: { value: number; suffix?: stri
   );
 }
 
-export default function NsmHeroCard({ data }: { data: KpiData }) {
+export default function NsmHeroCard({ data, label }: { data: KpiData; label: string }) {
   // WAL 근사치 — 7일 users 사용 (custom event 없을 때 proxy)
   // 향후 question_answered event 등록 시 정확 측정
-  const walProxy = data.users;
+  const users = data.users;
 
   // 가장 가까운 다음 목표 찾기
-  const nextScenario = SCENARIOS.find(s => walProxy < s.target) ?? SCENARIOS[2];
-  const progress = Math.min((walProxy / nextScenario.target) * 100, 100);
+  const nextScenario = SCENARIOS.find(s => users < s.target) ?? SCENARIOS[2];
+  const progress = Math.min((users / nextScenario.target) * 100, 100);
 
   // PV/User
   const pvPerUser = data.users > 0 ? (data.pageViews / data.users) : 0;
-  const pvPerUserChangePct = data.changes.users !== 0
-    ? ((data.changes.pageViews / data.pageViews) - (data.changes.users / data.users)) * 100
-    : 0;
 
   return (
     <div className="bg-gradient-to-br from-stone-900 to-stone-800 rounded-2xl p-5 text-stone-50 shadow-lg">
@@ -54,34 +51,31 @@ export default function NsmHeroCard({ data }: { data: KpiData }) {
       <div className="flex items-start justify-between mb-4">
         <div>
           <div className="text-[10px] font-mono tracking-[0.18em] text-amber-300 font-bold uppercase">
-            ★ North Star Metric
+            기출노트 · {label}
           </div>
           <h3 className="font-serif text-xl font-black mt-0.5 leading-tight">
-            Weekly Active Learners
+            선택 기간 사용자
           </h3>
           <p className="text-[11px] text-stone-400 mt-1">
-            7일 내 의미있는 학습 행동을 한 unique user · v3 §07 Measurement
+            GA4 사용자 수와 직전 같은 길이의 기간 비교
           </p>
         </div>
-        <div className="text-right">
-          <div className="text-[10px] font-mono text-stone-400">근사 (proxy)</div>
-          <div className="text-[10px] font-mono text-amber-300">users (7일 기준)</div>
-        </div>
+
       </div>
 
       {/* Big number + scenario progress */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-end mb-4">
         <div className="md:col-span-1">
           <div className="font-serif text-5xl font-black text-amber-200 leading-none">
-            {walProxy.toLocaleString()}
+            {users.toLocaleString()}
           </div>
-          <div className="text-xs text-stone-400 mt-1">WAL ≈ {walProxy.toLocaleString()}명</div>
+          <div className="text-xs text-stone-400 mt-1">{data.sessions.toLocaleString()}회 방문</div>
           <ChangeIndicator value={data.changes.users} />
         </div>
 
-        <div className="md:col-span-2">
+        <div className="md:col-span-2" hidden={label === '봇 의심'}>
           <div className="text-[11px] font-mono text-stone-400 mb-1.5">
-            12개월 후 시나리오 → 다음 목표 <span className="text-amber-300 font-bold">{nextScenario.name} {nextScenario.target.toLocaleString()}</span> ({progress.toFixed(1)}%)
+            주간 목표 참고치 <span className="text-amber-300 font-bold">{nextScenario.name} {nextScenario.target.toLocaleString()}</span> ({progress.toFixed(1)}%)
           </div>
           <div className="h-3 bg-stone-700 rounded-full overflow-hidden mb-2">
             <div
@@ -93,8 +87,8 @@ export default function NsmHeroCard({ data }: { data: KpiData }) {
             {SCENARIOS.map(s => (
               <div key={s.name} className="flex flex-col">
                 <span className="text-stone-400">{s.name}</span>
-                <span className={`font-bold ${walProxy >= s.target ? 'text-emerald-300' : 'text-stone-200'}`}>
-                  {walProxy >= s.target ? '✓' : ''} {s.target.toLocaleString()}
+                <span className={`font-bold ${users >= s.target ? 'text-emerald-300' : 'text-stone-200'}`}>
+                  {users >= s.target ? '✓' : ''} {s.target.toLocaleString()}
                 </span>
               </div>
             ))}
@@ -108,14 +102,14 @@ export default function NsmHeroCard({ data }: { data: KpiData }) {
           <div className="text-[10px] text-stone-400 font-mono uppercase tracking-wider">PV / User</div>
           <div className="font-serif text-2xl font-black text-stone-50 mt-0.5">{pvPerUser.toFixed(1)}</div>
           <div className="text-[10px] text-stone-400">
-            EdTech 평균 2~3 대비 <span className="text-amber-300 font-bold">{(pvPerUser / 2.5).toFixed(1)}×</span>
+            사용자당 페이지 조회
           </div>
         </div>
         <div>
           <div className="text-[10px] text-stone-400 font-mono uppercase tracking-wider">평균 세션</div>
           <div className="font-serif text-2xl font-black text-stone-50 mt-0.5">{formatDuration(data.avgSessionDuration)}</div>
           <div className="text-[10px] text-stone-400">
-            EdTech 평균 1~3분 대비 강함
+            <ChangeIndicator value={data.changes.avgSessionDuration} />
           </div>
         </div>
         <div>
@@ -125,9 +119,6 @@ export default function NsmHeroCard({ data }: { data: KpiData }) {
         </div>
       </div>
 
-      <p className="text-[10px] text-stone-500 mt-3 italic">
-        ※ WAL 정확 측정 = GA4 custom event <code className="bg-stone-700 px-1 rounded">question_answered</code> 등록 후 7일 unique user. 현재는 users (7일) 근사값.
-      </p>
     </div>
   );
 }
