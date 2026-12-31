@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import styles from "./study-visual.module.css";
 import { MechanicalStructure, type MechanicalKind } from "./MechanicalStructure";
+import { HazardStructure, type HazardStructureKind } from "./HazardStructure";
 import { chapterIllustration, illustrationPath } from "@/lib/study-illustrations";
 
 export type SourceVisual = { topic: string; explanation: string; paths: string[] };
@@ -12,6 +13,7 @@ type Diagram = {
   title: string;
   circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors" | "powerline" | "feedback" | "sequence" | "coax" | "splitPhase" | "electrolysis" | "fireLoop" | "meterRange" | "relayHold";
   mechanical?: MechanicalKind;
+  hazardStructure?: HazardStructureKind;
   steps?: string[];
   table?: string[][];
   bars?: { label: string; value: number }[];
@@ -21,6 +23,18 @@ type Diagram = {
 };
 
 const diagrams: Diagram[] = [
+  { id: "hazmat-moles", subject: /^위험물산업기사$/, topic: /몰수|몰 질량|몰질량|화학량론|아보가드로|질량보존|반응식.*계수/, title: "화학 반응식의 계수와 몰비", formula: "2H₂ + O₂ → 2H₂O", table: [["물질","몰수 비","질량 비(g)"],["H₂","2","4"],["O₂","1","32"],["H₂O","2","36"]], explanation: "반응식의 계수는 몰수 비를 뜻한다. 양쪽 원자 수와 총질량이 보존된다. 기체가 포함되면 동일 온도·압력의 부피비도 계수비로 해석할 수 있다." },
+  { id: "hazmat-neutral", subject: /^위험물산업기사$/, topic: /중화반응|중화 반응|중화적정|산.*염기|pH|수소이온/, title: "산·염기 중화의 기본 관계", formula: "H⁺ + OH⁻ → H₂O", table: [["예시","완전 중화의 몰비"],["HCl + NaOH → NaCl + H₂O","1 : 1"],["H₂SO₄ + 2NaOH → Na₂SO₄ + 2H₂O","1 : 2"]], explanation: "수소 이온과 수산화 이온의 몰수를 구해 중화점을 계산한다. 25℃에서 묽은 수용액의 pH+pOH는 약 14이다." },
+  { id: "hazmat-gas", subject: /^위험물산업기사$/, topic: /보일|샤를|이상기체|기체상태|기체 상태|기체 법칙/, title: "기체 상태량의 관계", formula: "PV = nRT", table: [["고정 조건","관계"],["T, n 일정","PV 일정"],["P, n 일정","V/T 일정"],["V, n 일정","P/T 일정"]], explanation: "기체 온도를 절대온도로 바꾸고 압력과 부피 단위를 기체상수의 단위에 맞춘다." },
+  { id: "hazmat-combustion", subject: /^위험물산업기사$/, topic: /완전연소|완전 연소|연소.*산소량|메탄.*연소|연소반응/, title: "메탄의 완전연소 반응식", formula: "CH₄ + 2O₂ → CO₂ + 2H₂O", explanation: "탄소·수소·산소 원자 수를 맞춘 뒤 산소 요구량과 생성물 몰비를 계산한다. 완전연소는 산소가 충분하고 반응이 완결된 이상적인 조건을 가정한다." },
+  { id: "hazmat-redox", subject: /^위험물산업기사$/, topic: /산화수|산화환원|산화 환원|산화.*환원|전지.*반응/, title: "산화·환원과 전자 이동", formula: "Zn → Zn²⁺ + 2e⁻ · Cu²⁺ + 2e⁻ → Cu", table: [["반응","전자","산화수"],["산화","잃음","증가"],["환원","얻음","감소"]], explanation: "아연·구리 전지의 반쪽 반응으로 전자 이동을 구분한다. 전체 반응에서 전자의 방출량과 소비량은 같다." },
+  { id: "hazmat-concentration", subject: /^위험물산업기사$/, topic: /몰농도|몰 농도|질량백분율|농도 희석|용액.*농도/, title: "용액 농도 계산의 단위", table: [["농도","분자","분모"],["몰농도 M","용질 mol","용액 L"],["몰랄농도 m","용질 mol","용매 kg"],["질량백분율","용질 질량","용액 질량"]], formula: "M = n/V · M₁V₁ = M₂V₂", explanation: "희석할 때 용질이 보존되는 조건에서는 몰농도와 부피의 곱이 일정하다. 몰랄농도와 질량백분율의 분모도 구분한다." },
+  { id: "hazmat-categories", subject: /^위험물산업기사$/, topic: /위험물.*유별|위험물.*분류|제[1-6]류 위험물|지정수량.*종류/, title: "위험물 유별 성상 비교", table: [["류","성질"],["제1류","산화성 고체"],["제2류","가연성 고체"],["제3류","자연발화성 및 금수성 물질"],["제4류","인화성 액체"],["제5류","자기반응성 물질"],["제6류","산화성 액체"]], explanation: "유별을 먼저 파악한 다음 물질별 지정수량·취급 조건과 적응 소화약제를 구별한다. 현행 시행령 별표 1을 기준으로 확인한다." },
+  { id: "hazmat-designated", subject: /^위험물산업기사$/, topic: /지정수량.*배수|지정수량.*합산|지정수량.*계산/, title: "지정수량 배수의 합산", formula: "배수 = Σ(실제 수량 ÷ 해당 지정수량)", explanation: "지정수량이 서로 다른 위험물은 각 물질의 수량을 해당 지정수량으로 나눈 비율을 합산한다. 실제 시설 적용은 법령의 적용 단위·예외를 확인한다." },
+  { id: "hazmat-containment", subject: /^위험물산업기사$/, topic: /방유제|유출방지|유출.*저지|누출.*방지/, title: "옥외탱크의 방유제 역할", hazardStructure: "containment", explanation: "방유제는 누출된 액체의 외부 확산을 제한하는 시설이다. 용량·면적·높이·배수 조건은 위험물과 탱크 형태에 따라 현행 기준을 확인한다." },
+  { id: "hazmat-tanker", subject: /^위험물산업기사$/, topic: /이동탱크|방파판|탱크.*접지|탱크로리|정전기.*접지/, title: "이동탱크저장소와 안전장치", hazardStructure: "tanker", explanation: "액체의 움직임을 제한하는 구획·방파 구조와 정전기 축적을 제한하는 접지 연결의 역할을 구분한다. 실제 시설의 세부 구조는 시행규칙 별표를 확인한다." },
+  { id: "hazmat-tank", subject: /^위험물산업기사$/, topic: /옥외탱크|지하탱크|통기관|저장탱크|탱크저장소/, title: "옥외탱크와 지하탱크의 개념 구조", hazardStructure: "tank", explanation: "저장탱크의 위치와 통기관·주입관 역할을 구별한다. 위험물 성상, 압력 및 설치조건에 따라 실제 설비의 구성이 달라진다." },
+  { id: "hazmat-foam", subject: /^위험물산업기사$/, topic: /포소화|포수용액|포.*혼합|발포/, title: "포소화설비의 약제 혼합 개념", mechanical: "foam", explanation: "포 소화약제와 물이 혼합되어 포 수용액을 형성하며 적합한 방출장치에서 포를 생성한다. 소화약제의 적용 대상과 설비 기준을 확인한다." },
   { id: "industrial-mech-hydrostatic", subject: /^소방설비산업기사기계$/, topic: /수직.*평판|정수압.*합력|압력중심|수문.*정수력/, title: "수직 평판에 작용하는 정수압", mechanical: "hydrostaticGate", formula: "F = ρg h꜀ A", explanation: "수면에서 시작하는 직사각형 평판의 예에서 압력은 깊이에 비례하며 도심은 H/2, 압력중심은 2H/3이다. 일반 평판의 합력은 도심의 수심과 면적을 곱하여 계산한다." },
   { id: "industrial-mech-pipe-loss", subject: /^소방설비산업기사기계$/, topic: /관마찰|관 마찰|마찰손실|국부손실|등가길이|상당길이/, title: "배관의 마찰·국부 손실", mechanical: "pipeLoss", formula: "hL = f(L/D)·v²/(2g) + ΣK·v²/(2g)", explanation: "일정 지름의 관 흐름에서 직관 손실은 길이와 Darcy 마찰계수에 비례하고, 밸브나 엘보의 국부손실은 해당 손실계수 K를 적용한다." },
   { id: "industrial-mech-pitot", subject: /^소방설비산업기사기계$/, topic: /피토관|피토 튜브|피토정압관/, title: "피토관으로 유속 측정하기", mechanical: "pitot", formula: "v = √(2(p₀−p)/ρ)", explanation: "비압축성 유체의 이상적인 피토정압관에서 흐름을 향하는 입구의 정체압과 관의 정압 차이로 유속을 계산한다. 실제 계기의 보정계수와 측정 조건을 확인한다." },
@@ -295,6 +309,7 @@ export function ConceptDiagram({ diagram }: { diagram: Diagram }) {
     <figcaption className={styles.title}>{diagram.title}</figcaption>
     {diagram.circuit && <ElectricCircuit kind={diagram.circuit} />}
     {diagram.mechanical && <MechanicalStructure kind={diagram.mechanical} />}
+    {diagram.hazardStructure && <HazardStructure kind={diagram.hazardStructure} />}
     {diagram.steps && <div className={styles.flow}>{diagram.steps.map((step, index) => <div className={styles.flowItem} key={step}>{index > 0 && <span aria-hidden="true" className={styles.arrow}>→</span>}<div className={styles.node}>{step.split("\n").map((line, i) => i === 0 ? <strong key={i}>{line}</strong> : <small key={i}>{line}</small>)}</div></div>)}</div>}
     {diagram.table && <div className={styles.tableScroll}><table className={styles.exampleTable}><thead><tr>{diagram.table[0].map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead><tbody>{diagram.table.slice(1).map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j} data-highlight={diagram.highlights?.includes(cell) || undefined}>{cell}</td>)}</tr>)}</tbody></table></div>}
     {diagram.bars && <div className={styles.barChart} aria-label="항목별 수치 비교">{diagram.bars.map(item => <div key={item.label} className={styles.barRow}><span>{item.label}</span><div className={styles.barTrack}><div className={styles.bar} style={{width: `${100 * item.value / Math.max(...diagram.bars!.map(bar => bar.value))}%`}} /></div><strong>{item.value}</strong></div>)}</div>}

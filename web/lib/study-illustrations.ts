@@ -67,6 +67,22 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "위험물산업기사") {
+    const sheet = "hazmat";
+    if (certSubject === "물질의 물리·화학적 성질") {
+      if (/산화환원|전기화학/.test(unitTitle)) return picture(sheet, 3, "전지의 전극과 염다리");
+      if (/용액|농도|산과 염기/.test(unitTitle)) return picture(sheet, 2, "산·염기 적정 실험기구");
+      return picture(sheet, 1, "실험 저울과 눈금실린더·분자 모형");
+    }
+    if (certSubject === "화재예방과 소화방법") {
+      if (/소화설비|경보|안전관리/.test(unitTitle)) return picture(sheet, 6, "스프링클러와 펌프·유수검지장치");
+      if (/소화약제|소화원리|소화기구/.test(unitTitle)) return picture(sheet, 5, "소화기·포 방출기·호스");
+      return picture(sheet, 4, "열·가연물·산소의 연소 요소");
+    }
+    if (/제조소|저장시설|취급설비/.test(unitTitle)) return picture(sheet, 8, "옥외탱크 방유제와 지하탱크");
+    if (/허가|안전관리/.test(unitTitle)) return picture(sheet, 9, "이동탱크·접지 장치와 유출 방지 시설");
+    return picture(sheet, 7, "분리 저장된 위험물 용기와 안전 표지");
+  }
   if (stem === "소방설비산업기사기계") {
     const sheet = "fire-industrial-mechanical";
     if (certSubject === "소방원론" || certSubject === "소방관계법규") return chapterIllustration("소방설비기사전기분야", unitTitle, certSubject);
