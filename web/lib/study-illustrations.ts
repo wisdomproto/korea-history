@@ -67,6 +67,18 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "정보보안기사") {
+    const subject = certSubject ?? "";
+    if (/클라우드|가상화|컨테이너/.test(unitTitle)) return picture("security-engineer", 7, "클라우드와 컨테이너의 보안 환경");
+    if (/포렌식|증거/.test(unitTitle)) return picture("security-engineer", 9, "디지털 증거와 저장장치 분석");
+    if (/사고 대응|관제|로그|탐지/.test(unitTitle)) return picture("security-engineer", 8, "보안 관제와 이벤트 분석");
+    if (/인증·접근통제|접근제어/.test(unitTitle)) return picture("security-engineer", 5, "계정 확인과 다요소 인증");
+    if (/네트워크 보안/.test(subject)) return picture("security-engineer", 2, "라우터, 스위치, 방화벽과 네트워크 단말");
+    if (/애플리케이션 보안/.test(subject)) return picture("security-engineer", 3, "웹 애플리케이션과 데이터베이스 보호");
+    if (/정보보안 일반/.test(subject)) return picture("security-engineer", 4, "암호화된 데이터와 암호 키");
+    if (/관리 및 법규/.test(subject)) return picture("security-engineer", 6, "위험관리, 개인정보 보호와 보안 감사");
+    return picture("security-engineer", 1, "서버, 계정 및 시스템 보호");
+  }
   if (/^정보처리(?:산업)?기사(?:구)?$|^정보처리기능사(?:-실기베타)?$/.test(stem)) {
     const sheet = "information-engineer";
     const subject = certSubject ?? "";
