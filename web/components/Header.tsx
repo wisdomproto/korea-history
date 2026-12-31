@@ -82,7 +82,8 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
     window.scrollTo(0, 0);
   }
   const [mobileOpen, setMobileOpen] = useState(false);
-  const examSlug = getExamSlugFromPath(pathname);
+  const programmingCraft = pathname === "/programming-craft/notes";
+  const examSlug = programmingCraft ? "정보처리기능사" : getExamSlugFromPath(pathname);
   // Selector always visible. Default = 한능검 if no exam context (hub or site-wide pages).
   const DEFAULT_EXAM_SLUG = "한능검";
   const effectiveSlug = examSlug ?? DEFAULT_EXAM_SLUG;
@@ -102,7 +103,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
 
   // getSubjectSlugFromPath: /[examSlug]/[subjectSlug]/... 형태일 때만 subjectSlug 반환
   // (legacy 사이트 라우트면 default "한국사" 반환, 그건 nav 분기에 영향 없음 — 한능검 분기로 가서 무시됨)
-  const subjectSlugInUrl = getSubjectSlugFromPath(pathname);
+  const subjectSlugInUrl = programmingCraft ? "정보처리기능사" : getSubjectSlugFromPath(pathname);
   // 다과목 시험 페이지 (과목 미선택)인지 판정 — 학습 nav 숨김 조건
   const examData = examTypes.find((e) => e.slug === effectiveSlug);
   const liveSubjectCount = examData
@@ -131,7 +132,11 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
     { href: "/한능검", label: "한능검", match: ["/한능검"] },
     { href: "/9급-국가직", label: "9급 공무원", match: ["/9급-국가직","/civil-notes"] },
     { href: "/blog", label: "블로그", match: ["/blog"] },
-  ] : buildNavItems(effectiveSlug, subjectSlugInUrl, isMultiSubjectExamPage);
+  ] : buildNavItems(effectiveSlug, subjectSlugInUrl, isMultiSubjectExamPage)?.map(item =>
+    programmingCraft && item.label === "요약노트"
+      ? { ...item, href: "/programming-craft/notes", match: ["/programming-craft/notes"] }
+      : item
+  );
 
   return (
     <>
@@ -158,7 +163,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
             {navItems?.slice(0,2).map(item => <Link key={item.href} href={item.href}
               className="hover:text-blue-600" style={{color:isActive(item.match) ? amber : undefined}}>{item.label}</Link>)}
           </nav>}
-          {!hub && theme && <Link className="hidden sm:block font-bold whitespace-nowrap text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{currentExam?.shortLabel ?? "한능검"}</Link>}
+          {!hub && theme && <Link className="hidden sm:block font-bold whitespace-nowrap text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{programmingCraft ? "프로그래밍기능사" : currentExam?.shortLabel ?? "한능검"}</Link>}
           <ExamSelector
             simple={hub || !!theme}
             current={hub ? null : currentExam}
