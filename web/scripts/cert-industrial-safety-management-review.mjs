@@ -116,7 +116,7 @@ function addDirect(id,number,topic,body,bits=[0],answer='',other=''){
   const valid=answer&&other&&answer!==other&&body.split(answer).length===2;
   (direct[id]??=[]).push([number,bits,topic,body,valid?answer:'',valid?other:'',valid?undefined:'summary']);
 }
-export function reviewSafetyManagement(papers){
+export function reviewSafetyManagement(papers, sectionForQuestion = number => number <= 20 ? 1 : 2){
   const rows={},unresolved=[],audits=[];
   for(const paper of papers){
     const out=rows[paper.exam_id]=[];
@@ -124,7 +124,7 @@ export function reviewSafetyManagement(papers){
       if(q.number>40)continue;
       const fields=[[0,q.text??''],...q.choices.map((choice,index)=>[index+2,choice.text??''])];
       const qrows=[...(direct[paper.exam_id]??[]).filter(row=>row[0]===q.number)];
-      const section=q.number<=20?1:2;
+      const section=sectionForQuestion(q.number);
       const matches=(entry,text)=>entry.pattern.test(text.normalize('NFC'))||entry.compact.test(text.normalize('NFC').replace(/\s/g,''));
       for(const entry of banks){
         if(entry.section!== section)continue;

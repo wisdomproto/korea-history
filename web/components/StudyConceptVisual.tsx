@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import styles from "./study-visual.module.css";
 import { MechanicalStructure, type MechanicalKind } from "./MechanicalStructure";
+import { ConstructionSafetyStructure, type ConstructionSafetyKind } from "./ConstructionSafetyStructure";
 import { HazardStructure, type HazardStructureKind } from "./HazardStructure";
 import { chapterIllustration, illustrationPath } from "@/lib/study-illustrations";
 
@@ -14,6 +15,7 @@ type Diagram = {
   circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors" | "powerline" | "feedback" | "sequence" | "coax" | "splitPhase" | "electrolysis" | "fireLoop" | "meterRange" | "relayHold";
   mechanical?: MechanicalKind;
   hazardStructure?: HazardStructureKind;
+  constructionStructure?: ConstructionSafetyKind;
   steps?: string[];
   table?: string[][];
   bars?: { label: string; value: number }[];
@@ -23,6 +25,14 @@ type Diagram = {
 };
 
 const diagrams: Diagram[] = [
+  { id: "construction-scaffold", subject: /^건설안전기사$/, topic: /비계|작업발판|안전난간/, title: "비계의 주요 부재", constructionStructure: "scaffold", explanation: "기둥은 수직 하중을 전달하고 가새는 변형을 억제한다. 작업발판과 난간은 추락 방지에 중요하며 실제 조립은 설계와 현행 규칙을 따른다." },
+  { id: "construction-shoring", subject: /^건설안전기사$/, topic: /거푸집|동바리|지주|조립도/, title: "거푸집과 동바리의 하중 전달", constructionStructure: "shoring", explanation: "거푸집은 타설 콘크리트의 형상을 유지하며 동바리는 하중을 지지한다. 조립도와 재료·이음·지반 조건을 확인한다." },
+  { id: "construction-excavation", subject: /^건설안전기사$/, topic: /굴착|흙막이|버팀보|띠장|토압/, title: "흙막이의 지지 구조", constructionStructure: "excavation", explanation: "흙막이 벽에 작용하는 토압을 띠장과 버팀보 등의 지지 구조로 전달한다. 실제 설치는 지반과 지하수 및 설계에 따라 달라진다." },
+  { id: "construction-rigging", subject: /^건설안전기사$/, topic: /줄걸이|와이어로프|슬링|양중|크레인.*하중/, title: "두 줄걸이의 장력", constructionStructure: "rigging", formula: "T = W / (2 cos θ)", explanation: "정적 대칭 하중에서 θ는 수직선 기준 각도이다. 각도가 커질수록 장력이 증가한다. 실제 인양은 장비와 줄걸이 정격 및 작업계획에 따른다." },
+  { id: "construction-concrete", subject: /^건설안전기사$/, topic: /피복두께|피복 두께|띠철근|주근|철근콘크리트/, title: "철근콘크리트 개념 단면", constructionStructure: "concrete", explanation: "피복은 콘크리트 표면에서 가장 바깥쪽 철근까지 거리이다. 철근 배치와 피복은 부재 형식과 노출조건을 따른다." },
+  { id: "construction-risk", subject: /^건설안전기사$/, topic: /위험성 평가|위험성평가|위험요인/, title: "위험성 평가 흐름", steps: ["유해·위험요인 파악","위험성 결정","감소대책 수립·실행","결과 기록·공유"], explanation: "현장의 위험요인을 확인하고 위험을 허용 가능한 수준으로 낮추는 대책을 실행한다." },
+  { id: "construction-reliability", subject: /^건설안전기사$/, topic: /신뢰도|직렬 시스템|병렬 시스템/, title: "독립 요소의 시스템 신뢰도", table: [["구성","신뢰도"],["직렬","R₁ × R₂"],["병렬","1 − (1 − R₁)(1 − R₂)"]], explanation: "직렬은 모두 성공해야 작동하고 병렬 중복은 하나 이상 성공하면 작동하는 모델을 가정한다." },
+
   { id: "hazmat-craft-bicarbonate", subject: /^위험물기능사$/, topic: /탄산수소나트륨|중탄산나트륨|제1종 분말|분말.*열분해/, title: "탄산수소나트륨의 열분해식", formula: "2NaHCO₃ → Na₂CO₃ + CO₂ + H₂O", explanation: "분말 소화약제의 화학적 성질을 공부할 때 탄산수소나트륨의 열분해 생성물과 반응 계수를 구별한다. 소화 효과는 물질의 열적 특성 및 화염 연쇄반응 억제 등으로 설명한다." },
   { id: "hazmat-craft-extinguish", subject: /^위험물기능사$/, topic: /소화의 원리|소화 원리|제거소화|냉각소화|질식소화|억제소화/, title: "연소 요소와 소화의 기본 원리", table: [["소화 원리","제거·억제 대상"],["제거","가연물"],["냉각","열"],["질식","산소 공급"],["억제","화염의 연쇄반응"]], explanation: "실제 적응 소화약제는 화재의 물질, 물 반응성, 전기 위험 및 소화설비 형식에 따라 달라진다. 물질별 적응성을 함께 공부한다." },
   { id: "hazmat-craft-warehouse", subject: /^위험물기능사$/, topic: /옥내저장소|위험물.*창고|저장소.*환기|저장소.*구획/, title: "옥내 위험물 저장소의 개념", hazardStructure: "warehouse", explanation: "보관 구역, 환기설비와 접근 경로의 역할을 구별한다. 실제 위험물의 분리·혼재 조건, 통로와 설비 사양은 종류·수량에 따라 법령을 확인한다." },
@@ -312,6 +322,7 @@ export function ConceptDiagram({ diagram }: { diagram: Diagram }) {
     <figcaption className={styles.title}>{diagram.title}</figcaption>
     {diagram.circuit && <ElectricCircuit kind={diagram.circuit} />}
     {diagram.mechanical && <MechanicalStructure kind={diagram.mechanical} />}
+    {diagram.constructionStructure && <ConstructionSafetyStructure kind={diagram.constructionStructure} />}
     {diagram.hazardStructure && <HazardStructure kind={diagram.hazardStructure} />}
     {diagram.steps && <div className={styles.flow}>{diagram.steps.map((step, index) => <div className={styles.flowItem} key={step}>{index > 0 && <span aria-hidden="true" className={styles.arrow}>→</span>}<div className={styles.node}>{step.split("\n").map((line, i) => i === 0 ? <strong key={i}>{line}</strong> : <small key={i}>{line}</small>)}</div></div>)}</div>}
     {diagram.table && <div className={styles.tableScroll}><table className={styles.exampleTable}><thead><tr>{diagram.table[0].map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead><tbody>{diagram.table.slice(1).map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j} data-highlight={diagram.highlights?.includes(cell) || undefined}>{cell}</td>)}</tr>)}</tbody></table></div>}
