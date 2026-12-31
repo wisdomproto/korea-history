@@ -67,6 +67,21 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "전기공사산업기사") {
+    const sheet = "electrical-construction-industrial";
+    if (certSubject === "전기응용") {
+      if (/조명|광원/.test(unitTitle)) return picture(sheet, 2, "형광등·백열등·LED 조명 기구");
+      if (/전열|용접|가열/.test(unitTitle)) return picture(sheet, 3, "고주파 유도 가열 장치");
+      if (/화학|전지/.test(unitTitle)) return picture(sheet, 1, "망간 건전지와 알칼리 건전지 구조");
+      if (/철도|전동력/.test(unitTitle)) return picture(sheet, 4, "유도전동기의 회전자와 고정자");
+      if (/반도체|전자|제어/.test(unitTitle)) return picture("electrical-construction", 6, "전력 반도체 부품과 회로 기판");
+      return picture(sheet, 5, "배관·배선과 접속 재료");
+    }
+    if (certSubject === "전기기기" && /유도기/.test(unitTitle)) return picture(sheet, 4, "농형 유도전동기와 단상 전동기");
+    if (certSubject === "전력공학" && /전선로|배전|송전|선로/.test(unitTitle)) return picture(sheet, 6, "가공 송전선과 배전용 변압기");
+    if (certSubject === "전기설비기술기준" && /배선|배관/.test(unitTitle)) return picture(sheet, 5, "전선관과 케이블 접속 부속품");
+    return chapterIllustration("전기산업기사", unitTitle, certSubject);
+  }
   if (stem === "전기공사기사") {
     const sheet = "electrical-construction";
     if (certSubject === "전기응용 및 공사재료") {
