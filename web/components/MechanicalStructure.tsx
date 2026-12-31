@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import styles from "./study-visual.module.css";
 
-export type MechanicalKind = "manometer" | "pumpCurve" | "jet" | "venturi" | "pump" | "sprinkler" | "foam" | "gas" | "smoke";
+export type MechanicalKind = "manometer" | "pumpCurve" | "jet" | "venturi" | "pump" | "sprinkler" | "foam" | "gas" | "smoke" | "hydrostaticGate" | "pipeLoss" | "pitot";
 
 export function MechanicalStructure({ kind }: { kind: MechanicalKind }) {
   const box = (x: number, y: number, width: number, height: number, label: string, fill = "#fff") =>
@@ -15,6 +15,36 @@ export function MechanicalStructure({ kind }: { kind: MechanicalKind }) {
   const tank = <g><path d="M14 70V133H76V70" fill="#dceff6"/><path d="M14 88H76" stroke="#0c8492"/><text x="45" y="116">수조</text></g>;
   let drawing: ReactNode;
   switch (kind) {
+    case "hydrostaticGate": drawing = <>
+      <path d="M36 28H190V148H36Z" fill="#dceff6" stroke="none"/>
+      <path d="M36 28H190" stroke="#0c8492" strokeDasharray="4 4"/>
+      <path d="M190 22V148" strokeWidth="5"/>
+      <path d="M190 28L310 148H190Z" fill="#e8ded0" stroke="#a35730" />
+      {[52,76,100,124].map(y=><g key={y}><path d={`M190 ${y}H${190+y-28}`} stroke="#a35730"/>{arrow(190+y-28,y)}</g>)}
+      <path d="M100 28V88M107 28H89M107 88H89" strokeDasharray="3 3"/>
+      <circle cx="190" cy="88" r="4" fill="#0c8492"/><circle cx="190" cy="108" r="4" fill="#a35730"/>
+      <path d="M190 108H272" stroke="#a35730" strokeWidth="3"/>{arrow(272,108)}
+      <text x="74" y="60">H/2</text><text x="130" y="87">도심</text><text x="130" y="110">압력중심</text>
+      <text x="268" y="91">F</text><text x="342" y="144">ρgH</text><text x="270" y="19">압력 분포</text>
+    </>; break;
+    case "pipeLoss": drawing = <>
+      <path d="M28 88H390" stroke="#9dbac8" strokeWidth="26"/><path d="M28 88H390" stroke="#dceff6" strokeWidth="20"/>
+      {valve(242,88)}{arrow(79,88)}{arrow(333,88)}
+      <path d="M72 76V26M344 76V55" strokeWidth="4"/>
+      <path d="M72 26L344 55" stroke="#a35730" strokeDasharray="4 4"/>
+      <path d="M72 114H344M72 108V120M344 108V120"/>
+      <text x="208" y="134">관로 길이 L</text><text x="242" y="67">밸브 K</text>
+      <text x="72" y="16">수두 H₁</text><text x="344" y="45">수두 H₂</text>
+      <text x="208" y="155">마찰손실 + 국부손실</text>
+    </>; break;
+    case "pitot": drawing = <>
+      <path d="M20 73H400V140H20Z" fill="#dceff6"/><path d="M185 14V98H145" strokeWidth="7"/><path d="M185 14V98H145" stroke="#fff" strokeWidth="3"/>
+      <path d="M275 14V73" strokeWidth="7"/><path d="M275 14V73" stroke="#fff" strokeWidth="3"/>
+      <path d="M185 29H275" strokeDasharray="3 3"/><text x="230" y="19">Δp</text>
+      {arrow(90,107)}{arrow(135,107)}{arrow(345,107)}
+      <text x="133" y="45">전압 p₀</text><text x="326" y="45">정압 p</text>
+      <text x="210" y="164">흐름 방향 →</text><text x="127" y="97">입구</text>
+    </>; break;
     case "manometer": drawing = <>
       <path d="M120 28V118Q120 153 169 153H251Q300 153 300 118V28" strokeWidth="26" stroke="#a8becb"/>
       <path d="M120 28V118Q120 153 169 153H251Q300 153 300 118V28" strokeWidth="20" stroke="#f9fcfd"/>
