@@ -67,6 +67,21 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "소방설비산업기사전기") {
+    const sheet = "fire-industrial";
+    if (certSubject === "소방원론" || certSubject === "소방관계법규") return chapterIllustration("소방설비기사전기분야", unitTitle, certSubject);
+    if (certSubject === "소방전기일반") {
+      if (/정전계|자기|전기기기/.test(unitTitle)) return picture(sheet, 2, "전자석과 변압기의 철심·코일");
+      if (/반도체|제어/.test(unitTitle)) return picture(sheet, 3, "다이오드·트랜지스터·릴레이 및 회로기판");
+      return picture(sheet, 1, "전기 계측기와 저항·전원");
+    }
+    if (/감지기/.test(unitTitle)) return picture(sheet, 4, "연기감지기와 열감지기의 개념 단면");
+    if (/수신기|발신기/.test(unitTitle)) return picture(sheet, 5, "수신기와 수동 발신기");
+    if (/비상경보|비상방송|속보/.test(unitTitle)) return picture(sheet, 6, "경종·시각경보장치·방송 스피커");
+    if (/피난유도|비상조명/.test(unitTitle)) return picture(sheet, 7, "피난구 유도등과 비상조명등");
+    if (/비상전원|전기보호/.test(unitTitle)) return picture(sheet, 8, "축전지와 충전장치·보호 퓨즈");
+    return picture(sheet, 9, "소화설비 제어반·압력스위치·전동기 기동 접촉기");
+  }
   if (stem === "소방설비기사기계분야") {
     const sheet = "fire-mechanical";
     if (certSubject === "소방원론" || certSubject === "소방관계법규") return chapterIllustration("소방설비기사전기분야", unitTitle, certSubject);

@@ -10,7 +10,7 @@ type Diagram = {
   subject: RegExp;
   topic: RegExp;
   title: string;
-  circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors" | "powerline" | "feedback" | "sequence" | "coax" | "splitPhase" | "electrolysis" | "fireLoop";
+  circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors" | "powerline" | "feedback" | "sequence" | "coax" | "splitPhase" | "electrolysis" | "fireLoop" | "meterRange" | "relayHold";
   mechanical?: MechanicalKind;
   steps?: string[];
   table?: string[][];
@@ -21,6 +21,11 @@ type Diagram = {
 };
 
 const diagrams: Diagram[] = [
+  { id: "fire-industrial-meter-range", subject: /^소방설비산업기사전기$/, topic: /배율기|분류기|전압계.*측정범위|전류계.*측정범위/, title: "전류계 분류기와 전압계 배율기", circuit: "meterRange", formula: "Rₛ = Rₘ/(n−1) · Rᵥ = (n−1)Rₘ", explanation: "측정 범위를 n배로 늘릴 때 전류계에는 분류저항을 병렬로 연결하고 전압계에는 배율저항을 직렬로 연결한다." },
+  { id: "fire-industrial-relay", subject: /^소방설비산업기사전기$/, topic: /자기유지|자기 유지|릴레이.*접점|시퀀스 제어/, title: "릴레이 자기유지 회로", circuit: "relayHold", explanation: "정지 접점은 평상시 닫혀 있고 기동 접점을 누르면 릴레이가 동작한다. 자기유지 접점이 닫혀 기동 버튼을 놓아도 통전되며 정지 버튼을 누르면 해제된다. 학습용 기본 회로이다." },
+  { id: "fire-industrial-detectors", subject: /^소방설비산업기사전기$/, topic: /정온식|차동식|광전식|이온화식|감지기.*종류/, title: "대표적인 화재감지기의 감지 원리", table: [["감지기","동작 원리"],["정온식","일정 온도에 도달"],["차동식","온도 상승률 감지"],["광전식","연기에 의한 광산란·감광"],["이온화식","연기에 의한 이온전류 변화"]], explanation: "감지 물리량과 동작 조건을 구별한다. 설치 장소와 제품별 사양은 현행 화재안전기술기준을 확인한다." },
+  { id: "fire-industrial-receivers", subject: /^소방설비산업기사전기$/, topic: /P형 수신기|R형 수신기|수신기.*종류|수신기.*비교/, title: "P형과 R형 수신기", table: [["구분","대표 신호 방식"],["P형","공통선·경계구역별 회선 방식"],["R형","중계기 등에 의한 고유 신호 방식"]], explanation: "회선별 신호를 수신하는 P형과 고유 신호를 식별하는 R형을 구별한다. 실제 단자와 통신 방식은 제품별로 다를 수 있다." },
+  { id: "fire-industrial-standby", subject: /^소방설비산업기사전기$/, topic: /축전지.*용량|비상전원.*축전지|예비전원|충전방식|부동충전/, title: "비상전원과 축전지의 역할", steps: ["상용전원","정류·충전장치","축전지 충전·감시","정전 시 부하 공급"], explanation: "충전장치는 축전지의 상태에 맞는 전압과 전류를 공급하고, 정전 시 축전지가 지정 부하를 공급한다. 요구 용량과 전원 지속시간은 해당 설비 기준을 확인한다." },
   { id: "fire-mech-manometer", subject: /^소방설비기사기계분야$/, topic: /액주계|마노미터|U자관|차압계/, title: "U자관 액주계의 수두차", mechanical: "manometer", formula: "p₂ − p₁ = ρgh", explanation: "그림은 양쪽에 동일한 기체가 있고 그 밀도를 무시한 간단한 U자관이다. 수면 높이차로 압력차를 구하며 서로 다른 액체가 있으면 각 유체의 밀도와 수직 높이차를 반영한다." },
   { id: "fire-mech-pump-curve", subject: /^소방설비기사기계분야$/, topic: /펌프.*성능곡선|펌프.*운전점|시스템 곡선|상사법칙|펌프.*회전수/, title: "펌프와 관로의 운전점", mechanical: "pumpCurve", explanation: "펌프가 제공하는 양정과 관로가 요구하는 양정이 같아지는 교점에서 유량이 정해진다. 단순한 원심펌프와 저항계통의 전형적인 곡선을 예시로 그렸다." },
   { id: "fire-mech-jet", subject: /^소방설비기사기계분야$/, topic: /운동량.*|제트.*평판|분류.*충돌|분사.*반력/, title: "물 제트가 평판에 가하는 힘", mechanical: "jet", formula: "Fₓ = ρQv", explanation: "정상상태에서 평판에 수직으로 분사되어 수평속도가 0으로 바뀌고 압력·마찰 효과를 무시한다면, 물의 수평 운동량 변화량으로 평판의 작용력을 구한다." },
@@ -31,10 +36,10 @@ const diagrams: Diagram[] = [
   { id: "fire-mech-gas", subject: /^소방설비기사기계분야$/, topic: /가스계|이산화탄소.*설비|선택밸브|청정소화|할로겐.*설비/, title: "가스계 소화설비의 저장과 방출 구조", mechanical: "gas", explanation: "저장용기에서 집합관과 대상 방호구역의 선택밸브·노즐을 거쳐 방출한다. 가스 종류 및 방호구역에 따른 안전장치와 방출조건은 현행 기술기준을 확인한다." },
   { id: "fire-mech-smoke", subject: /^소방설비기사기계분야$/, topic: /부속실.*제연|제연.*차압|방연풍속|급기.*제연/, title: "부속실 가압 제연의 개념", mechanical: "smoke", explanation: "급기로 부속실의 압력을 높여 화재구역에서 연기가 들어오는 것을 줄인다. 차압 및 문 개방 시 방연풍속을 구분해서 학습한다." },
   { id: "fire-mech-sprinkler-types", subject: /^소방설비기사기계분야$/, topic: /건식|준비작동|일제살수|일제개방/, title: "스프링클러 방식 비교", table: [["방식","2차측 상태 또는 헤드","작동"],["습식","물·폐쇄형","열로 헤드 개방"],["건식","압축 공기·폐쇄형","헤드 개방 후 밸브 작동"],["준비작동식","평상시 물 없음·폐쇄형","감지 신호 등에 따라 밸브 개방"],["일제살수식","개방형 헤드","일제개방밸브 작동"]], explanation: "배관의 평상시 상태와 헤드가 열리는 조건을 구별한다. 세부 인터록 방식에 따라 준비작동식의 작동 조건은 달라진다." },
-  { id: "fire-alarm-loop", subject: /^소방설비기사전기분야$/, topic: /종단저항|감지기.*회로|감지기.*도통|P형.*회로/, title: "종단저항을 이용한 감지기 회로 감시", circuit: "fireLoop", explanation: "일반적인 재래식 감지 회로를 개념적으로 그렸다. 정상 상태의 종단저항과 단선·감지기 동작 시 전류 상태를 수신기가 구분한다. 실제 배선은 승인된 기기 방식과 현행 기술기준에 따른다." },
-  { id: "fire-detect-flow", subject: /^소방설비기사전기분야$/, topic: /자동화재탐지|수신기|발신기|감지기.*기능/, title: "화재 감지에서 경보까지", steps: ["열·연기 감지 또는 발신기 작동","수신기 상태 확인","경종·시각경보","관련 연동 신호"], explanation: "감지기의 신호와 수동 발신은 수신장치에서 처리되고 경보 및 필요한 설비 연동으로 이어진다." },
-  { id: "fire-triangle", subject: /^소방설비기사(?:전기|기계)분야$/, topic: /연소.*요소|소화.*원리|연쇄반응/, title: "연소 요소와 소화 방법", table: [["연소 요소","제거·억제 방법"],["가연물","제거"],["산소","질식"],["열","냉각"],["연쇄반응","억제"]], explanation: "연소의 세 요소와 연쇄반응을 구분하면 소화 방법의 원리를 기억할 수 있다. 화재 종류에 맞는 소화 방법을 선택한다." },
-  { id: "fire-law-categories", subject: /^소방설비기사(?:전기|기계)분야$/, topic: /위험물.*유별|위험물.*분류|제[1-6]류 위험물/, title: "위험물 여섯 가지 분류", table: [["류","성질"],["1","산화성 고체"],["2","가연성 고체"],["3","자연발화성·금수성"],["4","인화성 액체"],["5","자기반응성"],["6","산화성 액체"]], explanation: "유별마다 위험 성질과 적용 저장·취급 기준이 다르다. 세부 물질의 지정수량은 시행령 별표를 확인한다." },
+  { id: "fire-alarm-loop", subject: /^(?:소방설비기사전기분야|소방설비산업기사전기)$/, topic: /종단저항|감지기.*회로|감지기.*도통|P형.*회로/, title: "종단저항을 이용한 감지기 회로 감시", circuit: "fireLoop", explanation: "일반적인 재래식 감지 회로를 개념적으로 그렸다. 정상 상태의 종단저항과 단선·감지기 동작 시 전류 상태를 수신기가 구분한다. 실제 배선은 승인된 기기 방식과 현행 기술기준에 따른다." },
+  { id: "fire-detect-flow", subject: /^(?:소방설비기사전기분야|소방설비산업기사전기)$/, topic: /자동화재탐지|수신기|발신기|감지기.*기능/, title: "화재 감지에서 경보까지", steps: ["열·연기 감지 또는 발신기 작동","수신기 상태 확인","경종·시각경보","관련 연동 신호"], explanation: "감지기의 신호와 수동 발신은 수신장치에서 처리되고 경보 및 필요한 설비 연동으로 이어진다." },
+  { id: "fire-triangle", subject: /^(?:소방설비기사(?:전기|기계)분야|소방설비산업기사전기)$/, topic: /연소.*요소|소화.*원리|연쇄반응/, title: "연소 요소와 소화 방법", table: [["연소 요소","제거·억제 방법"],["가연물","제거"],["산소","질식"],["열","냉각"],["연쇄반응","억제"]], explanation: "연소의 세 요소와 연쇄반응을 구분하면 소화 방법의 원리를 기억할 수 있다. 화재 종류에 맞는 소화 방법을 선택한다." },
+  { id: "fire-law-categories", subject: /^(?:소방설비기사(?:전기|기계)분야|소방설비산업기사전기)$/, topic: /위험물.*유별|위험물.*분류|제[1-6]류 위험물/, title: "위험물 여섯 가지 분류", table: [["류","성질"],["1","산화성 고체"],["2","가연성 고체"],["3","자연발화성·금수성"],["4","인화성 액체"],["5","자기반응성"],["6","산화성 액체"]], explanation: "유별마다 위험 성질과 적용 저장·취급 기준이 다르다. 세부 물질의 지정수량은 시행령 별표를 확인한다." },
   { id: "construction-industrial-battery", subject: /^전기공사산업기사$/, topic: /망간건전지|망간 건전지|감극제|건전지.*분극/, title: "망간건전지의 구성", table: [["부분","역할"],["아연 용기","음극 활물질"],["이산화망간","양극 활물질·감극제"],["탄소봉","집전체"],["전해질","이온 이동"]], explanation: "망간 건전지에서 이산화망간이 분극에 따른 전압 저하를 줄이는 감극제로 작용한다." },
   { id: "construction-industrial-induction", subject: /^전기공사산업기사$/, topic: /유도가열|유도 가열|와전류 가열/, title: "고주파 유도 가열", steps: ["교류 전원","코일의 변화 자기장","금속 내 와전류","저항에 의한 발열"], explanation: "도전성 피가열물에 유도된 와전류가 저항을 만나 열을 발생시킨다. 가열 깊이는 주파수와 재료 특성의 영향을 받는다." },
   { id: "construction-electrolysis", subject: /^전기공사(?:산업)?기사$/, topic: /전기분해|전기도금|전해도금|패러데이|전해질/, title: "전기분해·전기도금의 전극", circuit: "electrolysis", formula: "m = MIt/(nF)", explanation: "전해조에서 양극은 산화, 음극은 환원이 일어난다. 전기도금할 금속 물체를 음극에 연결한다. 석출량은 전류와 시간에 비례한다." },
@@ -44,19 +49,19 @@ const diagrams: Diagram[] = [
   { id: "industrial-neutral", subject: /^전기(?:공사)?산업기사$/, topic: /중성선 단선|중성선.*전압분배/, title: "단상 3선식에서 중성선 단선 시 전압 분배", circuit: "splitPhase", formula: "V₁ = V × R₁/(R₁ + R₂ + Rline)", explanation: "중성선이 끊어진 이상적 저항회로의 경우 두 부하와 선로저항이 직렬이 된다. 부하가 불평형이면 양쪽 전압도 달라진다." },
   { id: "engineer-coax", subject: /^전기(?:산업|공사|공사산업)?기사$/, topic: /동축|원통형 콘덴서|원통 도체/, title: "동축 도체의 전계와 정전용량", circuit: "coax", formula: "E(r) = λ/(2πεr) · C′ = 2πε/ln(b/a)", explanation: "내도체 반지름 a, 외도체 내반지름 b인 이상적 동축 구조에서 단위길이당 정전용량을 계산한다." },
   { id: "engineer-powerline", subject: /^전기(?:산업|공사|공사산업)?기사$/, topic: /4단자|공칭 π|π형|송전선로 정수|공칭 파이/, title: "공칭 π형 송전선 등가회로", circuit: "powerline", formula: "A = D = 1 + ZY/2 · B = Z · C = Y(1 + ZY/4)", explanation: "양 끝에 분로 어드미턴스 Y/2, 가운데 직렬 임피던스 Z가 있는 선로 모형이다." },
-  { id: "engineer-feedback", subject: /^전기(?:산업|공사|공사산업)?기사$/, topic: /블록선도|폐루프|피드백|귀환 제어|전달함수/, title: "음의 피드백 제어계", circuit: "feedback", formula: "C(s)/R(s) = G(s)/(1 + G(s)H(s))", explanation: "출력 C를 H를 통해 합산점으로 되돌리고 입력과 비교해 오차를 형성한다." },
+  { id: "engineer-feedback", subject: /^(?:전기(?:산업|공사|공사산업)?기사|소방설비산업기사전기)$/, topic: /블록선도|폐루프|피드백|귀환 제어|전달함수/, title: "음의 피드백 제어계", circuit: "feedback", formula: "C(s)/R(s) = G(s)/(1 + G(s)H(s))", explanation: "출력 C를 H를 통해 합산점으로 되돌리고 입력과 비교해 오차를 형성한다." },
   { id: "engineer-sequence", subject: /^전기(?:산업|공사|공사산업)?기사$/, topic: /1선 지락|1선지락|일선지락|영상임피던스|대칭좌표/, title: "1선 지락의 대칭분 등가망", circuit: "sequence", formula: "Iₐ = 3Eₐ/(Z₁ + Z₂ + Z₀ + 3Zf)", explanation: "정상·역상·영상 회로를 직렬 결합해 고장전류를 계산한다." },
   { id: "engineer-power-flow", subject: /^전기(?:산업|공사|공사산업)?기사$/, topic: /발전.*계통|전력 계통|전력계통|송전.*변전/, title: "발전부터 배전까지", steps: ["발전기\n전력 생산","승압변압기\n전압 상승","송전선로\n대용량 전송","변전소\n전압 변환","배전선로\n수용가 공급"], explanation: "송전전압을 높이면 같은 전력에서 전류를 줄여 저항손실을 낮출 수 있다." },
   { id: "engineer-power-utilization", subject: /^전기(?:산업|공사|공사산업)?기사$/, topic: /수용률|부등률|부하율/, title: "부하 특성 세 가지", table: [["지표","계산"],["수용률","최대수요 ÷ 설비용량"],["부등률","개별 최대수요의 합 ÷ 합성 최대수요"],["부하율","평균수요 ÷ 최대수요"]], explanation: "수용률·부하율은 백분율, 부등률은 무차원비로 구분한다." },
-  { id: "electric-resistors", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /직렬.*저항|병렬.*저항|저항.*접속|합성저항|옴의 법칙|키르히호프/, title: "직렬·병렬 저항 회로", circuit: "resistors", formula: "직렬 R = R₁ + R₂ · 병렬 1/R = 1/R₁ + 1/R₂", explanation: "직렬은 전류가 같고 전압이 분배된다. 병렬은 양단 전압이 같고 전류가 분배된다." },
-  { id: "electric-rlc", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /임피던스|리액턴스|직렬공진|직렬 공진|RLC/, title: "RLC 직렬 회로와 공진", circuit: "rlc", formula: "Z = R + j(ωL − 1/ωC) · f₀ = 1/(2π√LC)", explanation: "공진점에서 두 리액턴스가 상쇄되며 임피던스는 R이 된다." },
-  { id: "electric-bridge", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /휘트스톤|브리지|브릿지/, title: "휘트스톤 브리지의 평형", circuit: "bridge", formula: "R₁/R₂ = R₃/R₄", explanation: "가운데 검류계에 전류가 흐르지 않을 때 두 가지의 분압비가 같다. 이 관계로 미지 저항을 구한다." },
-  { id: "electric-capacitors", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /콘덴서.*(직렬|병렬|접속)|정전용량|커패시터/, title: "콘덴서의 직렬·병렬 접속", circuit: "capacitors", formula: "직렬 1/C = 1/C₁ + 1/C₂ · 병렬 C = C₁ + C₂", explanation: "직렬에서 각 콘덴서의 전하량은 같고, 병렬에서 각 콘덴서의 전압은 같다." },
-  { id: "electric-three-phase", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /Y결선|Y 결선|델타|△결선|Δ결선|삼상|3상 전력/, title: "평형 3상 Y결선과 Δ결선", circuit: "threePhase", table: [["구분","선간전압","선전류"],["Y","√3×상전압","상전류"],["Δ","상전압","√3×상전류"]], explanation: "전압·전류의 선간값과 상값을 구별하면 평형 삼상 전력은 √3VIcosθ로 계산할 수 있다." },
-  { id: "electric-transformer", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /변압기|권수비|승압기/, title: "이상적인 단상 변압기", circuit: "transformer", formula: "V₁/V₂ = N₁/N₂ = I₂/I₁", explanation: "1차와 2차 권선은 자속으로 결합한다. 권수비로 전압비와 전류비를 구한다." },
-  { id: "electric-diode", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /반파정류|반파 정류|다이오드|PN접합/, title: "단상 반파 정류 회로", circuit: "rectifier", explanation: "이상적 다이오드는 순방향 반주기에 도통하고 역방향 반주기에 차단한다. 부하에서 한 방향의 맥동 전압을 얻는다." },
-  { id: "electric-motors", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /유도전동기|슬립|동기속도/, title: "유도전동기의 동기속도와 슬립", formula: "Nₛ = 120f/p · s = (Nₛ − N)/Nₛ", table: [["f","극수","동기속도"],["60 Hz","2극","3600 rpm"],["60 Hz","4극","1800 rpm"],["60 Hz","6극","1200 rpm"]], explanation: "전동 운전에서 회전자는 회전자계를 따라가므로 실제 속도가 동기속도보다 낮다." },
-  { id: "electric-protection", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야)$/, topic: /누전차단|과전류|퓨즈|접지|피뢰/, title: "전기설비 보호 장치의 역할", table: [["장치","주요 목적"],["퓨즈·과전류차단기","과부하·단락 보호"],["누전차단기","누설전류 검출과 차단"],["보호접지","감전 보호를 위한 고장전류 경로"],["피뢰기","과전압 제한"]], explanation: "기기별 보호 기능을 구분하고 정격 및 실제 시설 기준은 현행 KEC를 확인한다." },
+  { id: "electric-resistors", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /직렬.*저항|병렬.*저항|저항.*접속|합성저항|옴의 법칙|키르히호프/, title: "직렬·병렬 저항 회로", circuit: "resistors", formula: "직렬 R = R₁ + R₂ · 병렬 1/R = 1/R₁ + 1/R₂", explanation: "직렬은 전류가 같고 전압이 분배된다. 병렬은 양단 전압이 같고 전류가 분배된다." },
+  { id: "electric-rlc", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /임피던스|리액턴스|직렬공진|직렬 공진|RLC/, title: "RLC 직렬 회로와 공진", circuit: "rlc", formula: "Z = R + j(ωL − 1/ωC) · f₀ = 1/(2π√LC)", explanation: "공진점에서 두 리액턴스가 상쇄되며 임피던스는 R이 된다." },
+  { id: "electric-bridge", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /휘트스톤|브리지|브릿지/, title: "휘트스톤 브리지의 평형", circuit: "bridge", formula: "R₁/R₂ = R₃/R₄", explanation: "가운데 검류계에 전류가 흐르지 않을 때 두 가지의 분압비가 같다. 이 관계로 미지 저항을 구한다." },
+  { id: "electric-capacitors", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /콘덴서.*(직렬|병렬|접속)|정전용량|커패시터/, title: "콘덴서의 직렬·병렬 접속", circuit: "capacitors", formula: "직렬 1/C = 1/C₁ + 1/C₂ · 병렬 C = C₁ + C₂", explanation: "직렬에서 각 콘덴서의 전하량은 같고, 병렬에서 각 콘덴서의 전압은 같다." },
+  { id: "electric-three-phase", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /Y결선|Y 결선|델타|△결선|Δ결선|삼상|3상 전력/, title: "평형 3상 Y결선과 Δ결선", circuit: "threePhase", table: [["구분","선간전압","선전류"],["Y","√3×상전압","상전류"],["Δ","상전압","√3×상전류"]], explanation: "전압·전류의 선간값과 상값을 구별하면 평형 삼상 전력은 √3VIcosθ로 계산할 수 있다." },
+  { id: "electric-transformer", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /변압기|권수비|승압기/, title: "이상적인 단상 변압기", circuit: "transformer", formula: "V₁/V₂ = N₁/N₂ = I₂/I₁", explanation: "1차와 2차 권선은 자속으로 결합한다. 권수비로 전압비와 전류비를 구한다." },
+  { id: "electric-diode", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /반파정류|반파 정류|다이오드|PN접합/, title: "단상 반파 정류 회로", circuit: "rectifier", explanation: "이상적 다이오드는 순방향 반주기에 도통하고 역방향 반주기에 차단한다. 부하에서 한 방향의 맥동 전압을 얻는다." },
+  { id: "electric-motors", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /유도전동기|슬립|동기속도/, title: "유도전동기의 동기속도와 슬립", formula: "Nₛ = 120f/p · s = (Nₛ − N)/Nₛ", table: [["f","극수","동기속도"],["60 Hz","2극","3600 rpm"],["60 Hz","4극","1800 rpm"],["60 Hz","6극","1200 rpm"]], explanation: "전동 운전에서 회전자는 회전자계를 따라가므로 실제 속도가 동기속도보다 낮다." },
+  { id: "electric-protection", subject: /^(?:전기(?:기능사|기사|산업기사|공사기사|공사산업기사)|소방설비기사전기분야|소방설비산업기사전기)$/, topic: /누전차단|과전류|퓨즈|접지|피뢰/, title: "전기설비 보호 장치의 역할", table: [["장치","주요 목적"],["퓨즈·과전류차단기","과부하·단락 보호"],["누전차단기","누설전류 검출과 차단"],["보호접지","감전 보호를 위한 고장전류 경로"],["피뢰기","과전압 제한"]], explanation: "기기별 보호 기능을 구분하고 정격 및 실제 시설 기준은 현행 KEC를 확인한다." },
   { id: "estate-demand", subject: /^공인중개사-1차$/, topic: /수요[·와]?공급|시장균형|탄력성/, title: "수요·공급과 균형의 변화", table: [["변화", "균형가격", "균형거래량"], ["수요 증가", "상승", "증가"], ["공급 증가", "하락", "증가"], ["수요 감소", "하락", "감소"], ["공급 감소", "상승", "감소"]], explanation: "다른 조건과 다른 곡선은 고정하고, 우하향하는 수요와 우상향하는 공급 곡선을 가정한 비교이다." },
   { id: "estate-capitalization", subject: /^공인중개사-1차$/, topic: /환원율|직접환원|수익환원|순영업소득/, title: "순영업소득과 수익가격", formula: "V = NOI ÷ R", table: [["순영업소득", "환원율", "수익가격"], ["2,000만원", "5%", "4억원"], ["2,000만원", "4%", "5억원"]], explanation: "직접환원법의 단순 예시이다. 소득이 일정하다는 조건에서 환원율이 낮을수록 수익가격은 높아진다." },
   { id: "estate-loan", subject: /^공인중개사-1차$/, topic: /대출|저당|LTV|DTI|DSCR/, title: "부동산 금융의 주요 계산", table: [["지표", "계산 관계"], ["LTV", "담보대출액 ÷ 담보가치"], ["DSCR", "순영업소득 ÷ 원리금 상환액"], ["DTI", "법정 범위의 연간 부채상환액 ÷ 연소득"]], explanation: "비율별 분자와 분모를 구분한다. 실제 금융규제 적용치는 시점과 대출 유형에 따라 달라진다." },
@@ -148,6 +153,23 @@ function ElectricCircuit({ kind }: { kind: NonNullable<Diagram["circuit"]> }) {
   const resistor = (x: number, y: number, label: string) => <g><rect x={x} y={y - 10} width="50" height="20" fill="#fff" /><text x={x + 25} y={y - 18}>{label}</text></g>;
   return <svg className={styles.circuit} viewBox="0 0 420 178" role="img" aria-label="이상적인 전기 회로 학습 도식">
     <g stroke="#254768" strokeWidth="2.5" fill="none" strokeLinejoin="round" strokeLinecap="round">
+      {kind === "meterRange" && <>
+        <path d="M20 90H55M55 90V42H105M155 42H195V90H210M55 90V125H105M155 125H195V90" />
+        {resistor(105,42,"Rₛ")}<circle cx="130" cy="125" r="25" fill="#fff"/><text x="130" y="125">A</text>
+        <circle cx="55" cy="90" r="3" fill="#254768"/><circle cx="195" cy="90" r="3" fill="#254768"/>
+        <text x="115" y="159">전류계 · 병렬</text>
+        <path d="M238 90H265M315 90H335M385 90H405"/>
+        {resistor(265,90,"Rᵥ")}<circle cx="360" cy="90" r="25" fill="#fff"/><text x="360" y="90">V</text>
+        <text x="320" y="159">전압계 · 직렬</text>
+      </>}
+      {kind === "relayHold" && <>
+        <path d="M30 24V155M390 24V155M30 64H75M102 64H146M146 64H185M215 64H285M335 64H390M146 64V119H185M215 119H255V64"/>
+        <path d="M75 64H102M185 64L210 50M185 119L210 105" stroke="#a35730"/>
+        {[75,102,185,215].map(x=><circle key={x} cx={x} cy="64" r="3" fill="#fff"/>)}
+        <circle cx="185" cy="119" r="3" fill="#fff"/><circle cx="215" cy="119" r="3" fill="#fff"/>
+        <rect x="285" y="48" width="50" height="32" rx="8" fill="#fff"/><text x="310" y="64">K</text>
+        <text x="88" y="41">정지 NC</text><text x="201" y="39">기동 NO</text><text x="200" y="143">K 보조 NO</text><text x="310" y="100">릴레이 코일</text><text x="30" y="15">+</text><text x="390" y="15">−</text>
+      </>}
       {kind === "fireLoop" && <>
         <rect x="25" y="38" width="102" height="100" rx="7" fill="#fff"/>
         <text x="76" y="61">수신기</text><text x="76" y="88">회로 감시</text><text x="76" y="113">DC</text>
