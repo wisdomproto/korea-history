@@ -67,6 +67,38 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (/^공인중개사-[12]차$/.test(stem)) {
+    const subject = certSubject ?? "";
+    if (subject === "부동산학개론") {
+      if (/감정|평가/.test(unitTitle)) return picture("estate-market", 2, "주택의 가치를 조사하는 감정평가 장면");
+      if (/투자|금융/.test(unitTitle)) return picture("estate-market", 3, "부동산 투자와 금융 계산");
+      if (/개발|정책/.test(unitTitle)) return picture("estate-market", 8, "도시 내 토지이용계획 모형");
+      return picture("estate-market", 1, "주택 시장에서 거래를 상담하는 사람들");
+    }
+    if (/민법/.test(subject)) {
+      if (/담보/.test(unitTitle)) return picture("estate-law", 3, "주택을 담보로 하는 금융 관계");
+      if (/특별법|임대/.test(unitTitle)) return picture("estate-law", 1, "임대주택의 하자를 확인하는 임대인과 임차인");
+      if (/용익/.test(unitTitle)) return picture("estate-market", 5, "부동산의 사용권을 넘겨주는 장면");
+      if (/물권|소유|점유/.test(unitTitle)) return picture("estate-market", 6, "토지 경계 분쟁에 대한 법원 심리");
+      return picture("estate-law", 2, "부동산 거래계약을 체결하는 당사자");
+    }
+    if (/중개실무/.test(subject)) {
+      if (/계약|거래/.test(unitTitle)) return picture("estate-market", 4, "매매 계약 서류와 주택 열쇠");
+      return picture("estate-market", 7, "부동산 중개사와 고객의 매물 상담");
+    }
+    if (subject === "부동산공법") {
+      if (/농지/.test(unitTitle)) return picture("estate-law", 6, "밭과 논, 과수원의 토지 이용");
+      if (/건축|정비/.test(unitTitle)) return picture("estate-law", 8, "건축물의 공사 및 보수 장면");
+      return picture("estate-market", 8, "주거·상업·녹지 구역을 표현한 도시 계획 모형");
+    }
+    if (/공시법령/.test(subject)) {
+      if (/측량|이동/.test(unitTitle)) return picture("estate-law", 4, "토지 경계점을 측량하는 장면");
+      if (/지목|경계|지적/.test(unitTitle)) return picture("estate-market", 9, "인접 필지의 경계를 조사하는 측량사");
+      if (/등기/.test(unitTitle)) return picture("estate-law", 5, "부동산 등기 서류를 접수하는 장면");
+      if (/양도|임대/.test(unitTitle)) return picture("estate-law", 9, "부동산 양도와 대금 지급");
+      return picture("estate-law", 7, "보유 부동산과 세금 계산");
+    }
+  }
   if (stem === "산업안전기사") {
     const subject = certSubject ?? "";
     if (/산업재해 예방/.test(subject)) {

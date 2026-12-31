@@ -209,9 +209,11 @@ function build(stem, papers) {
       const text = tidy(q.text),
         opts = q.choices.map((c) => ({ ...c, text: tidy(c.text) }));
       choices += opts.length;
+      const officialEstate = q.originalText && q.images?.length && q.images.every(image=>image.url.startsWith('/estate-exams/'));
+      if(officialEstate){images+=q.images.length;ocr+=q.images.length;}
       const parts = [
         [0, text],
-        [1, (q.images || []).map(ocrText).join(" ")],
+        [1, officialEstate ? tidy(q.originalText) : (q.images || []).map(ocrText).join(" ")],
       ];
       for (const c of opts)
         parts.push([

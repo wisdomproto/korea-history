@@ -26,8 +26,9 @@ test('civil and certificate visual catalogs use source question references and v
       for (const figure of figures) {
         assert.ok(figure.topic && figure.explanation && figure.paths.length);
         for (const path of figure.paths) {
-          assert.match(path, /^\/(?:cbt-images|civil-exams)\/[\w./()-]+$/);
+          assert.match(path, /^\/(?:cbt-images|civil-exams|estate-exams)\/[\w./()-]+$/);
           assert.ok(!path.includes('..'));
+          if(path.startsWith('/estate-exams/'))assert.ok(fs.existsSync(new URL(`../public${path}`,import.meta.url)));
         }
       }
     }

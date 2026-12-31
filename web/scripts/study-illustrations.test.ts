@@ -15,7 +15,7 @@ test('all reviewed civil, computer, beauty and safety units have a matching illu
   let units = 0, pools = 0;
   const missing: string[] = [];
   function check(pool: PoolData, section?: string) {
-    const grouped = groupPoolConcepts(pool, section ? `${pool.stem.startsWith('미용사') ? '미용' : pool.stem === '산업안전기사' ? '산안' : '컴활'}-${section}` : undefined);
+    const grouped = groupPoolConcepts(pool, section ? `${pool.stem.startsWith('미용사') ? '미용' : pool.stem === '산업안전기사' ? '산안' : /^공인중개사-/.test(pool.stem) ? '중개' : '컴활'}-${section}` : undefined);
     for (const unit of grouped.length ? grouped : [{title: '전체 개념'}]) {
       units++;
       const picture = chapterIllustration(pool.stem, unit.title, section);
@@ -25,7 +25,7 @@ test('all reviewed civil, computer, beauty and safety units have a matching illu
     pools++;
   }
   for (const [stem, meta] of Object.entries(index)) {
-    if (/^컴퓨터활용능력-[12]급$|^미용사(?:일반|피부|네일)$|^산업안전기사$/.test(stem)) {
+    if (/^컴퓨터활용능력-[12]급$|^미용사(?:일반|피부|네일)$|^산업안전기사$|^공인중개사-[12]차$/.test(stem)) {
       const pool = read(meta.id);
       for (const section of certificateSections(stem)) check(certificateSectionPool(pool, section.id), section.title);
     } else if (/공무원|^psat-|^군무원|^경찰|^소방공개|^해양경찰/.test(stem) && meta.cards) check(read(meta.id));

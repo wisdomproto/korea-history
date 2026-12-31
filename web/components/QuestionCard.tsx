@@ -198,6 +198,7 @@ export default function QuestionCard({
       <p className="mb-4 text-[17px] font-bold leading-[28px] text-slate-800">
         {question.content}
       </p>
+      {question.sourceUrl && <div className="mb-3 text-xs text-slate-600"><a href={question.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-800 underline">한국산업인력공단 Q-Net 공식 문제지 · 공공누리 제1유형 ↗</a><p className="mt-1">원본 이미지에서 지문과 선지를 확인하세요. 텍스트 보기는 OCR 인식 결과입니다.</p></div>}
 
       {question.missingSharedPassage && <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-slate-800">
         <p>저장된 문제에 공통 지문이 빠져 있습니다. 원래 {question.missingSharedPassage.originalNumber}번 문제를 함께 확인해 주세요.</p>
@@ -211,7 +212,7 @@ export default function QuestionCard({
       ))}
 
       {/* Choices */}
-      <div className={question.fullQuestionImage && !question.choices.some(Boolean) && !question.choiceImages?.some(Boolean) ? "grid grid-cols-4 gap-2 mb-4" : "space-y-2 mb-4"}>
+      <div className={question.fullQuestionImage && !question.choices.some(Boolean) && !question.choiceImages?.some(Boolean) ? `grid ${question.choiceCount === 5 ? "grid-cols-5" : "grid-cols-4"} gap-2 mb-4` : "space-y-2 mb-4"}>
         {question.choices.slice(0,question.choiceCount).map((choice, i) => {
           const choiceNum = i + 1;
           const isChoiceCorrect = choiceNum === question.correctAnswer;
@@ -305,7 +306,7 @@ export default function QuestionCard({
               <div className="flex items-center gap-2 mb-3">
                 <GameIcon name="book" size={34}/>
                 <span className="text-sm font-black text-slate-800">{question.choiceReasons ? "선지별 해설" : "해설"}</span>
-                {question.answerSource && <a href={question.answerSource} className="ml-auto text-xs text-teal-800 underline" target="_blank" rel="noopener noreferrer">인사혁신처 최종정답 ↗</a>}
+                {question.answerSource && <a href={question.answerSource} className="ml-auto text-xs text-teal-800 underline" target="_blank" rel="noopener noreferrer">{question.sourceUrl ? "Q-Net 최종정답" : "인사혁신처 최종정답"} ↗</a>}
               </div>
               {question.choiceReasons ? <ol className="space-y-2">
                 {question.choiceReasons.map((reason,i) => {

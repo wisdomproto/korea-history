@@ -15,15 +15,15 @@ const output = new URL('../public/study-visuals/', import.meta.url);
 fs.mkdirSync(output, { recursive: true });
 const selectedStems = new Set(process.argv.slice(2));
 const manifest = selectedStems.size ? read('../lib/study-visual-index.json') : {};
-const totals = { computer: { questions: 0, figures: 0 }, civil: { questions: 0, figures: 0 }, beauty: { questions: 0, figures: 0 }, safety: { questions: 0, figures: 0 } };
-const linkedStems = { computer: new Set(), civil: new Set(), beauty: new Set(), safety: new Set() };
+const totals = { computer: { questions: 0, figures: 0 }, civil: { questions: 0, figures: 0 }, beauty: { questions: 0, figures: 0 }, safety: { questions: 0, figures: 0 }, estate: { questions: 0, figures: 0 } };
+const linkedStems = { computer: new Set(), civil: new Set(), beauty: new Set(), safety: new Set(), estate: new Set() };
 
 // Attached figures are inspected individually. Text passages remain linked through their source question.
 const beautyFigures = new Set(['jc20090927:4','jc20090927:9','jc20090329:44','jc20080203:11','jc20070401:11','jc20050717:15','jc20041010:1','jc20080330:2','jm20111009:19','jc20101003:1','jc20090329:15','jc20080203:13','jc20080203:15','k420141116:20']);
 
 function imagePath(image) {
   const url = image?.url ?? '';
-  if (/^\/civil-exams\/[\w./-]+$/.test(url) && !url.includes('..')) return url;
+  if (/^\/(?:civil|estate)-exams\/[\w./-]+$/.test(url) && !url.includes('..')) return url;
   if (!URL.canParse(url)) return '';
   const path = new URL(url).pathname;
   return /^\/cbt-images\/[\w./()-]+$/.test(path) && !path.includes('..') ? path : '';
@@ -45,23 +45,28 @@ for (const stem of Object.keys(index)) {
   const civil = /공무원|^psat-|^군무원|^경찰|^소방공개|^해양경찰/.test(stem);
   const beauty = /^미용사(?:일반|피부|네일)$/.test(stem);
   const safety = stem === '산업안전기사';
-  if (!computer && !civil && !beauty && !safety) continue;
+  const estate = /^공인중개사-[12]차$/.test(stem);
+  if (!computer && !civil && !beauty && !safety && !estate) continue;
   const file = new URL(`../.exam-sources/pools/${stem}.json`, import.meta.url);
   if (!fs.existsSync(file)) continue;
-  const category = computer ? 'computer' : beauty ? 'beauty' : safety ? 'safety' : 'civil';
+  const category = computer ? 'computer' : beauty ? 'beauty' : safety ? 'safety' : estate ? 'estate' : 'civil';
   const catalog = {};
   const papers = JSON.parse(fs.readFileSync(file, 'utf8'));
   const safetyReview = safety ? await import('./cert-industrial-safety-review.mjs') : undefined;
-  const certificateRows = beauty ? (await import('./cert-beauty-review.mjs')).reviewBeautyCertification(stem, papers).rows : safetyReview ? safetyReview.reviewIndustrialSafety(papers).rows : {};
-  const certificateFigures = safetyReview?.safetyFigures ?? beautyFigures;
+  const estateReview = estate ? await import('./cert-estate-review.mjs') : undefined;
+  const certificateRows = beauty ? (await import('./cert-beauty-review.mjs')).reviewBeautyCertification(stem, papers).rows : safetyReview ? safetyReview.reviewIndustrialSafety(papers).rows : estateReview ? estateReview.reviewEstate(stem, papers).rows : {};
+  const certificateFigures = safetyReview?.safetyFigures ?? estateReview?.estateFigures ?? beautyFigures;
   for (const paper of papers) {
-    if (beauty || safety) {
+    if (beauty || safety || estate) {
       for (const question of paper.questions) {
         const key = `${paper.exam_id}:${question.number}`;
         if (!certificateFigures.has(key)) continue;
         const correctChoice = question.choices.find(choice => choice.number === question.correct_answer);
         const paths = [...new Set([...(question.images ?? []), ...(correctChoice?.images ?? [])].map(imagePath).filter(Boolean))];
-        const rows = (certificateRows[paper.exam_id] ?? []).filter(row => row[0] === question.number && (row[1]?.includes(1) || (!question.images?.length && correctChoice?.images?.length && row[1]?.includes(correctChoice.number + 1))));
+        const matchingRows = (certificateRows[paper.exam_id] ?? []).filter(row => row[0] === question.number && (row[1]?.includes(1) || (!question.images?.length && correctChoice?.images?.length && row[1]?.includes(correctChoice.number + 1))));
+        // Real-estate passes place each independently reviewed illustration explanation first.
+        // OCR of the full source page also matches incidental terms, which are not diagram captions.
+        const rows = estate ? matchingRows.slice(0,1) : matchingRows;
         if (!paths.length || !rows.length) continue;
         const figures = [];
         for (const [, , topic, explanation] of rows) {

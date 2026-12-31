@@ -8,6 +8,7 @@
  */
 
 import { mergeNational, nationalExam } from "./national-exams";
+import { mergeEstateExams, estateExam } from "./estate-exams";
 import civilQuestionCorrections from "./civil-question-corrections.json";
 
 const R2_PUBLIC_URL =
@@ -59,6 +60,7 @@ export interface CbtQuestion {
   choiceReasons?: string[];
   originalText?: string;
   answerSource?: string;
+  sourceUrl?: string;
 }
 
 export interface CbtExamData {
@@ -81,7 +83,7 @@ function buildUrl(stem: string, suffix: string): string {
  * CBT 시험 카테고리의 매니페스트 (회차 목록).
  */
 export async function getCbtManifest(stem: string): Promise<CbtCategoryManifest | null> {
-  return mergeNational(stem, await remoteManifest(stem));
+  return mergeEstateExams(stem, mergeNational(stem, await remoteManifest(stem)));
 }
 
 async function remoteManifest(stem: string): Promise<CbtCategoryManifest | null> {
@@ -103,6 +105,9 @@ async function remoteManifest(stem: string): Promise<CbtCategoryManifest | null>
 
 // The source mistyped the month as 26. Seoul's 2016-369 notice confirms June 25.
 function correctExamDate<T extends CbtExamMeta>(exam: T): T {
+  // The source used the 2011 real-estate results date instead of the exam date.
+  // https://www.goesan.go.kr/gsat/selectBbsNttView.do?bbsNo=190&integrDeptCode=&key=802&nttNo=29183
+  if (/^g[12]20111123$/.test(exam.exam_id)) return {...exam,date:"2011-10-23",label:exam.label.replace("2011-11-23","2011-10-23")};
   if (exam.exam_id !== "v920162625") return exam;
   return {...exam, date: "2016-06-25", label: exam.label.replace("1970-01-01", "2016-06-25")};
 }
@@ -139,7 +144,7 @@ function rewriteImageUrls(data: CbtExamData): CbtExamData {
  * 이미지 URL은 R2 미러로 자동 교체 (cbtbank.kr 403 차단 우회).
  */
 export async function getCbtExam(stem: string, examId: string): Promise<CbtExamData | null> {
-  const local = nationalExam(stem, examId);
+  const local = estateExam(stem, examId) ?? nationalExam(stem, examId);
   if (local) return local;
   const url = buildUrl(stem, `exams/${examId}.json`);
   try {

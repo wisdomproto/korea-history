@@ -25,6 +25,7 @@ import {commonCivilFor} from "@/lib/common-civil";
 import { archivedRow } from "@/lib/national-archive";
 import { civilQuestionMeta, civilQuizJsonLd } from "@/lib/civil-seo";
 import { breadcrumbJsonLd } from "@/lib/seo";
+import { certificateSectionFor, certificateSections } from "@/lib/cert-sections";
 
 // 잠재 prerender 폭발 (수만개) 방지 — generateStaticParams 없이 첫 요청만 SSR + ISR 캐시.
 // (force-dynamic은 의도와 반대로 캐시를 꺼 봇 크롤마다 함수 재실행 → 제거)
@@ -120,7 +121,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
   }
 
   // 자동 가이드 매칭 (수동 노트 없을 때, 730 stem 자동 분류)
-  if (relatedNotes.length === 0 && stem && !cbtQ.originalText) {
+  if (relatedNotes.length === 0 && stem && (!cbtQ.originalText || cbtQ.sourceUrl)) {
     const autoMatched = await getAutoRelatedTopicsForQuestion(stem, examId, qNum);
     if (autoMatched.length > 0) {
       const autoMeta = await getAutoMeta(stem);
@@ -133,6 +134,11 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
         href: `${exam.routes.main}/${subject.slug}#topic-${m.topicId}`,
       }));
     }
+  }
+  if (stem && /^공인중개사-[12]차$/.test(stem) && poolFor(stem)) {
+    const sectionId=certificateSectionFor({stem,dates:[[examId,examData.date]]},0,qNum);
+    const section=certificateSections(stem).find(item=>item.id===sectionId);
+    if(section) relatedNotes=[{id:`estate-${section.id}`,title:`${section.title} 요약노트`,eraLabel:section.title,sectionId:section.id,href:`${exam.routes.main}/${subject.slug}/notes?view=summary&paper=${encodeURIComponent(examId)}&no=${qNum}`}];
   }
 
   const total = examData.question_count;
