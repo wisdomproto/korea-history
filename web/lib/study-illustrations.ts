@@ -67,6 +67,21 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "소방설비기사전기분야") {
+    const sheet = "fire-electrical";
+    if (certSubject === "소방원론") {
+      if (/소화/.test(unitTitle)) return picture(sheet, 3, "소화기와 스프링클러 헤드");
+      if (/열전달|화재 거동|건축/.test(unitTitle)) return picture(sheet, 2, "화재 구획 내 연기층과 기류");
+      if (/전기화재/.test(unitTitle)) return picture(sheet, 5, "소방전기 보호 및 경보 장치");
+      return picture(sheet, 1, "연소의 세 가지 요소");
+    }
+    if (certSubject === "소방전기일반") return /제어|반도체/.test(unitTitle) ? picture(sheet, 5, "제어반과 릴레이") : picture(sheet, 4, "전원·저항·콘덴서와 코일 측정 실험");
+    if (certSubject === "소방관계법규") return /기본법|소방활동/.test(unitTitle) ? picture(sheet, 8, "소방용수시설 및 송수구 점검") : picture(sheet, 9, "소방시설의 안전관리와 점검");
+    if (/감지기/.test(unitTitle)) return picture(sheet, 6, "연기·열 감지기의 구조 예시");
+    if (/피난|방송|경보/.test(unitTitle)) return picture(sheet, 7, "피난구 유도등과 경보 기구");
+    if (/비상전원|수신기|전기보호/.test(unitTitle)) return picture(sheet, 5, "소방 수신기 및 릴레이 모듈");
+    return picture(sheet, 9, "소방설비 제어반 점검");
+  }
   if (stem === "전기공사산업기사") {
     const sheet = "electrical-construction-industrial";
     if (certSubject === "전기응용") {
