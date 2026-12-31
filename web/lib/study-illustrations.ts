@@ -1,3 +1,4 @@
+import { diatStem, diatIllustration } from "./diat-study";
 // Each position identifies a distinct, subject-specific panel in the generated
 // educational illustration sheets. Captions describe the scene, not test facts.
 type Illustration = { sheet: string; panel: number; alt: string };
@@ -67,6 +68,38 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (diatStem.test(stem)) return diatIllustration(unitTitle);
+  if (/^전산(?:회계|세무)-[12]급$/.test(stem)) {
+    if (certSubject === "원가회계") return /종합|개별|환산/.test(unitTitle) ? picture("accounting",6,"개별·종합원가 계산") : picture("accounting",5,"제조원가 구성");
+    if (certSubject === "세무회계") return /법인세|세무조정|손금/.test(unitTitle) ? picture("accounting",9,"법인세 세무조정") : /소득세|원천징수|연말정산/.test(unitTitle) ? picture("accounting",8,"소득세와 원천징수") : picture("accounting",7,"부가가치세 매출·매입 구조");
+    if (/재고|매출원가/.test(unitTitle)) return picture("accounting",2,"재고와 매출원가 계산");
+    if (/유형자산|감가상각/.test(unitTitle)) return picture("accounting",3,"유형자산 감가상각");
+    if (/결산|선급|미지급|발생주의/.test(unitTitle)) return picture("accounting",4,"결산 수정 분개");
+    return picture("accounting",1,"회계 거래와 재무제표의 연결");
+  }
+  if (/^제[과빵]기능사$/.test(stem)) {
+    if (/페이스트리|파이|층/.test(unitTitle)) return picture("baking",6,"접기와 유지층을 이용한 페이스트리 구조");
+    if (/발효|팽창/.test(unitTitle)) return picture("baking",7,"반죽의 발효와 팽창");
+    if (/전분|노화/.test(unitTitle)) return picture("baking",8,"전분의 호화와 노화 과정");
+    if (/유지|산패/.test(unitTitle)) return picture("baking",9,"유지의 가열과 산패");
+    if (certSubject === "과자류 제조") return picture("baking",1,"과자 반죽 제조 공정");
+    if (certSubject === "빵류 제조") return picture("baking",2,"제빵 제조 공정");
+    if (certSubject === "재료과학") return picture("baking",3,"제과제빵 재료와 물성");
+    if (certSubject === "영양") return picture("baking",4,"영양소 분류");
+    return picture("baking",5,"식품 위생 관리");
+  }
+  if (stem === "한식조리기능사") {
+    const title = `${certSubject ?? ""} ${unitTitle}`;
+    if (/식중독|자연독/.test(unitTitle)) return picture("korean-cooking", 1, "날달걀과 닭고기의 미생물 오염 경로");
+    if (/위생 관리|법규|감염병/.test(unitTitle)) return picture("korean-cooking", 2, "손 씻기와 날것·익힌 식재료의 분리");
+    if (/환경|작업 보건|공중보건/.test(unitTitle)) return picture("korean-cooking", 9, "환기·검수·세척 공간을 갖춘 조리시설");
+    if (/구성|영양/.test(unitTitle)) return picture("korean-cooking", 5, "쌀·달걀·기름의 주요 영양소");
+    if (/물리|화학 변화/.test(unitTitle)) return picture("korean-cooking", 4, "가열에 따른 전분 입자의 팽윤과 호화");
+    if (/원리|한식/.test(unitTitle)) return picture("korean-cooking", 7, "습열 조리와 건열 조리");
+    if (/급식|시설|구매|원가/.test(unitTitle)) return picture("korean-cooking", 9, "식재료 검수부터 세척까지의 작업 공간");
+    if (/식재료|보관|식품위생/.test(title)) return picture("korean-cooking", 3, "식품 중심온도 확인과 냉장 보관");
+    return picture("korean-cooking", 8, "밥과 국, 여러 반찬을 갖춘 전통 상차림 예시");
+  }
   if (/^정보보안(?:산업)?기사$/.test(stem)) {
     const subject = certSubject ?? "";
     if (/클라우드|가상화|컨테이너/.test(unitTitle)) return picture("security-engineer", 7, "클라우드와 컨테이너의 보안 환경");

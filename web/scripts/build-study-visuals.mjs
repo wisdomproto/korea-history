@@ -65,6 +65,42 @@ function readableSize(path) {
 
 for (const stem of Object.keys(index)) {
   if (selectedStems.size && !selectedStems.has(stem)) continue;
+  if (stem === '한식조리기능사' || /^제[과빵]기능사$|^전산(?:회계|세무)-[12]급$/.test(stem)) {
+    const file = new URL(`../.exam-sources/pools/${stem}.json`, import.meta.url);
+    if (!fs.existsSync(file)) continue;
+    const source = stem === '한식조리기능사'
+      ? (await import('./cert-korean-cooking-review.mjs')).cookingReviewedFigures
+      : /^제[과빵]기능사$/.test(stem)
+      ? (await import('./cert-baking-review.mjs')).bakingReviewedFigureNotes
+      : (await import('./cert-accounting-review.mjs')).accountingReviewedFigures;
+    const catalog = {};
+    for (const paper of JSON.parse(fs.readFileSync(file, 'utf8'))) {
+      for (const question of paper.questions) {
+        const key = `${paper.exam_id}:${question.number}`;
+        const figure = source.get(key);
+        if (!figure) continue;
+        const paths = [...(question.images ?? []), ...question.choices.flatMap(choice => choice.images ?? [])].map(imagePath).filter(Boolean);
+        if (paths.length) catalog[key] = [{ topic: Array.isArray(figure) ? figure[0] : figure.topic ?? figure.title, explanation: Array.isArray(figure) ? figure[1] : figure.body, paths }];
+      }
+    }
+    const id = index[stem].id;
+    manifest[id] = Object.keys(catalog).length;
+    fs.writeFileSync(new URL(`${id}.json`, output), JSON.stringify(catalog));
+    continue;
+  }
+  if (stem === 'diat-정보통신상식') {
+    const file = new URL(`../.exam-sources/pools/${stem}.json`, import.meta.url);
+    if (!fs.existsSync(file)) continue;
+    const { diatSourceFigures } = await import('./cert-diat-review.mjs');
+    const catalog = diatSourceFigures(JSON.parse(fs.readFileSync(file, 'utf8')));
+    const id = index[stem].id;
+    manifest[id] = Object.keys(catalog).length;
+    fs.writeFileSync(new URL(`${id}.json`, output), JSON.stringify(catalog));
+    totals.computer.questions += Object.keys(catalog).length;
+    totals.computer.figures += Object.values(catalog).flat().length;
+    linkedStems.computer.add(stem);
+    continue;
+  }
   const computer = /^컴퓨터활용능력-[12]급$/.test(stem);
   const civil = /공무원|^psat-|^군무원|^경찰|^소방공개|^해양경찰/.test(stem);
   const beauty = /^미용사(?:일반|피부|네일)$/.test(stem);

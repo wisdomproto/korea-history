@@ -12,6 +12,7 @@ import { mergeEstateExams, estateExam } from "./estate-exams";
 import { informationCraftManifest } from "./information-craft-exams";
 import { securityAssociateManifest } from "./security-associate-exams";
 import civilQuestionCorrections from "./civil-question-corrections.json";
+import accountingExamDates from "./accounting-exam-dates.json";
 
 const R2_PUBLIC_URL =
   process.env.R2_PUBLIC_URL || "https://pub-777d764118c647a2a715fb0b17072419.r2.dev";
@@ -107,6 +108,13 @@ async function remoteManifest(stem: string): Promise<CbtCategoryManifest | null>
 
 // The source mistyped the month as 26. Seoul's 2016-369 notice confirms June 25.
 function correctExamDate<T extends CbtExamMeta>(exam: T): T {
+  const accountingRound = /^h([1-4])110(\d{2,3})00$/.exec(exam.exam_id);
+  if (accountingRound) {
+    const round = Number(accountingRound[2]);
+    const names = ["전산회계 1급", "전산회계 2급", "전산세무 2급", "전산세무 1급"];
+    const date = (accountingExamDates as Record<string,string>)[String(round)] ?? "";
+    return {...exam, date, label: `${names[Number(accountingRound[1])-1]} 제${round}회${date ? ` (${date})` : ""}`};
+  }
   // The source used the 2011 real-estate results date instead of the exam date.
   // https://www.goesan.go.kr/gsat/selectBbsNttView.do?bbsNo=190&integrDeptCode=&key=802&nttNo=29183
   if (/^g[12]20111123$/.test(exam.exam_id)) return {...exam,date:"2011-10-23",label:exam.label.replace("2011-11-23","2011-10-23")};

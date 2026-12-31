@@ -7,6 +7,13 @@ type Curriculum = { width?: number; ends?: number[]; sections: Section[]; order?
 
 const sections = (titles: string[]) => titles.map((title, index) => ({ id: `s${index + 1}`, title }));
 const curricula: Record<string, Curriculum> = {
+  "전산회계-1급": { ends: [8, 12, 15], sections: sections(["재무회계", "원가회계", "세무회계"]) },
+  "전산회계-2급": { ends: [15], sections: sections(["회계원리"]) },
+  "전산세무-1급": { ends: [5, 10, 15], sections: sections(["재무회계", "원가회계", "세무회계"]) },
+  "전산세무-2급": { ends: [5, 10, 15], sections: sections(["재무회계", "원가회계", "세무회계"]) },
+  "한식조리기능사": { ends: [15, 30, 50, 60], sections: sections(["식품위생 및 법규", "식품학", "조리이론 및 원가관리", "공중보건"]) },
+  "제빵기능사": { ends: [15, 30, 45, 50, 60], sections: sections(["과자류 제조", "빵류 제조", "재료과학", "영양", "식품위생"]) },
+  "제과기능사": { ends: [15, 30, 45, 50, 60], sections: sections(["과자류 제조", "빵류 제조", "재료과학", "영양", "식품위생"]) },
   "컴퓨터활용능력-1급": { width: 20, sections: sections(["컴퓨터 일반", "스프레드시트 일반", "데이터베이스 일반"]) },
   "컴퓨터활용능력-2급": { width: 20, sections: sections(["컴퓨터 일반", "스프레드시트 일반"]) },
   "미용사일반": { ends: [20,30,40,50,60], sections: sections(["미용이론", "공중보건학", "소독학", "피부학·화장품학", "공중위생관리법규"]) },
@@ -50,6 +57,17 @@ export function certificateSectionFor(pool: Pick<PoolData, "stem" | "dates">, pa
   const curriculum = curricula[pool.stem];
   const date = pool.dates[paper]?.[1];
   if (!curriculum || !date || !Number.isInteger(number) || number < 1) return undefined;
+  if (pool.stem === "제빵기능사" && pool.dates[paper][0] === "j820090712") return number <= 15 ? "s2" : number <= 30 ? "s3" : number <= 35 ? "s4" : number <= 45 ? "s5" : "s1";
+  if (pool.stem === "전산회계-1급" && number === 13) {
+    const session = Number(pool.dates[paper][0].slice(5, -2));
+    if (session <= 56 && session !== 55 && session !== 27) return "s2";
+  }
+  if (pool.stem === "전산회계-1급" && number === 9 && ["h111005300", "h111005100", "h111005000", "h111003800"].includes(pool.dates[paper][0])) return "s1";
+  if (pool.stem === "전산세무-2급" && pool.dates[paper][0] === "h311003900") {
+    if (number === 2) return "s3";
+    if (number === 4) return "s2";
+    if (number === 9 || number === 15) return "s1";
+  }
   if (pool.stem === "미용사네일") {
     const mixed = (beautyNailSections as Record<string, number[]>)[pool.dates[paper][0]];
     if (mixed) return curriculum.sections[mixed[number - 1] - 1]?.id;

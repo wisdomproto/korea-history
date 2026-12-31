@@ -1,3 +1,7 @@
+import { reviewBaking, bakingInvalidQuestions } from "./cert-baking-review.mjs";
+import { reviewAccounting } from "./cert-accounting-review.mjs";
+import { reviewDiat } from "./cert-diat-review.mjs";
+import { reviewKoreanCooking } from "./cert-korean-cooking-review.mjs";
 import * as studyPolicy from '../lib/national-study-policy.ts';
 const { studyUnit } = studyPolicy.default ?? studyPolicy;
 import { skills } from './pool-cues.mjs';
@@ -352,6 +356,47 @@ function dataAnalysisTopic(name){
 }
 
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
+  if(addConcepts && /^전산(?:회계|세무)-[12]급$/.test(pool.stem)) {
+    const review = reviewAccounting(pool.stem,papers);
+    const invalid = new Set(review.invalidQuestions);
+    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>invalid.has(`${paper.exam_id}:${q.number}`)).map(q=>[p,q.number]));
+    const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
+    result.pool.invalidQuestions=invalidQuestions;
+    return result;
+  }
+  if(addConcepts && /^제[과빵]기능사$/.test(pool.stem)) {
+    const review = reviewBaking(papers);
+    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>bakingInvalidQuestions.has(`${paper.exam_id}:${q.number}`)).map(q=>[p,q.number]));
+    for(const [p,n] of invalidQuestions){
+      const id=papers[p].exam_id;
+      review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
+    }
+    const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
+    result.pool.invalidQuestions=invalidQuestions;
+    return result;
+  }
+  if(addConcepts && /^diat-정보통신상식(?:구)?$/.test(pool.stem)) {
+    const review = reviewDiat(papers);
+    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제\s*오류|오류 신고|복수\s*정답|정답 없음|그림파일이 없습니다/.test(q.text??'')).map(q=>[p,q.number]));
+    for(const [p,n] of invalidQuestions){
+      const id=papers[p].exam_id;
+      review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
+    }
+    const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true});
+    result.pool.invalidQuestions=invalidQuestions;
+    return result;
+  }
+  if(addConcepts && pool.stem === '한식조리기능사') {
+    const review = reviewKoreanCooking(papers);
+    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류|오류 신고|복수\s*정답|정답 없음|그림파일이 없습니다/.test(q.text??'') || `${paper.exam_id}:${q.number}` === 'ja20110213:33').map(q=>[p,q.number]));
+    for(const [p,n] of invalidQuestions){
+      const id=papers[p].exam_id;
+      review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
+    }
+    const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
+    result.pool.invalidQuestions=invalidQuestions;
+    return result;
+  }
   if(addConcepts&&['전기기능사','전기기사','전기산업기사','전기공사기사','전기공사산업기사','소방설비기사전기분야','소방설비기사기계분야','소방설비산업기사전기','소방설비산업기사기계','위험물산업기사','위험물기능사','건설안전기사','건설안전산업기사','산업안전산업기사','정보처리기사','정보처리기사구','정보처리산업기사','정보처리기능사','정보처리기능사-실기베타','정보보안기사','정보보안산업기사'].includes(pool.stem)){
     const review=pool.stem==='정보보안산업기사'?reviewSecurityAssociate(papers):pool.stem==='정보보안기사'?reviewSecurity(papers):pool.stem==='정보처리기능사'?reviewInformationCraft(papers):pool.stem==='정보처리기능사-실기베타'?reviewInformationCraftPractical(papers):pool.stem==='정보처리산업기사'?reviewInformationAssociate(papers):/^정보처리기사(?:구)?$/.test(pool.stem)?reviewInformationEngineer(papers):pool.stem==='산업안전산업기사'?reviewIndustrialAssociate(papers):pool.stem==='건설안전산업기사'?reviewConstructionSafetyIndustrial(papers):pool.stem==='건설안전기사'?reviewConstructionSafety(papers):pool.stem==='위험물기능사'?reviewHazmatCraft(papers):pool.stem==='위험물산업기사'?reviewHazmat(papers):pool.stem==='소방설비산업기사기계'?reviewFireIndustrialMechanical(papers):pool.stem==='소방설비산업기사전기'?reviewFireIndustrial(papers):pool.stem==='소방설비기사기계분야'?reviewFireMechanical(papers):pool.stem==='소방설비기사전기분야'?reviewFireElectrical(papers):pool.stem==='전기공사산업기사'?reviewElectricalConstructionIndustrial(papers):pool.stem==='전기공사기사'?reviewElectricalConstruction(papers):pool.stem==='전기산업기사'?reviewElectricalIndustrial(papers):pool.stem==='전기기사'?reviewElectricalEngineer(papers):reviewElectrician(papers);
     for(const paper of papers){

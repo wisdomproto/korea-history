@@ -31,6 +31,8 @@ function hashId(s: string): number {
  * 추출 못하면 0.
  */
 function extractExamNumber(label: string, examId: string): number {
+  const accountingRound = /^h[1-4]110(\d{2,3})00$/.exec(examId);
+  if (accountingRound) return Number(accountingRound[1]);
   const nationalDate = /^(?:g3|w9|cy|cz)(20\d{6})$/.exec(examId);
   if (nationalDate) return Number(nationalDate[1]);
   // examId 형태가 g120241026 같은 패턴이면 마지막 8자 (날짜) 제외 앞 1~2자

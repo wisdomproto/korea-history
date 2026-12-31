@@ -1,3 +1,4 @@
+import { diatDiagrams } from "@/lib/diat-study";
 import { useState, type ReactNode } from "react";
 import styles from "./study-visual.module.css";
 import { MechanicalStructure, type MechanicalKind } from "./MechanicalStructure";
@@ -29,6 +30,10 @@ type Diagram = {
 };
 
 const diagrams: Diagram[] = [
+  ...diatDiagrams,
+  {id:"cooking-starch",subject:/한식조리기능사/,topic:/전분 호화/,title:"전분의 호화와 노화",steps:["전분 + 물","가열 · 팽윤","호화","냉각·저장","노화"],explanation:"물과 열에 의해 전분이 팽윤하고 구조가 변한다. 저장하면 일부 분자가 재결합한다."},
+  {id:"cooking-heat",subject:/한식조리기능사/,topic:/열 전달|조리법 분류/,title:"가열 방식 비교",table:[["전도","팬에서 식재료로 열 전달"],["대류","물·공기의 이동"],["복사","전자기파로 열 전달"],["복합","건열 가열 뒤 습열 조리"]],explanation:"조리 목적에 따라 열 전달 방식과 건열·습열 조리를 선택한다."},
+  {id:"cooking-yield",subject:/한식조리기능사/,topic:/발주량|재고 계산/,title:"폐기율을 반영한 식재료 구매",steps:["폐기율 20%","가식률 80%","가식부 8kg 필요","8 ÷ 0.8 = 10kg 구매"],explanation:"가식부 필요량을 가식률의 소수로 나누어 발주량을 계산한다."},
   { id: "security-permission", subject: /^정보보안(?:산업)?기사$/, topic: /파일 권한|파일 접근|권한 비트|chmod|umask|퍼미션/, title: "유닉스 파일 권한과 8진수", table: [["권한", "값", "의미"], ["r", "4", "읽기"], ["w", "2", "쓰기"], ["x", "1", "실행 또는 디렉터리 탐색"], ["rwx", "7", "세 권한 모두"]], explanation: "소유자·그룹·기타 사용자에게 각각 권한 조합을 부여한다. 디렉터리는 일반 파일과 권한의 세부 동작이 다르다." },
   { id: "security-cloud", subject: /^정보보안(?:산업)?기사$/, topic: /IaaS|PaaS|SaaS|클라우드|컨테이너/, title: "클라우드 서비스 모델", table: [["모델", "제공자 관리 범위 예시", "고객 관리 범위 예시"], ["IaaS", "물리 인프라·가상화", "게스트 OS·앱·데이터"], ["PaaS", "인프라·런타임", "앱·데이터·권한"], ["SaaS", "응용 서비스까지", "계정·데이터 접근"]], explanation: "책임 범위는 서비스 계약과 기능에 따라 달라진다. 모든 서비스에서 접근권한과 데이터 보호 설정을 확인한다." },
   { id: "security-osi", subject: /^정보보안(?:산업)?기사$/, topic: /OSI|TCP.?IP|프로토콜 계층/, title: "OSI와 TCP/IP 계층 대응", informationStructure: "network", explanation: "OSI의 표현·세션·응용 기능은 TCP/IP 응용 계층에 대응한다. 장비와 프로토콜이 어느 계층에서 동작하는지 구별한다." },

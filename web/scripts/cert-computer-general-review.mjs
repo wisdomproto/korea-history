@@ -244,11 +244,11 @@ function imageText(image, ocrDir){
  try {const name=decodeURIComponent(new URL(image.url).pathname.split('/').at(-1)); if(!/^[\w().-]+$/.test(name))return '';return fs.readFileSync(path.join(ocrDir,name+'.txt'),'utf8').trim();}catch{return '';}
 }
 const cleaned=text=>(text??'').normalize('NFC').replace(/\s+/g,' ').trim();
-export function reviewComputerGeneral(papers,{ocrDir=path.resolve('.exam-sources/pools/ocr')}={}){
+export function reviewComputerGeneral(papers,{ocrDir=path.resolve('.exam-sources/pools/ocr'),questionFilter=q=>q.number<=20}={}){
  const rows={},audit={questions:0,choices:0,matched:0,matchedPositions:0,images:0,missingImages:0,visualQuestions:0,directTextQuestions:0,unmatched:[],unmatchedPositions:[],matchedOnlyInExplanation:[]};
  for(const paper of papers){
   const result=rows[paper.exam_id]=[];
-  for(const q of paper.questions.filter(q=>q.number<=20)){
+  for(const q of paper.questions.filter(questionFilter)){
    audit.questions++; audit.choices+=q.choices.length;
    const ocr=items=>(items??[]).map(item=>{audit.images++;const t=imageText(item,ocrDir);if(!t)audit.missingImages++;return t;}).join(' ');
    const fields=[[0,cleaned(q.text)],[1,ocr(q.images)],...q.choices.map(c=>[c.number+1,cleaned(c.text+' '+ocr(c.images))])];
