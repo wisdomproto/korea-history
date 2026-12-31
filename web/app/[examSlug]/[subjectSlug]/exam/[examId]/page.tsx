@@ -1,6 +1,7 @@
 import { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
 import { getExamTypeBySlug, getSubjectBySlug } from "@/lib/exam-types";
+import { informationCraftExamUrl } from "@/lib/information-craft-exams";
 import { getCbtExam } from "@/lib/cbt-data";
 import {
   isHistorySubject,
@@ -47,6 +48,9 @@ export default async function CbtExamRoundPage({ params }: PageProps) {
     exam.subjects.selectable?.find((r) => r.subjectId === subject.id);
   const stem = ref?.stem ?? subject.questionPool?.stem;
   if (!stem) notFound();
+
+  const externalUrl = informationCraftExamUrl(stem, examId);
+  if (externalUrl) redirect(externalUrl);
 
   // Verify the round actually exists, then redirect.
   const examData = await getCbtExam(stem, examId);

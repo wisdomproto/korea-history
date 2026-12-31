@@ -13868,6 +13868,44 @@
       }
     },
     {
+      "id": "cert-information-craft",
+      "slug": "정보처리기능사",
+      "label": "정보처리기능사",
+      "shortLabel": "정보처리기능사",
+      "icon": "💻",
+      "category": "cert",
+      "subcategory": "cert-it",
+      "status": "live",
+      "highlight": false,
+      "featured": false,
+      "order": 324,
+      "popularityScore": 50,
+      "audience": [],
+      "subjects": {
+        "required": [],
+        "selectable": [
+          {
+            "subjectId": "subj-정보처리기능사",
+            "status": "live",
+            "stem": "정보처리기능사"
+          }
+        ]
+      },
+      "description": "정보처리기능사 과거 필기 시험 43회차 및 과목별 학습노트.",
+      "seo": {
+        "title": "정보처리기능사 기출 — 기출노트",
+        "description": "정보처리기능사 과거 필기 기출 43회차와 요약노트, 빈칸 도전.",
+        "keywords": [
+          "정보처리기능사",
+          "정보처리기능사 기출"
+        ]
+      },
+      "routes": {
+        "main": "/정보처리기능사",
+        "exam": "/정보처리기능사/exam"
+      }
+    },
+    {
       "id": "cert-auto-1ixeb5",
       "slug": "정보처리기능사-실기베타",
       "label": "정보처리기능사 실기(베타)",

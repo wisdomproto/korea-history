@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Metadata } from "next";
 import { getExamTypeBySlug, getSubjectBySlug } from "@/lib/exam-types";
+import { informationCraftExamUrl } from "@/lib/information-craft-exams";
 import { getCbtExam, getCbtManifest } from "@/lib/cbt-data";
 import {
   isHistorySubject,
@@ -74,6 +75,9 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
     exam.subjects.selectable?.find((r) => r.subjectId === subject.id);
   const stem = archiveStem(exam.slug,subject.id,ref?.stem ?? subject.questionPool?.stem);
   if (!stem) notFound();
+
+  const externalUrl = informationCraftExamUrl(stem, examId);
+  if (externalUrl) redirect(externalUrl);
 
   const [manifest, examData] = await Promise.all([
     getCbtManifest(stem),

@@ -14,6 +14,8 @@ const curricula: Record<string, Curriculum> = {
   "미용사네일": { ends: [7,14,21,28,35,50,60], sections: sections(["공중보건학", "소독학", "피부학", "공중위생관리법규", "화장품학", "네일미용개론", "네일미용기술"]) },
   "정보처리기사": { ends: [40,60,80,100], sections: sections(["소프트웨어 개발", "데이터베이스 구축", "프로그래밍 언어 활용", "정보시스템 구축관리"]) },
   "정보처리산업기사": { width: 20, sections: sections(["데이터베이스", "전자계산기 구조", "시스템 분석 및 설계", "운영체제", "정보통신개론"]) },
+  "정보처리기능사": { ends: [20,30,50,60], sections: sections(["전자계산기 일반", "패키지 활용", "PC 운영체제", "정보통신 일반"]) },
+  "정보처리기능사-실기베타": { width: 5, sections: sections(["데이터베이스", "신기술 동향", "전산 영어"]) },
   "정보처리기사구": { width: 20, sections: sections(["데이터베이스", "전자계산기 구조", "운영체제", "소프트웨어 공학", "데이터 통신"]) },
   "산업안전기사": { width: 20, sections: sections(["산업재해 예방 및 안전보건교육", "인간공학 및 위험성 평가·관리", "기계·기구 및 설비 안전 관리", "전기설비 안전 관리", "화학설비 안전 관리", "건설공사 안전 관리"]) },
   "전기기사": { width: 20, sections: sections(["전기자기학", "전력공학", "전기기기", "회로이론 및 제어공학", "전기설비기술기준"]) },
@@ -53,6 +55,15 @@ export function certificateSectionFor(pool: Pick<PoolData, "stem" | "dates">, pa
   if (pool.stem === "전기기능사") {
     const historical = (electricianSections as Record<string, number[]>)[pool.dates[paper][0]];
     if (historical) return curriculum.sections[historical[number - 1] - 1]?.id;
+  }
+  if (pool.stem === "정보처리기능사" && pool.dates[paper][0] === "j120010429") {
+    const blocks = [
+      [1,5,7,10,12,13,14,15,17,19,26,27,31,42,43,48,50,55,56,60],
+      [2,11,16,20,21,24,30,39,49,54],
+      [3,4,6,9,18,25,28,29,32,34,35,36,40,44,46,47,51,53,58],
+      [8,22,23,33,37,38,41,45,52,57,59],
+    ];
+    return curriculum.sections[blocks.findIndex(block => block.includes(number))]?.id;
   }
   const block = curriculum.ends ? curriculum.ends.findIndex(end => number <= end) : Math.floor((number - 1) / curriculum.width!);
   return curriculum.sections[curriculum.order ? curriculum.order(date)[block] : block]?.id;

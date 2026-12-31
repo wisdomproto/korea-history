@@ -9,6 +9,7 @@ import {
   getSubjectBySlug,
   getSubjectById,
 } from "@/lib/exam-types";
+import { informationCraftExamUrl } from "@/lib/information-craft-exams";
 import { getCbtManifest } from "@/lib/cbt-data";
 import BreadCrumb from "@/components/BreadCrumb";
 import RoundList, { type RoundListItem } from "@/components/RoundList";
@@ -122,8 +123,8 @@ export default async function SubjectLanding({ params }: PageProps) {
       ? previewRounds.map((r) => ({
           id: r.exam_id,
           label: r.label.replace(manifest.category.name + " ", ""),
-          href: `${baseUrl}/exam/${r.exam_id}`,
-          badge: `${r.question_count}문항`,
+          href: informationCraftExamUrl(stem ?? "", r.exam_id) ?? `${baseUrl}/exam/${r.exam_id}`,
+          badge: `${r.question_count}문항${stem === "정보처리기능사" ? " · 원본" : ""}`,
         }))
       : [];
 

@@ -67,13 +67,23 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
-  if (/^정보처리(?:산업)?기사(?:구)?$/.test(stem)) {
+  if (/^정보처리(?:산업)?기사(?:구)?$|^정보처리기능사(?:-실기베타)?$/.test(stem)) {
     const sheet = "information-engineer";
     const subject = certSubject ?? "";
+    if (/패키지 활용/.test(subject)) {
+      if (/스프레드시트/.test(unitTitle)) return picture("computer", 1, "컴퓨터와 스프레드시트 학습 환경");
+      return picture(sheet, 5, "데이터베이스와 테이블");
+    }
+    if (/신기술|전산 영어/.test(subject)) {
+      if (/보안/.test(unitTitle)) return picture(sheet, 9, "정보보호와 방화벽");
+      if (/네트워크|인터넷/.test(unitTitle)) return picture(sheet, 8, "네트워크와 서버");
+      if (/기억장치|저장 기술/.test(unitTitle)) return picture("computer", 1, "CPU와 기억장치");
+      return picture(sheet, 7, "컴퓨터와 프로그램");
+    }
     if (/데이터베이스/.test(subject)) return /트랜잭션|회복/.test(unitTitle) ? picture(sheet, 6, "트랜잭션과 데이터베이스 잠금") : picture(sheet, 5, "관계형 데이터베이스와 연결된 테이블");
-    if (/전자계산기 구조/.test(subject)) return picture("computer", 1, "CPU, 메모리와 저장장치");
+    if (/전자계산기 구조|전자계산기 일반/.test(subject)) return picture("computer", 1, "CPU, 메모리와 저장장치");
     if (/운영체제/.test(subject)) return picture(sheet, 7, "운영체제와 프로그램 실행");
-    if (/데이터 통신|정보통신개론/.test(subject)) return picture(sheet, 8, "라우터와 네트워크 연결");
+    if (/데이터 통신|정보통신개론|정보통신 일반/.test(subject)) return picture(sheet, 8, "라우터와 네트워크 연결");
     if (/프로그래밍/.test(subject)) return /네트워크/.test(unitTitle) ? picture(sheet, 8, "라우터와 네트워크 연결") : picture(sheet, 7, "프로그래밍 코드와 변수");
     if (/정보시스템/.test(subject)) return /보안|공격|암호/.test(unitTitle) ? picture(sheet, 9, "정보보호·방화벽과 안전한 서버") : picture(sheet, 8, "서버 인프라와 네트워크");
     if (/테스트|품질/.test(unitTitle)) return picture(sheet, 3, "테스트와 결함 분석");

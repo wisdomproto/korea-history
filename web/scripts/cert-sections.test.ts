@@ -25,6 +25,20 @@ test("historical electrician papers classify power engineering by learning topic
   assert.equal(certificateSectionFor(source, 1, 61), undefined);
 });
 
+test("the mixed 2001 information craft paper retains original numbers and subjects", () => {
+  const source = { stem: "정보처리기능사", dates: [["j120010429", "2001-04-29"], ["j120111009", "2011-10-09"]] as [string, string][] };
+  const counts = [0, 0, 0, 0];
+  for (let number = 1; number <= 60; number++) {
+    const section = certificateSectionFor(source, 0, number);
+    assert.ok(section);
+    counts[Number(section.slice(1)) - 1]++;
+  }
+  assert.deepEqual(counts, [20, 10, 19, 11]);
+  assert.equal(certificateSectionFor(source, 0, 2), "s2");
+  assert.equal(certificateSectionFor(source, 1, 2), "s1");
+  assert.equal(certificateSectionFor(source, 1, 51), "s4");
+});
+
 for (const stem of ["컴퓨터활용능력-1급", "컴퓨터활용능력-2급"] as const) {
   test(`${stem} partitions the source references and notes, then groups each subject into units`, () => {
     const pool: PoolData = JSON.parse(gunzipSync(fs.readFileSync(new URL(`../public/exam-pools/${index[stem].id}.gz`, import.meta.url))).toString());

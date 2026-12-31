@@ -6,6 +6,7 @@ import {
   getExamTypeBySlug,
   getSubjectBySlug,
 } from "@/lib/exam-types";
+import { informationCraftExamUrl } from "@/lib/information-craft-exams";
 import { getCbtManifest } from "@/lib/cbt-data";
 import BreadCrumb from "@/components/BreadCrumb";
 import RoundList, { type RoundListItem } from "@/components/RoundList";
@@ -99,7 +100,7 @@ export default async function CbtRoundListPage({ params }: PageProps) {
   const items: RoundListItem[] = manifest.exams.map((e) => ({
     id: e.exam_id,
     label: stripPrefix(e.label),
-    href: `${exam.routes.main}/${subject.slug}/exam/${e.exam_id}`,
+    href: informationCraftExamUrl(stem, e.exam_id) ?? `${exam.routes.main}/${subject.slug}/exam/${e.exam_id}`,
     badge: `${e.question_count}문항`,
   }));
 
@@ -116,6 +117,7 @@ export default async function CbtRoundListPage({ params }: PageProps) {
       <ExamCover compact theme={exam.category==="civil"?"civil":"cert"} tag={exam.shortLabel}
         title={`${subject.label} 기출문제`} description={`${manifest.category.examCount}개 회차 · ${manifest.category.questionCount.toLocaleString()}문항`}/>
 
+      {stem === "정보처리기능사" && <p className="mb-4 text-sm text-slate-600">2001~2011년 공개 필기 회차입니다. 회차를 선택하면 원본 기출문제 사이트로 이동합니다.</p>}
       <RoundList items={items} />
     </div>
   );

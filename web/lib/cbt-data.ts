@@ -9,6 +9,7 @@
 
 import { mergeNational, nationalExam } from "./national-exams";
 import { mergeEstateExams, estateExam } from "./estate-exams";
+import { informationCraftManifest } from "./information-craft-exams";
 import civilQuestionCorrections from "./civil-question-corrections.json";
 
 const R2_PUBLIC_URL =
@@ -83,7 +84,7 @@ function buildUrl(stem: string, suffix: string): string {
  * CBT 시험 카테고리의 매니페스트 (회차 목록).
  */
 export async function getCbtManifest(stem: string): Promise<CbtCategoryManifest | null> {
-  return mergeEstateExams(stem, mergeNational(stem, await remoteManifest(stem)));
+  return informationCraftManifest(stem) ?? mergeEstateExams(stem, mergeNational(stem, await remoteManifest(stem)));
 }
 
 async function remoteManifest(stem: string): Promise<CbtCategoryManifest | null> {

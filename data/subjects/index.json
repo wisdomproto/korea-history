@@ -6046,6 +6046,23 @@
       }
     },
     {
+      "id": "subj-정보처리기능사",
+      "slug": "정보처리기능사",
+      "label": "정보처리기능사",
+      "shortLabel": "정보처리기능사",
+      "status": "live",
+      "description": "2001~2011년 공개 필기 원본 연결과 전자계산기 일반, 패키지 활용, PC 운영체제, 정보통신 일반 학습노트.",
+      "phase": 1,
+      "questionPool": {
+        "stem": "정보처리기능사",
+        "status": "live"
+      },
+      "stats": {
+        "examCount": 43,
+        "questionCount": 2580
+      }
+    },
+    {
       "id": "subj-정보처리기능사-실기베타",
       "slug": "정보처리기능사-실기베타",
       "label": "정보처리기능사 실기(베타)",

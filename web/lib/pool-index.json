@@ -6487,10 +6487,11 @@
   "images": 0,
   "ocr": 0,
   "unread": 0,
-  "linked": 163,
-  "concepts": 14,
-  "cards": 15,
+  "linked": 465,
+  "concepts": 201,
+  "cards": 582,
   "rounds": 31,
+  "drills": 195,
   "id": "2ebc2e0f55693c9f"
  },
  "정보처리기사구": {
@@ -8791,5 +8792,18 @@
   "drills": 522,
   "sourceText": 0,
   "id": "eee34f40466493fe"
+ },
+ "정보처리기능사": {
+  "questions": 2580,
+  "choices": 10320,
+  "images": 528,
+  "ocr": 314,
+  "unread": 214,
+  "linked": 2580,
+  "concepts": 481,
+  "cards": 938,
+  "rounds": 43,
+  "drills": 354,
+  "id": "00d7b1f18fbc8848"
  }
 }
