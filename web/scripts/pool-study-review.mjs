@@ -42,6 +42,7 @@ import { reviewBeautyCertification } from './cert-beauty-review.mjs';
 import { reviewIndustrialSafety } from './cert-industrial-safety-review.mjs';
 import { reviewEstate } from './cert-estate-review.mjs';
 import { reviewElectrician } from './cert-electrician-review.mjs';
+import { reviewElectricalEngineer } from './cert-electrical-engineer-review.mjs';
 import * as certificateSectionsModule from '../lib/cert-sections.ts';
 const { certificateSectionFor } = certificateSectionsModule.default ?? certificateSectionsModule;
 export const visualReviewedRows = id => [...(civilVisualReviewed[id]??[]), ...(civilHistoryVisual[id]??[]), ...(civilTaxScienceVisual[id]??[]), ...(civilInvestigationExtraVisual[id]??[]), ...(civilWelfareExtraVisual[id]??[]), ...(civilCriminalProcedureExtraVisual[id]??[]), ...shareReadingSkill(id,civilLanguageVisual[id]??[]), ...(engineering.civilEngineeringVisual?.[id]??[]), ...(science.civilScienceVisual?.[id]??[]), ...(lawSocial.civilLawSocialVisual?.[id]??[])];
@@ -333,8 +334,8 @@ function dataAnalysisTopic(name){
 }
 
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
-  if(addConcepts&&pool.stem==='전기기능사'){
-    const review=reviewElectrician(papers);
+  if(addConcepts&&(pool.stem==='전기기능사'||pool.stem==='전기기사')){
+    const review=pool.stem==='전기기사'?reviewElectricalEngineer(papers):reviewElectrician(papers);
     for(const paper of papers){
       review.rows[paper.exam_id]=review.rows[paper.exam_id].map(row=>{
         const [, , name, body, answer, other, mode]=row;
@@ -342,7 +343,8 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
           ? [...row.slice(0,4),'','','summary'] : row;
       });
     }
-    const invalidQuestions=papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류|오류 신고|모두 정답\s*처리|복수\s*정답|정답이 두 개|정답 없음/.test(q.text??'')).map(q=>[p,q.number]));
+    const inconsistentEngineerAnswers=new Set(['kt20170507:10','kt20040808:12','kt20120304:14','kt20050807:48','kt20160508:55']);
+    const invalidQuestions=papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류|오류 신고|모두 정답\s*처리|복수\s*정답|정답이 두 개|정답 없음/.test(q.text??'')||(pool.stem==='전기기사'&&(/문제오류/.test(q.text??'')||inconsistentEngineerAnswers.has(`${paper.exam_id}:${q.number}`)))).map(q=>[p,q.number]));
     for(const [p,n] of invalidQuestions){
       const id=papers[p].exam_id;
       review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);

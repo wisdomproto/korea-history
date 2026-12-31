@@ -9,7 +9,7 @@ type Diagram = {
   subject: RegExp;
   topic: RegExp;
   title: string;
-  circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors";
+  circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors" | "powerline" | "feedback" | "sequence" | "coax";
   steps?: string[];
   table?: string[][];
   bars?: { label: string; value: number }[];
@@ -19,15 +19,21 @@ type Diagram = {
 };
 
 const diagrams: Diagram[] = [
-  { id: "electric-resistors", subject: /^전기기능사$/, topic: /직렬.*저항|병렬.*저항|저항.*접속|합성저항|옴의 법칙|키르히호프/, title: "직렬·병렬 저항 회로", circuit: "resistors", formula: "직렬 R = R₁ + R₂ · 병렬 1/R = 1/R₁ + 1/R₂", explanation: "직렬은 전류가 같고 전압이 분배된다. 병렬은 양단 전압이 같고 전류가 분배된다." },
-  { id: "electric-rlc", subject: /^전기기능사$/, topic: /임피던스|리액턴스|직렬공진|직렬 공진|RLC/, title: "RLC 직렬 회로와 공진", circuit: "rlc", formula: "Z = R + j(ωL − 1/ωC) · f₀ = 1/(2π√LC)", explanation: "공진점에서 두 리액턴스가 상쇄되며 임피던스는 R이 된다." },
-  { id: "electric-bridge", subject: /^전기기능사$/, topic: /휘트스톤|브리지|브릿지/, title: "휘트스톤 브리지의 평형", circuit: "bridge", formula: "R₁/R₂ = R₃/R₄", explanation: "가운데 검류계에 전류가 흐르지 않을 때 두 가지의 분압비가 같다. 이 관계로 미지 저항을 구한다." },
-  { id: "electric-capacitors", subject: /^전기기능사$/, topic: /콘덴서.*(직렬|병렬|접속)|정전용량|커패시터/, title: "콘덴서의 직렬·병렬 접속", circuit: "capacitors", formula: "직렬 1/C = 1/C₁ + 1/C₂ · 병렬 C = C₁ + C₂", explanation: "직렬에서 각 콘덴서의 전하량은 같고, 병렬에서 각 콘덴서의 전압은 같다." },
-  { id: "electric-three-phase", subject: /^전기기능사$/, topic: /Y결선|Y 결선|델타|△결선|Δ결선|삼상|3상 전력/, title: "평형 3상 Y결선과 Δ결선", circuit: "threePhase", table: [["구분","선간전압","선전류"],["Y","√3×상전압","상전류"],["Δ","상전압","√3×상전류"]], explanation: "전압·전류의 선간값과 상값을 구별하면 평형 삼상 전력은 √3VIcosθ로 계산할 수 있다." },
-  { id: "electric-transformer", subject: /^전기기능사$/, topic: /변압기|권수비|승압기/, title: "이상적인 단상 변압기", circuit: "transformer", formula: "V₁/V₂ = N₁/N₂ = I₂/I₁", explanation: "1차와 2차 권선은 자속으로 결합한다. 권수비로 전압비와 전류비를 구한다." },
-  { id: "electric-diode", subject: /^전기기능사$/, topic: /반파정류|반파 정류|다이오드|PN접합/, title: "단상 반파 정류 회로", circuit: "rectifier", explanation: "이상적 다이오드는 순방향 반주기에 도통하고 역방향 반주기에 차단한다. 부하에서 한 방향의 맥동 전압을 얻는다." },
-  { id: "electric-motors", subject: /^전기기능사$/, topic: /유도전동기|슬립|동기속도/, title: "유도전동기의 동기속도와 슬립", formula: "Nₛ = 120f/p · s = (Nₛ − N)/Nₛ", table: [["f","극수","동기속도"],["60 Hz","2극","3600 rpm"],["60 Hz","4극","1800 rpm"],["60 Hz","6극","1200 rpm"]], explanation: "전동 운전에서 회전자는 회전자계를 따라가므로 실제 속도가 동기속도보다 낮다." },
-  { id: "electric-protection", subject: /^전기기능사$/, topic: /누전차단|과전류|퓨즈|접지|피뢰/, title: "전기설비 보호 장치의 역할", table: [["장치","주요 목적"],["퓨즈·과전류차단기","과부하·단락 보호"],["누전차단기","누설전류 검출과 차단"],["보호접지","감전 보호를 위한 고장전류 경로"],["피뢰기","과전압 제한"]], explanation: "기기별 보호 기능을 구분하고 정격 및 실제 시설 기준은 현행 KEC를 확인한다." },
+  { id: "engineer-coax", subject: /^전기기사$/, topic: /동축|원통형 콘덴서|원통 도체/, title: "동축 도체의 전계와 정전용량", circuit: "coax", formula: "E(r) = λ/(2πεr) · C′ = 2πε/ln(b/a)", explanation: "내도체 반지름 a, 외도체 내반지름 b인 이상적 동축 구조에서 단위길이당 정전용량을 계산한다." },
+  { id: "engineer-powerline", subject: /^전기기사$/, topic: /4단자|공칭 π|π형|송전선로 정수|공칭 파이/, title: "공칭 π형 송전선 등가회로", circuit: "powerline", formula: "A = D = 1 + ZY/2 · B = Z · C = Y(1 + ZY/4)", explanation: "양 끝에 분로 어드미턴스 Y/2, 가운데 직렬 임피던스 Z가 있는 선로 모형이다." },
+  { id: "engineer-feedback", subject: /^전기기사$/, topic: /블록선도|폐루프|피드백|귀환 제어|전달함수/, title: "음의 피드백 제어계", circuit: "feedback", formula: "C(s)/R(s) = G(s)/(1 + G(s)H(s))", explanation: "출력 C를 H를 통해 합산점으로 되돌리고 입력과 비교해 오차를 형성한다." },
+  { id: "engineer-sequence", subject: /^전기기사$/, topic: /1선 지락|1선지락|일선지락|영상임피던스|대칭좌표/, title: "1선 지락의 대칭분 등가망", circuit: "sequence", formula: "Iₐ = 3Eₐ/(Z₁ + Z₂ + Z₀ + 3Zf)", explanation: "정상·역상·영상 회로를 직렬 결합해 고장전류를 계산한다." },
+  { id: "engineer-power-flow", subject: /^전기기사$/, topic: /발전.*계통|전력 계통|전력계통|송전.*변전/, title: "발전부터 배전까지", steps: ["발전기\n전력 생산","승압변압기\n전압 상승","송전선로\n대용량 전송","변전소\n전압 변환","배전선로\n수용가 공급"], explanation: "송전전압을 높이면 같은 전력에서 전류를 줄여 저항손실을 낮출 수 있다." },
+  { id: "engineer-power-utilization", subject: /^전기기사$/, topic: /수용률|부등률|부하율/, title: "부하 특성 세 가지", table: [["지표","계산"],["수용률","최대수요 ÷ 설비용량"],["부등률","개별 최대수요의 합 ÷ 합성 최대수요"],["부하율","평균수요 ÷ 최대수요"]], explanation: "수용률·부하율은 백분율, 부등률은 무차원비로 구분한다." },
+  { id: "electric-resistors", subject: /^전기(?:기능사|기사)$/, topic: /직렬.*저항|병렬.*저항|저항.*접속|합성저항|옴의 법칙|키르히호프/, title: "직렬·병렬 저항 회로", circuit: "resistors", formula: "직렬 R = R₁ + R₂ · 병렬 1/R = 1/R₁ + 1/R₂", explanation: "직렬은 전류가 같고 전압이 분배된다. 병렬은 양단 전압이 같고 전류가 분배된다." },
+  { id: "electric-rlc", subject: /^전기(?:기능사|기사)$/, topic: /임피던스|리액턴스|직렬공진|직렬 공진|RLC/, title: "RLC 직렬 회로와 공진", circuit: "rlc", formula: "Z = R + j(ωL − 1/ωC) · f₀ = 1/(2π√LC)", explanation: "공진점에서 두 리액턴스가 상쇄되며 임피던스는 R이 된다." },
+  { id: "electric-bridge", subject: /^전기(?:기능사|기사)$/, topic: /휘트스톤|브리지|브릿지/, title: "휘트스톤 브리지의 평형", circuit: "bridge", formula: "R₁/R₂ = R₃/R₄", explanation: "가운데 검류계에 전류가 흐르지 않을 때 두 가지의 분압비가 같다. 이 관계로 미지 저항을 구한다." },
+  { id: "electric-capacitors", subject: /^전기(?:기능사|기사)$/, topic: /콘덴서.*(직렬|병렬|접속)|정전용량|커패시터/, title: "콘덴서의 직렬·병렬 접속", circuit: "capacitors", formula: "직렬 1/C = 1/C₁ + 1/C₂ · 병렬 C = C₁ + C₂", explanation: "직렬에서 각 콘덴서의 전하량은 같고, 병렬에서 각 콘덴서의 전압은 같다." },
+  { id: "electric-three-phase", subject: /^전기(?:기능사|기사)$/, topic: /Y결선|Y 결선|델타|△결선|Δ결선|삼상|3상 전력/, title: "평형 3상 Y결선과 Δ결선", circuit: "threePhase", table: [["구분","선간전압","선전류"],["Y","√3×상전압","상전류"],["Δ","상전압","√3×상전류"]], explanation: "전압·전류의 선간값과 상값을 구별하면 평형 삼상 전력은 √3VIcosθ로 계산할 수 있다." },
+  { id: "electric-transformer", subject: /^전기(?:기능사|기사)$/, topic: /변압기|권수비|승압기/, title: "이상적인 단상 변압기", circuit: "transformer", formula: "V₁/V₂ = N₁/N₂ = I₂/I₁", explanation: "1차와 2차 권선은 자속으로 결합한다. 권수비로 전압비와 전류비를 구한다." },
+  { id: "electric-diode", subject: /^전기(?:기능사|기사)$/, topic: /반파정류|반파 정류|다이오드|PN접합/, title: "단상 반파 정류 회로", circuit: "rectifier", explanation: "이상적 다이오드는 순방향 반주기에 도통하고 역방향 반주기에 차단한다. 부하에서 한 방향의 맥동 전압을 얻는다." },
+  { id: "electric-motors", subject: /^전기(?:기능사|기사)$/, topic: /유도전동기|슬립|동기속도/, title: "유도전동기의 동기속도와 슬립", formula: "Nₛ = 120f/p · s = (Nₛ − N)/Nₛ", table: [["f","극수","동기속도"],["60 Hz","2극","3600 rpm"],["60 Hz","4극","1800 rpm"],["60 Hz","6극","1200 rpm"]], explanation: "전동 운전에서 회전자는 회전자계를 따라가므로 실제 속도가 동기속도보다 낮다." },
+  { id: "electric-protection", subject: /^전기(?:기능사|기사)$/, topic: /누전차단|과전류|퓨즈|접지|피뢰/, title: "전기설비 보호 장치의 역할", table: [["장치","주요 목적"],["퓨즈·과전류차단기","과부하·단락 보호"],["누전차단기","누설전류 검출과 차단"],["보호접지","감전 보호를 위한 고장전류 경로"],["피뢰기","과전압 제한"]], explanation: "기기별 보호 기능을 구분하고 정격 및 실제 시설 기준은 현행 KEC를 확인한다." },
   { id: "estate-demand", subject: /^공인중개사-1차$/, topic: /수요[·와]?공급|시장균형|탄력성/, title: "수요·공급과 균형의 변화", table: [["변화", "균형가격", "균형거래량"], ["수요 증가", "상승", "증가"], ["공급 증가", "하락", "증가"], ["수요 감소", "하락", "감소"], ["공급 감소", "상승", "감소"]], explanation: "다른 조건과 다른 곡선은 고정하고, 우하향하는 수요와 우상향하는 공급 곡선을 가정한 비교이다." },
   { id: "estate-capitalization", subject: /^공인중개사-1차$/, topic: /환원율|직접환원|수익환원|순영업소득/, title: "순영업소득과 수익가격", formula: "V = NOI ÷ R", table: [["순영업소득", "환원율", "수익가격"], ["2,000만원", "5%", "4억원"], ["2,000만원", "4%", "5억원"]], explanation: "직접환원법의 단순 예시이다. 소득이 일정하다는 조건에서 환원율이 낮을수록 수익가격은 높아진다." },
   { id: "estate-loan", subject: /^공인중개사-1차$/, topic: /대출|저당|LTV|DTI|DSCR/, title: "부동산 금융의 주요 계산", table: [["지표", "계산 관계"], ["LTV", "담보대출액 ÷ 담보가치"], ["DSCR", "순영업소득 ÷ 원리금 상환액"], ["DTI", "법정 범위의 연간 부채상환액 ÷ 연소득"]], explanation: "비율별 분자와 분모를 구분한다. 실제 금융규제 적용치는 시점과 대출 유형에 따라 달라진다." },
@@ -119,6 +125,32 @@ function ElectricCircuit({ kind }: { kind: NonNullable<Diagram["circuit"]> }) {
   const resistor = (x: number, y: number, label: string) => <g><rect x={x} y={y - 10} width="50" height="20" fill="#fff" /><text x={x + 25} y={y - 18}>{label}</text></g>;
   return <svg className={styles.circuit} viewBox="0 0 420 178" role="img" aria-label="이상적인 전기 회로 학습 도식">
     <g stroke="#254768" strokeWidth="2.5" fill="none" strokeLinejoin="round" strokeLinecap="round">
+      {kind === "coax" && <>
+        <circle cx="150" cy="88" r="70" fill="#d8e0e7"/><circle cx="150" cy="88" r="59" fill="#fff3d6"/><circle cx="150" cy="88" r="23" fill="#d6a15d"/>
+        {[0,60,120,180,240,300].map(angle=><g key={angle} transform={`rotate(${angle} 150 88)`}><path d="M175 88H205m-7-5 7 5-7 5" stroke="#ad6330"/></g>)}
+        <path d="M150 88H173M150 88V29" strokeDasharray="3 4"/>
+        <text x="162" y="78">a</text><text x="139" y="41">b</text>
+        <path d="M218 63H258M212 101H258M140 111L95 145H258"/>
+        <text x="316" y="63">외도체</text><text x="316" y="101">유전체 ε</text><text x="316" y="145">내도체</text>
+      </>}
+      {kind === "powerline" && <>
+        <path d="M35 40H165M255 40H385M35 140H385M100 40V77M100 108V140M320 40V77M320 108V140"/>
+        <rect x="165" y="29" width="90" height="22" fill="#fff"/><rect x="89" y="77" width="22" height="31" fill="#fff"/><rect x="309" y="77" width="22" height="31" fill="#fff"/>
+        <text x="210" y="19">Z</text><text x="70" y="92">Y/2</text><text x="350" y="92">Y/2</text><text x="44" y="87">Vₛ</text><text x="376" y="87">Vᵣ</text>
+        {[100,320].flatMap(x=>[40,140].map(y=><circle key={x+":"+y} cx={x} cy={y} r="3" fill="#254768"/>))}
+      </>}
+      {kind === "feedback" && <>
+        <path d="M27 54H93M127 54H170M252 54H390M350 54V134H247M165 134H110V71"/>
+        <circle cx="110" cy="54" r="17" fill="#fff"/><rect x="170" y="34" width="82" height="40" rx="5" fill="#fff"/><rect x="165" y="114" width="82" height="40" rx="5" fill="#fff"/>
+        <path d="M84 49l9 5-9 5M161 49l9 5-9 5M381 49l9 5-9 5M256 129l-9 5 9 5M115 80l-5-9-5 9" fill="#254768"/>
+        <circle cx="350" cy="54" r="4" fill="#254768"/><text x="44" y="35">R(s)</text><text x="378" y="35">C(s)</text><text x="95" y="35">+</text><text x="94" y="81">−</text><text x="211" y="54">G(s)</text><text x="206" y="134">H(s)</text>
+      </>}
+      {kind === "sequence" && <>
+        <path d="M45 45H87M141 45H160M214 45H233M287 45H305M359 45H380V130H45V102M45 72V45"/>
+        <circle cx="45" cy="87" r="15" fill="#fff"/><path d="M35 87q5-10 10 0t10 0"/>
+        {[[87,"Z₁"],[160,"Z₂"],[233,"Z₀"],[305,"3Zf"]].map(([x,label])=><g key={x}><rect x={Number(x)} y="33" width="54" height="24" fill="#fff"/><text x={Number(x)+27} y="20">{label}</text></g>)}
+        <text x="45" y="157">Eₐ</text><text x="210" y="157">I₁ = I₂ = I₀</text>
+      </>}
       {kind === "resistors" && <>
         <path d="M30 42H180V130H30V42M240 42H390V130H240V42M240 86H390" />
         {resistor(42,42,"R₁")}{resistor(116,42,"R₂")}

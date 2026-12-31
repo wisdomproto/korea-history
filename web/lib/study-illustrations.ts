@@ -67,6 +67,27 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "전기기사") {
+    const sheet = "electrical-engineer";
+    if (certSubject === "전기자기학") return /자계|자기|유도/.test(unitTitle)
+      ? picture(sheet, 2, "자석과 코일의 자기 현상") : picture(sheet, 1, "동축 도체와 유전체의 단면");
+    if (certSubject === "전력공학") {
+      if (/발전/.test(unitTitle)) return picture(sheet, 5, "수력발전소의 수차와 발전기");
+      if (/보호|변전|고장/.test(unitTitle)) return picture(sheet, 4, "변전소 전력 계통 설비");
+      return picture(sheet, 3, "고압 가공송전선과 철탑");
+    }
+    if (certSubject === "전기기기") {
+      if (/변압/.test(unitTitle)) return picture("electrician", 4, "변압기 철심과 권선");
+      if (/직류/.test(unitTitle)) return picture("electrician", 5, "직류기의 전기자와 정류자");
+      if (/제어|정류/.test(unitTitle)) return picture(sheet, 8, "전동기와 제어기");
+      return picture(sheet, 6, "회전 전기기기의 고정자와 회전자");
+    }
+    if (/회로이론/.test(certSubject ?? "")) return /제어|응답|논리/.test(unitTitle)
+      ? picture(sheet, 8, "서보 모터와 제어 장치") : picture(sheet, 7, "오실로스코프와 RLC 소자");
+    if (/가공|전선로/.test(unitTitle)) return picture(sheet, 3, "가공전선의 절연과 지지 구조");
+    if (/배선|배관/.test(unitTitle)) return picture("electrician", 7, "배관 및 배선 부속품");
+    return picture(sheet, 9, "배전반과 보호기구 배치");
+  }
   if (stem === "전기기능사") {
     if (certSubject === "전기이론") {
       if (/자기|유도/.test(unitTitle)) return picture("electrician", 2, "철심과 코일의 자기장");
