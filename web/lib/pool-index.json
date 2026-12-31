@@ -4565,10 +4565,11 @@
   "images": 480,
   "ocr": 319,
   "unread": 161,
-  "linked": 3432,
-  "concepts": 871,
-  "cards": 1416,
+  "linked": 5500,
+  "concepts": 1239,
+  "cards": 1582,
   "rounds": 55,
+  "drills": 463,
   "id": "cb0fd89f437c6098"
  },
  "산업안전지도사": {

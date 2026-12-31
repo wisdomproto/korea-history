@@ -290,8 +290,14 @@ export function chapterIllustration(stem: string, unitTitle: string, certSubject
       return picture("estate-law", 7, "보유 부동산과 세금 계산");
     }
   }
-  if (stem === "산업안전기사") {
-    const subject = certSubject ?? "";
+  if (/^산업안전(?:산업)?기사$/.test(stem)) {
+    let subject = certSubject ?? "";
+    if (subject === "기계·기구 및 건설공사 안전관리") {
+      subject = /건설|굴착|흙막이|거푸집|동바리|추락|비계/.test(unitTitle) ? "건설공사 안전 관리" : "기계·기구 및 설비 안전 관리";
+    }
+    if (subject === "전기 및 화학설비 안전 관리") {
+      subject = /전기|접지|정전기|낙뢰|감전/.test(unitTitle) ? "전기설비 안전 관리" : "화학설비 안전 관리";
+    }
     if (/산업재해 예방/.test(subject)) {
       if (/교육|심리/.test(unitTitle)) return picture("industrial-management", 3, "작업 전 안전교육을 진행하는 감독자와 근로자");
       if (/재해 원인|예방 이론/.test(unitTitle)) return picture("industrial-management", 2, "작업장 위험 통제와 보호구의 예시");
