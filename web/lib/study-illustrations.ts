@@ -67,6 +67,22 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "소방설비기사기계분야") {
+    const sheet = "fire-mechanical";
+    if (certSubject === "소방원론" || certSubject === "소방관계법규") return chapterIllustration("소방설비기사전기분야", unitTitle, certSubject);
+    if (certSubject === "소방유체역학") {
+      if (/소화약제|화학/.test(unitTitle)) return picture("fire-electrical", 3, "소화기와 스프링클러 헤드");
+      if (/펌프|송풍기/.test(unitTitle)) return picture(sheet, 3, "원심펌프의 임펠러와 흡입·토출부");
+      if (/유체의 성질|정수압|열역학/.test(unitTitle)) return picture(sheet, 1, "압력계와 유체 수두 측정");
+      return picture(sheet, 2, "벤투리관과 압력 측정 지점");
+    }
+    if (/스프링클러/.test(unitTitle)) return picture(sheet, 5, "습식 스프링클러 배관과 헤드");
+    if (/포소화|물분무/.test(unitTitle)) return picture(sheet, 6, "포 소화약제 저장장치와 혼합기");
+    if (/가스계/.test(unitTitle)) return picture(sheet, 7, "가스계 소화약제 용기와 집합관");
+    if (/제연|피난/.test(unitTitle)) return picture(sheet, 8, "제연 덕트와 송풍기");
+    if (/소화용수|연결송수/.test(unitTitle)) return picture(sheet, 9, "송수구·소화전과 배관 밸브");
+    return picture(sheet, 4, "소화수조와 가압송수장치 및 옥내소화전");
+  }
   if (stem === "소방설비기사전기분야") {
     const sheet = "fire-electrical";
     if (certSubject === "소방원론") {

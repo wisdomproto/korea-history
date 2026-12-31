@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
 import styles from "./study-visual.module.css";
+import { MechanicalStructure, type MechanicalKind } from "./MechanicalStructure";
 import { chapterIllustration, illustrationPath } from "@/lib/study-illustrations";
 
 export type SourceVisual = { topic: string; explanation: string; paths: string[] };
@@ -10,6 +11,7 @@ type Diagram = {
   topic: RegExp;
   title: string;
   circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors" | "powerline" | "feedback" | "sequence" | "coax" | "splitPhase" | "electrolysis" | "fireLoop";
+  mechanical?: MechanicalKind;
   steps?: string[];
   table?: string[][];
   bars?: { label: string; value: number }[];
@@ -19,10 +21,20 @@ type Diagram = {
 };
 
 const diagrams: Diagram[] = [
+  { id: "fire-mech-manometer", subject: /^소방설비기사기계분야$/, topic: /액주계|마노미터|U자관|차압계/, title: "U자관 액주계의 수두차", mechanical: "manometer", formula: "p₂ − p₁ = ρgh", explanation: "그림은 양쪽에 동일한 기체가 있고 그 밀도를 무시한 간단한 U자관이다. 수면 높이차로 압력차를 구하며 서로 다른 액체가 있으면 각 유체의 밀도와 수직 높이차를 반영한다." },
+  { id: "fire-mech-pump-curve", subject: /^소방설비기사기계분야$/, topic: /펌프.*성능곡선|펌프.*운전점|시스템 곡선|상사법칙|펌프.*회전수/, title: "펌프와 관로의 운전점", mechanical: "pumpCurve", explanation: "펌프가 제공하는 양정과 관로가 요구하는 양정이 같아지는 교점에서 유량이 정해진다. 단순한 원심펌프와 저항계통의 전형적인 곡선을 예시로 그렸다." },
+  { id: "fire-mech-jet", subject: /^소방설비기사기계분야$/, topic: /운동량.*|제트.*평판|분류.*충돌|분사.*반력/, title: "물 제트가 평판에 가하는 힘", mechanical: "jet", formula: "Fₓ = ρQv", explanation: "정상상태에서 평판에 수직으로 분사되어 수평속도가 0으로 바뀌고 압력·마찰 효과를 무시한다면, 물의 수평 운동량 변화량으로 평판의 작용력을 구한다." },
+  { id: "fire-mech-venturi", subject: /^소방설비기사기계분야$/, topic: /벤투리|연속방정식|베르누이|유량계/, title: "관 단면과 유속·압력 관계", mechanical: "venturi", formula: "A₁v₁ = A₂v₂", explanation: "정상 비압축성 흐름에서 좁아지면 유속이 증가한다. 수평이고 손실이 무시되면 압력수두는 줄어든다. 차압과 단면적을 이용해 유량을 계산한다." },
+  { id: "fire-mech-pump", subject: /^소방설비기사기계분야$/, topic: /소화펌프|가압송수|릴리프|시험배관|성능시험|펌프.*배관/, title: "소화펌프의 수조·시험배관 구조", mechanical: "pump", explanation: "수조에서 펌프로 흡입해 토출측을 통해 설비에 물을 보낸다. 개념도에서 릴리프 환류와 시험배관을 구분했다. 구체적인 설계는 설비별 현행 기술기준을 확인한다." },
+  { id: "fire-mech-sprinkler", subject: /^소방설비기사기계분야$/, topic: /습식|스프링클러.*작동|스프링클러.*구조|유수검지/, title: "습식 스프링클러의 작동 원리", mechanical: "sprinkler", explanation: "평상시 물이 충전된 배관에서 열로 개방된 폐쇄형 헤드를 통해 방수한다. 유수검지장치가 흐름을 감지하며 공급 펌프는 설비의 기동 방식에 따라 작동한다." },
+  { id: "fire-mech-foam", subject: /^소방설비기사기계분야$/, topic: /포소화|포수용액|포.*혼합|발포/, title: "포소화설비의 혼합 및 방출", mechanical: "foam", explanation: "포 원액과 물을 규정 농도의 포 수용액으로 혼합한 뒤 적합한 방출장치에서 포를 형성한다. 혼합방식과 방출방식은 설비별로 다르다." },
+  { id: "fire-mech-gas", subject: /^소방설비기사기계분야$/, topic: /가스계|이산화탄소.*설비|선택밸브|청정소화|할로겐.*설비/, title: "가스계 소화설비의 저장과 방출 구조", mechanical: "gas", explanation: "저장용기에서 집합관과 대상 방호구역의 선택밸브·노즐을 거쳐 방출한다. 가스 종류 및 방호구역에 따른 안전장치와 방출조건은 현행 기술기준을 확인한다." },
+  { id: "fire-mech-smoke", subject: /^소방설비기사기계분야$/, topic: /부속실.*제연|제연.*차압|방연풍속|급기.*제연/, title: "부속실 가압 제연의 개념", mechanical: "smoke", explanation: "급기로 부속실의 압력을 높여 화재구역에서 연기가 들어오는 것을 줄인다. 차압 및 문 개방 시 방연풍속을 구분해서 학습한다." },
+  { id: "fire-mech-sprinkler-types", subject: /^소방설비기사기계분야$/, topic: /건식|준비작동|일제살수|일제개방/, title: "스프링클러 방식 비교", table: [["방식","2차측 상태 또는 헤드","작동"],["습식","물·폐쇄형","열로 헤드 개방"],["건식","압축 공기·폐쇄형","헤드 개방 후 밸브 작동"],["준비작동식","평상시 물 없음·폐쇄형","감지 신호 등에 따라 밸브 개방"],["일제살수식","개방형 헤드","일제개방밸브 작동"]], explanation: "배관의 평상시 상태와 헤드가 열리는 조건을 구별한다. 세부 인터록 방식에 따라 준비작동식의 작동 조건은 달라진다." },
   { id: "fire-alarm-loop", subject: /^소방설비기사전기분야$/, topic: /종단저항|감지기.*회로|감지기.*도통|P형.*회로/, title: "종단저항을 이용한 감지기 회로 감시", circuit: "fireLoop", explanation: "일반적인 재래식 감지 회로를 개념적으로 그렸다. 정상 상태의 종단저항과 단선·감지기 동작 시 전류 상태를 수신기가 구분한다. 실제 배선은 승인된 기기 방식과 현행 기술기준에 따른다." },
   { id: "fire-detect-flow", subject: /^소방설비기사전기분야$/, topic: /자동화재탐지|수신기|발신기|감지기.*기능/, title: "화재 감지에서 경보까지", steps: ["열·연기 감지 또는 발신기 작동","수신기 상태 확인","경종·시각경보","관련 연동 신호"], explanation: "감지기의 신호와 수동 발신은 수신장치에서 처리되고 경보 및 필요한 설비 연동으로 이어진다." },
-  { id: "fire-triangle", subject: /^소방설비기사전기분야$/, topic: /연소.*요소|소화.*원리|연쇄반응/, title: "연소 요소와 소화 방법", table: [["연소 요소","제거·억제 방법"],["가연물","제거"],["산소","질식"],["열","냉각"],["연쇄반응","억제"]], explanation: "연소의 세 요소와 연쇄반응을 구분하면 소화 방법의 원리를 기억할 수 있다. 화재 종류에 맞는 소화 방법을 선택한다." },
-  { id: "fire-law-categories", subject: /^소방설비기사전기분야$/, topic: /위험물.*유별|위험물.*분류|제[1-6]류 위험물/, title: "위험물 여섯 가지 분류", table: [["류","성질"],["1","산화성 고체"],["2","가연성 고체"],["3","자연발화성·금수성"],["4","인화성 액체"],["5","자기반응성"],["6","산화성 액체"]], explanation: "유별마다 위험 성질과 적용 저장·취급 기준이 다르다. 세부 물질의 지정수량은 시행령 별표를 확인한다." },
+  { id: "fire-triangle", subject: /^소방설비기사(?:전기|기계)분야$/, topic: /연소.*요소|소화.*원리|연쇄반응/, title: "연소 요소와 소화 방법", table: [["연소 요소","제거·억제 방법"],["가연물","제거"],["산소","질식"],["열","냉각"],["연쇄반응","억제"]], explanation: "연소의 세 요소와 연쇄반응을 구분하면 소화 방법의 원리를 기억할 수 있다. 화재 종류에 맞는 소화 방법을 선택한다." },
+  { id: "fire-law-categories", subject: /^소방설비기사(?:전기|기계)분야$/, topic: /위험물.*유별|위험물.*분류|제[1-6]류 위험물/, title: "위험물 여섯 가지 분류", table: [["류","성질"],["1","산화성 고체"],["2","가연성 고체"],["3","자연발화성·금수성"],["4","인화성 액체"],["5","자기반응성"],["6","산화성 액체"]], explanation: "유별마다 위험 성질과 적용 저장·취급 기준이 다르다. 세부 물질의 지정수량은 시행령 별표를 확인한다." },
   { id: "construction-industrial-battery", subject: /^전기공사산업기사$/, topic: /망간건전지|망간 건전지|감극제|건전지.*분극/, title: "망간건전지의 구성", table: [["부분","역할"],["아연 용기","음극 활물질"],["이산화망간","양극 활물질·감극제"],["탄소봉","집전체"],["전해질","이온 이동"]], explanation: "망간 건전지에서 이산화망간이 분극에 따른 전압 저하를 줄이는 감극제로 작용한다." },
   { id: "construction-industrial-induction", subject: /^전기공사산업기사$/, topic: /유도가열|유도 가열|와전류 가열/, title: "고주파 유도 가열", steps: ["교류 전원","코일의 변화 자기장","금속 내 와전류","저항에 의한 발열"], explanation: "도전성 피가열물에 유도된 와전류가 저항을 만나 열을 발생시킨다. 가열 깊이는 주파수와 재료 특성의 영향을 받는다." },
   { id: "construction-electrolysis", subject: /^전기공사(?:산업)?기사$/, topic: /전기분해|전기도금|전해도금|패러데이|전해질/, title: "전기분해·전기도금의 전극", circuit: "electrolysis", formula: "m = MIt/(nF)", explanation: "전해조에서 양극은 산화, 음극은 환원이 일어난다. 전기도금할 금속 물체를 음극에 연결한다. 석출량은 전류와 시간에 비례한다." },
@@ -257,6 +269,7 @@ export function ConceptDiagram({ diagram }: { diagram: Diagram }) {
   return <figure className={styles.visual}>
     <figcaption className={styles.title}>{diagram.title}</figcaption>
     {diagram.circuit && <ElectricCircuit kind={diagram.circuit} />}
+    {diagram.mechanical && <MechanicalStructure kind={diagram.mechanical} />}
     {diagram.steps && <div className={styles.flow}>{diagram.steps.map((step, index) => <div className={styles.flowItem} key={step}>{index > 0 && <span aria-hidden="true" className={styles.arrow}>→</span>}<div className={styles.node}>{step.split("\n").map((line, i) => i === 0 ? <strong key={i}>{line}</strong> : <small key={i}>{line}</small>)}</div></div>)}</div>}
     {diagram.table && <div className={styles.tableScroll}><table className={styles.exampleTable}><thead><tr>{diagram.table[0].map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead><tbody>{diagram.table.slice(1).map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j} data-highlight={diagram.highlights?.includes(cell) || undefined}>{cell}</td>)}</tr>)}</tbody></table></div>}
     {diagram.bars && <div className={styles.barChart} aria-label="항목별 수치 비교">{diagram.bars.map(item => <div key={item.label} className={styles.barRow}><span>{item.label}</span><div className={styles.barTrack}><div className={styles.bar} style={{width: `${100 * item.value / Math.max(...diagram.bars!.map(bar => bar.value))}%`}} /></div><strong>{item.value}</strong></div>)}</div>}
