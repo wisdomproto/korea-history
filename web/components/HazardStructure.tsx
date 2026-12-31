@@ -1,10 +1,22 @@
 import styles from "./study-visual.module.css";
 
-export type HazardStructureKind = "tank" | "containment" | "tanker";
+export type HazardStructureKind = "tank" | "containment" | "tanker" | "warehouse";
 
 export function HazardStructure({ kind }: { kind: HazardStructureKind }) {
   return <svg className={styles.circuit} viewBox="0 0 420 178" role="img" aria-label="위험물 안전설비 학습 구조도">
     <g stroke="#254768" strokeWidth="2" fill="none" strokeLinejoin="round" strokeLinecap="round">
+      {kind === "warehouse" && <>
+        <path d="M18 146V62L210 20 402 62V146Z" fill="#f3f6f2"/>
+        <path d="M18 146H402M18 62H402"/>
+        <path d="M48 145V77H142V145M48 101H142M48 124H142M278 145V77H372V145M278 101H372M278 124H372" strokeWidth="3"/>
+        {[63,95,127,293,325,357].map(x=><g key={x}><rect x={x-10} y="81" width="20" height="18" rx="3" fill="#dae6dc"/><rect x={x-10} y="104" width="20" height="18" rx="3" fill="#e5dece"/></g>)}
+        <path d="M50 65V50H170M250 50H370V65" stroke="#0c8492" strokeWidth="5"/>
+        <circle cx="210" cy="50" r="15" fill="#d8e7ec"/>
+        <path d="M210 39l9 16h-18Z" fill="#0c8492"/>
+        <path d="M170 142H250" stroke="#a35730" strokeDasharray="4 4"/>
+        <text x="210" y="9">환기설비</text><text x="96" y="70">보관 구역</text><text x="324" y="70">보관 구역</text><text x="210" y="137">통로</text>
+        <text x="210" y="166">저장 구획 및 접근 동선 학습 개념</text>
+      </>}
       {kind === "tank" && <>
         <path d="M12 146H408" stroke="#7e8b69"/>
         <path d="M40 136V58Q40 43 107 43Q174 43 174 58V136Q107 153 40 136Z" fill="#dee8ed"/>

@@ -37,6 +37,8 @@ totals.fireIndustrialMechanical = { questions: 0, figures: 0 };
 linkedStems.fireIndustrialMechanical = new Set();
 totals.hazmat = { questions: 0, figures: 0 };
 linkedStems.hazmat = new Set();
+totals.hazmatCraft = { questions: 0, figures: 0 };
+linkedStems.hazmatCraft = new Set();
 
 // Attached figures are inspected individually. Text passages remain linked through their source question.
 const beautyFigures = new Set(['jc20090927:4','jc20090927:9','jc20090329:44','jc20080203:11','jc20070401:11','jc20050717:15','jc20041010:1','jc20080330:2','jm20111009:19','jc20101003:1','jc20090329:15','jc20080203:13','jc20080203:15','k420141116:20']);
@@ -76,10 +78,11 @@ for (const stem of Object.keys(index)) {
   const fireIndustrial = stem === '소방설비산업기사전기';
   const fireIndustrialMechanical = stem === '소방설비산업기사기계';
   const hazmat = stem === '위험물산업기사';
-  if (!computer && !civil && !beauty && !safety && !estate && !electrician && !electricalEngineer && !electricalIndustrial && !electricalConstruction && !electricalConstructionIndustrial && !fireElectrical && !fireMechanical && !fireIndustrial && !fireIndustrialMechanical && !hazmat) continue;
+  const hazmatCraft = stem === '위험물기능사';
+  if (!computer && !civil && !beauty && !safety && !estate && !electrician && !electricalEngineer && !electricalIndustrial && !electricalConstruction && !electricalConstructionIndustrial && !fireElectrical && !fireMechanical && !fireIndustrial && !fireIndustrialMechanical && !hazmat && !hazmatCraft) continue;
   const file = new URL(`../.exam-sources/pools/${stem}.json`, import.meta.url);
   if (!fs.existsSync(file)) continue;
-  const category = computer ? 'computer' : beauty ? 'beauty' : safety ? 'safety' : estate ? 'estate' : electrician ? 'electrician' : electricalEngineer ? 'electricalEngineer' : electricalIndustrial ? 'electricalIndustrial' : electricalConstruction ? 'electricalConstruction' : electricalConstructionIndustrial ? 'electricalConstructionIndustrial' : fireElectrical ? 'fireElectrical' : fireMechanical ? 'fireMechanical' : fireIndustrial ? 'fireIndustrial' : fireIndustrialMechanical ? 'fireIndustrialMechanical' : hazmat ? 'hazmat' : 'civil';
+  const category = computer ? 'computer' : beauty ? 'beauty' : safety ? 'safety' : estate ? 'estate' : electrician ? 'electrician' : electricalEngineer ? 'electricalEngineer' : electricalIndustrial ? 'electricalIndustrial' : electricalConstruction ? 'electricalConstruction' : electricalConstructionIndustrial ? 'electricalConstructionIndustrial' : fireElectrical ? 'fireElectrical' : fireMechanical ? 'fireMechanical' : fireIndustrial ? 'fireIndustrial' : fireIndustrialMechanical ? 'fireIndustrialMechanical' : hazmat ? 'hazmat' : hazmatCraft ? 'hazmatCraft' : 'civil';
   const catalog = {};
   const papers = JSON.parse(fs.readFileSync(file, 'utf8'));
   const safetyReview = safety ? await import('./cert-industrial-safety-review.mjs') : undefined;
@@ -89,15 +92,16 @@ for (const stem of Object.keys(index)) {
   const industrialReview = electricalIndustrial ? await import('./cert-electrical-industrial-review.mjs') : undefined;
   const constructionReview = electricalConstruction ? await import('./cert-electrical-construction-review.mjs') : undefined;
   const constructionIndustrialReview = electricalConstructionIndustrial ? await import('./cert-electrical-construction-industrial-review.mjs') : undefined;
+  const hazmatCraftReview = hazmatCraft ? await import('./cert-hazmat-craft-review.mjs') : undefined;
   const hazmatReview = hazmat ? await import('./cert-hazmat-review.mjs') : undefined;
   const fireIndustrialMechanicalReview = fireIndustrialMechanical ? await import('./cert-fire-industrial-mechanical-review.mjs') : undefined;
   const fireIndustrialReview = fireIndustrial ? await import('./cert-fire-industrial-review.mjs') : undefined;
   const fireMechanicalReview = fireMechanical ? await import('./cert-fire-mechanical-review.mjs') : undefined;
   const fireElectricalReview = fireElectrical ? await import('./cert-fire-electrical-review.mjs') : undefined;
-  const certificateRows = beauty ? (await import('./cert-beauty-review.mjs')).reviewBeautyCertification(stem, papers).rows : safetyReview ? safetyReview.reviewIndustrialSafety(papers).rows : estateReview ? estateReview.reviewEstate(stem, papers).rows : electricianReview ? electricianReview.reviewElectrician(papers).rows : engineerReview ? engineerReview.reviewElectricalEngineer(papers).rows : industrialReview ? industrialReview.reviewElectricalIndustrial(papers).rows : constructionReview ? constructionReview.reviewElectricalConstruction(papers).rows : constructionIndustrialReview ? constructionIndustrialReview.reviewElectricalConstructionIndustrial(papers).rows : fireElectricalReview ? fireElectricalReview.reviewFireElectrical(papers).rows : fireMechanicalReview ? fireMechanicalReview.reviewFireMechanical(papers).rows : fireIndustrialReview ? fireIndustrialReview.reviewFireIndustrial(papers).rows : fireIndustrialMechanicalReview ? fireIndustrialMechanicalReview.reviewFireIndustrialMechanical(papers).rows : hazmatReview ? hazmatReview.reviewHazmat(papers).rows : {};
-  const certificateFigures = safetyReview?.safetyFigures ?? estateReview?.estateFigures ?? electricianReview?.electricianFigures ?? engineerReview?.engineerFigures ?? industrialReview?.industrialFigures ?? constructionReview?.constructionFigures ?? constructionIndustrialReview?.constructionIndustrialFigures ?? fireElectricalReview?.fireElectricalFigures ?? fireMechanicalReview?.fireMechanicalFigures ?? fireIndustrialReview?.fireIndustrialFigures ?? fireIndustrialMechanicalReview?.fireIndustrialMechanicalFigures ?? hazmatReview?.hazmatFigures ?? beautyFigures;
+  const certificateRows = beauty ? (await import('./cert-beauty-review.mjs')).reviewBeautyCertification(stem, papers).rows : safetyReview ? safetyReview.reviewIndustrialSafety(papers).rows : estateReview ? estateReview.reviewEstate(stem, papers).rows : electricianReview ? electricianReview.reviewElectrician(papers).rows : engineerReview ? engineerReview.reviewElectricalEngineer(papers).rows : industrialReview ? industrialReview.reviewElectricalIndustrial(papers).rows : constructionReview ? constructionReview.reviewElectricalConstruction(papers).rows : constructionIndustrialReview ? constructionIndustrialReview.reviewElectricalConstructionIndustrial(papers).rows : fireElectricalReview ? fireElectricalReview.reviewFireElectrical(papers).rows : fireMechanicalReview ? fireMechanicalReview.reviewFireMechanical(papers).rows : fireIndustrialReview ? fireIndustrialReview.reviewFireIndustrial(papers).rows : fireIndustrialMechanicalReview ? fireIndustrialMechanicalReview.reviewFireIndustrialMechanical(papers).rows : hazmatReview ? hazmatReview.reviewHazmat(papers).rows : hazmatCraftReview ? hazmatCraftReview.reviewHazmatCraft(papers).rows : {};
+  const certificateFigures = safetyReview?.safetyFigures ?? estateReview?.estateFigures ?? electricianReview?.electricianFigures ?? engineerReview?.engineerFigures ?? industrialReview?.industrialFigures ?? constructionReview?.constructionFigures ?? constructionIndustrialReview?.constructionIndustrialFigures ?? fireElectricalReview?.fireElectricalFigures ?? fireMechanicalReview?.fireMechanicalFigures ?? fireIndustrialReview?.fireIndustrialFigures ?? fireIndustrialMechanicalReview?.fireIndustrialMechanicalFigures ?? hazmatReview?.hazmatFigures ?? hazmatCraftReview?.hazmatCraftFigures ?? beautyFigures;
   for (const paper of papers) {
-    if (beauty || safety || estate || electrician || electricalEngineer || electricalIndustrial || electricalConstruction || electricalConstructionIndustrial || fireElectrical || fireMechanical || fireIndustrial || fireIndustrialMechanical || hazmat) {
+    if (beauty || safety || estate || electrician || electricalEngineer || electricalIndustrial || electricalConstruction || electricalConstructionIndustrial || fireElectrical || fireMechanical || fireIndustrial || fireIndustrialMechanical || hazmat || hazmatCraft) {
       for (const question of paper.questions) {
         const key = `${paper.exam_id}:${question.number}`;
         if (!certificateFigures.has(key)) continue;
@@ -106,7 +110,7 @@ for (const stem of Object.keys(index)) {
         const matchingRows = (certificateRows[paper.exam_id] ?? []).filter(row => row[0] === question.number && (row[1]?.includes(1) || (!question.images?.length && correctChoice?.images?.length && row[1]?.includes(correctChoice.number + 1))));
         // Real-estate passes place each independently reviewed illustration explanation first.
         // OCR of the full source page also matches incidental terms, which are not diagram captions.
-        const rows = estate || electrician || electricalEngineer || electricalIndustrial || electricalConstruction || electricalConstructionIndustrial || fireElectrical || fireMechanical || fireIndustrial || fireIndustrialMechanical || hazmat ? matchingRows.slice(0,1) : matchingRows;
+        const rows = estate || electrician || electricalEngineer || electricalIndustrial || electricalConstruction || electricalConstructionIndustrial || fireElectrical || fireMechanical || fireIndustrial || fireIndustrialMechanical || hazmat || hazmatCraft ? matchingRows.slice(0,1) : matchingRows;
         if (!paths.length || !rows.length) continue;
         const figures = [];
         for (const [, , topic, explanation] of rows) {

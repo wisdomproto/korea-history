@@ -67,6 +67,20 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "위험물기능사") {
+    const sheet = "hazmat-craft";
+    if (certSubject === "화재예방과 소화방법") {
+      if (/소화설비|경보/.test(unitTitle)) return picture(sheet, 3, "스프링클러·호스릴·소화펌프");
+      if (/소화약제|소화원리|소화기구/.test(unitTitle)) return picture(sheet, 2, "휴대용 소화기 외형");
+      if (/안전관리/.test(unitTitle)) return picture(sheet, 9, "위험물 저장 창고와 환기설비의 개념");
+      return picture(sheet, 1, "열·연료·산소의 연소 요소");
+    }
+    if (/기초 화학/.test(unitTitle)) return picture(sheet, 4, "분자 모형과 실험기구");
+    if (/제4류/.test(unitTitle)) return picture(sheet, 6, "인화성 액체용 용기와 안전 보관함");
+    if (/제조소|저장시설|취급설비/.test(unitTitle)) return picture(sheet, 7, "옥외탱크와 지하탱크의 개념 단면");
+    if (/허가|안전관리/.test(unitTitle)) return picture(sheet, 8, "이동탱크·정전기 접지 장치와 유출 방지 설비");
+    return picture(sheet, 5, "위험물 용기와 위험성 경고 표지의 예");
+  }
   if (stem === "위험물산업기사") {
     const sheet = "hazmat";
     if (certSubject === "물질의 물리·화학적 성질") {
