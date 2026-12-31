@@ -1683,10 +1683,11 @@
   "images": 212,
   "ocr": 184,
   "unread": 28,
-  "linked": 578,
-  "concepts": 303,
-  "cards": 498,
+  "linked": 800,
+  "concepts": 360,
+  "cards": 624,
   "rounds": 8,
+  "drills": 206,
   "id": "6f6a5cebeb8c30a3"
  },
  "정보처리산업기사": {
@@ -6497,10 +6498,11 @@
   "images": 1150,
   "ocr": 957,
   "unread": 193,
-  "linked": 5130,
-  "concepts": 1129,
-  "cards": 2952,
+  "linked": 5800,
+  "concepts": 274,
+  "cards": 742,
   "rounds": 58,
+  "drills": 267,
   "id": "874f363942ea2f27"
  },
  "정보통신기능사": {

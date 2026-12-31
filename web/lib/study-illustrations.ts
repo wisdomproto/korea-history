@@ -67,6 +67,20 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (/^정보처리기사(?:구)?$/.test(stem)) {
+    const sheet = "information-engineer";
+    const subject = certSubject ?? "";
+    if (/데이터베이스/.test(subject)) return /트랜잭션|회복/.test(unitTitle) ? picture(sheet, 6, "트랜잭션과 데이터베이스 잠금") : picture(sheet, 5, "관계형 데이터베이스와 연결된 테이블");
+    if (/전자계산기 구조/.test(subject)) return picture("computer", 1, "CPU, 메모리와 저장장치");
+    if (/운영체제/.test(subject)) return picture(sheet, 7, "운영체제와 프로그램 실행");
+    if (/데이터 통신/.test(subject)) return picture(sheet, 8, "라우터와 네트워크 연결");
+    if (/프로그래밍/.test(subject)) return /네트워크/.test(unitTitle) ? picture(sheet, 8, "라우터와 네트워크 연결") : picture(sheet, 7, "프로그래밍 코드와 변수");
+    if (/정보시스템/.test(subject)) return /보안|공격|암호/.test(unitTitle) ? picture(sheet, 9, "정보보호·방화벽과 안전한 서버") : picture(sheet, 8, "서버 인프라와 네트워크");
+    if (/테스트|품질/.test(unitTitle)) return picture(sheet, 3, "테스트와 결함 분석");
+    if (/자료구조|정렬/.test(unitTitle)) return picture(sheet, 4, "정렬 알고리즘과 연결 리스트");
+    if (/UML|아키텍처|인터페이스/.test(unitTitle)) return picture(sheet, 2, "소프트웨어 구성 요소와 아키텍처");
+    return picture(sheet, 1, "소프트웨어 요구사항과 개발 계획");
+  }
   if (/^건설안전(?:산업)?기사$/.test(stem)) {
     const sheet = "construction-safety";
     if (certSubject === "산업재해 예방 및 안전보건교육") return picture(sheet, 1, "현장 안전보건교육과 보호구 점검");
