@@ -67,11 +67,11 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
-  if (stem === "건설안전기사") {
+  if (/^건설안전(?:산업)?기사$/.test(stem)) {
     const sheet = "construction-safety";
     if (certSubject === "산업재해 예방 및 안전보건교육") return picture(sheet, 1, "현장 안전보건교육과 보호구 점검");
     if (certSubject === "인간공학 및 위험성 평가·관리") return /신뢰도|위험성/.test(unitTitle) ? picture(sheet, 3, "안전 시스템과 계측기 점검") : picture(sheet, 2, "인체 치수와 작업 자세");
-    if (certSubject === "건설재료") return picture(sheet, 7, "시멘트·골재·목재·강재의 재료 모형");
+    if (certSubject === "건설재료" || (certSubject === "건설재료및시공" && /재료/.test(unitTitle))) return picture(sheet, 7, "시멘트·골재·목재·강재의 재료 모형");
     if (/굴착|토공|흙막이/.test(unitTitle)) return picture(sheet, 4, "흙막이와 굴착 단면");
     if (/콘크리트|거푸집|동바리/.test(unitTitle)) return picture(sheet, 5, "철근콘크리트와 거푸집 지지 구조");
     if (/철골|접합/.test(unitTitle)) return picture(sheet, 6, "철골 보와 기둥의 접합부");

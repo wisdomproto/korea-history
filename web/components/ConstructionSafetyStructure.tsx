@@ -1,6 +1,6 @@
 import styles from "./study-visual.module.css";
 
-export type ConstructionSafetyKind = "scaffold" | "shoring" | "excavation" | "rigging" | "concrete";
+export type ConstructionSafetyKind = "scaffold" | "shoring" | "excavation" | "rigging" | "concrete" | "steel" | "soil";
 export function ConstructionSafetyStructure({ kind }: { kind: ConstructionSafetyKind }) {
   return <svg className={styles.circuit} viewBox="0 0 420 178" role="img" aria-label="건설 안전 학습 구조도">
     <g stroke="#254768" strokeWidth="2" fill="none" strokeLinejoin="round" strokeLinecap="round">
@@ -33,6 +33,26 @@ export function ConstructionSafetyStructure({ kind }: { kind: ConstructionSafety
         <path d="M205 46L124 115M215 46L296 115" stroke="#a76537" strokeWidth="5"/>
         <rect x="91" y="115" width="238" height="30" rx="3" fill="#b7c8cb"/>
         <path d="M210 48V109" strokeDasharray="4 4"/><text x="247" y="25">훅</text><text x="106" y="70">슬링</text><text x="230" y="81">θ</text><text x="210" y="135">인양물</text><text x="210" y="168">대칭 두 줄걸이의 개념</text>
+      </>}
+      {kind === "steel" && <>
+        <rect x="53" y="22" width="83" height="131" fill="#bdd1d7"/>
+        <path d="M53 30H136M53 144H136" strokeWidth="6"/>
+        <path d="M136 59H369V73H154V110H369V124H136Z" fill="#c2d1d2"/>
+        <rect x="136" y="55" width="70" height="74" fill="#d6ac74"/>
+        {[153,185].map(x => [71,112].map(y => <circle key={`${x}-${y}`} cx={x} cy={y} r="5" fill="#254768"/>))}
+        <text x="95" y="15">기둥</text><text x="282" y="52">보</text><text x="172" y="42">접합판</text><text x="171" y="146">볼트</text>
+      </>}
+      {kind === "soil" && <>
+        <path d="M20 40H58V126Q105 92 152 126V40H187V157H20Z" fill="#e8d6b1"/>
+        <path d="M58 40V126M152 40V126" strokeWidth="5"/>
+        <path d="M58 126Q105 92 152 126" stroke="#a76537" strokeWidth="3"/>
+        <path d="M105 125V95m-5 7 5-7 5 7" stroke="#a76537"/>
+        <text x="104" y="22">히빙</text><text x="104" y="77">점토 저면 융기</text>
+        <path d="M233 40H267V129H362V40H399V157H233Z" fill="#e8d6b1"/>
+        <path d="M267 40V129M362 40V129" strokeWidth="5"/>
+        {[286,315,344].map(x => <path key={x} d={`M${x} 141V111m-5 7 5-7 5 7`} stroke="#0c8492" strokeWidth="3"/>)}
+        <text x="315" y="22">보일링</text><text x="315" y="77">상향 침투수</text>
+        <text x="210" y="171">굴착 저면 파괴 현상의 비교</text>
       </>}
       {kind === "concrete" && <>
         <rect x="50" y="31" width="320" height="116" rx="2" fill="#dce3df"/>
