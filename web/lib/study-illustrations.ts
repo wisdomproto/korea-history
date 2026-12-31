@@ -67,6 +67,22 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "전기기능사") {
+    if (certSubject === "전기이론") {
+      if (/자기|유도/.test(unitTitle)) return picture("electrician", 2, "철심과 코일의 자기장");
+      if (/정전|콘덴서/.test(unitTitle)) return picture("electrician", 3, "전극판과 유전체로 이루어진 콘덴서");
+      return picture("electrician", 1, "저전압 전기 회로 측정 실험");
+    }
+    if (certSubject === "전기기기") {
+      if (/직류/.test(unitTitle)) return picture("electrician", 5, "직류전동기의 회전자와 정류자");
+      if (/변압/.test(unitTitle)) return picture("electrician", 4, "변압기 철심과 권선");
+      if (/발전소/.test(unitTitle)) return picture("electrician", 9, "발전과 전력 공급 설비");
+      return picture("electrician", 6, "유도전동기의 고정자와 회전자");
+    }
+    if (/배전|수변전/.test(unitTitle)) return picture("electrician", 9, "변전소와 가공 배전 설비");
+    if (/보호|안전/.test(unitTitle)) return picture("electrician", 8, "배전반과 전기 보호 기구");
+    return picture("electrician", 7, "전선관 및 배선 부속품");
+  }
   if (/^공인중개사-[12]차$/.test(stem)) {
     const subject = certSubject ?? "";
     if (subject === "부동산학개론") {

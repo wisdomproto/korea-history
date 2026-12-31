@@ -1,5 +1,6 @@
 import type { PoolData } from "./pool-notes";
 import beautyNailSections from "./beauty-nail-section-map.json";
+import electricianSections from "./electrician-section-map.json";
 
 type Section = { id: string; title: string };
 type Curriculum = { width?: number; ends?: number[]; sections: Section[]; order?: (date: string) => number[] };
@@ -14,6 +15,7 @@ const curricula: Record<string, Curriculum> = {
   "정보처리기사": { width: 20, sections: sections(["소프트웨어 설계", "소프트웨어 개발", "데이터베이스 구축", "프로그래밍 언어 활용", "정보시스템 구축관리"]) },
   "산업안전기사": { width: 20, sections: sections(["산업재해 예방 및 안전보건교육", "인간공학 및 위험성 평가·관리", "기계·기구 및 설비 안전 관리", "전기설비 안전 관리", "화학설비 안전 관리", "건설공사 안전 관리"]) },
   "전기기사": { width: 20, sections: sections(["전기자기학", "전력공학", "전기기기", "회로이론 및 제어공학", "전기설비기술기준"]) },
+  "전기기능사": { width: 20, sections: sections(["전기이론", "전기기기", "전기설비"]) },
   "산업안전산업기사": { width: 20, sections: sections(["산업안전관리론", "인간공학 및 시스템안전공학", "기계위험방지기술", "전기 및 화학설비위험방지기술", "건설안전기술"]) },
   "전기산업기사": { width: 20, sections: sections(["전기자기학", "전력공학", "전기기기", "회로이론", "전기설비기술기준"]) },
   "소방설비기사전기분야": { width: 20, sections: sections(["소방원론", "소방전기일반", "소방관계법규", "소방전기시설의 구조 및 원리"]) },
@@ -39,6 +41,10 @@ export function certificateSectionFor(pool: Pick<PoolData, "stem" | "dates">, pa
   if (pool.stem === "미용사네일") {
     const mixed = (beautyNailSections as Record<string, number[]>)[pool.dates[paper][0]];
     if (mixed) return curriculum.sections[mixed[number - 1] - 1]?.id;
+  }
+  if (pool.stem === "전기기능사") {
+    const historical = (electricianSections as Record<string, number[]>)[pool.dates[paper][0]];
+    if (historical) return curriculum.sections[historical[number - 1] - 1]?.id;
   }
   const block = curriculum.ends ? curriculum.ends.findIndex(end => number <= end) : Math.floor((number - 1) / curriculum.width!);
   return curriculum.sections[curriculum.order ? curriculum.order(date)[block] : block]?.id;

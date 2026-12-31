@@ -14,6 +14,17 @@ test("historic second-stage real estate papers retain their actual subject order
   assert.equal(certificateSectionFor(source, 1, 121), undefined);
 });
 
+test("historical electrician papers classify power engineering by learning topic", () => {
+  const source = { stem: "전기기능사", dates: [["jo20051002", "2005-10-02"], ["jo20160710", "2016-07-10"]] as [string, string][] };
+  assert.equal(certificateSectionFor(source, 0, 18), "s1");
+  assert.equal(certificateSectionFor(source, 0, 19), "s3");
+  assert.equal(certificateSectionFor(source, 0, 44), "s2");
+  assert.equal(certificateSectionFor(source, 0, 45), "s3");
+  assert.equal(certificateSectionFor(source, 1, 21), "s2");
+  assert.equal(certificateSectionFor(source, 1, 41), "s3");
+  assert.equal(certificateSectionFor(source, 1, 61), undefined);
+});
+
 for (const stem of ["컴퓨터활용능력-1급", "컴퓨터활용능력-2급"] as const) {
   test(`${stem} partitions the source references and notes, then groups each subject into units`, () => {
     const pool: PoolData = JSON.parse(gunzipSync(fs.readFileSync(new URL(`../public/exam-pools/${index[stem].id}.gz`, import.meta.url))).toString());

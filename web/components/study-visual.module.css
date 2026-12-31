@@ -32,3 +32,18 @@
 @media(max-width:600px){.visual{padding:12px}.title{font-size:15px}.flowItem{flex-basis:95px}.node{padding:7px 5px}.node strong{font-size:13px}.exampleTable th,.exampleTable td{padding:7px 5px;font-size:12px}.visual p,.formula{font-size:13px}.images a{padding:5px}}
 @media print{.visual{background:#fff;padding:3mm;margin:3mm 0;border-radius:0;break-inside:avoid}.images img{max-height:75mm}.exampleTable th,.exampleTable td{font-size:9pt;padding:1.5mm}.visual p{font-size:9pt}.formula{font-size:9pt}.citation{font-size:8pt}.node strong{font-size:9pt}.node small{font-size:8pt}}
 @media print{.chapterVisual{flex-direction:row;gap:3mm;margin:3mm 0}.illustration{flex-basis:40mm;max-width:40mm}.chapterMap{padding:2mm}.mapPoint{padding:2mm}.mapPoint p,.pointTitle strong{font-size:9pt}.mapTitle strong{font-size:11pt}.mapTitle span,.pointTitle small,.illustration figcaption{font-size:8pt}}
+.circuit {
+  display: block;
+  width: 100%;
+  max-height: 275px;
+  margin: 10px auto;
+  background: #f5f8fc;
+  border-radius: 12px;
+}
+.circuit text {
+  stroke: none;
+  fill: #254768;
+  font: 600 13px system-ui;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}

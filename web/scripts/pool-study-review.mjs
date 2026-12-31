@@ -41,6 +41,7 @@ import { reviewComputerSkills } from './cert-computer-skills-review.mjs';
 import { reviewBeautyCertification } from './cert-beauty-review.mjs';
 import { reviewIndustrialSafety } from './cert-industrial-safety-review.mjs';
 import { reviewEstate } from './cert-estate-review.mjs';
+import { reviewElectrician } from './cert-electrician-review.mjs';
 import * as certificateSectionsModule from '../lib/cert-sections.ts';
 const { certificateSectionFor } = certificateSectionsModule.default ?? certificateSectionsModule;
 export const visualReviewedRows = id => [...(civilVisualReviewed[id]??[]), ...(civilHistoryVisual[id]??[]), ...(civilTaxScienceVisual[id]??[]), ...(civilInvestigationExtraVisual[id]??[]), ...(civilWelfareExtraVisual[id]??[]), ...(civilCriminalProcedureExtraVisual[id]??[]), ...shareReadingSkill(id,civilLanguageVisual[id]??[]), ...(engineering.civilEngineeringVisual?.[id]??[]), ...(science.civilScienceVisual?.[id]??[]), ...(lawSocial.civilLawSocialVisual?.[id]??[])];
@@ -332,6 +333,24 @@ function dataAnalysisTopic(name){
 }
 
 export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
+  if(addConcepts&&pool.stem==='전기기능사'){
+    const review=reviewElectrician(papers);
+    for(const paper of papers){
+      review.rows[paper.exam_id]=review.rows[paper.exam_id].map(row=>{
+        const [, , name, body, answer, other, mode]=row;
+        return mode==='summary'||!answer||!other||answer===other||literalCount(body,answer)!==1||temporal(pool.stem,name,body)
+          ? [...row.slice(0,4),'','','summary'] : row;
+      });
+    }
+    const invalidQuestions=papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류|오류 신고|모두 정답\s*처리|복수\s*정답|정답이 두 개|정답 없음/.test(q.text??'')).map(q=>[p,q.number]));
+    for(const [p,n] of invalidQuestions){
+      const id=papers[p].exam_id;
+      review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
+    }
+    const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
+    result.pool.invalidQuestions=invalidQuestions;
+    return result;
+  }
   if(addConcepts&&/^공인중개사-[12]차$/.test(pool.stem)){
     const review=reviewEstate(pool.stem,papers);
     const invalidQuestions=papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류|오류 신고|모두 정답\s*처리|복수\s*정답|정답이 두 개/.test(q.text??'')).map(q=>[p,q.number]));

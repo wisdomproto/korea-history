@@ -9,6 +9,7 @@ type Diagram = {
   subject: RegExp;
   topic: RegExp;
   title: string;
+  circuit?: "resistors" | "rlc" | "transformer" | "threePhase" | "rectifier" | "bridge" | "capacitors";
   steps?: string[];
   table?: string[][];
   bars?: { label: string; value: number }[];
@@ -18,6 +19,15 @@ type Diagram = {
 };
 
 const diagrams: Diagram[] = [
+  { id: "electric-resistors", subject: /^전기기능사$/, topic: /직렬.*저항|병렬.*저항|저항.*접속|합성저항|옴의 법칙|키르히호프/, title: "직렬·병렬 저항 회로", circuit: "resistors", formula: "직렬 R = R₁ + R₂ · 병렬 1/R = 1/R₁ + 1/R₂", explanation: "직렬은 전류가 같고 전압이 분배된다. 병렬은 양단 전압이 같고 전류가 분배된다." },
+  { id: "electric-rlc", subject: /^전기기능사$/, topic: /임피던스|리액턴스|직렬공진|직렬 공진|RLC/, title: "RLC 직렬 회로와 공진", circuit: "rlc", formula: "Z = R + j(ωL − 1/ωC) · f₀ = 1/(2π√LC)", explanation: "공진점에서 두 리액턴스가 상쇄되며 임피던스는 R이 된다." },
+  { id: "electric-bridge", subject: /^전기기능사$/, topic: /휘트스톤|브리지|브릿지/, title: "휘트스톤 브리지의 평형", circuit: "bridge", formula: "R₁/R₂ = R₃/R₄", explanation: "가운데 검류계에 전류가 흐르지 않을 때 두 가지의 분압비가 같다. 이 관계로 미지 저항을 구한다." },
+  { id: "electric-capacitors", subject: /^전기기능사$/, topic: /콘덴서.*(직렬|병렬|접속)|정전용량|커패시터/, title: "콘덴서의 직렬·병렬 접속", circuit: "capacitors", formula: "직렬 1/C = 1/C₁ + 1/C₂ · 병렬 C = C₁ + C₂", explanation: "직렬에서 각 콘덴서의 전하량은 같고, 병렬에서 각 콘덴서의 전압은 같다." },
+  { id: "electric-three-phase", subject: /^전기기능사$/, topic: /Y결선|Y 결선|델타|△결선|Δ결선|삼상|3상 전력/, title: "평형 3상 Y결선과 Δ결선", circuit: "threePhase", table: [["구분","선간전압","선전류"],["Y","√3×상전압","상전류"],["Δ","상전압","√3×상전류"]], explanation: "전압·전류의 선간값과 상값을 구별하면 평형 삼상 전력은 √3VIcosθ로 계산할 수 있다." },
+  { id: "electric-transformer", subject: /^전기기능사$/, topic: /변압기|권수비|승압기/, title: "이상적인 단상 변압기", circuit: "transformer", formula: "V₁/V₂ = N₁/N₂ = I₂/I₁", explanation: "1차와 2차 권선은 자속으로 결합한다. 권수비로 전압비와 전류비를 구한다." },
+  { id: "electric-diode", subject: /^전기기능사$/, topic: /반파정류|반파 정류|다이오드|PN접합/, title: "단상 반파 정류 회로", circuit: "rectifier", explanation: "이상적 다이오드는 순방향 반주기에 도통하고 역방향 반주기에 차단한다. 부하에서 한 방향의 맥동 전압을 얻는다." },
+  { id: "electric-motors", subject: /^전기기능사$/, topic: /유도전동기|슬립|동기속도/, title: "유도전동기의 동기속도와 슬립", formula: "Nₛ = 120f/p · s = (Nₛ − N)/Nₛ", table: [["f","극수","동기속도"],["60 Hz","2극","3600 rpm"],["60 Hz","4극","1800 rpm"],["60 Hz","6극","1200 rpm"]], explanation: "전동 운전에서 회전자는 회전자계를 따라가므로 실제 속도가 동기속도보다 낮다." },
+  { id: "electric-protection", subject: /^전기기능사$/, topic: /누전차단|과전류|퓨즈|접지|피뢰/, title: "전기설비 보호 장치의 역할", table: [["장치","주요 목적"],["퓨즈·과전류차단기","과부하·단락 보호"],["누전차단기","누설전류 검출과 차단"],["보호접지","감전 보호를 위한 고장전류 경로"],["피뢰기","과전압 제한"]], explanation: "기기별 보호 기능을 구분하고 정격 및 실제 시설 기준은 현행 KEC를 확인한다." },
   { id: "estate-demand", subject: /^공인중개사-1차$/, topic: /수요[·와]?공급|시장균형|탄력성/, title: "수요·공급과 균형의 변화", table: [["변화", "균형가격", "균형거래량"], ["수요 증가", "상승", "증가"], ["공급 증가", "하락", "증가"], ["수요 감소", "하락", "감소"], ["공급 감소", "상승", "감소"]], explanation: "다른 조건과 다른 곡선은 고정하고, 우하향하는 수요와 우상향하는 공급 곡선을 가정한 비교이다." },
   { id: "estate-capitalization", subject: /^공인중개사-1차$/, topic: /환원율|직접환원|수익환원|순영업소득/, title: "순영업소득과 수익가격", formula: "V = NOI ÷ R", table: [["순영업소득", "환원율", "수익가격"], ["2,000만원", "5%", "4억원"], ["2,000만원", "4%", "5억원"]], explanation: "직접환원법의 단순 예시이다. 소득이 일정하다는 조건에서 환원율이 낮을수록 수익가격은 높아진다." },
   { id: "estate-loan", subject: /^공인중개사-1차$/, topic: /대출|저당|LTV|DTI|DSCR/, title: "부동산 금융의 주요 계산", table: [["지표", "계산 관계"], ["LTV", "담보대출액 ÷ 담보가치"], ["DSCR", "순영업소득 ÷ 원리금 상환액"], ["DTI", "법정 범위의 연간 부채상환액 ÷ 연소득"]], explanation: "비율별 분자와 분모를 구분한다. 실제 금융규제 적용치는 시점과 대출 유형에 따라 달라진다." },
@@ -105,9 +115,68 @@ export function diagramFor(stem: string, topic: string) {
   return diagrams.find(diagram => diagram.subject.test(stem) && diagram.topic.test(topic));
 }
 
+function ElectricCircuit({ kind }: { kind: NonNullable<Diagram["circuit"]> }) {
+  const resistor = (x: number, y: number, label: string) => <g><rect x={x} y={y - 10} width="50" height="20" fill="#fff" /><text x={x + 25} y={y - 18}>{label}</text></g>;
+  return <svg className={styles.circuit} viewBox="0 0 420 178" role="img" aria-label="이상적인 전기 회로 학습 도식">
+    <g stroke="#254768" strokeWidth="2.5" fill="none" strokeLinejoin="round" strokeLinecap="round">
+      {kind === "resistors" && <>
+        <path d="M30 42H180V130H30V42M240 42H390V130H240V42M240 86H390" />
+        {resistor(42,42,"R₁")}{resistor(116,42,"R₂")}
+        {resistor(290,42,"R₁")}{resistor(290,86,"R₂")}
+        <circle cx="30" cy="86" r="14" fill="#f5f8fc"/><circle cx="240" cy="108" r="14" fill="#f5f8fc"/>
+        <path d="M24 86h12M30 80v12M234 108h12M240 102v12"/>
+        <text x="105" y="156">직렬</text><text x="315" y="156">병렬</text>
+      </>}
+      {kind === "capacitors" && <>
+        <path d="M30 62H65M76 62H128M139 62H185M65 47V77M76 47V77M128 47V77M139 47V77M240 62H305M316 62H390M240 115H305M316 115H390M305 47V77M316 47V77M305 100V130M316 100V130M240 62V115M390 62V115"/>
+        <text x="70" y="38">C₁</text><text x="134" y="38">C₂</text>
+        <text x="310" y="38">C₁</text><text x="310" y="92">C₂</text>
+        <text x="108" y="150">직렬</text><text x="315" y="150">병렬</text>
+      </>}
+      {kind === "bridge" && <>
+        <path d="M126 28H320V150H126M126 28V150M254 28V150M126 89H175M205 89H254"/>
+        <path d="M320 62V113" stroke="#f5f8fc" strokeWidth="6"/><circle cx="320" cy="88" r="16" fill="#f5f8fc"/><path d="M314 88H326M320 82V94"/>
+        {[[126,52],[126,126],[254,52],[254,126]].map(([x,y])=><rect key={x+":"+y} x={x-10} y={y-20} width="20" height="40" fill="#fff"/>)}
+        <circle cx="190" cy="89" r="15" fill="#fff"/>
+        <text x="190" y="89">G</text><text x="148" y="52">R₁</text><text x="148" y="126">R₂</text><text x="276" y="52">R₃</text><text x="276" y="126">R₄</text>
+        <text x="190" y="169">평형일 때 Iᴳ = 0</text>
+      </>}
+      {kind === "rlc" && <>
+        <path d="M50 45H102M152 45H180M180 45q6-22 12 0t12 0t12 0t12 0t12 0t12 0H280M280 32v26M293 32v26M293 45H365V132H50V102M50 72V45"/>
+        {resistor(102,45,"R")}
+        <text x="216" y="22">L</text><text x="286" y="22">C</text>
+        <circle cx="50" cy="87" r="15"/><path d="M40 87q5-10 10 0t10 0"/>
+        <text x="210" y="157">직렬 연결 · 같은 전류 I</text>
+      </>}
+      {kind === "transformer" && <>
+        <path d="M50 43H156M50 130H156M156 43q25 6 0 12t0 12t0 12t0 12t0 12t0 12t0 12M264 43H370M264 130H370M264 43q-25 6 0 12t0 12t0 12t0 12t0 12t0 12t0 12M202 38V135M218 38V135"/>
+        {[43,130].map(y=><g key={y}><circle cx="50" cy={y} r="4" fill="#fff"/><circle cx="370" cy={y} r="4" fill="#fff"/></g>)}
+        <text x="106" y="25">1차 N₁</text><text x="314" y="25">2차 N₂</text><text x="210" y="157">자기 결합</text>
+      </>}
+      {kind === "threePhase" && <>
+        <path d="M105 84V30M105 84L46 137M105 84L164 137M315 30L256 137H374ZM315 30L374 137"/>
+        {[[105,56,90],[75,110,-42],[135,110,42],[285,84,-61],[345,84,61],[315,137,0]].map(([x,y,angle])=><rect key={x+":"+y} x={x-17} y={y-7} width="34" height="14" fill="#fff" transform={`rotate(${angle} ${x} ${y})`}/>)}
+        <circle cx="105" cy="84" r="4" fill="#254768"/>
+        <text x="105" y="21">L1</text><text x="43" y="154">L2</text><text x="167" y="154">L3</text>
+        <text x="315" y="21">L1</text><text x="253" y="154">L2</text><text x="377" y="154">L3</text>
+        <text x="105" y="173">Y</text><text x="315" y="173">Δ</text>
+        <text x="127" y="84">N</text>
+      </>}
+      {kind === "rectifier" && <>
+        <path d="M65 42H185M208 42H340V78M340 128V142H65V107M65 77V42"/>
+        <path d="M185 30L205 42L185 54Z" fill="#fff"/><path d="M208 30V54"/>
+        <rect x="329" y="78" width="22" height="50" fill="#fff"/>
+        <circle cx="65" cy="92" r="15"/><path d="M55 92q5-10 10 0t10 0"/>
+        <text x="197" y="20">D</text><text x="371" y="105">Rₗ</text><text x="65" y="165">교류</text><text x="303" y="165">맥동 출력</text>
+      </>}
+    </g>
+  </svg>;
+}
+
 export function ConceptDiagram({ diagram }: { diagram: Diagram }) {
   return <figure className={styles.visual}>
     <figcaption className={styles.title}>{diagram.title}</figcaption>
+    {diagram.circuit && <ElectricCircuit kind={diagram.circuit} />}
     {diagram.steps && <div className={styles.flow}>{diagram.steps.map((step, index) => <div className={styles.flowItem} key={step}>{index > 0 && <span aria-hidden="true" className={styles.arrow}>→</span>}<div className={styles.node}>{step.split("\n").map((line, i) => i === 0 ? <strong key={i}>{line}</strong> : <small key={i}>{line}</small>)}</div></div>)}</div>}
     {diagram.table && <div className={styles.tableScroll}><table className={styles.exampleTable}><thead><tr>{diagram.table[0].map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead><tbody>{diagram.table.slice(1).map((row, i) => <tr key={i}>{row.map((cell, j) => <td key={j} data-highlight={diagram.highlights?.includes(cell) || undefined}>{cell}</td>)}</tr>)}</tbody></table></div>}
     {diagram.bars && <div className={styles.barChart} aria-label="항목별 수치 비교">{diagram.bars.map(item => <div key={item.label} className={styles.barRow}><span>{item.label}</span><div className={styles.barTrack}><div className={styles.bar} style={{width: `${100 * item.value / Math.max(...diagram.bars!.map(bar => bar.value))}%`}} /></div><strong>{item.value}</strong></div>)}</div>}
