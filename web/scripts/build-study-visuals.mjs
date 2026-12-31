@@ -23,6 +23,8 @@ totals.electricalEngineer = { questions: 0, figures: 0 };
 linkedStems.electricalEngineer = new Set();
 totals.electricalIndustrial = { questions: 0, figures: 0 };
 linkedStems.electricalIndustrial = new Set();
+totals.electricalConstruction = { questions: 0, figures: 0 };
+linkedStems.electricalConstruction = new Set();
 
 // Attached figures are inspected individually. Text passages remain linked through their source question.
 const beautyFigures = new Set(['jc20090927:4','jc20090927:9','jc20090329:44','jc20080203:11','jc20070401:11','jc20050717:15','jc20041010:1','jc20080330:2','jm20111009:19','jc20101003:1','jc20090329:15','jc20080203:13','jc20080203:15','k420141116:20']);
@@ -55,10 +57,11 @@ for (const stem of Object.keys(index)) {
   const electrician = stem === '전기기능사';
   const electricalEngineer = stem === '전기기사';
   const electricalIndustrial = stem === '전기산업기사';
-  if (!computer && !civil && !beauty && !safety && !estate && !electrician && !electricalEngineer && !electricalIndustrial) continue;
+  const electricalConstruction = stem === '전기공사기사';
+  if (!computer && !civil && !beauty && !safety && !estate && !electrician && !electricalEngineer && !electricalIndustrial && !electricalConstruction) continue;
   const file = new URL(`../.exam-sources/pools/${stem}.json`, import.meta.url);
   if (!fs.existsSync(file)) continue;
-  const category = computer ? 'computer' : beauty ? 'beauty' : safety ? 'safety' : estate ? 'estate' : electrician ? 'electrician' : electricalEngineer ? 'electricalEngineer' : electricalIndustrial ? 'electricalIndustrial' : 'civil';
+  const category = computer ? 'computer' : beauty ? 'beauty' : safety ? 'safety' : estate ? 'estate' : electrician ? 'electrician' : electricalEngineer ? 'electricalEngineer' : electricalIndustrial ? 'electricalIndustrial' : electricalConstruction ? 'electricalConstruction' : 'civil';
   const catalog = {};
   const papers = JSON.parse(fs.readFileSync(file, 'utf8'));
   const safetyReview = safety ? await import('./cert-industrial-safety-review.mjs') : undefined;
@@ -66,10 +69,11 @@ for (const stem of Object.keys(index)) {
   const electricianReview = electrician ? await import('./cert-electrician-review.mjs') : undefined;
   const engineerReview = electricalEngineer ? await import('./cert-electrical-engineer-review.mjs') : undefined;
   const industrialReview = electricalIndustrial ? await import('./cert-electrical-industrial-review.mjs') : undefined;
-  const certificateRows = beauty ? (await import('./cert-beauty-review.mjs')).reviewBeautyCertification(stem, papers).rows : safetyReview ? safetyReview.reviewIndustrialSafety(papers).rows : estateReview ? estateReview.reviewEstate(stem, papers).rows : electricianReview ? electricianReview.reviewElectrician(papers).rows : engineerReview ? engineerReview.reviewElectricalEngineer(papers).rows : industrialReview ? industrialReview.reviewElectricalIndustrial(papers).rows : {};
-  const certificateFigures = safetyReview?.safetyFigures ?? estateReview?.estateFigures ?? electricianReview?.electricianFigures ?? engineerReview?.engineerFigures ?? industrialReview?.industrialFigures ?? beautyFigures;
+  const constructionReview = electricalConstruction ? await import('./cert-electrical-construction-review.mjs') : undefined;
+  const certificateRows = beauty ? (await import('./cert-beauty-review.mjs')).reviewBeautyCertification(stem, papers).rows : safetyReview ? safetyReview.reviewIndustrialSafety(papers).rows : estateReview ? estateReview.reviewEstate(stem, papers).rows : electricianReview ? electricianReview.reviewElectrician(papers).rows : engineerReview ? engineerReview.reviewElectricalEngineer(papers).rows : industrialReview ? industrialReview.reviewElectricalIndustrial(papers).rows : constructionReview ? constructionReview.reviewElectricalConstruction(papers).rows : {};
+  const certificateFigures = safetyReview?.safetyFigures ?? estateReview?.estateFigures ?? electricianReview?.electricianFigures ?? engineerReview?.engineerFigures ?? industrialReview?.industrialFigures ?? constructionReview?.constructionFigures ?? beautyFigures;
   for (const paper of papers) {
-    if (beauty || safety || estate || electrician || electricalEngineer || electricalIndustrial) {
+    if (beauty || safety || estate || electrician || electricalEngineer || electricalIndustrial || electricalConstruction) {
       for (const question of paper.questions) {
         const key = `${paper.exam_id}:${question.number}`;
         if (!certificateFigures.has(key)) continue;
@@ -78,7 +82,7 @@ for (const stem of Object.keys(index)) {
         const matchingRows = (certificateRows[paper.exam_id] ?? []).filter(row => row[0] === question.number && (row[1]?.includes(1) || (!question.images?.length && correctChoice?.images?.length && row[1]?.includes(correctChoice.number + 1))));
         // Real-estate passes place each independently reviewed illustration explanation first.
         // OCR of the full source page also matches incidental terms, which are not diagram captions.
-        const rows = estate || electrician || electricalEngineer || electricalIndustrial ? matchingRows.slice(0,1) : matchingRows;
+        const rows = estate || electrician || electricalEngineer || electricalIndustrial || electricalConstruction ? matchingRows.slice(0,1) : matchingRows;
         if (!paths.length || !rows.length) continue;
         const figures = [];
         for (const [, , topic, explanation] of rows) {

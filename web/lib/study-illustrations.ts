@@ -67,6 +67,22 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "전기공사기사") {
+    const sheet = "electrical-construction";
+    if (certSubject === "전기응용 및 공사재료") {
+      if (/조명|광원/.test(unitTitle)) return picture(sheet, 1, "조명 기구와 광도 측정");
+      if (/전열|용접|가열/.test(unitTitle)) return picture(sheet, 2, "산업용 전기로와 발열체");
+      if (/화학|전지/.test(unitTitle)) return picture(sheet, 3, "전기분해와 도금 실험");
+      if (/철도|전동력/.test(unitTitle)) return picture(sheet, 5, "전기철도 전차선과 팬터그래프");
+      if (/반도체|전자|제어/.test(unitTitle)) return picture(sheet, 6, "전력 반도체 부품과 회로 기판");
+      return picture(sheet, 4, "전선관과 공사재료");
+    }
+    if (certSubject === "전기설비기술기준") {
+      if (/철도/.test(unitTitle)) return picture(sheet, 5, "전기철도 가선 설비");
+      if (/배선|배관/.test(unitTitle)) return picture(sheet, 4, "전선관과 접속 부속품");
+    }
+    return chapterIllustration("전기기사", unitTitle, certSubject);
+  }
   if (stem === "전기산업기사") {
     const sheet = "electrical-industrial";
     if (certSubject === "전기자기학") return /자계|자기|유도/.test(unitTitle)
