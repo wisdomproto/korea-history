@@ -67,6 +67,25 @@ const subjectPictures: [RegExp, Illustration][] = [
 ];
 
 export function chapterIllustration(stem: string, unitTitle: string, certSubject?: string): Illustration | undefined {
+  if (stem === "전기산업기사") {
+    const sheet = "electrical-industrial";
+    if (certSubject === "전기자기학") return /자계|자기|유도/.test(unitTitle)
+      ? picture(sheet, 2, "환상 철심과 코일") : picture(sheet, 1, "전극판과 유전체");
+    if (certSubject === "전력공학") {
+      if (/발전/.test(unitTitle)) return picture("electrical-engineer", 5, "수력발전소의 수차와 발전기");
+      if (/보호|변전|고장/.test(unitTitle)) return picture(sheet, 4, "전력 변압기와 변전설비");
+      return picture(sheet, 3, "가공 배전선과 주상변압기");
+    }
+    if (certSubject === "전기기기") {
+      if (/변압/.test(unitTitle)) return picture(sheet, 4, "유입 변압기의 철심·권선 용기와 부싱");
+      if (/직류/.test(unitTitle)) return picture(sheet, 5, "직류기의 정류자와 전기자");
+      return picture(sheet, 6, "유도전동기의 회전자와 고정자");
+    }
+    if (certSubject === "회로이론") return /교류|주파수|응답|과도/.test(unitTitle)
+      ? picture(sheet, 8, "교류 파형과 전기 계측 기구") : picture(sheet, 7, "저항·콘덴서·코일 실험 부품");
+    if (/가공|전선로/.test(unitTitle)) return picture(sheet, 3, "가공전선의 지지와 절연 설비");
+    return picture(sheet, 9, "전선관·접속함과 보호 설비");
+  }
   if (stem === "전기기사") {
     const sheet = "electrical-engineer";
     if (certSubject === "전기자기학") return /자계|자기|유도/.test(unitTitle)
