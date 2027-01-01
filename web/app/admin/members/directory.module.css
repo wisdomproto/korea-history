@@ -12,6 +12,16 @@
 .filters{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:10px}
 .filters button{text-align:left;padding:16px;border-radius:16px}
 .filters strong{display:block;font-size:28px;line-height:1.25;margin-top:5px;font-variant-numeric:tabular-nums}
+.membershipMetrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.membershipMetrics button{min-width:0;text-align:left;padding:17px;border-radius:16px;box-shadow:0 3px 10px #233e7a0d}
+.membershipMetrics strong{display:block;font-size:30px;line-height:1.3;margin:5px 0;font-variant-numeric:tabular-nums}
+.membershipMetrics button[data-kind=trial] strong{color:#166c57}
+.membershipMetrics button[data-kind=paid] strong,.membershipMetrics .conversion strong{color:#194de0}
+.membershipMetrics button[aria-pressed=true]{border-color:#194de0;background:#edf3ff;box-shadow:0 0 0 1px #194de0}
+.kindFilters{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.kindFilters button{padding:8px 11px;font-size:13px}
+.kindFilters button[aria-pressed=true]{background:#194de0;border-color:#194de0;color:white}
+.kindFilters small{flex-basis:100%;line-height:1.5}
 .filters button[aria-pressed=true],.panel button[type=submit]{background:#194de0;color:white;border-color:#194de0}
 .table,.dialog{background:white;border-radius:18px;border:1px solid #dce5ef;overflow:hidden}
 .summary{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
@@ -35,6 +45,11 @@
 .status[data-status=active]{background:#e0f7ee;color:#056746}
 .status[data-status=soon]{background:#fff0d8;color:#a04806}
 .status[data-status=pending]{background:#fff1a8;color:#704700;white-space:nowrap}
+.membershipState{display:flex;align-items:flex-start;gap:5px;flex-direction:column;min-width:0}
+.kind{display:inline-flex;width:fit-content;border-radius:7px;padding:3px 7px;font-size:12px;font-weight:800;line-height:1.4;color:#526887;background:#edf2f9}
+.kind[data-kind=trial]{color:#166c57;background:#e5f7ef}
+.kind[data-kind=paid]{color:#1948ad;background:#e9f0ff}
+.kind[data-kind=referral]{color:#753db5;background:#f1eafa}
 .filters button[data-status=pending][aria-pressed=false] strong{color:#895600}
 .dialog .explanation{margin-top:8px;line-height:1.55}
 .empty{padding:36px 8px;display:block;text-align:center}
@@ -48,7 +63,7 @@
 @media(max-width:960px){
 .filters{grid-template-columns:repeat(3,1fr);gap:6px}.filters button{padding:10px;font-size:13px}.filters strong{font-size:22px}
 .head,.more{display:none}.table .row{grid-template-columns:minmax(0,1fr) auto;gap:8px 6px;padding:14px}
-.row .status{grid-area:1/2;justify-self:end}.row i{display:inline;font-size:12px;color:#53627b;font-weight:500}
+.row .membershipState{grid-area:1/2;justify-self:end;align-items:flex-end}.row i{display:inline;font-size:12px;color:#53627b;font-weight:500}
 .study,.grades{border-top:1px solid #eef2f7;padding-top:9px;font-size:13px}
 .grades,.joined{text-align:right}
 .row .invites{grid-column:1/-1;display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;font-size:13px}
@@ -58,4 +73,4 @@
 .panel form{gap:6px}.panel form button{padding:10px}.panel input{flex-basis:100%}.panel form button{flex:1}
 .dialog{padding:16px}.dialog dl{grid-template-columns:76px 1fr;padding:10px}
 }
-@media(max-width:500px){.filters{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.filters,.membershipMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.membershipMetrics .conversion{grid-column:1/-1}.membershipMetrics button{padding:12px;font-size:13px}.membershipMetrics strong{font-size:24px}.kindFilters{gap:6px}.kindFilters button{font-size:12px;padding:7px 9px}}

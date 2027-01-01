@@ -1,11 +1,14 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { accountProvider, membershipDate, type MembershipTransaction } from "../../../lib/membership";
+import { accountProvider, membershipDate, type MembershipKind, type MembershipTransaction } from "../../../lib/membership";
 import s from "./directory.module.css";
 
-const filters = { all: "전체 회원", active: "이용 중", soon: "3일 내 만료", expired: "만료", pending: "이메일 인증 대기", none: "이용권 없음" };
+const statusFilters = { all: "전체 회원", active: "이용 중", soon: "3일 내 만료", expired: "만료", pending: "이메일 인증 대기", none: "이용권 없음" };
+const membershipFilters = { trial: "무료체험 회원", paid: "유료회원", converted: "유료 전환 회원", referral: "친구 초대 이용권", adjusted: "관리자 지급 이용권" };
+const filters = { ...statusFilters, ...membershipFilters };
 type Filter = keyof typeof filters;
+const kindLabels: Record<MembershipKind, string> = { trial: "무료체험", paid: "유료 이용권", referral: "친구 초대", adjusted: "관리자 지급", inactive: "이용권 없음" };
 const sorts = {
   study_desc: "최근 학습일 최신순", study_asc: "최근 학습일 오래된순",
   grades_desc: "풀이 많은 순", grades_asc: "풀이 적은 순",
@@ -20,11 +23,13 @@ type Member = {
   created_at: string; last_sign_in_at: string | null; premium_until: string | null;
   last_study_at: string | null; grades_30d: number;
   invite_total: number; invite_successes: number;
-  status: Exclude<Filter, "all">;
+  status: Exclude<keyof typeof statusFilters, "all">;
+  membership_kind?: MembershipKind;
 };
 type Change = MembershipTransaction & { previous_until: string | null; order_no: string | null };
 type Result<T> = { rows: T[]; total: number };
-type Directory = Result<Member> & { counts: Record<Filter, number> };
+type Directory = Result<Member> & { counts: Record<Filter, number>; conversion?: { trial_started: number; converted: number } };
+type MemberHistory = Result<Change> & { membership_kind?: MembershipKind };
 const source = { trial: "신규 가입 무료체험", referral: "친구 초대", purchase: "이용권 등록", adjustment: "관리자 만료일 변경" };
 export type ToolProps = { member: Member; updated: (until: string) => void };
 type Tools = React.ComponentType<ToolProps>;
@@ -95,7 +100,8 @@ function History({ member, close, tools: Actions }: {member: Member; close: (cha
   const dialog = useRef<HTMLDialogElement>(null);
   const [until, setUntil] = useState(member.premium_until);
   const [page, move] = useState(1);
-  const { data, notice, retry } = useDirectory<Result<Change>>("", "all", page, member.id);
+  const { data, notice, retry } = useDirectory<MemberHistory>("", "all", page, member.id);
+  const kind = data?.membership_kind ?? member.membership_kind;
   useEffect(() => { dialog.current?.showModal(); }, []);
   return <dialog className={s.dialog} ref={dialog} aria-labelledby="member-heading" onClose={() => close(until !== member.premium_until)}>
     <div className={s.line}><h2 id="member-heading">회원 상세</h2><button onClick={() => dialog.current?.close()}>닫기 ×</button></div>
@@ -109,6 +115,7 @@ function History({ member, close, tools: Actions }: {member: Member; close: (cha
       </>}
       <dt>가입일</dt><dd>{time(member.created_at)}</dd>
       <dt>최근 로그인</dt><dd>{time(member.last_sign_in_at)}</dd>
+      {kind && <><dt>이용권 종류</dt><dd><span className={s.kind} data-kind={kind}>{kindLabels[kind]}</span></dd></>}
       <dt>이용권 만료</dt><dd>{time(until)}</dd>
       <dt>초대 가입</dt><dd><Invites member={member} detail /></dd>
     </dl>
@@ -145,6 +152,7 @@ function DirectoryList({ tools }: { tools?: Tools }) {
   const [selected, open] = useState<Member | null>(null);
   const [sort, setSort] = useState<Sort>(defaultSort);
   const { data, notice, retry, failed } = useDirectory<Directory>(query, filter, page, null, sort);
+  function selectFilter(next: Filter) { select(next); move(1); }
   function order(next: Sort) { setSort(next); move(1); }
   function column(name: "study" | "grades" | "invites" | "joined" | "expiry", label: string) {
     const active = sort.startsWith(name + "_");
@@ -155,10 +163,26 @@ function DirectoryList({ tools }: { tools?: Tools }) {
       onClick={() => order(next)}>{label} <span aria-hidden>{active ? (asc ? "↑" : "↓") : "↕"}</span></button>;
   }
   if (failed || !data) return notice;
+  const conversion = data.conversion;
   return <>
     <div className={s.line}><h1>회원 관리</h1><button onClick={retry}>새로고침 ↻</button></div>
-    <div className={s.filters}>
-      {(Object.keys(filters) as Filter[]).map(k => <button key={k} data-status={k} aria-pressed={filter === k} onClick={() => {select(k); move(1);}}>
+    {conversion && <>
+      <div className={s.membershipMetrics} role="group" aria-label="회원 유형 및 유료 전환율">
+        {(["trial", "paid"] as const).map(k => <button key={k} data-kind={k} aria-pressed={filter === k} onClick={() => selectFilter(k)}>
+          {membershipFilters[k]}<strong>{data.counts[k].toLocaleString("ko-KR")}명</strong><small>현재 이용 중</small>
+        </button>)}
+        <button className={s.conversion} aria-pressed={filter === "converted"} onClick={() => selectFilter("converted")}>
+          유료 전환율<strong>{conversion.trial_started ? (100 * conversion.converted / conversion.trial_started).toLocaleString("ko-KR", { maximumFractionDigits: 1 }) + "%" : "—"}</strong>
+          <small>전환 {conversion.converted.toLocaleString("ko-KR")}명 / 체험 시작 {conversion.trial_started.toLocaleString("ko-KR")}명</small>
+        </button>
+      </div>
+      <div className={s.kindFilters} role="group" aria-label="추가 이용권 유형 필터">
+        {(["referral", "adjusted"] as const).map(k => <button key={k} aria-pressed={filter === k} onClick={() => selectFilter(k)}>{membershipFilters[k]} {data.counts[k].toLocaleString("ko-KR")}명</button>)}
+        <small>전환율은 무료체험 시작 회원 중 취소되지 않은 구매 이력이 있는 회원의 비율입니다. 이용 기간이 만료된 전환 회원도 포함합니다.</small>
+      </div>
+    </>}
+    <div className={s.filters} role="group" aria-label="회원 상태 필터">
+      {(Object.keys(statusFilters) as (keyof typeof statusFilters)[]).map(k => <button key={k} data-status={k} aria-pressed={filter === k} onClick={() => selectFilter(k)}>
         {filters[k]}<strong>{data.counts[k]?.toLocaleString("ko-KR") ?? "–"}</strong>
       </button>)}
     </div>
@@ -184,7 +208,10 @@ function DirectoryList({ tools }: { tools?: Tools }) {
           <span className={s.study} title={time(m.last_study_at)}><i>최근 학습일 </i>{m.last_study_at ? date(m.last_study_at) : "기록 없음"}</span>
           <span className={s.grades}><i>풀이 </i>{m.grades_30d.toLocaleString("ko-KR")}회</span>
           <Invites member={m} />
-          <span className={s.status} data-status={m.status}>{filters[m.status]}</span>
+          <span className={s.membershipState}>
+            {m.membership_kind && m.membership_kind !== "inactive" && <span className={s.kind} data-kind={m.membership_kind}>{kindLabels[m.membership_kind]}</span>}
+            <span className={s.status} data-status={m.status}>{statusFilters[m.status]}</span>
+          </span>
           <span className={s.expiry}><i>만료 </i>{date(m.premium_until)}</span>
           <span className={s.joined}><i>가입 </i>{date(m.created_at)}</span><span className={s.more}>상세 ›</span>
         </button>)}
