@@ -5,10 +5,11 @@ import { useReviewState } from "@/components/ReviewStatus";
 import { useAccount } from "@/components/AuthProvider";
 import Link from "next/link";
 import { StatisticsConsent } from "@/components/AnswerStats";
-import { getExamHistory, getGradeColor, resetExamHistory, type ExamRecord } from "@/lib/exam-history";
+import { getExamHistory, resetExamHistory, type ExamRecord } from "@/lib/exam-history";
 import { getWrongAnswers, saveWrongAnswers, type WrongAnswer } from "@/lib/wrong-answers";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
 import PdfPromo from "@/components/PdfPromo";
+import {RecordHeader,RecordMetrics,RecordEmpty,recordStyles as styles} from "@/components/StudyRecordUI";
 
 const ERA_ORDER = ["선사·고조선", "삼국", "남북국", "고려", "조선 전기", "조선 후기", "근대", "현대"];
 
@@ -24,9 +25,12 @@ function getPctColor(pct: number) {
   return "text-red-500";
 }
 
-export default function MyRecord() {
+export default function MyRecord({label}:{label?:string} = {}) {
   const examSlug = useCurrentExamSlug();
   const subjectSlug = useCurrentSubjectSlug();
+  const isHistory=examSlug==="한능검";
+  const base=isHistory?"":"/"+encodeURIComponent(examSlug)+"/"+encodeURIComponent(subjectSlug);
+  const examPath=base+"/exam";
   const { user, membership, preview, loading } = useAccount();
   const { version, status, owner } = useReviewState();
   const guestReview = preview && !loading && !user && !owner && status === "guest";
@@ -78,212 +82,40 @@ export default function MyRecord() {
 
   const unresolvedCount = wrongAnswers.filter((a) => !a.resolved).length;
 
-  return (
-    <div className="space-y-8">
-      {/* Title */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-          </svg>
-          <h1 className="text-2xl font-extrabold text-gray-900">내 학습 기록</h1>
-        </div>
-        {(history.length > 0 || wrongAnswers.length > 0) && (
-          <button
-            onClick={() => {
-              if (!confirm(guestReview ? "이 기기의 풀이 기록과 오답을 초기화할까요?" : canReview ? "이 기기의 풀이 기록과 계정의 오답 기록을 초기화할까요? 같은 시험·과목의 오답이 모든 기기에서 삭제됩니다." : "풀이 기록만 초기화할까요? 오답 기록은 유지됩니다.")) return;
-              resetExamHistory(examSlug, subjectSlug);
-              if (user && examSlug === "한능검") {
-                for (const key of Object.keys(localStorage)) {
-                  if (key.startsWith("gcnote:score:" + user.id + ":")) localStorage.removeItem(key);
-                }
-              }
-              if (canReview) saveWrongAnswers([], examSlug, subjectSlug, wrongAnswers);
-              setHistory([]);
-              setWrongAnswers([]);
-            }}
-            className="text-xs font-medium text-gray-400 hover:text-red-500 transition-colors"
-          >
-            초기화
-          </button>
-        )}
-      </div>
-
-      <StatisticsConsent settings/>
-      {/* No data */}
-      {history.length === 0 && unresolvedCount === 0 && (
-        <div className="py-16 text-center">
-          <p className="text-4xl mb-3">📊</p>
-          <p className="text-sm text-gray-400 mb-4">아직 풀이 기록이 없습니다</p>
-          <Link href="/study" className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
-            학습 시작하기
-          </Link>
-        </div>
-      )}
-
-      {/* Summary Stats */}
-      {stats && (
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-white border border-gray-200/80 p-5">
-            <p className="text-3xl font-extrabold text-emerald-600">{stats.totalExams}</p>
-            <p className="text-sm text-gray-500 mt-1">풀이한 시험</p>
-          </div>
-          <div className="rounded-2xl bg-white border border-gray-200/80 p-5">
-            <p className="text-3xl font-extrabold text-amber-500">{stats.avgPercentage}%</p>
-            <p className="text-sm text-gray-500 mt-1">평균 정답률</p>
-          </div>
-          <div className="rounded-2xl bg-white border border-gray-200/80 p-5">
-            <p className="text-3xl font-extrabold text-indigo-500">{stats.bestGrade}</p>
-            <p className="text-sm text-gray-500 mt-1">예상 급수</p>
-          </div>
-          <div className="rounded-2xl bg-white border border-gray-200/80 p-5">
-            <p className="text-3xl font-extrabold text-red-500">{canReview ? unresolvedCount : "—"}</p>
-            <p className="text-sm text-gray-500 mt-1">오답 문제</p>
-          </div>
-        </div>
-      )}
-
-      {/* Exam History Table */}
-      {history.length > 0 && (
-        <section>
-          <h2 className="text-lg font-bold text-gray-900 mb-4">시험 풀이 기록</h2>
-          <div className="rounded-2xl bg-white border border-gray-200/80 overflow-hidden">
-            {/* Table Header */}
-            <div className="hidden md:grid grid-cols-[1fr_80px_80px_1fr_100px] gap-4 px-5 py-3 bg-gray-50 border-b border-gray-200/80">
-              <span className="text-xs font-semibold text-gray-400">시험</span>
-              <span className="text-xs font-semibold text-gray-400">점수</span>
-              <span className="text-xs font-semibold text-gray-400">급수</span>
-              <span className="text-xs font-semibold text-gray-400">정답률</span>
-              <span className="text-xs font-semibold text-gray-400">날짜</span>
-            </div>
-            {/* Rows */}
-            {history.map((record) => {
-              const gradeColor = getGradeColor(record.grade);
-              const date = new Date(record.date);
-              const dateStr = `${date.getFullYear()}.${String(date.getMonth() + 1).padStart(2, "0")}.${String(date.getDate()).padStart(2, "0")}`;
-
-              return (
-                <Link
-                  key={`${record.examNumber}-${record.date}`}
-                  href={`/exam/${record.examNumber}/1`}
-                  className="grid grid-cols-[1fr_auto] md:grid-cols-[1fr_80px_80px_1fr_100px] gap-3 md:gap-4 items-center px-5 py-3.5 border-b border-gray-100 last:border-b-0 hover:bg-gray-50 transition-colors"
-                >
-                  <span className="text-sm font-semibold text-gray-900">제{record.examNumber}회</span>
-                  <span className="hidden md:block text-sm text-gray-700">{record.score}/{record.total}</span>
-                  <span className={`hidden md:inline-block rounded-full px-2.5 py-0.5 text-xs font-bold w-fit ${gradeColor.bg} ${gradeColor.text}`}>
-                    {record.grade}
-                  </span>
-                  <div className="hidden md:flex items-center gap-3">
-                    <div className="flex-1 h-2 rounded-full bg-gray-100 overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${getBarColor(record.percentage)}`}
-                        style={{ width: `${record.percentage}%` }}
-                      />
-                    </div>
-                    <span className={`text-xs font-bold ${getPctColor(record.percentage)}`}>{record.percentage}%</span>
-                  </div>
-                  <span className="text-xs text-gray-400 text-right md:text-left">{dateStr}</span>
-                  {/* Mobile: show score + grade inline */}
-                  <div className="flex items-center gap-2 md:hidden">
-                    <span className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${gradeColor.bg} ${gradeColor.text}`}>{record.grade}</span>
-                    <span className="text-sm font-bold text-gray-800">{record.percentage}%</span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      )}
-
-      {/* Weakness Analysis */}
-      {(eraWeakness.length > 0 || categoryWeakness.length > 0) && (
-        <section>
-          <h2 className="text-lg font-bold text-gray-900 mb-4">약점 분석</h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {/* By Era */}
-            {eraWeakness.length > 0 && (
-              <div className="rounded-2xl bg-white border border-gray-200/80 p-5">
-                <p className="text-[15px] font-bold text-gray-900 mb-4">시대별 약점</p>
-                <div className="space-y-3">
-                  {eraWeakness.slice(0, 5).map(({ era, count }) => {
-                    const maxCount = eraWeakness[0].count;
-                    const pct = Math.round((count / maxCount) * 100);
-                    return (
-                      <div key={era} className="space-y-1.5">
-                        <div className="flex justify-between">
-                          <span className="text-xs font-medium text-gray-500">{era}</span>
-                          <span className={`text-xs font-bold ${getPctColor(100 - pct)}`}>{count}문제</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${getBarColor(100 - pct)}`}
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-
-            {/* By Category */}
-            {categoryWeakness.length > 0 && (
-              <div className="rounded-2xl bg-white border border-gray-200/80 p-5">
-                <p className="text-[15px] font-bold text-gray-900 mb-4">유형별 약점</p>
-                <div className="space-y-3">
-                  {categoryWeakness.slice(0, 5).map(([cat, count]) => {
-                    const maxCount = categoryWeakness[0][1];
-                    const pct = Math.round((count / maxCount) * 100);
-                    return (
-                      <div key={cat} className="space-y-1.5">
-                        <div className="flex justify-between">
-                          <span className="text-xs font-medium text-gray-500">{cat}</span>
-                          <span className={`text-xs font-bold ${getPctColor(100 - pct)}`}>{count}문제</span>
-                        </div>
-                        <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
-                          <div
-                            className={`h-full rounded-full ${getBarColor(100 - pct)}`}
-                            style={{ width: `${pct}%` }}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            )}
-          </div>
-        </section>
-      )}
-
-      {/* Quick Actions */}
-      <div className="flex gap-3">
-        <Link
-          href={examSlug === "한능검" ? "/wrong-answers" : "/" + encodeURIComponent(examSlug) + "/" + encodeURIComponent(subjectSlug) + "/wrong-answers"}
-          className="flex-1 rounded-2xl bg-white border border-gray-200/80 p-5 text-center hover:shadow-md hover:-translate-y-0.5 transition-all"
-        >
-          <svg className="w-6 h-6 text-red-400 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <p className="text-sm font-bold text-gray-700">오답 복습</p>
-          {!canReview && <p className="mt-1 text-xs text-gray-500">{preview || membership?.is_premium ? "동기화 확인 중" : "통합 이용권 필요"}</p>}
-          {canReview && unresolvedCount > 0 && (
-            <p className="text-xs text-red-500 font-semibold mt-1">{unresolvedCount}문제</p>
-          )}
-        </Link>
-        <Link
-          href="/study"
-          className="flex-1 rounded-2xl bg-white border border-gray-200/80 p-5 text-center hover:shadow-md hover:-translate-y-0.5 transition-all"
-        >
-          <svg className="w-6 h-6 text-emerald-500 mx-auto mb-2" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-          <p className="text-sm font-bold text-gray-700">학습하기</p>
-        </Link>
-      </div>
-
-      <PdfPromo />
-    </div>
-  );
+  const reset = () => {
+    if (!confirm(guestReview ? "이 기기의 풀이 기록과 오답을 초기화할까요?" : canReview ? "이 기기의 풀이 기록과 계정의 오답 기록을 초기화할까요? 같은 시험·과목의 오답이 모든 기기에서 삭제됩니다." : "풀이 기록만 초기화할까요? 오답 기록은 유지됩니다.")) return;
+    resetExamHistory(examSlug, subjectSlug);
+    if (user && isHistory) for (const key of Object.keys(localStorage)) {
+      if (key.startsWith("gcnote:score:" + user.id + ":")) localStorage.removeItem(key);
+    }
+    if (canReview) saveWrongAnswers([], examSlug, subjectSlug, wrongAnswers);
+    setHistory([]);setWrongAnswers([]);
+  };
+  const answered=history.reduce((sum,row)=>sum+row.total,0);
+  const best=history.reduce((max,row)=>Math.max(max,row.percentage),0);
+  const paperCounts=Object.entries(wrongAnswers.filter(a=>!a.resolved).reduce<Record<string,number>>((counts,a)=>{
+    const key=a.paperId??String(a.examId);counts[key]=(counts[key]??0)+1;return counts;
+  },{})).sort((a,b)=>b[1]-a[1]);
+  return <div className={styles.page}>
+    <RecordHeader title="내 학습 기록" eyebrow={label??(isHistory?"한능검":subjectSlug)} subtitle="풀이 기록과 정답률, 복습할 문제를 한 곳에서 확인하세요." action={{label:"기출 풀기",href:examPath}}>
+      {(history.length>0||wrongAnswers.length>0)&&<button onClick={reset} className={styles.danger}>기록 초기화</button>}
+    </RecordHeader>
+    <RecordMetrics items={[{label:"풀이한 회차",value:history.length},{label:"채점한 문항",value:answered},{label:"평균 정답률",value:stats?stats.avgPercentage+"%":"—"},{label:"미해결 오답",value:canReview?unresolvedCount:"—",tone:"wrong"}]}/>
+    {history.length===0&&unresolvedCount===0&&<RecordEmpty title="아직 풀이 기록이 없어요" description="기출문제를 풀면서 학습 기록을 쌓아 보세요." href={examPath}/>}
+    {history.length>0&&<section className={styles.panel}><h2>시험 풀이 기록</h2><div className={styles.grid}>{history.map(record=>{
+      const date=new Date(record.date).toLocaleDateString("ko-KR");
+      const href=isHistory?`/exam/${record.examNumber}/result`:record.paperId?`${examPath}/${encodeURIComponent(record.paperId)}/result`:examPath;
+      return <Link key={`${record.paperId??record.examNumber}-${record.date}`} href={href} className={`${styles.card} ${styles.recordLink}`}>
+        <div className="flex justify-between items-start gap-2"><strong>{isHistory?`제${record.examNumber}회`:record.paperLabel??record.paperId??"기출 회차"}</strong><span className="shrink-0">{date}</span></div>
+        <div className="flex justify-between gap-2"><span>정답 {record.score} / {record.total}문항{record.questionTotal?` · 전체 ${record.questionTotal}`:""}</span><strong>{record.percentage}%</strong></div>
+        <div className={styles.bar}><span style={{width:`${record.percentage}%`}}/></div>
+        <span>{isHistory?`${record.grade} 예상 · `:""}결과 보기 ›</span>
+      </Link>;
+    })}</div><p className={`${styles.subtle} mt-3`}>{isHistory?`최고 예상 급수 ${stats?.bestGrade??"—"} · `:""}최고 정답률 {best}%</p></section>}
+    {canReview&&((isHistory&&(eraWeakness.length>0||categoryWeakness.length>0))||(!isHistory&&paperCounts.length>0))&&<section className={styles.panel}><h2>약점 분석</h2><div className={styles.grid}>
+      {(isHistory?[{title:"시대별 오답",rows:eraWeakness.map(e=>[e.era,e.count] as [string,number])},{title:"유형별 오답",rows:categoryWeakness}]:[{title:"회차별 오답",rows:paperCounts.map(([id,count])=>[history.find(row=>row.paperId===id)?.paperLabel??id,count] as [string,number])}]).filter(group=>group.rows.length>0).map(group=><div className={styles.card} key={group.title}><h3 className="font-bold mb-3">{group.title}</h3>{group.rows.slice(0,5).map(([name,count])=><div key={name} className="mb-3"><div className="flex justify-between gap-2 text-sm mb-1"><span>{name}</span><strong className="text-rose-700 shrink-0">{count}문항</strong></div><div className={styles.bar}><span style={{width:`${count/group.rows[0][1]*100}%`,background:"#b33450"}}/></div></div>)}</div>)}
+    </div></section>}
+    <div className={styles.actions}><Link className={styles.secondary} href={base+"/wrong-answers"}>오답노트 {canReview?`(${unresolvedCount})`:"· 이용권 확인"}</Link><Link className={styles.primary} href={examPath}>기출 풀기</Link></div>
+    <StatisticsConsent settings/><PdfPromo/>
+  </div>;
 }

@@ -158,10 +158,11 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
   const listHref = `${exam.routes.main}/${subject.slug}/exam`;
   const suffix = isHistorySubject(subject.id) ? "?fromPool=1" : "";
   const linkTo = (number:number) => `${baseUrl}/${number}${suffix}`;
-  const nextAction = next!==undefined ? {href:linkTo(next),label:"다음 문제"} : {href:listHref,label:"전체 회차"};
+  const resultHref = baseUrl + "/result";
+  const nextAction = next!==undefined ? {href:linkTo(next),label:"다음 문제"} : {href:resultHref,label:"결과 보기"};
 
   return (
-    <QuestionPageFrame list={listHref} prev={prev!==undefined?linkTo(prev):undefined} next={next!==undefined?linkTo(next):undefined}>
+    <QuestionPageFrame list={listHref} finish={resultHref} prev={prev!==undefined?linkTo(prev):undefined} next={next!==undefined?linkTo(next):undefined}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -195,7 +196,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
         />
 
         <QuestionNav examNumber={adaptedExam.examNumber} currentQuestion={qNum} totalQuestions={total}
-          title={`${exam.shortLabel === subject.label ? subject.label : `${exam.shortLabel} · ${subject.label}`} · ${examData.date || meta?.label || examId}`} listHref={listHref} baseHref={baseUrl} numbers={numbers} suffix={suffix} scope={`cbt:${stem}:${examId}`}
+          title={`${exam.shortLabel === subject.label ? subject.label : `${exam.shortLabel} · ${subject.label}`} · ${examData.date || meta?.label || examId}`} listHref={listHref} resultHref={resultHref} baseHref={baseUrl} numbers={numbers} suffix={suffix} scope={`cbt:${stem}:${examId}`}
           detail={old && old[1]!==qNum ? `원문 ${old[1]}번` : undefined} />
 
         {(exam.slug!==generalAdmin || commonCivilFor(stem)) && poolFor(stem) && <Link prefetch={false}

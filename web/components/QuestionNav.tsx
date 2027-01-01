@@ -74,7 +74,7 @@ export default function QuestionNav({ examNumber, currentQuestion, totalQuestion
         <h1>{currentQuestion}번 <small>/ {totalQuestions}문항</small>{points !== undefined && <span className={styles.points}>{points}점</span>}</h1>
         {detail && <span className={styles.detail}>{detail}</span>}
       </div>
-      <Link href={listHref} className={styles.rounds}><HomeIcon name="grid"/> 전체 회차</Link>
+      <div className={styles.headerLinks}><Link href={listHref} className={styles.rounds}><HomeIcon name="grid"/> 전체 회차</Link>{resultHref && completed>0 && <Link href={resultHref} className={styles.rounds}>결과 보기</Link>}</div>
     </div>
     <div className={styles.progressRow}><span>풀이 진행</span><strong>{completed} / {questionNumbers.length}</strong></div>
     <div className={styles.progress} role="progressbar" aria-label="풀이 진행" aria-valuenow={completed} aria-valuemax={questionNumbers.length}><span style={{width:`${questionNumbers.length ? completed/questionNumbers.length*100 : 0}%`}}/></div>

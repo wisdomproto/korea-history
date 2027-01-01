@@ -8,6 +8,9 @@
 
 export interface ExamRecord {
   examNumber: number;
+  paperId?: string;
+  paperLabel?: string;
+  questionTotal?: number;
   score: number;
   total: number;
   percentage: number;
@@ -72,6 +75,8 @@ export function resetExamHistory(
   if (typeof window === "undefined") return;
   migrate();
   localStorage.removeItem(compoundKey(examSlug, subjectSlug));
+  const prefix = roundPrefix(examSlug, subjectSlug);
+  for (const key of Object.keys(localStorage)) if (key.startsWith(prefix)) localStorage.removeItem(key);
 
   if (examSlug === DEFAULT_EXAM_SLUG && subjectSlug === DEFAULT_SUBJECT_SLUG) {
     localStorage.removeItem("gcnote-marked-han-questions-v1");
@@ -91,9 +96,9 @@ export function saveExamRecord(
   if (typeof window === "undefined") return;
   const history = getExamHistory(examSlug, subjectSlug);
 
-  const grade = getGrade(record.percentage);
+  const grade = examSlug === DEFAULT_EXAM_SLUG ? getGrade(record.percentage) : "—";
 
-  const existing = history.findIndex((r) => r.examNumber === record.examNumber);
+  const existing = history.findIndex((r) => record.paperId ? r.paperId === record.paperId : !r.paperId && r.examNumber === record.examNumber);
   const entry: ExamRecord = {
     ...record,
     grade,
@@ -153,4 +158,19 @@ export function listHistorySlots(): HistorySlot[] {
 
 export function getHistoryByExam(examSlug: string): HistorySlot[] {
   return listHistorySlots().filter((s) => s.examSlug === examSlug);
+}
+
+// CBT rounds use their actual paper ID, since their numeric exam number can repeat.
+const roundPrefix = (exam:string, subject:string) => `gcnote-round:${encodeURIComponent(exam)}:${encodeURIComponent(subject)}:`;
+
+export function recordRoundAnswer(examSlug:string, subjectSlug:string, paperId:string, exam:{examNumber:number;name?:string;totalQuestions:number}, number:number, correct:boolean) {
+  try {
+    const key=roundPrefix(examSlug,subjectSlug)+paperId;
+    const choices:Record<string,boolean>=JSON.parse(localStorage.getItem(key)??"{}");
+    choices[number]=correct;
+    localStorage.setItem(key,JSON.stringify(choices));
+    const values=Object.values(choices);
+    const score=values.filter(Boolean).length;
+    saveExamRecord({examNumber:exam.examNumber,paperId,paperLabel:exam.name,questionTotal:exam.totalQuestions,score,total:values.length,percentage:Math.round(score/values.length*100),wrongByEra:{}},examSlug,subjectSlug);
+  } catch {}
 }

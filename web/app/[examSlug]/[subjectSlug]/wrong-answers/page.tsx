@@ -47,7 +47,8 @@ async function PerSubjectWrongAnswers({ params }: PageProps) {
   const stem = archiveStem(exam.slug, subject.id, ref?.stem ?? subject.questionPool?.stem);
   const manifest = stem ? await getCbtManifest(stem).catch(() => null) : null;
   const papers = Object.fromEntries((manifest?.exams ?? []).map(m => [adaptCbtExamMeta(m).id, m.exam_id]));
-  return <WrongAnswers papers={papers} />;
+  const paperLabels=Object.fromEntries((manifest?.exams??[]).map(m=>[m.exam_id,m.label]));
+  return <WrongAnswers papers={papers} paperLabels={paperLabels} label={exam.shortLabel===subject.label?subject.label:exam.shortLabel+" · "+subject.label}/>;
 }
 
 export default premiumPage(PerSubjectWrongAnswers, "오답노트");

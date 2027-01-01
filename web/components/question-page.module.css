@@ -29,3 +29,5 @@
 .footer { padding: 12px; background: white; border: 1px solid var(--gc-hairline); border-radius: 15px; margin-top: 20px; }
 @media (hover:hover) { .rounds:hover, .previous:hover, .navigator button:hover, .numberStrip a:hover { border-color: var(--gc-amber); } .next:hover { opacity: .88; } }
 @media (max-width:620px) { .header { padding: 14px 12px 12px; border-radius: 16px; margin: 10px 0 12px; } .titleText h1 { font-size: 25px; } .titleText p { font-size: 12px; } .rounds, .previous, .next, .disabled { font-size: 12px; padding: 7px 8px; min-height: 38px; } .navigator button { width: 26px; } .numberStrip a { flex-basis: 33px; height: 34px; } .actions { flex-wrap: wrap; } .share { order: 3; flex-basis: 100%; display: flex; justify-content: flex-end; } .footer { padding: 9px; gap: 5px; } }
+
+.headerLinks{display:flex;flex-direction:column;gap:5px;flex:none}.headerLinks>a{min-height:34px}

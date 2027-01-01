@@ -38,5 +38,5 @@ export default async function PerSubjectMyRecord({ params }: PageProps) {
   if (isHistorySubject(subject.id) && exam.id !== "korean-history") {
     redirect(HISTORY_ROUTES.myRecord);
   }
-  return <MyRecord />;
+  return <MyRecord label={exam.shortLabel===subject.label?subject.label:exam.shortLabel+" · "+subject.label} />;
 }

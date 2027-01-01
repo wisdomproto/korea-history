@@ -1,4 +1,5 @@
-import { getAllExamNumbers } from "@/lib/data";
+import { getAllExamNumbers, getExamByNumber } from "@/lib/data";
+import { notFound } from "next/navigation";
 import ExamResult from "./ExamResult";
 
 export function generateStaticParams() {
@@ -12,5 +13,7 @@ interface Props {
 
 export default async function ResultPage({ params }: Props) {
   const { examNumber } = await params;
-  return <ExamResult examNumber={Number(examNumber)} />;
+  const exam=getExamByNumber(Number(examNumber));
+  if (!exam) notFound();
+  return <ExamResult examNumber={Number(examNumber)} questionTotal={exam.questions.length} />;
 }

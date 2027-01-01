@@ -4,6 +4,7 @@ import { Question, Exam } from "@/lib/types";
 import { handleAnswerResult } from "@/lib/wrong-answers";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
 import { markAnswered } from "./QuestionNav";
+import { recordRoundAnswer } from "@/lib/exam-history";
 import QuestionCard, { type RelatedNoteLink } from "./QuestionCard";
 
 interface YouTubeData {
@@ -58,6 +59,10 @@ export function useAnswerTracking(question: Question, exam: Exam, onAnswered?: (
     const roundScope = question.statsKey?.startsWith("cbt:")
       ? question.statsKey.slice(0, question.statsKey.lastIndexOf(":")) : exam.examNumber;
     markAnswered(roundScope, question.questionNumber);
+    if (question.statsKey?.startsWith("cbt:")) {
+      const paperId=question.statsKey.split(":").at(-2);
+      if (paperId) recordRoundAnswer(examSlug,subjectSlug,paperId,exam,question.questionNumber,isCorrect);
+    }
 
     // Notify QuestionNav to re-render
     window.dispatchEvent(new Event("answer-revealed"));
