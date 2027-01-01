@@ -116,7 +116,7 @@ export default async function ExamSlugPage({ params }: PageProps) {
         <BreadCrumb
           items={[
             { label: "기출노트", href: "/" },
-            { label: category?.label ?? "시험", href: exam.category === "cert" ? "/certificates" : "/#other-exams" },
+            { label: category?.label ?? "시험", href: exam.category === "cert" ? "/certificates" : exam.category === "civil" ? "/#civil" : "/#other-exams" },
             { label: exam.label },
           ]}
         />
