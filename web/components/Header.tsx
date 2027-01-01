@@ -26,9 +26,9 @@ import type { MenuExam as ExamType, MenuSubject as Subject } from "@/lib/exam-me
 function buildNavItems(
   examSlug: string | null,
   subjectSlugInUrl: string | null,
-  isMultiSubjectExamPage: boolean,
+  isExamLanding: boolean,
 ): Array<{ href: string; label: string; match: string[] }> | null {
-  if (isMultiSubjectExamPage) return null; // 시험 단위에선 학습 nav 숨김
+  if (isExamLanding) return null; // 시험 단위에선 학습 nav 숨김
 
   const isHistory = !examSlug || examSlug === "한능검";
   if (isHistory) {
@@ -104,23 +104,8 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
   // getSubjectSlugFromPath: /[examSlug]/[subjectSlug]/... 형태일 때만 subjectSlug 반환
   // (legacy 사이트 라우트면 default "한국사" 반환, 그건 nav 분기에 영향 없음 — 한능검 분기로 가서 무시됨)
   const subjectSlugInUrl = programmingCraft ? "정보처리기능사" : getSubjectSlugFromPath(pathname);
-  // 다과목 시험 페이지 (과목 미선택)인지 판정 — 학습 nav 숨김 조건
-  const examData = examTypes.find((e) => e.slug === effectiveSlug);
-  const liveSubjectCount = examData
-    ? [
-        ...examData.subjects.required,
-        ...(examData.subjects.selectable ?? []),
-      ].filter((r) => r.status === "live").length
-    : 0;
-  const isMultiSubjectExamPage =
-    liveSubjectCount > 1 &&
-    !subjectSlugInUrl &&
-    pathname !== "/" &&
-    !pathname.startsWith("/exam") &&
-    !pathname.startsWith("/notes") &&
-    !pathname.startsWith("/study") &&
-    !pathname.startsWith("/wrong-answers") &&
-    !pathname.startsWith("/my-record");
+  // Exam landing already offers all learning actions in its subject cards.
+  const isExamLanding = !!currentExam && !subjectSlugInUrl && pathname.split("/").filter(Boolean).length === 1;
 
   const accountRoute = /^\/(login|account|auth|invite|admin\/passes)(\/|$)/.test(pathname);
   const isHistory = examSlug === "한능검" && !/^\/(blog|board|privacy|terms|about|admin|login|account|auth)(\/|$)/.test(pathname);
@@ -132,6 +117,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
   const theme = certificateHome ? "cert" : onHome || accountRoute ? undefined : civilHome || pathname.startsWith("/civil-notes") ? "civil"
     : isHistory ? "history" : !currentExam ? undefined : currentExam.category === "civil" ? "civil" : "cert";
   const hub = categoryHome || accountRoute || pathname.startsWith("/civil-notes");
+  const examHome = currentExam ? currentExam.routes.main + (subjectSlugInUrl && effectiveSlug !== "한능검" ? "#exam-subjects" : "") : "/한능검";
   const hubActive = (item: {href: string; match: string[]; label: string}) =>
     !onHome && (isActive(item.match) ||
       (item.label === "한능검" && historyHome) ||
@@ -142,7 +128,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
     { href: "/9급-공무원", label: "9급 공무원", match: ["/9급-공무원","/9급-국가직","/9급-지방직","/civil-notes"] },
     { href: "/certificates", label: "자격증", match: ["/certificates"] },
     { href: "/blog", label: "블로그", match: ["/blog"] },
-  ] : buildNavItems(effectiveSlug, subjectSlugInUrl, isMultiSubjectExamPage)?.map(item =>
+  ] : buildNavItems(effectiveSlug, subjectSlugInUrl, isExamLanding)?.map(item =>
     programmingCraft && item.label === "요약노트"
       ? { ...item, href: "/programming-craft/notes", match: ["/programming-craft/notes"] }
       : item
@@ -174,7 +160,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
               aria-current={hubActive(item) ? "location" : undefined}
               className="rounded-xl px-4 py-2 whitespace-nowrap hover:bg-blue-50 hover:text-blue-600" style={{color:hubActive(item) ? amber : undefined,background:hubActive(item) ? "var(--gc-amber-soft)" : undefined}}>{item.label}</Link>)}
           </nav>}
-          {!hub && theme && <Link className="hidden sm:block font-bold whitespace-nowrap text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{programmingCraft ? "프로그래밍기능사" : currentExam?.shortLabel ?? "한능검"}</Link>}
+          {!hub && theme && <Link className="hidden sm:block font-bold whitespace-nowrap text-[var(--gc-amber)]" href={examHome}>{programmingCraft ? "프로그래밍기능사" : currentExam?.shortLabel ?? "한능검"}</Link>}
           {!categoryHome && <ExamSelector
             simple={hub || !!theme}
             current={hub ? null : currentExam}
@@ -307,7 +293,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
             }}
           >
             <div className="mx-auto max-w-[1280px] px-6 py-3">
-              {!hub && theme && <Link className="block font-bold py-3 text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{currentExam?.shortLabel ?? "한능검"} 홈</Link>}
+              {!hub && theme && <Link className="block font-bold py-3 text-[var(--gc-amber)]" href={examHome}>{currentExam?.shortLabel ?? "한능검"} 홈</Link>}
               {(hub ? navItems?.slice(3) ?? [] : navItems ?? []).map(({ href, label, match }) => {
                 const active = isActive(match);
                 return (

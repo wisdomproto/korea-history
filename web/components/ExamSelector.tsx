@@ -285,7 +285,7 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
                                             const isHistory = s.id === "korean-history";
                                             const href = isHistory
                                               ? "/exam"
-                                              : `${c.routes.main}/${encodeURIComponent(s.slug)}`;
+                                              : `${c.routes.main}/${encodeURIComponent(s.slug)}/exam`;
                                             return (
                                               <Link
                                                 key={s.id}
@@ -333,7 +333,7 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
                                     s.id === "korean-history" && exam.id !== "korean-history";
                                   const href = isHistory
                                     ? "/exam"
-                                    : `${exam.routes.main}/${encodeURIComponent(s.slug)}`;
+                                    : `${exam.routes.main}/${encodeURIComponent(s.slug)}/exam`;
                                   return (
                                     <Link
                                       key={s.id}

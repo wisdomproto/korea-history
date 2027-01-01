@@ -135,8 +135,8 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
         title: m.title,
         eraLabel: `${subject.label}${m.freq > 0 ? ` · 출제 ${m.freq}회` : ""}${m.isFallback ? " · 빈출 추천" : ""}`,
         sectionId: m.topicId,
-        // 자동 가이드는 별도 페이지 X — subject landing의 단원 섹션으로
-        href: `${exam.routes.main}/${subject.slug}#topic-${m.topicId}`,
+        // 자동 가이드 단원은 요약노트 화면에서 확인.
+        href: `${exam.routes.main}/${subject.slug}/notes#topic-${m.topicId}`,
       }));
     }
   }

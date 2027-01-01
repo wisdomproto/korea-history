@@ -6,6 +6,7 @@ import { getNoteForSubjectLabel, getNoteTopicsIndex } from "@/lib/civil-notes";
 import { commonCivilFor } from "@/lib/common-civil";
 import { archiveStem } from "@/lib/pool-stem";
 import { poolFor } from "@/lib/pool-notes";
+import { getAutoMeta } from "@/lib/civil-notes-auto";
 import type { ExamTypeWithSubjects, ResolvedSubjectRef } from "@/lib/exam-types";
 import subjectIndex from "@/lib/subject-card-index.json";
 import styles from "./subject-selection.module.css";
@@ -26,7 +27,6 @@ type Card = {
   title:string;
   icon:Parameters<typeof HomeIcon>[0]["name"];
   subtitle?:string;
-  home?:string;
   actions:Action[];
 };
 
@@ -35,10 +35,9 @@ function SubjectTile({card}:{card:Card}) {
     <div className={styles.cardHeading}>
       <span className={styles.icon}><HomeIcon name={card.icon}/></span>
       <div className={styles.cardTitle}>
-        <h3>{card.home ? <Link href={card.home} prefetch={false}>{card.title}</Link> : card.title}</h3>
+        <h3>{card.title}</h3>
         {card.subtitle && <small>{card.subtitle}</small>}
       </div>
-      {card.home && <Link className={styles.arrow} href={card.home} aria-label={card.title+" 과목 홈"} prefetch={false}>›</Link>}
     </div>
     <div className={styles.actions}>
       {card.actions.map((action,i) => {
@@ -51,7 +50,7 @@ function SubjectTile({card}:{card:Card}) {
   </article>;
 }
 
-function makeSubject(exam:ExamTypeWithSubjects, ref:ResolvedSubjectRef, optional:boolean) {
+async function makeSubject(exam:ExamTypeWithSubjects, ref:ResolvedSubjectRef, optional:boolean) {
   const {subject}=ref;
   const live=ref.status==="live";
   const base=exam.routes.main+"/"+encodeURIComponent(subject.slug);
@@ -59,7 +58,7 @@ function makeSubject(exam:ExamTypeWithSubjects, ref:ResolvedSubjectRef, optional
     const count=getAllExams().reduce((sum,item)=>sum+item.questions.length,0);
     const notes=getNotesIndex();
     return {card:{
-      title:subject.label,icon:"map",subtitle:"한능검 공통 학습",home:"/한능검",
+      title:subject.label,icon:"map",subtitle:"한능검 공통 학습",
       actions:[
         {label:"기출문제",detail:fmt(count)+"문항",icon:"quiz",href:"/exam"},
         {label:"요약노트",detail:fmt(notes.length)+"단원",icon:"book",href:"/notes"},
@@ -81,25 +80,25 @@ function makeSubject(exam:ExamTypeWithSubjects, ref:ResolvedSubjectRef, optional
   const noteUrl=base+"/notes";
   const summary=noteUrl+(sections.length?"?view=summary&section=all":"?view=summary");
   const blank=noteUrl+(sections.length?"?view=blank&section=all":"?view=blank");
-  const hasNotes=!!pool||!!manual;
+  const auto=pool||manual||!stem?null:await getAutoMeta(stem);
+  const hasNotes=!!pool||!!manual||!!auto?.topics;
   const card:Card={
     title:subject.label,icon:"book",subtitle:common?"공통 과목 통합 학습":optional&&exam.category==="civil"?"선택 과목":undefined,
-    home:live?base:hasNotes?summary:undefined,
     actions:[
       {label:"기출문제",icon:"quiz",detail:pool?fmt(pool.questions)+"문항":undefined,href:live?base+"/exam":undefined},
-      {label:"요약노트",icon:"book",detail:notes!==undefined?fmt(notes)+"항목":manual?fmt(getNoteTopicsIndex(manual.slug).length)+"단원":undefined,href:hasNotes?summary:undefined},
+      {label:auto?.topics?"학습가이드":"요약노트",icon:"book",detail:notes!==undefined?fmt(notes)+"항목":manual?fmt(getNoteTopicsIndex(manual.slug).length)+"단원":auto?.topics?fmt(auto.topics)+"단원":undefined,href:hasNotes?summary:undefined},
       {label:"빈칸 도전",icon:"pencil",detail:drills!==undefined?fmt(drills)+"개":undefined,href:pool&&drills!==0?blank:undefined},
     ],
   };
   return {card,sections,noteUrl};
 }
 
-export default function SubjectSelection({exam}:{exam:ExamTypeWithSubjects}) {
+export default async function SubjectSelection({exam}:{exam:ExamTypeWithSubjects}) {
   const refs=[...exam.subjects.required.map(ref=>({ref,optional:false})),
     ...exam.subjects.selectable.filter(ref=>exam.slug!=="9급-국가직-일반행정"||["admin-law","admin-science"].includes(ref.subject.id)).map(ref=>({ref,optional:true}))];
   const unique=[...new Map(refs.map(item=>[item.ref.subject.id,item])).values()];
   if(!unique.length)return null;
-  const cards=unique.map(({ref,optional})=>makeSubject(exam,ref,optional));
+  const cards=await Promise.all(unique.map(({ref,optional})=>makeSubject(exam,ref,optional)));
   const ordinary=cards.filter(({sections})=>!sections.length);
   const combined=cards.filter(({sections})=>sections.length);
   return <section id="exam-subjects" className={styles.panel}>
@@ -118,7 +117,7 @@ export default function SubjectSelection({exam}:{exam:ExamTypeWithSubjects}) {
       <div className={styles.grid}>{sections.map(section=>{
         const query=(view:string)=>noteUrl+"?section="+section.id+"&view="+view;
         return <SubjectTile key={section.id} card={{
-          title:section.title,icon:"book",home:query("summary"),
+          title:section.title,icon:"book",
           actions:[
             {label:"기출 훈련",icon:"quiz",detail:fmt(section.questions)+"문항",href:section.questions?query("quiz"):undefined},
             {label:"요약노트",icon:"book",detail:fmt(section.cards)+"항목",href:section.cards?query("summary"):undefined},

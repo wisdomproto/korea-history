@@ -163,7 +163,7 @@ function ExamRow({
             {liveSubjects.map((s) => (
               <Link
                 key={s.id}
-                href={`${exam.routes.main}/${encodeURIComponent(s.slug)}`}
+                href={s.id === "korean-history" ? "/exam" : `${exam.routes.main}/${encodeURIComponent(s.slug)}/exam`}
                 className="rounded-md px-2 py-1.5 text-xs text-[var(--gc-ink)] bg-white hover:bg-[#FED7AA]/30 hover:text-[var(--gc-amber)] truncate transition-colors"
                 title={s.label}
               >
@@ -234,7 +234,7 @@ function JobSeriesRow({
             {liveSubjects.map((s) => (
               <Link
                 key={s.id}
-                href={`${exam.routes.main}/${encodeURIComponent(s.slug)}`}
+                href={s.id === "korean-history" ? "/exam" : `${exam.routes.main}/${encodeURIComponent(s.slug)}/exam`}
                 className="rounded px-2 py-1 text-[11px] text-[var(--gc-ink)] bg-white hover:bg-[#FED7AA]/30 hover:text-[var(--gc-amber)] truncate transition-colors"
                 title={s.label}
               >
