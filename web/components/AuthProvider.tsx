@@ -94,7 +94,7 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
       void syncReviews();
       const [membership, history, referral] = await Promise.all([
         supabase.rpc("get_membership").maybeSingle<Membership>(),
-        supabase.from("membership_transactions").select("id,source,premium_until,created_at,purchase_months").order("created_at", { ascending: false }).returns<MembershipTransaction[]>(),
+        supabase.from("membership_transactions").select("id,source,source_id,premium_until,created_at,purchase_months").order("created_at", { ascending: false }).returns<MembershipTransaction[]>(),
         supabase.rpc("invite_status"),
       ]);
       if (!active || current !== generation) return;

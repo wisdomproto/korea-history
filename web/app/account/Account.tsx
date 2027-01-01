@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useAccount } from "@/components/AuthProvider";
-import { accountProvider, expiryReminder, membershipDate } from "@/lib/membership";
+import { accountProvider, expiryReminder, membershipDate, membershipKind } from "@/lib/membership";
 import { HomeIcon, NotebookBuddy } from "@/components/HomeIcons";
 import { supabase } from "@/lib/supabase";
 import styles from "./account.module.css";
@@ -14,6 +14,7 @@ import { RecordHeader, recordStyles } from "@/components/StudyRecordUI";
 import { syncServerSession } from "@/lib/session-sync";
 
 const sourceLabels = { trial: "최초 가입 무료체험", referral: "친구 초대", purchase: "스마트스토어 구매", adjustment: "이용권 조정" };
+const membershipLabels = { inactive: "이용권이 없어요", trial: "무료체험", referral: "친구 초대 이용권", paid: "유료 프리미엄 이용권", adjusted: "관리자 지급 이용권" };
 
 export default function Account({continueHref}:{continueHref?:string}) {
   const { user, membership, transactions, loading, error, preview } = useAccount();
@@ -40,8 +41,7 @@ export default function Account({continueHref}:{continueHref?:string}) {
   const provider = accountProvider(user.app_metadata.provider);
   const name = [user.user_metadata.full_name, user.user_metadata.name, user.user_metadata.nickname]
     .find((value): value is string => typeof value === "string" && Boolean(value.trim()));
-  const isTrial = membership?.is_premium && transactions.some(item =>
-    item.source === "trial" && item.premium_until === membership.premium_until);
+  const kind = membershipKind(membership, transactions);
   const reminder = expiryReminder(membership);
   const active = !!membership?.is_premium;
   return <div className={`${styles.surface} ${styles.dashboard}`}>
@@ -54,7 +54,7 @@ export default function Account({continueHref}:{continueHref?:string}) {
         <div className={styles.membershipCopy}>
           <div className={styles.membershipLabel}><span>통합 이용권</span>{!error&&<span className={active?styles.activeBadge:styles.inactiveBadge}>{active?"이용 중":"일반 회원"}</span>}</div>
           {error ? <p role="alert" className={styles.error}>이용권 정보를 불러오지 못했어요. 잠시 후 새로고침해 주세요.</p> : <>
-            <h2>{preview && isTrial ? "1월 1일부터 무료체험" : active ? isTrial ? "무료체험" : "프리미엄" : "이용권이 없어요"}</h2>
+            <h2>{preview && kind === "trial" ? "1월 1일부터 무료체험" : membershipLabels[kind]}</h2>
             {active && <div className={`${styles.days} ${reminder?styles.expiring:""}`}>{membership?.remaining_days}<small>일 남음</small></div>}
             <p>{membership?.premium_until ? `${membershipDate(membership.premium_until)}${active ? "까지" : " 만료"}` : "요약노트 · 빈칸 도전 · 오답노트를 이용해 보세요."}</p>
             <p className={styles.coverage}>한능검 · 공무원 · 자격증 전 과목</p>
