@@ -99,9 +99,10 @@ export default async function CbtRoundListPage({ params }: PageProps) {
 
   const items: RoundListItem[] = manifest.exams.map((e) => ({
     id: e.exam_id,
-    label: stripPrefix(e.label),
+    label: stripPrefix(e.label).replace(/\s*\(\d{4}-\d{2}-\d{2}\)\s*$/, "").trim(),
+    date: e.date,
+    questionCount: e.question_count,
     href: informationCraftExamUrl(stem, e.exam_id) ?? `${exam.routes.main}/${subject.slug}/exam/${e.exam_id}`,
-    badge: `${e.question_count}문항`,
   }));
 
   return (

@@ -1,0 +1,54 @@
+.panel {
+  margin-top: 24px;
+  padding: 24px 26px 28px;
+  border: 1px solid var(--gc-hairline);
+  border-top: 4px solid var(--gc-amber);
+  border-radius: 24px;
+  background: white;
+  box-shadow: 0 7px 24px -17px #22467655;
+}
+.heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.heading h2 { color: var(--exam-dark, var(--gc-ink)); font-size: clamp(23px, 2.7vw, 30px); font-weight: 850; letter-spacing: -.04em; }
+.heading > span { color: var(--gc-amber); background: var(--gc-amber-soft); border-radius: 9px; padding: 8px 12px; font-size: 12px; font-weight: 750; white-space: nowrap; }
+.filters { display: flex; gap: 9px; margin-bottom: 22px; }
+.search { min-width: 0; flex: 1; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid var(--gc-hairline); border-radius: 10px; background: var(--gc-bg); color: var(--gc-subtle); }
+.search input { width: 100%; min-width: 0; height: 42px; background: transparent; color: var(--gc-ink); font-size: 14px; outline: none; }
+.search svg { flex-shrink: 0; }
+.search:focus-within { outline: 2px solid var(--gc-amber); outline-offset: 2px; }
+.filters select { border: 1px solid var(--gc-hairline); border-radius: 10px; background: white; color: var(--gc-ink); font-size: 14px; font-weight: 700; padding: 9px 12px; min-width: 125px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+.card { border: 1px solid var(--gc-hairline); border-radius: 15px; background: white; min-width: 0; box-shadow: 0 3px 9px #233e7a0e; overflow: hidden; }
+.cardLink { display: flex; align-items: center; gap: 10px; min-height: 99px; padding: 14px; color: var(--gc-ink); }
+.icon { display: grid; place-items: center; width: 42px; height: 42px; flex: none; border-radius: 11px; color: var(--gc-amber); background: var(--gc-amber-soft); }
+.icon svg { width: 23px; height: 23px; }
+.info { flex: 1; min-width: 0; }
+.title { font-size: 17px; font-weight: 850; line-height: 1.35; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.info time { display: block; margin-top: 3px; color: var(--gc-subtle); font-size: 12px; }
+.meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 5px; font-size: 12px; color: var(--gc-subtle); font-weight: 650; }
+.badge { padding: 2px 6px; border-radius: 5px; color: var(--gc-amber); background: var(--gc-amber-soft); font-size: 11px; }
+.start { display: flex; align-items: center; gap: 4px; flex: none; border-radius: 9px; padding: 9px 10px; background: var(--gc-amber-soft); color: var(--gc-amber); font-size: 12px; font-weight: 800; }
+.start svg { width: 14px; height: 14px; }
+.quick { border-top: 1px solid var(--gc-hairline); font-size: 12px; color: var(--gc-subtle); }
+.quick summary { cursor: pointer; padding: 8px 14px; font-weight: 650; }
+.quick > div { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 12px 12px; }
+.quick a { display: grid; place-items: center; min-width: 29px; height: 30px; border: 1px solid var(--gc-hairline); border-radius: 6px; font-weight: 750; }
+.empty { text-align: center; color: var(--gc-subtle); font-size: 14px; padding: 32px 8px; }
+@media (hover:hover) {
+  .card:hover { border-color: var(--gc-amber); box-shadow: 0 5px 15px #233e7a15; }
+  .cardLink:hover .start, .quick a:hover { background: var(--gc-amber); color: white; }
+}
+@media (max-width:1000px) { .grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width:620px) {
+  .panel { padding: 16px 12px 20px; border-radius: 18px; }
+  .heading h2 { font-size: 23px; }
+  .heading > span { padding: 6px 8px; font-size: 11px; }
+  .filters { gap: 6px; margin-bottom: 16px; }
+  .filters select { min-width: 94px; padding: 8px 5px; font-size: 12px; }
+  .search { padding: 0 9px; gap: 5px; }
+  .search input { font-size: 13px; }
+  .grid { grid-template-columns: 1fr; gap: 8px; }
+  .cardLink { min-height: 82px; padding: 12px; }
+  .icon { width: 36px; height: 36px; }
+  .icon svg { width: 20px; height: 20px; }
+  .title { font-size: 16px; }
+}

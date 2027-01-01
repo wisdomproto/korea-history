@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { getAllExams } from "@/lib/data";
 import BreadCrumb from "@/components/BreadCrumb";
+import RoundList, { type RoundListItem } from "@/components/RoundList";
 
 export function generateMetadata(): Metadata {
   const exams = getAllExams();
@@ -17,6 +18,18 @@ export function generateMetadata(): Metadata {
 
 export default function ExamListPage() {
   const exams = getAllExams();
+  const items: RoundListItem[] = exams.map(({exam, questions}) => ({
+    id: exam.id,
+    label: `제${exam.examNumber}회`,
+    // Legacy exam date fields include placeholder dates. Use the verified round number.
+    questionCount: questions.length,
+    badge: exam.examType === "advanced" ? "심화" : "기본",
+    href: `/exam/${exam.examNumber}/1`,
+    quickLinks: questions.filter(question => question.questionNumber <= 10).map(question => ({
+      number: question.questionNumber,
+      href: `/exam/${exam.examNumber}/${question.questionNumber}`,
+    })),
+  }));
 
   return (
     <div>
@@ -27,9 +40,12 @@ export default function ExamListPage() {
         ]}
       />
 
-      <ExamCover compact theme="history" tag="한능검 · 심화" title="회차별 기출문제" description={`${exams.length}개 회차 · 최신순`}/>
+      <ExamCover compact theme="history" tag="한능검 · 심화" title="회차별 기출문제" description={`${exams.length}개 회차 · ${items.reduce((sum,item)=>sum+item.questionCount,0).toLocaleString("ko-KR")}문항`}
+        actions={[{label:"한능검 홈",href:"/한능검",icon:"grid"}]}/>
 
-      <PdfPromo className="mb-5" />
+      <RoundList items={items} />
+
+      <PdfPromo className="my-5" />
 
       {/* Intro (SEO / unique content) */}
       <section className="mb-5 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5 card-shadow text-[13px] leading-[1.75] text-slate-600 space-y-2.5">
@@ -40,7 +56,7 @@ export default function ExamListPage() {
           기준입니다.
         </p>
         <p>
-          아래에는 제{exams.at(-1)?.exam.examNumber}회부터 최신 제{exams[0]?.exam.examNumber}회까지 총 {exams.length}개 회차의 기출문제가 순서대로 정리되어 있습니다.
+          위에는 제{exams.at(-1)?.exam.examNumber}회부터 최신 제{exams[0]?.exam.examNumber}회까지 총 {exams.length}개 회차의 기출문제가 순서대로 정리되어 있습니다.
           각 회차를 선택하면 50문항을 1번부터 풀고 정답을 확인할 수 있습니다. 제공되는 관련 해설과 요약노트를 통해
           <strong>개념 연결형 학습</strong>이 가능합니다. 최근 회차부터 풀어보면서 출제 경향을
           파악한 뒤, 자주 틀리는 시대나 유형은{" "}
@@ -49,66 +65,6 @@ export default function ExamListPage() {
         </p>
       </section>
 
-      <div className="space-y-2">
-        {exams.map(({ exam }) => {
-          const isAdvanced = exam.examType === "advanced";
-          return (
-            <div
-              key={exam.id}
-              className="rounded-2xl border border-slate-200 bg-white p-4 card-shadow hover:card-shadow-md transition-all"
-            >
-              <div className="flex items-center justify-between">
-                <Link
-                  href={`/exam/${exam.examNumber}/1`}
-                  className="flex items-center gap-3 min-w-0 flex-1"
-                >
-                  <span className="text-2xl shrink-0">📝</span>
-                  <span className="font-bold text-[15px] text-slate-900 truncate">
-                    제{exam.examNumber}회
-                  </span>
-                  <span
-                    className={`rounded-full px-1.5 py-0.5 text-[10px] font-medium shrink-0 ${
-                      isAdvanced
-                        ? "bg-teal-50 text-teal-700"
-                        : "bg-amber-50 text-amber-700"
-                    }`}
-                  >
-                    {isAdvanced ? "심화" : "기본"}
-                  </span>
-                </Link>
-                <svg
-                  className="h-4 w-4 text-slate-300 shrink-0"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  strokeWidth={2}
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              {/* Q1~Q10 quick chips — 직접 점프 + 크롤러 deep link 발견 */}
-              <div className="mt-3 flex flex-wrap gap-1.5">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => (
-                  <Link
-                    key={n}
-                    href={`/exam/${exam.examNumber}/${n}`}
-                    className="rounded-md bg-slate-50 hover:bg-indigo-50 hover:text-indigo-700 text-slate-600 text-[11px] font-mono-kr font-medium px-2 py-0.5 transition-colors"
-                    aria-label={`제${exam.examNumber}회 ${n}번 문제`}
-                  >
-                    {n}
-                  </Link>
-                ))}
-                <Link
-                  href={`/exam/${exam.examNumber}/1`}
-                  className="rounded-md text-amber-700 hover:text-amber-900 text-[11px] font-medium px-2 py-0.5 transition-colors"
-                >
-                  전체 보기 →
-                </Link>
-              </div>
-            </div>
-          );
-        })}
-      </div>
     </div>
   );
 }
