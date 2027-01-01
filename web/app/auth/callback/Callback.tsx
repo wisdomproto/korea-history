@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { supabase } from "@/lib/supabase";
 import { loginNoticeKey, safeReturnPath } from "@/lib/membership";
+import { RecordHeader } from "@/components/StudyRecordUI";
+import styles from "../../account/account.module.css";
 import { syncServerSession } from "@/lib/session-sync";
 
 let pendingCode: string | null = null;
@@ -48,17 +50,16 @@ export default function Callback() {
     }).catch(() => { if (active) setFailed(true); });
     return () => { active = false; };
   }, []);
-  if (retryTicket) return <div className="mx-auto my-16 max-w-md text-center">
+  if (retryTicket) return <div className={`${styles.surface} ${styles.dashboard} ${styles.guest}`}><RecordHeader eyebrow="기출노트 계정" title="초대 연결 확인"/><section className={`${styles.card} ${styles.guestCard}`}>
     <p role="alert">로그인했어요. 친구 초대를 연결하려면 다시 시도해 주세요.</p>
-    <button className="mt-4 rounded-xl bg-blue-600 px-5 py-3 text-white" onClick={async () => {
+    <button className={styles.action+" mt-4"} onClick={async () => {
       const claim = await supabase.rpc("claim_invite", { invite_ticket: retryTicket });
       if (!claim.error) window.location.replace(claim.data ? "/account#invite" : "/account?invite=unavailable#invite");
     }}>초대 연결 다시 시도</button>
-    <Link className="block mt-3" href="/account">내 정보로 이동</Link>
-  </div>;
-  return <div className="mx-auto my-16 max-w-md text-center">
-    <h1 className="text-2xl font-bold">{failed ? "로그인을 완료하지 못했어요" : "로그인 확인 중"}</h1>
+    <Link className={styles.secondary+" mt-3"} href="/account">내 계정으로 이동</Link>
+  </section></div>;
+  return <div className={`${styles.surface} ${styles.dashboard} ${styles.guest}`}><RecordHeader eyebrow="기출노트 계정" title={failed ? "로그인을 완료하지 못했어요" : "로그인 확인 중"}/><section className={`${styles.card} ${styles.guestCard}`}>
     <p role="status" className="mt-4 text-sm text-[var(--gc-subtle)]">{failed ? "로그인 링크가 만료되었거나 다른 브라우저에서 열렸을 수 있어요." : "잠시만 기다려 주세요."}</p>
-    {failed && <Link href="/login" className="mt-5 inline-block rounded-xl bg-[var(--gc-amber)] px-5 py-3 text-sm font-bold text-white">다시 로그인</Link>}
-  </div>;
+    {failed && <Link href="/login" className={styles.action+" mt-5"}>다시 로그인</Link>}
+  </section></div>;
 }

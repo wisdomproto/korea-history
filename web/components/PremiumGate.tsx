@@ -41,7 +41,7 @@ export function PassPrompt({ feature, destination, unavailable = false }: {
         : <>처음 가입하면 한능검·공무원·자격증 전 과목의<br />요약노트와 오답노트를 <strong>7일간 무료</strong>로 이용할 수 있어요.</>}
     </p>
     {retry ? <button onClick={() => location.reload()} className={button}>다시 확인</button> : <>
-      <Link href={user ? "/account#redeem" : login} className={button}>
+      <Link href={user ? "/account?next="+encodeURIComponent(destination||next)+"#redeem" : login} className={button}>
         {user ? "스마트스토어 이용권 등록" : "로그인 · 7일 무료체험 시작"}
       </Link>
       {user ? <Link href="/account#invite" className="mt-3 block text-sm font-bold text-[var(--gc-amber,#245ae5)]">친구 초대로 7일 받기</Link>
