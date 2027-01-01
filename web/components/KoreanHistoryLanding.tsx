@@ -1,12 +1,11 @@
-import PdfPromo from "@/components/PdfPromo";
 import Link from "next/link";
 import { getAllExams, getAllKeywords } from "@/lib/data";
 import { getNotesGroupedBySection } from "@/lib/notes";
 import StudyUpdate from "./StudyUpdate";
 import AdSlot from "./AdSlot";
-import ExamCover from "./ExamCover";
 import { HomeIcon } from "./HomeIcons";
-import RecentHistory from "./RecentHistory";
+import { HistorySection } from "./HomeCategorySections";
+import { contentOverview } from "@/lib/home-content";
 
 const shortcuts = [
   ["play","사료 이미지 맞히기","사진을 보고 유물·유적 맞히기","/study/image-quiz"],
@@ -22,21 +21,13 @@ export default function KoreanHistoryLanding() {
   const questionCount = exams.reduce((n,e)=>n+e.questions.length,0);
   return <div className="exam-landing">
     <StudyUpdate/>
-    <ExamCover theme="history" title="한능검" tag="한국사능력검정시험 · 심화"
-      description="기출문제를 풀고, 헷갈린 사건은 지도와 사료로 다시 만나요."
-      actions={[
-        {label:"회차별 기출",href:"/exam",icon:"quiz"},
-        {label:"요약노트",href:"/notes",icon:"note"},
-        {label:"역사 지도",href:"/notes/atlas",icon:"map"},
-      ]}/>
+    <HistorySection content={contentOverview()} standalone/>
     <div className="exam-shelf">
       {shortcuts.map(([icon,title,detail,href])=><Link key={href} href={href} className="exam-sheet">
         <span className="exam-sticker"><HomeIcon name={icon}/></span>
         <span><strong>{title}</strong><small>{detail}</small></span>
       </Link>)}
     </div>
-    <PdfPromo className="mt-6" />
-    <RecentHistory/>
     <section>
       <h2>시대별 요약노트</h2>
       <div className="exam-shelf">

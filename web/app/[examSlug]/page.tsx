@@ -19,6 +19,8 @@ import {
 } from "@/lib/exam-types";
 import BreadCrumb from "@/components/BreadCrumb";
 import KoreanHistoryLanding from "@/components/KoreanHistoryLanding";
+import { CivilSection } from "@/components/HomeCategorySections";
+import { contentOverview } from "@/lib/home-content";
 import NationalPractice from "@/components/NationalPractice";
 import OtherExamsSection from "@/components/OtherExamsSection";
 import { getNoteForSubjectLabel } from "@/lib/civil-notes";
@@ -34,12 +36,17 @@ export const revalidate = 86400;
 export const dynamicParams = true;
 
 export function generateStaticParams() {
-  return [{ examSlug: "한능검" }];
+  return [{ examSlug: "한능검" }, { examSlug: "9급-공무원" }];
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { examSlug } = await params;
   const slug = decodeURIComponent(examSlug);
+  if (slug === "9급-공무원") return {
+    title: "9급 공무원 기출문제 · 직렬별 요약노트",
+    description: "국가직·지방직·서울시 9급, 경찰·소방 등 공무원 직렬별 기출문제와 과목별 요약노트, 빈칸 도전을 찾아보세요.",
+    alternates: {canonical:"/9급-공무원"},
+  };
   const exam = getExamTypeWithSubjects(slug);
   if (!exam) return { title: "시험 없음" };
 
@@ -74,6 +81,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function ExamSlugPage({ params }: PageProps) {
   const { examSlug } = await params;
   const slug = decodeURIComponent(examSlug);
+  if (slug === "9급-공무원") return <div className="exam-landing"><CivilSection content={contentOverview()} standalone/></div>;
   const exam = getExamTypeWithSubjects(slug);
 
   if (!exam) notFound();
@@ -83,7 +91,6 @@ export default async function ExamSlugPage({ params }: PageProps) {
     return (
       <>
         <KoreanHistoryLanding />
-        <OtherExamsSection currentExamId="korean-history" />
       </>
     );
   }
@@ -116,7 +123,7 @@ export default async function ExamSlugPage({ params }: PageProps) {
         <BreadCrumb
           items={[
             { label: "기출노트", href: "/" },
-            { label: category?.label ?? "시험", href: exam.category === "cert" ? "/certificates" : exam.category === "civil" ? "/#civil" : "/#other-exams" },
+            { label: category?.label ?? "시험", href: exam.category === "cert" ? "/certificates" : exam.category === "civil" ? "/9급-공무원" : "/#other-exams" },
             { label: exam.label },
           ]}
         />

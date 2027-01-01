@@ -82,7 +82,6 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
     window.scrollTo(0, 0);
   }
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [homeSection, setHomeSection] = useState("");
   const programmingCraft = pathname === "/programming-craft/notes";
   const examSlug = programmingCraft ? "정보처리기능사" : getExamSlugFromPath(pathname);
   // Selector always visible. Default = 한능검 if no exam context (hub or site-wide pages).
@@ -125,26 +124,23 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
 
   const accountRoute = /^\/(login|account|auth|invite|admin\/passes)(\/|$)/.test(pathname);
   const isHistory = examSlug === "한능검" && !/^\/(blog|board|privacy|terms|about|admin|login|account|auth)(\/|$)/.test(pathname);
-  const theme = pathname === "/certificates" ? "cert" : pathname === "/" || accountRoute ? undefined : pathname.startsWith("/civil-notes") ? "civil"
-    : isHistory ? "history" : !currentExam ? undefined : currentExam.category === "civil" ? "civil" : "cert";
-  const hub = accountRoute || pathname === "/certificates" || pathname === "/" || pathname.startsWith("/civil-notes") ||
-    Boolean(theme && pathname.split("/").filter(Boolean).length === 1 && currentExam && !isHistory);
   const onHome = pathname === "/";
-  useEffect(() => {
-    if (!onHome) return;
-    const syncHash = () => setHomeSection(window.location.hash);
-    syncHash();
-    window.addEventListener("hashchange", syncHash);
-    return () => window.removeEventListener("hashchange", syncHash);
-  }, [onHome]);
+  const historyHome = pathname === "/한능검" || pathname === "/"+encodeURIComponent("한능검");
+  const civilHome = examSlug === "9급-공무원";
+  const certificateHome = pathname === "/certificates";
+  const categoryHome = onHome || historyHome || civilHome || certificateHome;
+  const theme = certificateHome ? "cert" : onHome || accountRoute ? undefined : civilHome || pathname.startsWith("/civil-notes") ? "civil"
+    : isHistory ? "history" : !currentExam ? undefined : currentExam.category === "civil" ? "civil" : "cert";
+  const hub = categoryHome || accountRoute || pathname.startsWith("/civil-notes");
   const hubActive = (item: {href: string; match: string[]; label: string}) =>
-    onHome ? item.href === "/"+homeSection : isActive(item.match) ||
+    !onHome && (isActive(item.match) ||
+      (item.label === "한능검" && historyHome) ||
       (item.label === "9급 공무원" && theme === "civil") ||
-      (item.label === "자격증" && theme === "cert");
+      (item.label === "자격증" && theme === "cert"));
   const navItems = hub ? [
-    { href: onHome ? "/#history" : "/한능검", label: "한능검", match: ["/한능검"] },
-    { href: onHome ? "/#civil" : "/9급-국가직", label: "9급 공무원", match: ["/9급-국가직","/9급-지방직","/civil-notes"] },
-    { href: onHome ? "/#cert" : "/certificates", label: "자격증", match: ["/certificates"] },
+    { href: "/한능검", label: "한능검", match: ["/한능검"] },
+    { href: "/9급-공무원", label: "9급 공무원", match: ["/9급-공무원","/9급-국가직","/9급-지방직","/civil-notes"] },
+    { href: "/certificates", label: "자격증", match: ["/certificates"] },
     { href: "/blog", label: "블로그", match: ["/blog"] },
   ] : buildNavItems(effectiveSlug, subjectSlugInUrl, isMultiSubjectExamPage)?.map(item =>
     programmingCraft && item.label === "요약노트"
@@ -175,11 +171,11 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
           {/* Exam selector — always visible, default = 한능검 */}
           {hub && <nav aria-label="시험" className="hidden lg:flex items-center gap-1 ml-3 font-bold text-[16px]">
             {navItems?.slice(0,3).map(item => <Link key={item.href} href={item.href}
-              onClick={()=>{if(onHome)setHomeSection(item.href.slice(1))}} aria-current={hubActive(item) ? "location" : undefined}
+              aria-current={hubActive(item) ? "location" : undefined}
               className="rounded-xl px-4 py-2 whitespace-nowrap hover:bg-blue-50 hover:text-blue-600" style={{color:hubActive(item) ? amber : undefined,background:hubActive(item) ? "var(--gc-amber-soft)" : undefined}}>{item.label}</Link>)}
           </nav>}
           {!hub && theme && <Link className="hidden sm:block font-bold whitespace-nowrap text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{programmingCraft ? "프로그래밍기능사" : currentExam?.shortLabel ?? "한능검"}</Link>}
-          {!onHome && <ExamSelector
+          {!categoryHome && <ExamSelector
             simple={hub || !!theme}
             current={hub ? null : currentExam}
             currentSubjectSlug={subjectSlugInUrl}
@@ -189,7 +185,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
 
           {/* On smaller screens this link is in the menu. */}
           {!hub && !theme && <Link
-            href="/9급-국가직"
+            href="/9급-공무원"
             className="hidden sm:inline-flex items-center gap-1.5 rounded-full font-sans-kr no-underline transition-all shrink-0 hover:scale-[1.03] text-[14px]"
             style={{
               border: `1.5px solid ${amber}`,
@@ -287,7 +283,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
           </button>
         </div>
         {hub && <nav aria-label="시험 분야" className="lg:hidden grid grid-cols-3 gap-1 px-3 pb-2">
-          {navItems?.slice(0,3).map(item => <Link key={item.href} href={item.href} onClick={()=>{setMobileOpen(false);if(onHome)setHomeSection(item.href.slice(1));}} aria-current={hubActive(item) ? "location" : undefined}
+          {navItems?.slice(0,3).map(item => <Link key={item.href} href={item.href} onClick={()=>setMobileOpen(false)} aria-current={hubActive(item) ? "location" : undefined}
             className="rounded-lg py-2.5 text-center font-bold text-sm border border-[var(--gc-hairline)] hover:text-blue-600"
             style={{background:hubActive(item) ? "var(--gc-amber-soft)" : "var(--gc-paper)",color:hubActive(item) ? amber : ink}}>{item.label}</Link>)}
         </nav>}
@@ -340,7 +336,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
                 );
               })}
               {!hub && !theme && <Link
-                href="/9급-국가직"
+                href="/9급-공무원"
                 className="flex items-center no-underline transition-colors"
                 style={{
                   padding: "14px 4px",
