@@ -1,0 +1,2132 @@
+{
+  "ja20160124-36": {
+    "fingerprint": "daedb99d26adc4e5d5a0de2c547bf7e4042faf734e625b224266bd036fc316d3",
+    "archivedAnswer": 2,
+    "message": "국립축산과학원 부위별 설명에서는 설도를 국거리·구이·전골·다짐육 등에 주로 이용하고 다른 부위도 용도가 겹친다. 개별 세부분할의 용도까지 고려하면 2번만 절대적으로 불가능한 조리법이라 단정할 수 없다.",
+    "sources": [
+      "https://nias.go.kr/front/soboarddown.do?boardSeqNum=26&cmCode=M090814151051412&fileSeqNum=30",
+      "https://nias.go.kr/front/soboarddown.do?boardSeqNum=3850&cmCode=M090814150850297&fileSeqNum=3119"
+    ],
+    "choiceReasons": [
+      "앞다리는 육회·불고기 등의 조리법에 쓰일 수 있고 세부 부위에 따라 용도가 달라진다.",
+      "설도는 국거리·구이·전골 등 다양한 용도로 쓰이며 보기의 샤브샤브·육회 모두를 대표 조리법으로 제시하기 어렵다.",
+      "목심은 불고기 및 국거리의 대표 용도로 제시된다.",
+      "우둔은 산적·장조림·육포·육회 등의 대표 용도가 제시된다."
+    ]
+  },
+  "ja20160124-37": {
+    "fingerprint": "4811e40c3dfd631e1d4ac1c1e773070ac28152842e1c42324debe82459d2a5ff",
+    "archivedAnswer": 3,
+    "message": "젤라틴 응고에 대한 당류와 염류의 효과는 농도·종류·pH에 따라 달라진다. 연구에서는 설탕이 특정 조건에서 겔화를 촉진하기도 하므로 2번과 3번의 단정 모두 부적절하다.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0268005X86800182",
+      "https://talcottlab.tamu.edu/wp-content/uploads/sites/108/2019/01/Hydrocolloid-Gels.pdf"
+    ],
+    "choiceReasons": [
+      "일정한 조건에서 젤라틴 농도 상승은 겔 형성 속도를 높일 수 있다.",
+      "설탕 농도가 높아질 때 특정 조성에서는 겔화 속도가 오히려 증가할 수 있다.",
+      "염류가 겔화에 미치는 효과는 이온 종류·농도와 pH 등에 따라 달라진다.",
+      "단백질 분해효소가 젤라틴 사슬을 절단하면 겔 형성이 약해질 수 있다."
+    ]
+  },
+  "ja20160124-41": {
+    "fingerprint": "88acb334c561e189a747d60c5b6f8882c91d60478da17ffc6ce9f23317629132",
+    "archivedAnswer": 1,
+    "message": "레몬즙 산은 어육 단백질의 변성과 비린내 감소에 작용할 수 있으나 산성만으로 병원균 제거 또는 안전 보장이 되지 않는다. 조직 변화 역시 농도와 시간에 따라 달라져 보기 1번과 3번을 일반화하기 어렵다.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/21050320/"
+    ],
+    "choiceReasons": [
+      "레몬즙은 신맛을 부여하나 단백질의 변성 및 조직 변화는 농도·접촉 시간에 따라 달라진다.",
+      "산은 염기성 비린내 성분의 휘발을 줄일 수 있다.",
+      "낮은 pH가 일부 미생물 증식을 억제할 수 있지만 산에 노출된 생선의 병원균이 생존하는 연구 결과가 있다.",
+      "산에 의한 단백질 변성 및 일부 응고 변화가 나타날 수 있다."
+    ]
+  },
+  "ja20160124-42": {
+    "fingerprint": "59d517903c39701091f0d22d4c0c6d735c00514b78f801fa2059409fef9d0ad3",
+    "archivedAnswer": 4,
+    "message": "튀김은 높은 온도로 짧게 가열하여 바삭한 조직과 풍미를 형성할 수 있다. 그러나 영양소 손실이 항상 적다거나 불미 성분을 제거한다는 주장은 식재료와 온도 등 조건에 좌우된다.",
+    "sources": [
+      "https://extension.okstate.edu/fact-sheets/deep-fat-frying-basics-for-food-services",
+      "https://extension.arizona.edu/sites/default/files/2025-02/Culinary-Medicine-1737477786-print.pdf"
+    ],
+    "choiceReasons": [
+      "단시간 조리가 일부 손실을 줄일 수 있지만 높은 온도와 조리유에 의한 변화 등으로 영양소 보존은 각각 다르다.",
+      "유지의 종류와 가열 상태에 따라 튀김의 향과 맛에 변화가 생긴다.",
+      "적절히 튀기면 표면 탈수 및 바삭한 조직이 형성될 수 있다.",
+      "불미성분을 항상 제거하는 조리법은 아니며 특정 위해물질의 제거도 보장하지 않는다."
+    ]
+  },
+  "ja20160124-55": {
+    "fingerprint": "33c9d14978452a56276bebcc27ca86889cb74bd3826ba45a6490966e6c4f4bfb",
+    "archivedAnswer": 2,
+    "message": "눈부심을 줄이기 위해 간접조명을 활용할 수 있으나 눈 보호와 작업 안전은 조도, 대비, 눈부심, 그림자 등의 종합적 조건을 고려한다. 네 조명 방식 중 항상 최선인 방식은 특정할 수 없다.",
+    "sources": [
+      "https://www.cdc.gov/niosh/media/pdfs/2024/10/BaggingAudit-ErgoMine2.0.pdf"
+    ],
+    "choiceReasons": [
+      "직접조명은 작업면의 조도를 확보하지만 시선에 눈부심이 생기지 않도록 차광한다.",
+      "간접조명은 반사광을 이용해 눈부심을 줄일 수 있지만 충분한 조도를 확보해야 한다.",
+      "반직접조명은 직접광과 반사광을 결합하며 위치와 차광에 따라 눈부심이 달라진다.",
+      "전반확산조명은 균일한 조도 형성에 도움이 될 수 있으며 광원의 배치·밝기에 따라 적합성이 다르다."
+    ]
+  },
+  "ja20150404-15": {
+    "fingerprint": "1814232febec70234c8d1bec29c3f53ea7a73e36b5128edc9b2433901d05579e",
+    "archivedAnswer": 4,
+    "message": "2014.10.13 개정 제38조 제1항에서는 식용유지가 소분 금지 목록에서 삭제되었다. 2015년 4월 당시 일반적인 조건에서 식용유지와 빵가루가 모두 가능하여 보존 정답 하나만으로는 불충분하다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=171463",
+      "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=152743"
+    ],
+    "choiceReasons": [
+      "전분은 개정 후에도 소분 판매 금지 목록에 남아 있었다.",
+      "식용유지는 2014.10.13 개정으로 금지 목록에서 제외되었다.",
+      "식초는 당시 금지 목록에 열거되었다.",
+      "빵가루는 일반적 소분 금지 목록에 열거되지 않았다."
+    ]
+  },
+  "ja20150404-54": {
+    "fingerprint": "317072966bc7ad7d3f7c9a307be3d150218d1ed5551c2914612f93192154ca28",
+    "archivedAnswer": 3,
+    "message": "폴리오 경구용 OPV는 약독화 생바이러스 백신이다. 문제의 생균이라는 표현은 바이러스 백신을 포함하는 생백신으로 해석해야 한다. 콜레라에도 생백신이 개발된 바 있어 범위와 시대를 명시하지 않은 단일답 문항은 모호하다.",
+    "sources": [
+      "https://www.who.int/news-room/spotlight/history-of-vaccination/history-of-polio-vaccination",
+      "https://www.who.int/docs/default-source/immunization/position_paper_documents/cholera/pp-cholera-2017-summary.pdf"
+    ],
+    "choiceReasons": [
+      "파상풍 백신은 불활성화 독소를 이용하는 톡소이드 백신이다.",
+      "콜레라에는 사균 경구백신 및 역사적으로 약독화 생균 백신이 있었다.",
+      "폴리오 OPV는 약독화 생바이러스 백신이며 IPV는 불활성화 백신이다.",
+      "백일해는 불활성화 전세포 백신 또는 무세포 항원 백신을 사용한다."
+    ]
+  },
+  "ja20141011-4": {
+    "fingerprint": "c24c07f1ae6a19c98d5bb404a06ba709ecca5c8b79c9007978efbaa06cd3f9bb",
+    "archivedAnswer": 2,
+    "message": "2014년 시행령에는 허가, 신고, 등록 제도가 구분되어 단란주점영업과 식품제조·가공업이 모두 일반 신고 대상이 아니다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/lsInfoP.do?lsiSeq=150628",
+      "https://law.go.kr/LSW/precInfoP.do?evtNo=2014%EA%B3%A0%EC%A0%95475"
+    ],
+    "choiceReasons": [
+      "일반음식점은 식품접객업 중 영업신고 대상이다.",
+      "단란주점은 영업허가 대상이다.",
+      "휴게음식점은 영업신고 대상이다.",
+      "식품제조·가공업은 당시에도 영업등록 제도로 구분되므로 신고 대상이라고 단정할 수 없다."
+    ]
+  },
+  "ja20141011-52": {
+    "fingerprint": "579b57bbe565d5635c9eeac3dc3781d88bd5c9ab34a75c82b06976ca447bb7e3",
+    "archivedAnswer": 2,
+    "message": "유구조충의 성충 감염은 돼지고기의 유충 섭취가 주 경로이나, 충란을 오염된 채소나 물과 함께 섭취하면 인체 낭미충증이 생길 수 있다. 구충도 종에 따라 경구 감염 가능성이 있어 감염 형태를 지정하지 않은 문제는 모호하다.",
+    "sources": [
+      "https://www.cdc.gov/dpdx/cysticercosis/",
+      "https://www.cdc.gov/dpdx/hookworm/",
+      "https://www.cdc.gov/sth/about/ascariasis.html"
+    ],
+    "choiceReasons": [
+      "회충은 토양에 있던 감염형 충란이 오염된 농산물 등과 함께 섭취되어 감염될 수 있다.",
+      "유구조충의 성충은 육류의 낭미충을 통해 감염되지만 충란을 오염 식품과 함께 섭취하면 낭미충증이 발생한다.",
+      "구충의 일반 감염 경로는 피부 침입이지만 일부 종은 경구 감염도 가능하다.",
+      "편충은 감염형 충란의 분변-경구 섭취로 감염될 수 있다."
+    ]
+  },
+  "ja20140406-11": {
+    "fingerprint": "1b40ab2ce278102bacd6310c2765db6c102911fc0756ead09045f642ac4b323f",
+    "archivedAnswer": 1,
+    "message": "2013.3.23 개정 이후 식품위생법 제22조의 권한자는 식품의약품안전처장으로 바뀌었다. 2014년 문제의 국립의료원장과 옛 식품의약품안전청장 표현은 모두 당시 법정 권한자와 일치하지 않는다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20141129&lsiSeq=154295"
+    ],
+    "choiceReasons": [
+      "국립의료원장은 제22조의 권한자 목록에 없다.",
+      "시·도지사는 해당 조항의 권한자이다.",
+      "시장·군수·구청장도 해당 조항의 권한자이다.",
+      "식품의약품안전청장은 2013년 개정 이전의 기관 명칭이고 당시 법정 명칭은 식품의약품안전처장이다."
+    ]
+  },
+  "ja20140406-27": {
+    "fingerprint": "9ada44f6816510b00a463c2e267b390c89bbcd3ac078a475869a5aa689385280",
+    "archivedAnswer": 4,
+    "message": "우유와 치즈는 칼슘 급원에 해당하고 당근 및 미역에는 비타민 A 전구체인 베타카로틴 등이 함유될 수 있다. 비타민 A 자체와 전구체를 구분하지 않은 문제는 모호하다.",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/vitamina-consumer/",
+      "https://www.ceva-algues.com/wp-content/uploads/2021/04/EN-Undaria-pinnatifida-1.pdf#page=1"
+    ],
+    "choiceReasons": [
+      "두부는 식물성 단백질이고 쇠고기는 동물성 단백질이다.",
+      "당근과 미역의 카로티노이드 중 일부는 비타민 A의 전구체이므로 넓은 영양학적 의미에서 급원식품이 될 수 있다.",
+      "대두유는 필수지방산 급원이며 버터는 지방을 함유하나 일반적으로 주요 필수지방산 급원으로 보지 않는다.",
+      "우유와 치즈는 칼슘의 대표 급원식품이다."
+    ]
+  },
+  "ja20140406-32": {
+    "fingerprint": "6d5a897d61e356c9063b8b31e58bbed35a39106be4afb583c52a22f163c5c52b",
+    "archivedAnswer": 2,
+    "message": "콜라겐 변성·수축과 근원섬유 단백질 변화는 같은 45℃에서 일률적으로 시작하지 않는다. 익은 고기의 갈색은 변성된 미오글로빈 등 색소에 의해 나타나므로 단순히 메트미오글로빈이라고 명명하는 보기 역시 부정확하다.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/22063748/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9876618/"
+    ],
+    "choiceReasons": [
+      "가열은 풍미와 단백질 조직에 변화를 주며 적절한 조리에서 소화성이 향상될 수 있다.",
+      "콜라겐 변성 온도는 일반적으로 53~63℃ 범위이며 근원섬유 단백질 변화와 구분된다.",
+      "익은 고기 색은 색소 자체의 변성 및 산화 상태가 복합적으로 관여하므로 단일 메트미오글로빈으로 설명하기 어렵다.",
+      "가열 수분 손실에는 지방의 양 외에도 단백질 변성, 온도와 시간이 영향을 준다."
+    ]
+  },
+  "ja20140406-40": {
+    "fingerprint": "3692824af9b4a20b5962a3dbccf4e7d9ac87fab5b4e97f950d88ab8746922316",
+    "archivedAnswer": 3,
+    "message": "아스코르빈산, 아황산염, 산소와의 접촉을 줄이는 질소 치환 포장, 물에 담그기 모두 조건에 따라 효소적 갈변을 억제할 수 있다. 질소의 단순 첨가와 산소를 치환하는 경우를 구분하지 않아 단일 정답이 불분명하다.",
+    "sources": [
+      "https://www.fao.org/fileadmin/user_upload/gmfp/docs/1_A1199_application_redacted.pdf#page=7",
+      "https://www.sciencedirect.com/science/article/pii/S0925521418310135"
+    ],
+    "choiceReasons": [
+      "아스코르빈산은 산화 생성물을 환원하는 방식으로 갈변을 지연할 수 있다.",
+      "아황산염은 갈변 억제제로 사용될 수 있으나 허용 범위와 규격이 있다.",
+      "질소로 산소를 치환하여 산소 노출을 낮추면 갈변에 필요한 산소를 줄일 수 있다.",
+      "물에 담그면 일정 시간 공기와 직접 접촉하는 것을 줄일 수 있다."
+    ]
+  },
+  "ja20140406-56": {
+    "fingerprint": "cf0bab6893d420e7d4bd3abf940e27f5f9ae079de58a977053d5a08873eb0c3b",
+    "archivedAnswer": 4,
+    "message": "세균성이질 자연감염으로 같은 혈청형에 대한 일부 보호 면역이 생길 수 있다. 영구 면역이 보장되지 않지만 면역이 거의 생기지 않는다는 단정도 연구 결과와 일치하지 않는다.",
+    "sources": [
+      "https://iris.who.int/bitstream/handle/10665/66151/WHO_VB_99.26-eng.pdf?isAllowed=y&sequence=1#page=7"
+    ],
+    "choiceReasons": [
+      "실제 감염 후 스스로 형성된 면역은 자연능동면역이며 인공면역은 아니다.",
+      "외부에서 제공받은 항체에 의한 수동면역이 아니라 숙주의 면역반응이다.",
+      "혈청형 특이적 보호 면역은 생길 수 있으나 영구·완전 면역을 뜻하지 않는다.",
+      "자연감염이 일부 보호 면역을 유도한다는 보고가 있어 면역이 거의 없다고 일반화할 수 없다."
+    ]
+  },
+  "ja20140126-1": {
+    "fingerprint": "8404c4a60485efb087da3384032998c47cd7f75948030f4e11347a17c8d2c2f9",
+    "archivedAnswer": 3,
+    "message": "보존 정답은 섭조개와 베네루핀의 연결이다. 다만 시큐톡신은 식용 미나리가 아니라 독미나리속(Cicuta)의 독성 성분이므로 2번도 엄밀히 잘못된 표현이다. 과거 베네루핀 중독 사례는 주로 특정 조개나 굴과 관련된다.",
+    "sources": [
+      "https://www.ars.usda.gov/pacific-west-area/logan-ut/poisonous-plant-research/docs/water-hemlock-cicuta-douglasii",
+      "https://hosho.ees.hokudai.ac.jp/tsuyu/top/plt/parsley/cicuta/vir.html",
+      "https://waves-vagues.dfo-mpo.gc.ca/Library/27154.pdf#page=23"
+    ],
+    "choiceReasons": [
+      "테트로도톡신은 복어에 관련되는 대표 독소이다.",
+      "시큐톡신은 독미나리속 식물의 독성이며 일반 식용 미나리와 구분한다.",
+      "베네루핀은 역사적인 특정 조개류 중독 명칭으로 섭조개의 일반적 독성분으로 단정할 수 없다.",
+      "청매 및 일부 과실 씨에는 청산배당체인 아미그달린이 포함될 수 있다."
+    ]
+  },
+  "ja20140126-36": {
+    "fingerprint": "fba24ab221962afe09eb2614647b1aaa9cd9e238ac69c758837889357a0897e8",
+    "archivedAnswer": 4,
+    "message": "원문 3번의 빙점 강화는 빙점 강하와 의미가 다르다. 보존 답은 4번이나 3번의 표현 오류 때문에 원문 그대로는 정확한 단일 문제로 사용하기 어렵다.",
+    "sources": [
+      "https://scienceinthecity.stanford.edu/resources/the-science-of-ice-cream/"
+    ],
+    "choiceReasons": [
+      "절임에서 외부 염농도가 높아지면 수분이 이동할 수 있다.",
+      "소금은 농도에 따라 효소 활동이나 미생물 생장에 영향을 준다.",
+      "얼음에 소금을 넣으면 어는점이 낮아진다. 원문의 강화라는 표현은 이 현상을 정확히 나타내지 않는다.",
+      "석쇠에 생선이 붙는 것은 표면의 상태, 기름, 온도 등에도 영향을 받으며 소금만으로 방지되지 않는다."
+    ]
+  },
+  "ja20131012-9": {
+    "fingerprint": "946fb8844dbfbc9225641456a9190ba4ac2950f660efde9f69a331b46751c501",
+    "archivedAnswer": 1,
+    "message": "소독제에 비누를 임의로 섞는 것은 효력을 떨어뜨릴 수 있다. 제품 농도를 특정하지 않은 채 역성비누 원액을 손에 사용하도록 제시한 4번도 올바른 위생 지침으로 일반화할 수 없다.",
+    "sources": [
+      "https://stacks.cdc.gov/view/cdc/224938/cdc_224938_DS1.pdf#page=40"
+    ],
+    "choiceReasons": [
+      "비누 잔류물이나 다른 화학물질은 소독제 효력을 저하시킬 수 있으므로 임의 혼합하지 않는다.",
+      "팔까지 씻는 경우에도 손과 손가락 사이 등 오염 제거를 충분히 해야 한다.",
+      "비누를 사용한 다음 흐르는 물로 충분히 헹군다.",
+      "역성비누 제품별 사용 대상 및 적정 희석 농도에 따라 사용하며 원액의 피부 사용을 일반 원칙으로 삼지 않는다."
+    ]
+  },
+  "ja20131012-20": {
+    "fingerprint": "873febffdb19ade51cfe9a2a9b0df80d03bb2eb075857e7e6af6197d32016f46",
+    "archivedAnswer": 2,
+    "message": "안식향산은 일반적인 식품 분류상 보존료이고 BHT도 합성 산화방지제이므로 천연 산화방지제가 아닌 것을 묻는다면 두 보기가 해당한다.",
+    "sources": [
+      "https://www.fda.gov/media/189891/download#page=6",
+      "https://www.hfpappexternal.fda.gov/scripts/fdcc/index.cfm?id=BUTYLATEDHYDROXYTOLUENE&set=FoodSubstances"
+    ],
+    "choiceReasons": [
+      "아스코르브산은 환원성을 지닌 산화방지제로 이용한다.",
+      "안식향산은 주로 미생물 생장을 억제하는 보존료이다.",
+      "토코페롤은 자연적으로 존재하는 지용성 산화방지 성분이다.",
+      "BHT는 합성 산화방지제이다."
+    ]
+  },
+  "ja20131012-44": {
+    "fingerprint": "e8ac28b109d7adaa8293d16d32a6fa4b05b3e1b0a989e735f84a7369cb780775",
+    "archivedAnswer": 2,
+    "message": "염류가 두부 단백질 겔의 조직에 영향을 주는 것은 확인되지만 완성 두부를 새우젓국에서 가열할 때의 결과는 염 농도, 두부의 종류와 응고제, 가열 조건에 따라 달라질 수 있다. 보존 정답의 부드러워진다는 표현을 모든 조건에 일반화하지 않는다.",
+    "sources": [
+      "https://www.jstage.jst.go.jp/article/swsj1965/61/4/61_205/_article/-char/en",
+      "https://www.sciencedirect.com/science/article/abs/pii/S0268005X24010476"
+    ],
+    "choiceReasons": [
+      "염류의 종류 및 농도에 따라 겔 강도가 증가할 수 있지만 이 조건에서는 단단해진다고 단정할 수 없다.",
+      "일부 염류 및 가열 조건에서는 부드러운 조직이 형성될 수 있으나 보기에 구체적인 농도와 조건이 없다.",
+      "구멍 생성은 수분과 가열 조건에 영향을 받으며 새우젓국이 보편적으로 구멍을 많이 만든다고 할 근거가 없다.",
+      "염류의 첨가가 일반적으로 두부를 더 희게 만드는 대표 작용이라고 볼 근거가 부족하다."
+    ]
+  },
+  "ja20131012-46": {
+    "fingerprint": "55ab0207572b7ba31df0003da5699c09b13e8eaece9e5fff16634f8a27bf4665",
+    "archivedAnswer": 3,
+    "message": "보존 정답 3번은 근육 색소의 화학 반응을 설명하지만 분홍색만으로 먹어도 된다고 단정할 수 없다. 가금육은 식품용 온도계로 안전한 가열을 확인한다.",
+    "sources": [
+      "https://ask.fsis.usda.gov/article/Why-is-some-cooked-poultry-pink",
+      "https://ask.fsis.usda.gov/article/Can-you-tell-if-meat-is-safely-done-by-its-color"
+    ],
+    "choiceReasons": [
+      "분홍색만으로 변질 여부를 판별할 수 없다.",
+      "육색만으로 질병 유무를 판별할 수 없다.",
+      "색소의 화학적 반응으로 분홍색이 남을 수 있지만 안전성은 충분한 가열을 확인해야 한다.",
+      "분홍색은 조리 조건, 색소와 가금육의 특성에 영향을 받으므로 크기만으로 정해지지 않는다."
+    ]
+  },
+  "ja20130721-30": {
+    "fingerprint": "59287f95299bea6e3514a99f788888760fb4ef8d6a55f1f3e6e73921843f470d",
+    "archivedAnswer": 2,
+    "message": "어육 연제품에는 전분과 소금 모두 점탄성 형성에 기여한다. 전분의 호화와 염용성 근원섬유 단백질의 추출이라는 서로 다른 기능을 구분해야 한다.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0260877407002828",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6268781/"
+    ],
+    "choiceReasons": [
+      "소금은 근원섬유 단백질을 용출시켜 겔 형성에 기여한다.",
+      "전분은 호화와 수분 보유로 겔의 점탄성과 강도에 영향을 준다.",
+      "설탕은 풍미와 냉동 중 단백질 보호 등에 활용하며 주요 점탄성 형성 재료로 보기는 어렵다.",
+      "술은 향미와 잡내 제거 등에 이용한다."
+    ]
+  },
+  "ja20130721-57": {
+    "fingerprint": "d7f1984b041c06d45bed74adab653363cc779846dbf5f47db199d1b6c7df0a25",
+    "archivedAnswer": 2,
+    "message": "발진티푸스는 몸니가 매개하고 신증후군출혈열은 주로 감염 설치류의 배설물 노출로 전파된다. 2번과 3번에 모두 잘못된 연결이 포함된다.",
+    "sources": [
+      "https://www.cdc.gov/typhus/about/epidemic.html",
+      "https://wwwnc.cdc.gov/eid/article/16/2/09-1204_article",
+      "https://www.cdc.gov/typhus/about/murine.html"
+    ],
+    "choiceReasons": [
+      "모기는 사상충증과 말라리아의 매개체가 될 수 있다.",
+      "파리는 장티푸스 병원체를 기계적으로 옮길 수 있지만 발진티푸스의 대표 매개체는 몸니이다.",
+      "쯔쯔가무시증은 털진드기 유충이 매개하지만 신증후군출혈열은 주로 감염 설치류의 배설물 노출로 전파된다.",
+      "벼룩은 페스트와 발진열의 매개체가 될 수 있다."
+    ]
+  },
+  "ja20130414-1": {
+    "fingerprint": "542c3b001411c6ea24c91f37d34c4436b19aefbd0c4aa32c9bc2ad199da44beb",
+    "archivedAnswer": 1,
+    "message": "납 중독의 빈혈은 전형적인 증상이고 비소 중독도 말초신경병증과 운동장애를 일으킬 수 있다. 대표 증상과 가능한 증상을 구별하지 않은 문항이다.",
+    "sources": [
+      "https://atsdr.cdc.gov/environmental-medicine/hcp/clinician-briefs/arsenic.html",
+      "https://www.atsdr.cdc.gov/toxprofiles/tp2.pdf#page=42"
+    ],
+    "choiceReasons": [
+      "납은 헴 합성 등을 방해하여 빈혈 등 조혈장애를 유발할 수 있다.",
+      "수은 중독은 주로 신경계 이상 등과 관련되며 골연화증은 대표적으로 카드뮴에 연결한다.",
+      "카드뮴은 신장과 골격계 손상이 대표적이며 흑피증·각화증은 비소의 피부 증상과 연결한다.",
+      "비소 노출도 말초신경병증과 운동 장애를 유발할 수 있다."
+    ]
+  },
+  "ja20130414-33": {
+    "fingerprint": "12dc96e19dc1603800dd6f0a4b64a43ab27a79f5af8d27a30c252ddb5eb39203",
+    "archivedAnswer": 1,
+    "message": "딸기의 안토시아닌은 온도와 가열시간에 영향을 받는다. 가열 속도와 최종 온도, 유지 시간이 특정되지 않아 서서히 가열하는 방법을 항상 최적으로 볼 수 없다.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0308814610004838",
+      "https://www.food.actapol.net/volume22/issue2/abstract-9.html"
+    ],
+    "choiceReasons": [
+      "서서히 가열하는 동안 열 노출이 길어지면 색소 손실이 생길 수 있다.",
+      "짧은 시간 가열은 동일한 온도 조건에서 열에 의한 색소 손실을 줄일 수 있다.",
+      "온도가 높을수록 안토시아닌 열분해 속도가 증가할 수 있다.",
+      "전자레인지도 가열 온도, 시간, 출력과 균일성에 따라 색 변화가 달라진다."
+    ]
+  },
+  "ja20130414-43": {
+    "fingerprint": "2fcc86c31d9bfbe415642aa2491812aae8c001a3c0e5edd49637fa33b23cdadb",
+    "archivedAnswer": 1,
+    "message": "원본 표의 선입선출 결과는 3×3500+7×3000=31500원이다. 각 보기의 금액과 일치하지 않는다. 원문 데이터는 확정답안에서 모두 정답 처리되었다고 명시한다.",
+    "sources": [],
+    "choiceReasons": [
+      "25500원은 31500원과 다르다.",
+      "26000원은 31500원과 다르다.",
+      "32500원은 최근 3병 대신 5병을 3500원으로 적용할 때의 값으로 이 표와 다르다.",
+      "35000원은 10병 전부를 3500원으로 적용한 값으로 최근 매입량 3병을 넘는다."
+    ]
+  },
+  "ja20130127-26": {
+    "fingerprint": "f861946d1195fc5a8498118ae7fbd258687b732b17322853a9f3375db74122d7",
+    "archivedAnswer": 1,
+    "message": "가열 온도와 점도, 지방 함량과 호화 속도는 전분 및 조리 조건에 따라 변화한다. 노화는 물 없이 진행되지 않으므로 0~60%의 전체 범위를 일괄 최적 조건으로 제시할 수 없다.",
+    "sources": [
+      "https://onlinelibrary.wiley.com/doi/full/10.1002/star.201400201",
+      "https://pubmed.ncbi.nlm.nih.gov/33451240/"
+    ],
+    "choiceReasons": [
+      "온도에 따른 호화 및 점도는 전분 종류, 시간과 전단 조건에 따라 달라지므로 일정한 감소 관계가 아니다.",
+      "지질은 일부 전분에서 아밀로스 복합체를 형성하고 입자 팽윤을 제한하므로 항상 호화를 빠르게 한다고 할 수 없다.",
+      "냉장 온도는 노화를 촉진할 수 있으나 물이 없는 상태까지 포함한 범위는 부정확하다.",
+      "일반적으로 높은 온도에서는 전분 분자의 재배열과 결정화가 억제되는 경향이 있지만 제형과 시간에 따라 달라진다."
+    ]
+  },
+  "ja20121020-1": {
+    "fingerprint": "4e7bb637d9b4ca2cd6397d82f3802d96ab59ad252847326f8316d1b3513ef0e6",
+    "archivedAnswer": 4,
+    "message": "국내 식품첨가물 공전에는 아질산나트륨과 질산칼륨이 등재되고 발색 기능이 규정되어 있다. 황산제일철은 현행 기준에서 영양강화제로 분류되며 아질산칼륨도 국내 허용 목록과 해외 허용 기준을 구분해야 하므로 보존 답 4번만을 현대의 단일 정답으로 암기하기 어렵다.",
+    "sources": [
+      "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf#page=55",
+      "https://www.foodsafetykorea.go.kr/foodcode/pdf/2/2-5.pdf#page=72",
+      "https://www.ulex.co.kr/%EB%B2%95%EB%A5%A0/2000000016009-38022-%EC%8B%9D%ED%92%88%EC%B2%A8%EA%B0%80%EB%AC%BC%EC%9D%98%20%EA%B8%B0%EC%A4%80%20%EB%B0%8F%20%EA%B7%9C%EA%B2%A9"
+    ],
+    "choiceReasons": [
+      "아질산나트륨은 허용된 식품의 발색 및 보존 목적 등에 기준에 따라 사용된다.",
+      "황산제일철은 철분을 공급하며 현행 공전상 주용도는 영양강화제이다.",
+      "질산칼륨은 허용 식품에서 발색 기능과 관련되는 첨가물로 규격이 설정되어 있다.",
+      "아질산칼륨은 해외 일부에서 허용되는 발색제이나 국내 허용 여부는 국내 공전의 품목 목록으로 별도 확인한다."
+    ]
+  },
+  "ja20121020-7": {
+    "fingerprint": "ed8d2e99be342c6380806b73606a97139ff3b974f6599ddd48db4843fa349448",
+    "archivedAnswer": 2,
+    "message": "복어독에 대한 응급 처치의 우선순위는 기도 확보와 호흡 보조이다. 진통제·호흡촉진제·최토제를 일반적인 복어독 치료로 암기해서는 안 되며 위세척은 의료진이 기도 보호 후 제한적으로 판단하는 처치이다.",
+    "sources": [
+      "https://www.cdc.gov/niosh/ershdb/emergencyresponsecard_29750019.html"
+    ],
+    "choiceReasons": [
+      "호흡근이 마비될 수 있으므로 의료진의 기도 확보와 호흡 보조가 핵심이다. 단순 호흡촉진제를 보편적 처치로 볼 수 없다.",
+      "진통제는 독소를 제거하거나 마비된 호흡을 회복시키는 치료제가 아니다.",
+      "위세척은 의료기관에서 기도를 보호한 뒤 제한적으로 고려할 수 있는 처치이다.",
+      "임의로 구토를 유발하면 흡인 위험 등이 있어 일반적인 응급 처치로 권장되지 않는다."
+    ]
+  },
+  "ja20121020-9": {
+    "fingerprint": "5b0f885a3f61c59259d9e2ca9f861c7eb499b7cdc4e033eb92c595a03140c011",
+    "archivedAnswer": 4,
+    "message": "식품용 차아염소산나트륨과 이산화염소수는 모두 과일류·채소류 등의 살균 목적에 사용할 수 있다. 문제는 이산화염소 기체와 이산화염소수의 제형을 구분하지 않으므로 현재 학습에는 공식 품목명과 사용기준을 기준으로 한다.",
+    "sources": [
+      "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs001&menu_no=3120&ntctxt_no=1101916",
+      "https://www.foodsafetykorea.go.kr/foodcode/pdf/2/2-5.pdf#page=48"
+    ],
+    "choiceReasons": [
+      "초산비닐수지는 과일·채소용 식품 살균제 품목에 속하지 않는다.",
+      "식품용 이산화염소수는 과일·채소 등 식품의 살균 목적에 사용할 수 있으며 원문은 수용액 여부가 불명확하다.",
+      "규소수지는 식품의 표면 미생물 살균 목적으로 지정된 품목이 아니다.",
+      "차아염소산나트륨은 지정된 식품용 살균제에 포함된다."
+    ]
+  },
+  "ja20121020-26": {
+    "fingerprint": "616ea8fe56b012171bf204b54ccaca49849734e55642e2b390e2928b85f71c6c",
+    "archivedAnswer": 3,
+    "message": "원문 문장이 비문이며 아미노기 존재만으로 쓴맛을 단정할 수 없다. 아미노산 맛은 종류와 농도에 따라 달라진다. 원문 정답은 보존하고 이 원리로 학습한다.",
+    "sources": [
+      "https://app.ckbk.com/section/umam37582c12s001ss004/the-taste-of-amino-acids",
+      "https://biochemia.uwm.edu.pl/biopep/sensorydatacard.php?zm_ID=234"
+    ],
+    "choiceReasons": [
+      "일부 아미노산은 단맛을 나타내므로 아미노기 자체로 배제할 수 없다.",
+      "아미노산의 산성 작용기와 농도에 따라 신맛을 나타낼 수 있다.",
+      "일부 아미노산은 쓴맛을 띠지만 모든 아미노기에 공통된 맛이 아니다.",
+      "짠맛은 주로 이온 조성과 관련되며 아미노기만으로 예측하지 못한다."
+    ]
+  },
+  "ja20121020-32": {
+    "fingerprint": "f663bb17503c311410a280680eb6b7bdae0fe722c1f04a49d6a06ed837e5a48a",
+    "archivedAnswer": 3,
+    "message": "원문 정답 3번은 대량구매의 규모의 경제를 전제로 한 것으로 보이지만 대량구매로 인한 재고 관리는 실제 운영상의 과제이다. 대한영양사협회 급식 위생 자료에는 보관 조건·유효일자 관리 등도 다루므로 보기 3번 역시 넓은 의미에서 문제로 인정할 수 있다.",
+    "sources": [
+      "https://www.dietitian.or.kr/board/old_down/%EC%9C%84%EC%83%9D%EA%B4%80%EB%A6%AC1.pdf",
+      "https://resources.escoffier.edu/ge130/dopson/dopson_c04.pdf"
+    ],
+    "choiceReasons": [
+      "제한된 시간 내 다량 생산을 위한 인력과 설비 조정은 운영상의 어려움이다.",
+      "많은 인원이 동일한 음식을 섭취하여 식중독이 대형 사고로 이어질 가능성이 있다.",
+      "대량 구매는 경제성의 이점이 있으나 재고 보관·회전·폐기 관리는 운영상의 어려움이 될 수 있다.",
+      "가열 후 배식까지 시간이 길어지면 적절한 온도 유지와 품질 유지가 어려워질 수 있다."
+    ]
+  },
+  "ja20121020-37": {
+    "fingerprint": "fb2229d8d75dc24f4fa7bac8f2e61ab335a6f5f0445e3fcc4396cf4ce826bf99",
+    "archivedAnswer": 2,
+    "message": "설탕 농도가 높을수록 무조건 응고가 빨라진다는 2번은 농도·종류에 좌우되는 일반화이다. 연구에서는 특정 범위의 설탕 첨가가 겔화 속도를 높이기도 하며 염류가 물 흡수를 막아 단단해진다는 3번도 일반화하기 어렵다.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0268005X86800182",
+      "https://www.pearsonhighered.com/assets/samplechapter/0/1/3/4/0134204581.pdf",
+      "https://talcottlab.tamu.edu/wp-content/uploads/sites/108/2019/01/Hydrocolloid-Gels.pdf"
+    ],
+    "choiceReasons": [
+      "일정한 조건에서 젤라틴 농도가 높으면 일반적으로 겔 형성 속도와 강도가 커진다.",
+      "설탕의 효과는 농도·종류에 따라 달라지며 일정한 첨가 조건에서는 겔화 속도가 높아지는 실험 결과도 있다.",
+      "염류의 효과는 이온 종류·농도와 pH 등에 달라지므로 수분 흡수 방해로 일률적으로 단단해진다고 단정하지 못한다.",
+      "단백질 분해효소는 젤라틴 사슬을 절단해 겔 형성을 약화시킬 수 있다."
+    ]
+  },
+  "ja20121020-49": {
+    "fingerprint": "f5230c5427418cd4b9f39f6834a072662e540c790b1fa979ccd3842fb7e90fbd",
+    "archivedAnswer": 4,
+    "message": "원문 정답 4번의 논슬립 성능은 타당한 조건이지만 교육부 유치원급식 설비 지침은 표준 배수 경사를 1/100~1/200으로 제시한다. 따라서 3번도 타당하며 단일정답으로 확정할 수 없다.",
+    "sources": [
+      "https://www.schoolhealth.kr/resource/editRes/20240723/510B96039FCC4D85B3D143EF81181593.pdf",
+      "https://www.pen.go.kr/upload/main/na/bbs_2585/ntt_1096305/doc_ea63v63f2%3Db7v4e%3D42v1e%3Db9va0%3D352fv539fv5c00_v7825.pdf"
+    ],
+    "choiceReasons": [
+      "바닥은 산·염 등에도 강하고 내수성·내구성이 있어야 한다.",
+      "1/20은 해당 급식시설 지침의 표준 구배보다 가파르다.",
+      "학교급식 시설 지침 표준 구배 범위에 1/100이 포함된다.",
+      "미끄럽지 않은 재질을 선정하는 원칙은 맞으며 구체적 재질의 내열성과 내구성도 확인한다."
+    ]
+  },
+  "ja20120722-6": {
+    "fingerprint": "1f7f459a5e15338c81729070587c46c681be6a880c9a98e41d72466ff2f697f0",
+    "archivedAnswer": 4,
+    "message": "다이옥신이 소각·산업공정의 대표적 부산물이라는 취지에서 4번을 인정하되 불완전연소에서 발생할 수 있는 벤조피렌도 넓은 표현에 해당할 수 있다.",
+    "sources": [
+      "https://www.who.int/news-room/fact-sheets/detail/dioxins-and-their-effects-on-human-health",
+      "https://www.who.int/news-room/fact-sheets/detail/food-safety"
+    ],
+    "choiceReasons": [
+      "안티몬은 원소로 특정 산업에서 노출 가능하지만 대표적 소각 유기부산물이 아니다.",
+      "벤조피렌은 불완전연소에서 생길 수 있는 PAH이므로 넓게 해석하면 해당될 수 있다.",
+      "PBB는 브롬화 난연제로 산업관련 환경오염원이지만 대표적 소각 부산물과 구분한다.",
+      "다이옥신류는 폐기물 소각 및 산업공정의 대표적 비의도적 생성 오염물질이다."
+    ]
+  },
+  "ja20120722-41": {
+    "fingerprint": "800078a3bd9336eac5e2796b178a1a688cfaa53c19b7b73c07c54ca7be6bb3e8",
+    "archivedAnswer": 2,
+    "message": "제조원가에는 직접재료비뿐 아니라 직접노무비와 직접경비도 포함된다. 2번을 포함한 모든 보기 구성식에 누락 또는 오류가 있으므로 단일정답을 확정하지 않는다.",
+    "sources": [
+      "https://www.origin.or.kr/download.do?uuid=5baa5aeb-a355-4561-ab82-4dbb648f98f1.pdf",
+      "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+    ],
+    "choiceReasons": [
+      "직접원가에는 직접재료비·직접노무비·직접경비가 포함되며 일반관리비는 제외된다.",
+      "제조원가는 직접원가와 제조간접비의 합계로 직접노무비 등이 빠져 있다.",
+      "총원가는 제조원가와 판매비 및 일반관리비를 합한 금액이며 지급이자만 더하지 않는다.",
+      "원가 기준 판매가격은 총원가에 이익을 더하여 계산한다."
+    ]
+  },
+  "ja20120408-15": {
+    "fingerprint": "122349ae65b6a5202ac4444c84641cb5d60c889fed965c38ccc44a2a9f84cafa",
+    "archivedAnswer": 1,
+    "message": "2012년 시행규칙 제38조의 예외 목록에 어육제품·레토르트식품은 포함되지만 과당은 포함되지 않았다. 벌꿀은 별도로 소분 신고대상으로 열거되어, 보존 정답 1번 외에 3번도 원칙적으로 소분 대상일 수 있다.",
+    "sources": [
+      "https://www.law.go.kr/lsLinkProc.do?efYd=20120408&joNo=003800&lsClsCd=L&lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&mode=11"
+    ],
+    "choiceReasons": [
+      "벌꿀은 해당 조문에서 소분 신고대상에 별도로 열거한다.",
+      "어육제품은 당시 소분판매 제한 품목으로 열거되었다.",
+      "과당은 당시 소분판매 금지 목록에 포함되지 않았다.",
+      "레토르트식품은 당시 소분판매 금지 대상에 포함되었다."
+    ]
+  },
+  "ja20120408-30": {
+    "fingerprint": "c80359a944a3e7a9874c737ab9a99e1dcfb01554d0fd6c4682e208cd3620479b",
+    "archivedAnswer": 1,
+    "message": "산미 강도는 물질 농도·pH·온도와 측정 방법에 따라 달라진다. 감각시험 조건이 없으므로 주석산이 항상 가장 시다고 단정할 수 없다.",
+    "sources": [
+      "https://link.springer.com/article/10.1007/s44187-026-01087-5",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC13116540/"
+    ],
+    "choiceReasons": [
+      "주석산은 산미를 나타내지만 비교 조건에 따라 상대 강도가 다르다.",
+      "사과산은 같은 pH 조건에서도 다른 유기산과 감각적 강도가 달라질 수 있다.",
+      "구연산은 식품에 쓰이는 산미료이며 농도 증가에 따라 상대 강도가 변할 수 있다.",
+      "아스코르브산은 산미가 있는 비타민 C이며 농도 및 측정조건 없이 상대 순위를 확정하기 어렵다."
+    ]
+  },
+  "ja20120212-11": {
+    "fingerprint": "ec3a7236d3ad68943383dc4d06a216dce166c662242b8452c88afed71a6ac397",
+    "archivedAnswer": 2,
+    "message": "2012년 당시 식품위생법 제56조는 보건복지부장관을 교육명령권자로 규정하여 원문 4번이 해당된다. 2013.3.23 이후 식품의약품안전처장으로 바뀌었다. 저장 정답 2번은 당시 규정과 일치하지 않는다.",
+    "sources": [
+      "https://www.law.go.kr/lsLinkProc.do?efYd=20120212&joNo=005600&lsClsCd=L&lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95&mode=11"
+    ],
+    "choiceReasons": [
+      "보건소장은 당시 교육명령권자에 해당하지 않는다.",
+      "시장·군수·구청장은 해당 조문의 교육명령권자가 아니다.",
+      "식품의약품안전청장은 해당 시점의 명령권자로 규정되지 않았다.",
+      "보건복지부장관이 2012년 당시 제56조의 교육명령권자이다."
+    ]
+  },
+  "ja20120212-33": {
+    "fingerprint": "4de52978d0a89734f0d304a0dedd8532366dea5fbbe4edf43e38e38bf9c7fee7",
+    "archivedAnswer": 4,
+    "message": "산 첨가는 가수분해로 점도를 떨어뜨릴 수 있지만 호화 자체를 촉진한다고 단정할 수 없다. 곡류·서류의 호화온도, 입자크기 및 소금 영향도 종류와 조건에 따라 달라지는 만큼 여러 보기가 일반화되어 있다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6400748/",
+      "https://www.sciencedirect.com/science/article/pii/S1043452608004051"
+    ],
+    "choiceReasons": [
+      "곡류와 서류 내에서도 전분별 호화온도 범위가 달라 범주 전체를 일반화하기 어렵다.",
+      "입자 크기는 호화에 영향을 주지만 분자 구조와 수분 등도 속도 변수이다.",
+      "소금은 전분·이온 종류 및 농도에 따라 호화온도와 점성에 영향을 준다.",
+      "산은 사슬을 가수분해해 점성을 감소시킬 수 있지만 호화 촉진의 일반 원리라고 단정하지 못한다."
+    ]
+  },
+  "ja20111009-15": {
+    "fingerprint": "db8ea7553371c29c46a03f446baf482d80755e02f3da522da5e3c3538097697f",
+    "archivedAnswer": 1,
+    "message": "2011년 출제 당시 식품위생법 제56조는 보건복지부장관과 2년 주기를 규정했다. 2013년 기관 명칭이 식품의약품안전처장으로 바뀌었고 2021.7.27 공포한 1년 주기 개정은 2022.1.1부터 시행되었다. 따라서 원래 시점은 보기 4, 2021년 공포 후 시행 전 기준은 보기 2, 2022년 이후 기준은 보기 중 없다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/lsInfoR.do?ancYnChk=0&chrClsCd=010202&efYd=20100319&lsiSeq=98607",
+      "https://www.law.go.kr/lsRvsDocListP.do?lsId=001805&lsRvsGubun=all"
+    ],
+    "choiceReasons": [
+      "식품의약품안전청장과 1년 주기는 2011년 당시 규정과 2021년 개정 후 시행 규정 모두에 맞지 않는다.",
+      "식품의약품안전처장과 2년 주기는 2013년 기관 변경 이후 2021년 말까지의 규정과 일치한다.",
+      "보건복지부장관은 2011년 당시 기관이나 1년은 당시 교육 주기가 아니다.",
+      "보건복지부장관과 2년 주기는 2011년 당시 규정에 해당한다."
+    ]
+  },
+  "ja20111009-25": {
+    "fingerprint": "a14801e277bb1e8963d048a5f333f61ddf5206a30ec9b7cb08e9d4d6a8291361",
+    "archivedAnswer": 1,
+    "message": "수분활성도는 식품의 수증기압을 같은 온도의 순수한 물의 수증기압으로 나눈 값이다. 1번 원문은 분모와 분자가 역전되어 정확한 답이 없다.",
+    "sources": [
+      "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/water-activity-aw-foods"
+    ],
+    "choiceReasons": [
+      "수분활성도는 식품 증기압 ÷ 같은 온도의 순수한 물 증기압이며 보기 문장은 순서가 역전되어 있다.",
+      "식품 수증기압만으로는 비율인 수분활성도를 정의할 수 없다.",
+      "식품 수분함량은 물의 총량을 뜻하며 수분활성도와 다르다.",
+      "순수한 물의 수증기압은 분모와 관련되지만 식품 수증기압이 필요하다."
+    ]
+  },
+  "ja20111009-51": {
+    "fingerprint": "b66bd4532e5e916b39dd13cea96c4709ef558ecf313f46e977cac13ee59d64da",
+    "archivedAnswer": 1,
+    "message": "파상풍 백신은 대표적인 톡소이드 백신이나 현재 무세포 백일해 백신에도 불활성화된 백일해 독소가 포함될 수 있다. 전통적인 분류의 의도는 1번이지만 4번도 현대 백신 성분 기준으로 일부 해당된다.",
+    "sources": [
+      "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-16-pertussis.html",
+      "https://www.cdc.gov/mmwr/volumes/67/rr/rr6702a1.htm"
+    ],
+    "choiceReasons": [
+      "파상풍은 독소를 무독화한 톡소이드 백신을 사용한다.",
+      "콜레라 예방백신은 세균 원료 등을 이용하며 제품마다 성분이 다르다.",
+      "폴리오 백신은 바이러스의 불활성화 또는 약독화 형태를 이용한다.",
+      "무세포 백일해 백신 제품은 불활성화된 백일해 독소와 기타 세균 항원을 포함할 수 있다."
+    ]
+  },
+  "ja20110731-5": {
+    "fingerprint": "69ac1a7fb8fab11d1a63ce2dd6e9c632a31aed52538f24f3e0d25331b1fcfcab",
+    "archivedAnswer": 1,
+    "message": "제빵용 발효 반죽 연구에서 프로피온산칼슘 첨가가 효모 활성을 저하시킬 수 있는 사실을 확인했다. 다른 유기산계 보존제도 농도·조건에 따라 효모를 억제할 수 있으므로 단일 선택은 상대적 맥락을 요구한다.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/11555206/"
+    ],
+    "choiceReasons": [
+      "프로피온산칼슘은 제빵에서 곰팡이 억제 등에 쓰이며 특정 농도에서 제빵용 효모 활성도 낮출 수 있다.",
+      "2초산나트륨은 초산 관련 유기산염으로 미생물 억제에 영향을 줄 수 있다.",
+      "파라옥시안식향산 에스테르류는 미생물 생육 억제와 관련된다.",
+      "소르빈산은 효모 등 일부 미생물의 증식을 억제할 수 있다."
+    ]
+  },
+  "ja20110731-18": {
+    "fingerprint": "2a42f57d9e13f5a6adbd154ca033ba6feb2cb3a41654405e9fa1705a3a4d1e5e",
+    "archivedAnswer": 3,
+    "message": "3번은 산소 결합과 철의 산화를 혼동한다. 2번은 헴과 헴단백질의 정의를 혼동하고 4번도 비가열 염지색소와 가열 후 색소가 다르므로 복수 오류다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC7010087/"
+    ],
+    "choiceReasons": [
+      "육색은 주로 미오글로빈이며 헤모글로빈도 일부 관여할 수 있다.",
+      "헴은 철을 포함한 포르피린 보결분자단이고 헴과 글로빈이 결합하면 헴단백질이 된다.",
+      "선홍색 옥시미오글로빈은 산소가 결합한 상태이며 Fe³⁺로 산화되면 갈색 메트미오글로빈이 된다.",
+      "염지시 니트로소미오글로빈이 생성되고 가열 후에는 니트로실헤모크롬이 형성된다."
+    ]
+  },
+  "ja20110731-56": {
+    "fingerprint": "f189f8e22875a9c4cbc67733d40070c52ea78758d496ed4c42b6e75e4624caff",
+    "archivedAnswer": 4,
+    "message": "건강선(도르노선)은 비타민 D 형성에 관여하는 자외선 B의 오래된 명칭이다. 자외선의 대표적 살균 파장인 UV-C와는 구별된다. 4번 원문 답은 불완전하므로 정정 설명을 제공한다.",
+    "sources": [
+      "https://kotobank.jp/word/%E3%81%A9%E3%82%8B%E3%81%AE%E7%B7%9A-789865",
+      "https://ods.od.nih.gov/factsheets/Vitamind-HealthProfessional/"
+    ],
+    "choiceReasons": [
+      "감각온도 도표는 열환경 평가 도구이며 특정 자외선 파장을 뜻하지 않는다.",
+      "가시광선의 파장과 도르노선은 다르다.",
+      "음파는 기계적 파동으로 전자기파인 자외선과 다르다.",
+      "건강선은 역사적으로 UV-B 290~320nm 범위의 생리 작용을 뜻하며 대표적 살균 자외선은 UV-C이다."
+    ]
+  },
+  "ja20110417-26": {
+    "fingerprint": "df0a5826a31bb07e31c7aef4cc2406d7b57ca9623add22d4506562761fa3f065",
+    "archivedAnswer": 4,
+    "message": "원문은 아스타신이라고 표기하나 현대 연구에서는 새우·게 껍데기의 열에 따른 붉은색을 주로 아스타잔틴과 단백질 결합 변화로 설명한다. 과거 명칭 및 표기 차이를 학습에 명시한다.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/39262272/",
+      "https://pubmed.ncbi.nlm.nih.gov/22189778/"
+    ],
+    "choiceReasons": [
+      "헤모글로빈은 척추동물 혈액 등의 산소 운반 색소로 갑각류 가열 적색의 대표 성분은 아니다.",
+      "카로틴은 카로티노이드의 한 계열이나 새우 껍데기의 대표 적색 색소는 아스타잔틴이다.",
+      "안토시아닌은 주로 식물의 수용성 색소이다.",
+      "갑각류의 열처리 색은 아스타잔틴을 중심으로 설명하며 원문 아스타신 용어는 오래된 표기이다."
+    ]
+  },
+  "ja20110417-27": {
+    "fingerprint": "8838da7c3fdd16503085dc648a3242062d075179d0e3d13c2015eb19f3bd6336",
+    "archivedAnswer": 4,
+    "message": "샐러드드레싱의 기름-물 유화가 가장 명확한 액체-액체 콜로이드이다. 다만 지방이 분산된 사골국도 유화 상태일 수 있으므로 시료의 형태에 따라 2번도 해당한다.",
+    "sources": [
+      "https://smile.oregonstate.edu/sites/smile.oregonstate.edu/files/gibson_m_newsham_p_rheology.pdf"
+    ],
+    "choiceReasons": [
+      "머랭은 공기가 액상 단백질 혼합물에 분산된 거품이다.",
+      "사골국은 제조법에 따라 지방방울이 수상에 분산된 유화 상태일 수 있다.",
+      "젤라틴 용액은 단백질이 물에 분산되며 냉각시 겔을 형성한다.",
+      "샐러드드레싱은 액상 기름과 물이 서로 분산된 대표적 유화식품이다."
+    ]
+  },
+  "ja20110417-54": {
+    "fingerprint": "34133e5f57005cac704aefd206bd0f3600cf4d7f9133b90dc67a2eb7fae6f0be",
+    "archivedAnswer": 2,
+    "message": "백일해 병원체는 세균이지만 발진티푸스 병원체 리케차도 현대 분류에서 세균이다. 원문 2번과 3번 모두 타당하다.",
+    "sources": [
+      "https://www.cdc.gov/typhus/about/epidemic.html",
+      "https://www.cdc.gov/pertussis/about/index.html"
+    ],
+    "choiceReasons": [
+      "폴리오는 폴리오바이러스가 일으킨다.",
+      "백일해는 보르데텔라 백일해균에 의해 발생한다.",
+      "발진티푸스는 리케차 프로바제키라는 세균에 의해 발생한다.",
+      "홍역은 홍역바이러스가 일으킨다."
+    ]
+  },
+  "ja20110213-28": {
+    "fingerprint": "cfebf514658eebd0b9ff397d607c78f5ba20d70f2df096eb3da2138e553ddbc6",
+    "archivedAnswer": 4,
+    "message": "양배추 가열 향의 황화합물과 실제 단맛을 느끼게 하는 당류는 구분해야 한다. 프로필 머캅탄을 단맛 증가 성분으로 단정할 근거가 부족하며 디메틸설파이드는 대표 양배추 향 성분이다.",
+    "sources": [
+      "https://pubs.acs.org/doi/full/10.1021/bk-2011-1068.ch001"
+    ],
+    "choiceReasons": [
+      "아크롤레인은 유지 과열에서 나타날 수 있는 자극적 휘발성 화합물이다.",
+      "트리메틸아민은 대표적 어류 비린내 성분이다.",
+      "디메틸설파이드는 양배추류 향에 관련된 휘발성 황화합물이다.",
+      "프로필 머캅탄은 휘발성 황화합물로 당에 의한 단맛을 나타내는 주요 성분이라 확정하기 어렵다."
+    ]
+  },
+  "ja20101003-2": {
+    "fingerprint": "7b5a5e13e7dba6e25ce467f79aa83e89a4993f5546b1daa4d1daa9e213332ca2",
+    "archivedAnswer": 1,
+    "message": "아스코브산나트륨은 개별 정량 상한이 별도로 명시되지 않고 공전 일반사용기준에 따른다. 사용 제한이 전혀 없다는 의미로 암기하면 부정확하며 다른 세 성분은 개별 품목 및 양의 제한을 둔다.",
+    "sources": [
+      "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf#page=38",
+      "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf#page=8"
+    ],
+    "choiceReasons": [
+      "L-아스코브산나트륨은 공전 일반사용기준을 적용하며 별도의 일률적인 개별 정량상한과 구분한다.",
+      "아스코빌팔미테이트는 사용 대상 품목 및 양에 개별 제한이 있다.",
+      "디부틸히드록시톨루엔(BHT)은 사용 대상 품목과 최대 사용량 등을 규정한다.",
+      "EDTA 이나트륨 역시 허용된 식품과 사용량에 기준이 설정된다."
+    ]
+  },
+  "ja20101003-10": {
+    "fingerprint": "d2b8ea94ef72b29ff9a576e31a41cf0891b200344d36420c91a10048640ba1cc",
+    "archivedAnswer": 1,
+    "message": "역성비누에 일반 비누를 혼합하면 소독제 효력에 영향을 줄 수 있으며, 원액의 피부 사용을 지시한 4번도 제품별 허용 용도·농도를 지정하지 않아 적합한 손 위생 지침으로 일반화할 수 없다.",
+    "sources": [
+      "https://stacks.cdc.gov/view/cdc/224938/cdc_224938_DS1.pdf#page=40"
+    ],
+    "choiceReasons": [
+      "다른 비누와 임의 혼합하면 소독제 효력이 저하될 수 있다.",
+      "팔까지 씻는 경우에도 손·손가락 사이 등의 오염을 잘 제거한다.",
+      "비누는 흐르는 물로 충분히 헹구어 제거한다.",
+      "제품의 용도와 희석 농도에 따라 사용하며 원액을 피부에 쓰도록 일반화하지 않는다."
+    ]
+  },
+  "ja20101003-37": {
+    "fingerprint": "960437fe6bb8e0c23a54d879417de87c57d2893da60b6efb2c9bd246ac85d329",
+    "archivedAnswer": 2,
+    "message": "묵의 물 배합비는 전분 종류와 농도에 따라 달라진다. 가루의 10배라는 고정 배합을 보편적 기준으로 볼 수 없고 전분 겔화의 원리는 물과 전분의 농도에 좌우된다.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S1043452608004051",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6400748/"
+    ],
+    "choiceReasons": [
+      "묵은 전분의 호화·겔화를 이용하는 대표적 한국 전통음식이다.",
+      "배합수량은 전분 원료 및 원하는 겔 강도에 따라 조절하며 항상 10배는 아니다.",
+      "전분 농도는 겔의 강도와 조직 형성에 영향을 준다.",
+      "메밀, 녹두, 도토리 등 전분성 원료로 묵을 만들 수 있다."
+    ]
+  },
+  "ja20101003-38": {
+    "fingerprint": "0862b86001813c3bfd58795fa529602d5f1e6170d9cfd1e92eaa0cc4566e18a9",
+    "archivedAnswer": 4,
+    "message": "양파 가열시 기존의 당류 맛, 매운 휘발성 성분의 감소와 가열 향 생성이 복합적으로 작용한다. 프로필 메르캅탄으로 변화하는 것만으로 단맛을 설명하는 것은 충분하지 않다.",
+    "sources": [
+      "https://www.liverpool.ac.uk/~sd21/onion/Crowther_et_al_2005.pdf",
+      "https://www.jstage.jst.go.jp/article/nskkk1995/42/4/42_4_279/_article"
+    ],
+    "choiceReasons": [
+      "휘발성 황화합물의 양과 성분은 가열 조리에 따라 달라지며 증가 자체가 단맛 원인이라고 단정할 수 없다.",
+      "매운 황화합물의 휘발 또는 변화로 기존 당류의 단맛을 더 느끼게 될 수 있다.",
+      "알리신과 티아민의 반응은 양파 단맛 증가의 대표 원리가 아니다.",
+      "프로필 메르캅탄 등 황화합물 변화는 향에 영향을 줄 수 있으나 당류와 가열 생성물도 단맛·달콤한 향에 기여한다."
+    ]
+  },
+  "ja20101003-51": {
+    "fingerprint": "32197153e1b37ded7a9ab16a8bf331e007d8a7a80d37bd88545b3a816543953e",
+    "archivedAnswer": 1,
+    "message": "표준 정수공정에는 응집·응결, 침전, 여과, 소독이 포함된다. 1번은 주요 공정을 간략히 나열한 것으로 4번에서 예비처리를 추가한 것도 일반 공정으로 해석할 수 있다.",
+    "sources": [
+      "https://www.cdc.gov/drinking-water/about/how-water-treatment-works.html"
+    ],
+    "choiceReasons": [
+      "침전→여과→소독은 정수의 주요 하류 공정 순서에 해당한다.",
+      "예비처리→본처리→오니처리는 주로 하수 및 폐수 처리의 분류와 관련된다.",
+      "일반적인 응집·침전 정수공정에서 침전을 생략한 순서는 대표 전체 절차와 다르다.",
+      "예비처리에 응집·응결 과정이 포함된다면 침전→여과→소독과 연결되는 일반 정수 순서이다."
+    ]
+  },
+  "ja20100711-18": {
+    "fingerprint": "5abc38ba6f5c27898256b4357de1649cf27d0a7f6091d22fd2b3fa27fd006c22",
+    "archivedAnswer": 4,
+    "message": "우유 및 뼈째 먹는 작은 어류는 대표적 칼슘 급원이다. 당근과 일부 해조류는 비타민 A로 전환 가능한 카로티노이드를 공급하므로 2번도 넓은 영양학적 급원 개념에서 논란이 있을 수 있다.",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/Calcium-consumer/",
+      "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/"
+    ],
+    "choiceReasons": [
+      "두부는 대두에서 얻는 식물성 단백질 급원이며 쇠고기는 동물성 단백질 식품이다.",
+      "당근 등 식물에는 체내에서 비타민 A로 전환되는 프로비타민 A 카로티노이드가 함유될 수 있어 비타민 A 급원의 정의에 따라 타당성이 달라진다.",
+      "대두유는 필수지방산 주요 급원인 반면 버터는 포화지방 비율이 높아 대표적 필수지방산 급원으로 분류하기 어렵다.",
+      "우유와 뼈째 섭취하는 작은 어류는 일반적인 칼슘 급원이다."
+    ]
+  },
+  "ja20100711-45": {
+    "fingerprint": "fe1d0957aae8959131f14b4d8bdb22a1504394a8e8df1eb625db50fd1a940e8c",
+    "archivedAnswer": 1,
+    "message": "정제 정도와 유리지방산 등에 따라 발연점이 달라지므로 원료명만으로 항상 가장 높은 기름을 정할 수 없다. 정제 옥수수유는 일반적으로 발연점이 높다.",
+    "sources": [
+      "https://extension.illinois.edu/blogs/live-well-eat-well/2014-09-22-attention-home-cooks-are-you-using-right-oil-right-job",
+      "https://www.chhs.colostate.edu/krnc/monthly-blog/cooking-with-fats-and-oils/"
+    ],
+    "choiceReasons": [
+      "정제 옥수수유는 일반적으로 발연점이 높은 조리용 기름이다.",
+      "들기름은 불포화지방산 함량이 높고 정제·가열 조건에 따라 발연점 차이가 있다.",
+      "참기름도 정제 여부, 가공 정도 등에 따라 발연점이 달라진다.",
+      "올리브유는 엑스트라버진과 정제유의 발연점에 차이가 있어 옥수수유보다 항상 낮다고 단정할 수 없다."
+    ]
+  },
+  "ja20100711-47": {
+    "fingerprint": "bdfc363762bd3d66f51e571425a1e164311edd1740760a891f82a4b579155abd",
+    "archivedAnswer": 4,
+    "message": "원문 정답 4번의 논슬립 성능은 타당한 조건이지만 교육부 유치원급식 설비 지침은 표준 배수 경사를 1/100~1/200으로 제시한다. 따라서 3번도 타당하며 단일정답으로 확정할 수 없다.",
+    "sources": [
+      "https://www.schoolhealth.kr/resource/editRes/20240723/510B96039FCC4D85B3D143EF81181593.pdf",
+      "https://www.pen.go.kr/upload/main/na/bbs_2585/ntt_1096305/doc_ea63v63f2%3Db7v4e%3D42v1e%3Db9va0%3D352fv539fv5c00_v7825.pdf"
+    ],
+    "choiceReasons": [
+      "바닥은 산·염 등에도 강하고 내수성·내구성이 있어야 한다.",
+      "1/20은 해당 급식시설 지침의 표준 구배보다 가파르다.",
+      "학교급식 시설 지침 표준 구배 범위에 1/100이 포함된다.",
+      "미끄럽지 않은 재질을 선정하는 원칙은 맞으며 구체적 재질의 내열성과 내구성도 확인한다."
+    ]
+  },
+  "ja20100328-14": {
+    "fingerprint": "ef2fcaace7067468ea52b434fafe9e8548440eb25ada5ffbe5e5b344673734b8",
+    "archivedAnswer": 3,
+    "message": "보존 답 3번은 농업의 채취에 사용되는 기구 제외 조항에 따른 것으로 판단된다. 4번 도시락 통은 식품의 전달 시 함께 인도되는 포장인지 반복 사용하는 음식기인지 용도에 따라 구분되므로 문제의 표현에 여지가 있다.",
+    "sources": [
+      "https://www.law.go.kr/lsLinkProc.do?efYd=20100328&joNo=000200&lsClsCd=L&lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95&mode=11"
+    ],
+    "choiceReasons": [
+      "도마는 식품에 직접 닿는 조리기구에 해당한다.",
+      "수저는 식품 섭취에 이용되는 기구이다.",
+      "농업에서 식품을 채취하는 기계는 법 제2조 제4호에서 제외한다.",
+      "도시락 통은 음식을 담는 음식기로 사용할 수도 있고 식품의 전달과 함께 인도되는 용기·포장에 해당할 수도 있다."
+    ]
+  },
+  "ja20100328-35": {
+    "fingerprint": "c61473d850612ef7f498dc36762eb148e1db14a6de4a9e538c49d0991df95c36",
+    "archivedAnswer": 3,
+    "message": "투시검란에서 작은 기실과 난황의 안정된 모습은 오히려 신선한 달걀의 품질 지표이다. 원문 3번을 오답으로 단정할 수 없고 비중·난각 기준도 품종 등 영향이 있어 복수 논란이 있다.",
+    "sources": [
+      "https://www.ams.usda.gov/sites/default/files/EggGradingManual.pdf",
+      "https://ask.fsis.usda.gov/article/What-does-it-mean-when-an-egg-floats-in-water"
+    ],
+    "choiceReasons": [
+      "난황계수는 품질 지표이지만 고정 수치만으로 신선도나 안전을 단정하지 못한다.",
+      "기실이 확대되면 달걀이 뜨는 경향이 있으나 비중 수치는 난각과 조건에 따라 달라진다.",
+      "기실 깊이와 난황 상태는 검란 품질 평가에 활용되며 작은 기실과 안정된 난황은 신선한 품질과 관련된다.",
+      "난각의 거칠기나 흔들림 유무만으로 품질이나 미생물 안전을 결정하지 못한다."
+    ]
+  },
+  "ja20100328-38": {
+    "fingerprint": "891b7a79f739f1fb36094164289112afa08e69be7fd69a45c0113cd378acf0c4",
+    "archivedAnswer": 1,
+    "message": "조리 시간이 짧다는 이유로 튀김의 영양소 손실량이 항상 최소라고 단정할 수 없다. 음식, 영양소, 온도, 조리유 및 시간에 따라 다르며 볶음도 짧은 조리로 영양 보존에 도움이 된다.",
+    "sources": [
+      "https://bookstore.ksre.ksu.edu/pubs/essential-living-skills-essential-food-nutrition-and-physical-activity-skills_S134B.pdf",
+      "https://extension.arizona.edu/sites/default/files/2025-02/Culinary-Medicine-1737477786-print.pdf"
+    ],
+    "choiceReasons": [
+      "튀김은 조리 시간이 짧을 수 있지만 높은 온도와 지방의 영향으로 영양소 손실이 달라진다.",
+      "볶음은 적은 기름과 짧은 조리로 일부 영양소 보존에 유리하다.",
+      "구이의 손실은 온도, 시간과 육즙 유출 등에 따라 달라진다.",
+      "조림은 열에 민감한 영양소 손실과 조리액으로 용출되는 성분에 영향을 준다."
+    ]
+  },
+  "ja20100328-40": {
+    "fingerprint": "707d26414a76c2fac9717b47e720c7422a934a62946d079dd0aba93c67ac12ee",
+    "archivedAnswer": 2,
+    "message": "원문 2번의 색소포가 선도와 무관하다는 단정은 부적절하지만 피부색은 종·생리 상태에도 영향을 받는다. 4번의 근육이 평활근이라는 표현 역시 해부학적 분류로 단정하기 어렵다.",
+    "sources": [
+      "https://gillylab.stanford.edu/chromatophores",
+      "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color"
+    ],
+    "choiceReasons": [
+      "가열시 근육 단백질 및 결합조직의 수축으로 형태가 변할 수 있다.",
+      "색소포의 확장 및 수축은 피부색에 영향을 주며 선도와 생리 상태 등 여러 변수가 관여한다.",
+      "피부 색소포의 수축 시 투명하게 보일 수 있으나 모든 종의 신선한 오징어가 무색은 아니다.",
+      "표피 제거 후 가열하면 희게 보일 수 있지만 근육을 단순한 평활근으로 규정하는 표현은 부정확하다."
+    ]
+  },
+  "ja20100131-49": {
+    "fingerprint": "f48188d1508c6e62147442385e599d1e4cc8047bacd0f8ef732a3aff12ae2c42",
+    "archivedAnswer": 3,
+    "message": "유지의 쇼트닝 효과는 유지의 결정 상태·온도·배합·혼합 순서·시간에 좌우된다. 보기의 온도와 반죽 횟수의 단순 비례관계 및 난황의 효과를 일반화할 수 없다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5147699/",
+      "https://extension.okstate.edu/fact-sheets/shortenings"
+    ],
+    "choiceReasons": [
+      "고체지방 비율은 쇼트닝의 기능에 영향을 주지만 포화지방산이라는 조건만으로 효과가 항상 높지는 않다.",
+      "유지가 너무 녹으면 제품별 기능이 달라지므로 온도가 높을수록 효과가 크다고 단정할 수 없다.",
+      "반죽의 혼합에 따라 글루텐 형성 및 유지 분산이 달라지지만 항상 반비례하지 않는다.",
+      "난황은 유화 성분과 지방을 포함하며 효과는 배합과 제조법에 따라 달라진다."
+    ]
+  },
+  "ja20100131-59": {
+    "fingerprint": "2689a411dd0a9ad84c0982b5447b6897966c0a4108dcb737a630cde1f3d18484",
+    "archivedAnswer": 4,
+    "message": "페스트의 대표 매개체는 벼룩이며 신증후군출혈열은 주로 감염된 설치류 배설물 노출로 전파된다. 3번과 4번 모두 잘못된 연결이 포함된다.",
+    "sources": [
+      "https://www.cdc.gov/healthy-pets/rodent-control/index.html/",
+      "https://wwwnc.cdc.gov/eid/article/16/2/09-1204_article"
+    ],
+    "choiceReasons": [
+      "모기는 사상충증과 말라리아의 매개체이다.",
+      "파리는 위생상 오염을 통해 장티푸스 및 콜레라 병원체를 기계적으로 옮길 수 있다.",
+      "털진드기는 쯔쯔가무시증을 매개하지만 신증후군출혈열은 주로 설치류 배설물 노출에 관련된다.",
+      "몸니는 일부 재귀열의 매개체이나 페스트의 대표 매개체는 벼룩이다."
+    ]
+  },
+  "ja20090927-39": {
+    "fingerprint": "ee686e67067eebb939bef0c2f9dcba7585f27e62fd05f9f5215c9579aa8879f9",
+    "archivedAnswer": 3,
+    "message": "원문 정답은 3번이지만 발생형태별 원가분류는 2번 재료비·노무비·경비이다. 원문 정답을 보존하고 표준 원가교재 기준을 학습에 사용한다.",
+    "sources": [
+      "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf",
+      "https://www.origin.or.kr/download.do?uuid=5baa5aeb-a355-4561-ab82-4dbb648f98f1.pdf"
+    ],
+    "choiceReasons": [
+      "개별비와 공통비는 원가 귀속 또는 발생부문에 관한 구분이다.",
+      "재료비·노무비·경비는 투입된 자원 종류에 따른 발생형태별 분류이다.",
+      "직접비와 간접비는 원가대상에 직접 추적할 수 있는지를 기준으로 구분한다.",
+      "고정비와 변동비는 조업도 변화에 따른 원가의 행태를 기준으로 구분한다."
+    ]
+  },
+  "ja20090927-44": {
+    "fingerprint": "a5a9e1f1f46989fce77f67ec9da5c8f8d606a229b4b28fa4e53eb7db0ef9586f",
+    "archivedAnswer": 3,
+    "message": "FAO 자료에는 압착 및 용제 추출뿐 아니라 동물·어류 조직을 끓이는 습식 용출과 건식 용출이 모두 나온다. 따라서 3번을 포함한 모든 보기에는 채유 방법으로 쓰이는 근거가 있다.",
+    "sources": [
+      "https://www.fao.org/4/V4700E/V4700E0a.htm"
+    ],
+    "choiceReasons": [
+      "압착법은 기계적 압력으로 유지 성분을 분리한다.",
+      "추출법은 용제 등으로 조직 또는 원료에서 유지 성분을 분리한다.",
+      "보일링은 동물 지방조직과 어류 원료의 습식 용출에 이용된다.",
+      "건열처리는 동물조직의 건식 용출에 이용될 수 있다."
+    ]
+  },
+  "ja20090927-53": {
+    "fingerprint": "b3935c3d8a711e9f42a59924831b29d635811c1e14a1eec1d61b6bb93c7f9d0c",
+    "archivedAnswer": 4,
+    "message": "역성비누는 양이온 계면활성제 계열이다. CDC 자료는 일부 4급 암모늄 화합물의 피부·호흡기 자극 및 독성을 명시하므로 3번과 4번 모두 무해하다고 단정하는 오류가 있다.",
+    "sources": [
+      "https://archive.cdc.gov/www_cdc_gov/niosh/topics/disinfectant/default.html",
+      "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html"
+    ],
+    "choiceReasons": [
+      "역성비누는 대표적으로 양이온 계면활성제 계열이다.",
+      "일부 제품은 적절한 조건에서 살균·소독제로 사용된다.",
+      "일부 성분은 농도와 노출조건에 따라 자극·독성이 있어 무조건 무해하지 않다.",
+      "무해하다는 단정은 틀리며 살균 효력은 적용 표면과 오염물 등 조건에 좌우된다."
+    ]
+  },
+  "ja20090712-8": {
+    "fingerprint": "b89719bc612c9790af6653b1354c4944e1d0e04de61d17e956998c0214799fbf",
+    "archivedAnswer": 1,
+    "message": "2009년 문항은 멜라민 기준의 시대차와 3번 LD50의 단위 오류가 있다. 2010년 Codex 기준은 일반 식품 2.5mg/kg 및 영아용 분유 1mg/kg을 제시하므로 전 식품 불검출을 일반화할 수 없다.",
+    "sources": [
+      "https://www.who.int/news-room/detail/11-12-2010-international-experts-limit-melamine-levels-in-food",
+      "https://iris.who.int/bitstream/handle/10665/44106/9789241597951_eng.pdf"
+    ],
+    "choiceReasons": [
+      "Codex는 2010년 품목별 최대 허용기준을 마련하였으며 모든 식품 불검출이라는 일반화는 맞지 않는다.",
+      "멜라민은 신장을 통해 배설되지만 반감기는 실험종과 조건에 따라 달라진다.",
+      "LD50은 체중당 투여량의 단위여야 하므로 3.2kg 표기는 타당하지 않다.",
+      "높은 멜라민 노출과 특히 관련 화합물 동시 노출은 신장 결정 및 손상을 유발할 수 있다."
+    ]
+  },
+  "ja20090712-9": {
+    "fingerprint": "7e70016d6ad11198db09ec275df8438051bf94fee7d84f6168f2d731a2c81a8d",
+    "archivedAnswer": 4,
+    "message": "파라티온은 유기인계 콜린에스터레이스 억제 농약이다. 하지만 3번 Propoxar가 Propoxur의 오기이면 EPA 자료상 카바메이트계 콜린에스터레이스 억제제여서 3번도 해당된다.",
+    "sources": [
+      "https://www.epa.gov/sites/production/files/2016-09/documents/propoxur.pdf",
+      "https://www.epa.gov/sites/default/files/2014-07/documents/parathion_interim_sep_09_v1_0.pdf"
+    ],
+    "choiceReasons": [
+      "DDT는 유기염소계 살충제로 주된 작용은 전압의존성 나트륨 채널 변화이다.",
+      "BHC는 유기염소계 살충제로 콜린에스터레이스 억제가 대표 기전은 아니다.",
+      "Propoxur를 가리킨다면 카바메이트계로 콜린에스터레이스를 억제한다.",
+      "파라티온은 유기인계 농약으로 활성 대사물질이 콜린에스터레이스를 억제한다."
+    ]
+  },
+  "ja20090329-15": {
+    "fingerprint": "ba2784023b88eadae99583355eeb2a5a782f94670730c98c6bef90741288549b",
+    "archivedAnswer": 1,
+    "message": "식품위생법상 의약품으로 섭취하는 것은 식품 정의에서 제외되지만 영양제라는 통칭은 의약품 및 건강기능식품 모두 가능하다. 제품 분류를 명시해야 하므로 1번은 조건부 답이다.",
+    "sources": [
+      "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1024118905",
+      "https://www.law.go.kr/LSW/lsLinkCommonInfo.do?lsJoLnkSeq=1029094779"
+    ],
+    "choiceReasons": [
+      "의약품으로 허가된 영양제는 식품 정의에서 제외되지만 건강기능식품으로 신고된 영양제도 있어 명칭만으로 구분할 수 없다.",
+      "비빔밥은 음식물로 식품 위생의 대상이다.",
+      "과자봉지는 식품의 용기·포장으로 위생의 대상이다.",
+      "합성착색료는 허용된 식품첨가물의 법적 분류와 관련되며 위생 관리 대상이다."
+    ]
+  },
+  "ja20090329-32": {
+    "fingerprint": "1e18fcff00305b7da5eca35c6140ce813184b5391c59d2c9ed779cf979374727",
+    "archivedAnswer": 4,
+    "message": "채소의 색·조직은 pH·가열·염류·당 조성에 따라 달라진다. 설탕이 조직을 보존하는 데 활용될 수 있어 고구마에 넣으면 항상 부적절하다는 원문 정답을 일반화할 수 없다.",
+    "sources": [
+      "https://nchfp.uga.edu/how/ferment/general-information-fermenting/general-information-on-fermenting/",
+      "https://resources.escoffier.edu/textbooks/gisslen/professional_cooking_11.pdf"
+    ],
+    "choiceReasons": [
+      "식염 농도·가열 시간은 채소 식감과 색 변화에 영향을 줄 수 있으나 항상 녹색 고정 효과를 보장하지는 않는다.",
+      "식초의 산성은 연근의 갈변 및 조직 변화에 영향을 줄 수 있다.",
+      "쌀뜨물 삶기는 죽순의 불미 성분 완화를 위한 전통적 조리법이며 충분한 가열을 적용한다.",
+      "설탕은 식품 수분의 이동과 조직 특성에 영향을 주어 부스러짐이 달라질 수 있으므로 반드시 잘못이라고 단정하기 어렵다."
+    ]
+  },
+  "ja20090329-37": {
+    "fingerprint": "f9fbe916e4eef2b2f977b01684c77c5431386d7b2235deb5f2d8881c9f00b5a0",
+    "archivedAnswer": 1,
+    "message": "달걀흰자 응고를 이용해 국물을 맑게 할 수는 있지만 용해된 소금을 선택적으로 제거한다는 근거는 없다. 염도는 무염 국물 또는 물을 추가하여 희석하는 것이 직접적인 방법이다.",
+    "sources": [
+      "https://extension.illinois.edu/blogs/know-how-know-more/2017-12-31-recipe-rehab-healthier-soups",
+      "https://www.escoffier.edu/blog/recipes/four-elements-of-flavor-salt-fat-acid-and-heat/"
+    ],
+    "choiceReasons": [
+      "달걀흰자는 부유 물질을 응집시킬 수 있으나 용해 염분 제거법은 아니다.",
+      "젤라틴 용액을 넣으면 희석 효과가 있을 수 있지만 젤라틴 자체가 소금을 없애지는 않는다.",
+      "설탕용액과 술은 맛의 균형에 영향을 주고 용액량만큼 희석이 가능하나 나트륨 자체를 제거하지 않는다.",
+      "월계수 잎은 향을 더하지만 국물 속 염분을 제거하지 않는다."
+    ]
+  },
+  "ja20090329-42": {
+    "fingerprint": "a8bacc365c3505bd71501a9536e5ae8062edfab8e52afb668efddc57e02e27fc",
+    "archivedAnswer": 1,
+    "message": "보존 정답 1번은 냉장 해동을 의도하지만 5~10℃ 전체를 일괄 안전하다고 보기 어렵다. 전자레인지 해동도 즉시 조리하는 조건에서 안전한 방법이다.",
+    "sources": [
+      "https://ask.fsis.usda.gov/article/How-do-you-thaw-food-safely"
+    ],
+    "choiceReasons": [
+      "냉장 해동은 안전한 방법이나 5~10℃ 범위는 안전한 냉장 온도 관리 지침과 일치하지 않을 수 있다.",
+      "0℃ 이하에서는 해동이 매우 느리거나 진행하지 않을 수 있다.",
+      "전자레인지 고주파 해동은 해동 직후 조리하는 조건에서 가능하다.",
+      "온탕에 담가 해동하면 표면 온도가 상승할 수 있으므로 피한다."
+    ]
+  },
+  "ja20090329-52": {
+    "fingerprint": "5b87a9f9ce596c03a45da140e7f0178b8db5abdfb8b64c86e38d53d472f80570",
+    "archivedAnswer": 4,
+    "message": "고양이·개 등의 동물에서 야토병이 사람에게 전파되는 사례가 있으며 톡소플라스마는 주로 고양이 분변 유래 난포낭 및 오염식품으로 감염된다. 원문 정답 4번의 침 전파 연결은 부적절하다.",
+    "sources": [
+      "https://www.cdc.gov/tularemia/causes/index.html",
+      "https://www.cdc.gov/mmwr/volumes/74/rr/pdfs/rr7402a1-H.pdf",
+      "https://www.cdc.gov/parasites/toxoplasmosis/resources/printresources/catowners.pdf"
+    ],
+    "choiceReasons": [
+      "결핵은 주로 공기전파로 발생하며 동물 유래 결핵균은 특정 조건에서 사람에게 감염될 수 있다.",
+      "탄저는 감염 가축이나 그 조직·오염 물질 등으로부터 발생할 수 있다.",
+      "야토병은 감염된 고양이 등의 동물 접촉, 물림, 분비물 등으로 전파된 사례가 있다.",
+      "톡소플라스마 감염은 대표적으로 고양이 분변에 오염된 환경·식품 및 덜 익힌 고기를 통해 이루어진다."
+    ]
+  },
+  "ja20090329-58": {
+    "fingerprint": "478e5366fa18433d6ac83e09cc6152235e1565a52f851437cb18cbdb1d7585af",
+    "archivedAnswer": 4,
+    "message": "A형간염 바이러스는 적절한 염소 소독 조건에서 불활성화할 수 있다. 따라서 염소로 사멸하지 않는다고 단정한 원문 4번은 부적절하며 물의 특성과 소독 조건을 함께 평가해야 한다.",
+    "sources": [
+      "https://www.cdc.gov/drinking-water/causes/germs-that-can-contaminate-tap-water.html",
+      "https://www.cdc.gov/mmwr/volumes/69/rr/rr6905a1.htm"
+    ],
+    "choiceReasons": [
+      "세균성이질 병원체는 적절한 화학소독으로 불활성화할 수 있다.",
+      "콜레라균은 적절한 정수 및 염소소독으로 제거할 수 있다.",
+      "장티푸스균도 정수·소독 과정의 대상이다.",
+      "전염성간염에서 A형간염 바이러스는 적절한 조건의 화학소독으로 불활성화가 가능하다."
+    ]
+  },
+  "ja20090118-30": {
+    "fingerprint": "b4a68c515d0aa0eb875b47a45871429872a546a5caaff20ce73a4008285147a7",
+    "archivedAnswer": 3,
+    "message": "사골 뼈에 칼슘이 있지만 일반 사골국에 칼슘이 많이 추출된다고 단정할 수 없고 비타민 B2 역시 대표 성분이라는 근거가 부족하다. 두부에 지방과 철분이 있으나 단백질 등도 주요 영양소이다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC5533136/",
+      "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/"
+    ],
+    "choiceReasons": [
+      "뱅어포는 어류 가공품으로 단백질과 무기질을 공급하는 식품이다.",
+      "밀가루의 대표 영양소는 전분이며 지방이나 지용성 비타민이 주성분은 아니다.",
+      "사골 자체에 칼슘이 있지만 우려낸 국물의 칼슘 함량은 조리조건에 따라 달라지고 높지 않은 경우가 많다.",
+      "두부는 단백질·지방과 철분 등 다양한 영양소를 공급하며 응고제에 따라 칼슘 함량도 달라진다."
+    ]
+  },
+  "ja20090118-52": {
+    "fingerprint": "a22fef29eb99002312cb33da7172326858f72a25cafd8e8605fe4cac0d286f31",
+    "archivedAnswer": 1,
+    "message": "이산화탄소 5%는 50,000ppm이며 일산화탄소 0.1%는 1,000ppm이다. OSHA의 8시간 노출기준은 각각 5,000ppm과 50ppm이므로 1번뿐 아니라 3번도 일반 환경 허용치로 부적절하다.",
+    "sources": [
+      "https://www.osha.gov/annotated-pels/table-z-1/"
+    ],
+    "choiceReasons": [
+      "이산화탄소 5%는 50,000ppm으로 OSHA 직업성 8시간 기준 5,000ppm보다 10배 높다.",
+      "쾌적 습도 범위는 실내 온도와 활동에 따라 달라지므로 참고 범위로 다룬다.",
+      "일산화탄소 0.1%는 1,000ppm이며 OSHA 8시간 기준 50ppm보다 훨씬 높다.",
+      "쾌적 기류 속도는 기온·습도·복사열·활동량에 따라 달라진다."
+    ]
+  },
+  "ja20081005-28": {
+    "fingerprint": "e235eaa2988855783f7581262d6ec8f3bd5defcca5fb9b9e454c9b5e9ecfab49",
+    "archivedAnswer": 4,
+    "message": "아밀로펙틴-요오드 반응은 적갈색 계열을 나타내므로 4번 갈색 표현이 명백한 틀린 진술이라고 볼 수 없다. 찹쌀 전분도 미량의 아밀로오스를 포함할 수 있어 1번 전량이라는 서술은 엄밀하지 않다.",
+    "sources": [
+      "https://www.mdpi.com/2218-273x/10/7/1020",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC11722826/"
+    ],
+    "choiceReasons": [
+      "찹쌀 전분은 거의 전부 아밀로펙틴이나 일부 품종에서 미량의 아밀로오스가 존재할 수 있다.",
+      "아밀로펙틴은 포도당 단위를 연결한 다당류이다.",
+      "주사슬은 α-1,4 결합, 가지점은 α-1,6 결합으로 되어 있다.",
+      "요오드와 결합한 아밀로펙틴은 적갈색 계열을 나타낸다."
+    ]
+  },
+  "ja20081005-49": {
+    "fingerprint": "2c84cc89b13ba74d131720b2b19dd0577cde778375550e862652b41e6d5f479b",
+    "archivedAnswer": 1,
+    "message": "취식면적은 350×1.3=455㎡이며 식기 회수공간 10%를 취식면적 기준으로 적용하는 의도라면 총 500.5㎡가 된다. 원문의 취사면적이 별도 주방면적을 뜻한다면 정보 부족이다.",
+    "sources": [
+      "https://www.dpi.nc.gov/documents/schoolplanning/facility-design-guidelines/download"
+    ],
+    "choiceReasons": [
+      "455㎡×1.10=500.5㎡로 회수공간이 취식면적의 10%인 경우 맞다.",
+      "455.5㎡는 기본 취식면적 455㎡ 및 별도 10%가 반영되지 않은 값이다.",
+      "485.5㎡는 기본면적에 30.5㎡를 더한 것으로 10% 계산과 다르다.",
+      "525.5㎡는 기본면적에 70.5㎡를 더한 것으로 10% 계산과 다르다."
+    ]
+  },
+  "ja20081005-51": {
+    "fingerprint": "b66bd4532e5e916b39dd13cea96c4709ef558ecf313f46e977cac13ee59d64da",
+    "archivedAnswer": 1,
+    "message": "파상풍 백신은 대표적인 톡소이드 백신이나 현재 무세포 백일해 백신에도 불활성화된 백일해 독소가 포함될 수 있다. 전통적인 분류의 의도는 1번이지만 4번도 현대 백신 성분 기준으로 일부 해당된다.",
+    "sources": [
+      "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-16-pertussis.html",
+      "https://www.cdc.gov/mmwr/volumes/67/rr/rr6702a1.htm"
+    ],
+    "choiceReasons": [
+      "파상풍은 독소를 무독화한 톡소이드 백신을 사용한다.",
+      "콜레라 예방백신은 세균 원료 등을 이용하며 제품마다 성분이 다르다.",
+      "폴리오 백신은 바이러스의 불활성화 또는 약독화 형태를 이용한다.",
+      "무세포 백일해 백신 제품은 불활성화된 백일해 독소와 기타 세균 항원을 포함할 수 있다."
+    ]
+  },
+  "ja20080713-7": {
+    "fingerprint": "baef9b9b385bcbce58f74c02dd0d5c26e531662e874feac86361e9665b65a5ea",
+    "archivedAnswer": 4,
+    "message": "황색포도상구균 식중독은 식품에 미리 생성된 장독소에 의해 발생하는 대표 독소형이다. 장독소생성 대장균(ETEC)도 장독소에 의해 설사를 일으키므로 3번 역시 넓은 병원체 분류에 해당한다.",
+    "sources": [
+      "https://www.cdc.gov/staph-food-poisoning/about/index.html",
+      "https://wwwnc.cdc.gov/eid/article/1/2/95-0206_article"
+    ],
+    "choiceReasons": [
+      "살모넬라는 일반적으로 살아 있는 균에 의한 감염형 식중독이다.",
+      "장염비브리오도 일반적으로 살아 있는 균을 먹어 발생하는 감염형이다.",
+      "병원성 대장균의 한 종류인 장독소생성 대장균은 장내에서 장독소를 만들어 설사를 유발한다.",
+      "황색포도상구균이 식품에서 미리 생성한 장독소를 섭취하면 독소형 식중독이 발생한다."
+    ]
+  },
+  "ja20080713-41": {
+    "fingerprint": "c36ca3378e977100b37f4292de497717cf5f2ff9a53508b371d391e66d495a59",
+    "archivedAnswer": 2,
+    "message": "원문 2번의 색소포가 선도와 무관하다는 단정은 부적절하지만 피부색은 종·생리 상태에도 영향을 받는다. 4번의 근육이 평활근이라는 표현 역시 해부학적 분류로 단정하기 어렵다.",
+    "sources": [
+      "https://gillylab.stanford.edu/chromatophores",
+      "https://ocean.si.edu/ocean-life/invertebrates/how-octopuses-and-squids-change-color"
+    ],
+    "choiceReasons": [
+      "가열시 근육 단백질 및 결합조직의 수축으로 형태가 변할 수 있다.",
+      "색소포의 확장 및 수축은 피부색에 영향을 주며 선도와 생리 상태 등 여러 변수가 관여한다.",
+      "피부 색소포의 수축 시 투명하게 보일 수 있으나 모든 종의 신선한 오징어가 무색은 아니다.",
+      "표피 제거 후 가열하면 희게 보일 수 있지만 근육을 단순한 평활근으로 규정하는 표현은 부정확하다."
+    ]
+  },
+  "ja20080713-52": {
+    "fingerprint": "34133e5f57005cac704aefd206bd0f3600cf4d7f9133b90dc67a2eb7fae6f0be",
+    "archivedAnswer": 2,
+    "message": "백일해의 Bordetella pertussis와 발진티푸스의 Rickettsia prowazekii는 모두 세균이다. 과거 교재에서 리케차를 독립적으로 분류할 수 있으나 현대의 일반적 생물 분류상 2번과 3번이 모두 해당한다.",
+    "sources": [
+      "https://www.cdc.gov/pertussis/about/index.html",
+      "https://www.cdc.gov/typhus/about/epidemic.html",
+      "https://www.cdc.gov/polio/hcp/clinical-overview/",
+      "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-13-measles.html"
+    ],
+    "choiceReasons": [
+      "폴리오는 폴리오바이러스에 의해 발생한다.",
+      "백일해는 보르데텔라 퍼투시스라는 세균에 의해 발생한다.",
+      "발진티푸스는 리케차 프로바제키라는 세균에 의해 발생한다.",
+      "홍역은 홍역 바이러스에 의해 발생한다."
+    ]
+  },
+  "ja20080330-18": {
+    "fingerprint": "045f69d037710fd92ad13b6f11cd45b21e355036723ff22acdfeeba5a0a777c5",
+    "archivedAnswer": 2,
+    "message": "당면의 품질 형성을 위한 동결·해동 후 건조 공정과 얼음의 직접 승화를 이용하는 진공동결건조는 구분한다. 제조특허는 당면 동결 후 해동과 건조 단계를 명시하며 원문 현대 용어 분류는 불명확하다.",
+    "sources": [
+      "https://patents.google.com/patent/KR19980068716U/ko",
+      "https://patents.google.com/patent/KR102842266B1/ko",
+      "https://www.krei.re.kr/attach/pdf/605ba745-9693-2a94-e054-b09928988b3c.pdf"
+    ],
+    "choiceReasons": [
+      "설탕은 주로 결정화 등 정제 공정을 거쳐 제조된다.",
+      "당면의 제조에는 동결·해동 및 건조 공정이 쓰일 수 있지만 엄밀한 진공동결건조와 구분해야 한다.",
+      "크림케이크는 주로 굽기 및 크림 충전으로 제조된다.",
+      "분유는 일반적으로 우유를 농축한 후 분무건조 등의 방법으로 제조한다."
+    ]
+  },
+  "ja20080330-35": {
+    "fingerprint": "af311dc17fd8811a508c4e3862f813d4835ac69e65b8f98991d14b50df66a43e",
+    "archivedAnswer": 2,
+    "message": "식품의 안전한 냉장 저장기간은 제품 가공 상태, 포장, 유통온도와 소비기한에 좌우된다. 5°C 빵 10일을 우선적으로 잘못이라 할 근거가 부족하며 소시지의 7°C 보관도 제품 종류에 따라 부적절할 수 있다.",
+    "sources": [
+      "https://ask.fsis.usda.gov/article/How-long-can-I-keep-pasteurized-eggs-in-the-refrigerator",
+      "https://www.cdc.gov/food-safety/prevention/index.html"
+    ],
+    "choiceReasons": [
+      "우유의 안전한 냉장 기간은 멸균 여부·개봉 여부·표시 소비기한에 따라 다르며 2~3일로 일률화하지 않는다.",
+      "빵은 유형과 포장, 수분함량에 따라 보존기간이 달라지며 냉장이 품질에 미치는 영향과 미생물 안전을 구분해야 한다.",
+      "달걀 냉장 지침은 제품 상태에 따라 다르며 USDA는 껍데기째 살균 달걀의 냉장 저장기간을 3~5주로 제시한다.",
+      "소시지의 냉장 보관기간은 생소시지, 익힌 소시지 및 개봉 여부에 따라 달라지며 표시된 조건과 소비기한을 따른다."
+    ]
+  },
+  "ja20080330-37": {
+    "fingerprint": "2bc2ae80991a0856dca31f27243fbb29b4a4999bdec931f8aebfb7dbb0538284",
+    "archivedAnswer": 3,
+    "message": "블랜칭의 색·품질 보존 원리는 효소 불활성화 및 짧은 가열이며 기공 폐쇄만으로 설명되지는 않는다. 감자와 뼈는 조리 목적에 따라 찬물로 시작할 수 있지만 뚜껑을 반드시 열어야 하는 것은 아니므로 보기 1번과 3번에 모두 일반화 문제가 있다.",
+    "sources": [
+      "https://nchfp.uga.edu/how/freeze/freeze-general-information/blanching-vegetables/",
+      "https://extension.umn.edu/food/preparing/cooking-at-home/food-preservation/blanching-vegetables",
+      "https://extension.okstate.edu/fact-sheets/deep-fat-frying-basics-for-food-services"
+    ],
+    "choiceReasons": [
+      "짧은 데치기는 효소를 불활성화해 색·질감 등 품질 유지에 도움을 주지만 기공을 닫는 것이 대표 원리는 아니다.",
+      "로스팅은 오븐의 건열로 육류·가금류 등의 큰 덩어리를 굽는 방법이다.",
+      "재료의 크기와 조리 목적에 따라 찬물에서 시작할 수 있으나 뚜껑 개방이 일반 필수조건은 아니다.",
+      "튀김의 적정 온도는 재료에 따라 달라지며 160~180°C 부근은 흔히 사용하는 범위이다."
+    ]
+  },
+  "ja20080330-45": {
+    "fingerprint": "439906782a41511ab4975ef2708f41512ab1a099d7b7d8acc05d7e351a0821f5",
+    "archivedAnswer": 4,
+    "message": "학교급식 시설 지침은 바닥 배수 경사를 1/100~1/200으로 제시하고 ASHRAE는 후드 포집성능을 형상·배기량·설치조건에 따라 평가한다. 4방개방형 30도 각도가 항상 최고 효율이라는 원문 4번은 근거가 부족하다.",
+    "sources": [
+      "https://www.schoolhealth.kr/resource/editRes/20240723/510B96039FCC4D85B3D143EF81181593.pdf",
+      "https://handbook.ashrae.org/Handbooks/A19/IP/a19_ch34/a19_ch34_ip.aspx"
+    ],
+    "choiceReasons": [
+      "1/10 경사는 확인한 급식시설 지침 표준 구배보다 훨씬 가파르다.",
+      "바닥에 대한 필요 채광 개구면적은 시설·기준에 좌우되며 창면적의 1/2~1/5라는 표현은 관계가 뒤바뀐 가능성이 있다.",
+      "배수 트랩과 오수처리 설비는 오수 성상 및 청소·유지 조건에 맞추어 선정한다.",
+      "후드의 각도와 개방면수만으로 포집효율을 결정할 수 없다."
+    ]
+  },
+  "ja20080203-42": {
+    "fingerprint": "7e76022826c4429300d68d1ec243e6fe82b14fa6b920efc82346113e1ed63940",
+    "archivedAnswer": 4,
+    "message": "FAO는 사후강직 시작·지속 시간에 어종·포획 스트레스·저장온도 및 생리 상태가 영향을 준다고 제시한다. 12~14시간의 고정 기준만 아니라 붉은살과 흰살, 담수어와 해수어의 단순 우열도 보편적이지 않다.",
+    "sources": [
+      "https://www.fao.org/4/x5914e/x5914e01.htm",
+      "https://www.fao.org/4/v7180e/V7180e06.htm"
+    ],
+    "choiceReasons": [
+      "붉은 근육과 흰 근육의 반응이 다를 수 있지만 어종과 포획·저장 조건에 따라 강직 개시 시점은 달라진다.",
+      "자가소화는 사후 조직·향미 변화에 관여하며 진행 단계에 따라 풍미가 달라진다.",
+      "담수어와 해수어의 부패 속도는 효소, 미생물, 어종, 저장 온도 등 여러 요인에 의해 달라진다.",
+      "사후 12~14시간이라는 단일 시간으로 최고 강직 상태를 규정할 수 없다."
+    ]
+  },
+  "ja20070916-15": {
+    "fingerprint": "0ebe9351b006c86bc803d5fdb070073440a7eec6e704683684214af7dbc4b564",
+    "archivedAnswer": 4,
+    "message": "독버섯의 아마톡신·무스카린 등과 곰팡이독소를 뜻하는 포괄적 마이코톡신은 구별한다. 4번은 특정 독버섯의 독성분 이름이라기보다 넓은 용어이며 문항에 명확한 특정 독버섯 독소가 없다.",
+    "sources": [
+      "https://www.cdc.gov/mmwr/volumes/66/wr/mm6621a1.htm"
+    ],
+    "choiceReasons": [
+      "셉신은 식품 부패 과정의 오래된 독성 관련 명칭으로 독버섯의 대표 독소 명칭이 아니다.",
+      "아미그달린은 매실 씨 등 식물의 청산배당체이다.",
+      "시큐톡신은 독미나리의 대표 신경독소이다.",
+      "마이코톡신은 진균 독소를 통칭하는 표현이며 독버섯의 특정 독소로는 아마톡신 등을 구체적으로 분류한다."
+    ]
+  },
+  "ja20070916-16": {
+    "fingerprint": "d72e177a29edd24f3114b86df3bbe8a8484be1b77160001351761da69f083a73",
+    "archivedAnswer": 1,
+    "message": "수분활성도는 식품 수증기압을 같은 온도의 순수한 물 수증기압으로 나눈 값이다. 1번 원문은 비율의 분모와 분자를 거꾸로 서술하여 정확한 보기가 없다.",
+    "sources": [
+      "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/water-activity-aw-foods"
+    ],
+    "choiceReasons": [
+      "표준식은 식품의 수증기압 ÷ 동일 온도 순수한 물의 수증기압이며 보기 표현은 순서가 역전되어 있다.",
+      "식품 수증기압만으로는 수분활성도 값을 정의하지 못한다.",
+      "식품 수분함량은 식품 내부 물의 양을 나타내며 수분활성도와 다르다.",
+      "순수한 물의 수증기압은 분모로 사용하지만 식품 수증기압이 함께 필요하다."
+    ]
+  },
+  "ja20070916-28": {
+    "fingerprint": "4952320a00cff6d2caed706fabca33a0f59be8d549639996730fdad491d58405",
+    "archivedAnswer": 2,
+    "message": "미역은 갈조류로 알긴산 등 비소화성 다당류, 라미나린 등의 다양한 탄수화물을 함유한다. 따라서 글리코겐만 존재한다는 4번은 명백히 오류이며 원문 2번의 단백질 품질 평가는 기준 없이는 단정할 수 없다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8875101/"
+    ],
+    "choiceReasons": [
+      "갈조류의 알긴산 등 일부 탄수화물은 사람의 소화효소로 분해가 제한된다.",
+      "해조류의 단백질 품질은 아미노산 조성과 소화율 등 평가조건에 따라 달라진다.",
+      "미역은 칼슘 등 다양한 무기질을 함유한다.",
+      "미역에는 알긴산·라미나린 등 여러 다당류가 있어 글리코겐 형태만 존재하지 않는다."
+    ]
+  },
+  "ja20070916-35": {
+    "fingerprint": "9c7fc3f582a277fafb19d52a353ba02bad2af1ff7af3e935f85a8960d4a0afd5",
+    "archivedAnswer": 3,
+    "message": "원가 분류상 보험료는 재료가 아닌 경비이다. 급식용구비도 일반적인 식재료가 아니라 용구 관련 비용이라 급식재료비에 포함한다는 전통 교재의 범주와 일반 회계의 재료비 구분이 다를 수 있다.",
+    "sources": [
+      "https://www.origin.or.kr/download.do?uuid=5baa5aeb-a355-4561-ab82-4dbb648f98f1.pdf",
+      "https://www.iljarihub.or.kr/wescmobile/bbs/B0000022/view.do?menuNo=300116&nttId=8144&pageIndex=36"
+    ],
+    "choiceReasons": [
+      "조미료비는 급식에 사용하는 원재료 비용에 해당할 수 있다.",
+      "급식용구비는 일반적으로 음식 재료 자체의 원가와 구별되며 내부 원가 분류 기준에 따라 달라질 수 있다.",
+      "보험료는 재료비가 아니라 경비로 분류한다.",
+      "조리된 식품을 구입하여 급식에 제공하는 경우 해당 식품비는 급식재료비에 포함될 수 있다."
+    ]
+  },
+  "ja20070916-40": {
+    "fingerprint": "500e52998a0708f7abf1a887165b3c8939ac4a4dc2bd9ad631b4c03841e23a7b",
+    "archivedAnswer": 3,
+    "message": "HVP와 HAP는 식물성·동물성 단백질 가수분해물이며 산이나 효소 가수분해 등 제조법이 다양하다. 화학적 조미료라는 단순 분류는 현대 첨가물 분류와 정확히 대응하지 않는다.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/10554267/",
+      "https://pubmed.ncbi.nlm.nih.gov/29111704/"
+    ],
+    "choiceReasons": [
+      "바비큐소스와 우스터소스는 여러 원료로 제조하는 가공조미료이다.",
+      "호프는 맥주에 고유의 쓴맛과 향을 부여하는 원료로 사용된다.",
+      "HVP 및 HAP는 단백질 가수분해물이며 산·효소 등 다양한 제조 방법을 사용한다.",
+      "설탕은 단맛을 주는 식품 원료이며 넓은 조리학 분류의 감미료이지만 법정 첨가물 범주는 따로 확인한다."
+    ]
+  },
+  "ja20070916-57": {
+    "fingerprint": "9de92a53076027f604e39e7370f5815e7a16dfccf3d2a63da802087a691046f7",
+    "archivedAnswer": 4,
+    "message": "원문 3번 홍독성은 의미가 불명확한 표기이며 납의 섬유화 역시 특이적인 대표 중독 증상이 아니다. 4번만 오답이라 단정하지 않고 표준적 독성 기관을 설명한다.",
+    "sources": [
+      "https://wwwn.cdc.gov/TSp/substances/ToxSubstance.aspx?toxid=15",
+      "https://www.cdc.gov/niosh/npg/npgd0138.html",
+      "https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health"
+    ],
+    "choiceReasons": [
+      "카드뮴 만성 노출은 신장 손상과 관련된다.",
+      "일부 크롬 화합물의 흡입 노출은 코 점막 및 비중격 손상과 관련된다.",
+      "수은은 형태에 따라 신경계 등 독성이 문제가 되며 홍독성이라는 표기만으로 판단하기 어렵다.",
+      "납은 대표적으로 신경계·조혈계 등 여러 기관의 손상을 일으키며 섬유화는 대표 특정 증상으로 일반화할 수 없다."
+    ]
+  },
+  "ja20070715-26": {
+    "fingerprint": "59287f95299bea6e3514a99f788888760fb4ef8d6a55f1f3e6e73921843f470d",
+    "archivedAnswer": 2,
+    "message": "연제품의 전분과 소금 모두 점탄성 형성에 관여한다. 전분에 의한 호화와 소금의 근원섬유 단백질 추출이라는 역할을 구분한다.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0260877407002828",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6268781/"
+    ],
+    "choiceReasons": [
+      "소금은 근원섬유 단백질 용출 및 겔 형성에 관여한다.",
+      "전분은 가열 중 호화되며 겔의 점탄성과 수분보유성에 영향을 준다.",
+      "설탕은 풍미 및 냉동 중 단백질 보호 등에 사용되며 대표 결착 재료와 다르다.",
+      "술은 주로 향미 및 잡내 제거에 이용된다."
+    ]
+  },
+  "ja20070715-30": {
+    "fingerprint": "5abc38ba6f5c27898256b4357de1649cf27d0a7f6091d22fd2b3fa27fd006c22",
+    "archivedAnswer": 4,
+    "message": "당근 및 미역의 비타민 A 전구체와 우유·뱅어포의 칼슘 급원이 모두 설명 가능하다. 직접 비타민 A와 전구체를 구분하지 않은 문제이다.",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/vitamina-consumer/",
+      "https://www.ceva-algues.com/wp-content/uploads/2021/04/EN-Undaria-pinnatifida-1.pdf#page=1"
+    ],
+    "choiceReasons": [
+      "두부는 식물성 단백질이고 쇠고기는 동물성 단백질이다.",
+      "당근과 미역의 일부 카로티노이드는 비타민 A 전구체에 해당한다.",
+      "대두유는 필수지방산의 급원이지만 버터는 주요 급원으로 보기 어렵다.",
+      "우유와 뼈째 섭취하는 작은 생선은 칼슘 급원으로 이용된다."
+    ]
+  },
+  "ja20070715-52": {
+    "fingerprint": "a0d87173076cb9867d0044378ba533087705aaf17c52fb04e2d9e6bcbef50aac",
+    "archivedAnswer": 2,
+    "message": "이산화황과 질소산화물은 산성비 원인 물질이고 썩은 달걀 냄새로 특징되는 물질은 황화수소이다. 보존 답 2번은 산성비 단서에 맞지만 냄새 단서가 정확하지 않다.",
+    "sources": [
+      "https://www.epa.gov/acidrain/what-acid-rain",
+      "https://nrt.response.epa.gov/sites/2/files/NRT%20WMD%20CHEM%20Hydrogen%20Sulfide%20H2S%20QRG_FINAL%202016%2004%2004.pdf#page=1"
+    ],
+    "choiceReasons": [
+      "일산화탄소는 산소 운반에 영향을 미치는 무색·무취 기체이다.",
+      "이산화황은 산성비에 기여하는 자극성 기체이나 썩은 달걀 냄새는 황화수소의 대표 특징이다.",
+      "이산화질소 역시 산성비 생성과 관련되나 썩은 달걀 냄새를 특징으로 하지 않는다.",
+      "이산화탄소는 통상 산성비의 주요 인위적 원인으로 분류하지 않으며 특유의 썩은 달걀 냄새도 없다."
+    ]
+  },
+  "ja20070401-19": {
+    "fingerprint": "e97a719039dd56a1cd177a20db991f2a00b7aaad6e4e0df4fa0122d5ffb20bf5",
+    "archivedAnswer": 1,
+    "message": "식품의 산성·알칼리성 분류는 일반적으로 무기질 구성 및 대사산물에 따른 산부하를 기준으로 하며 선택지에는 적절한 성분이 없다. 유지의 산가를 묻는 문제와는 구별한다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8507786/"
+    ],
+    "choiceReasons": [
+      "중성지방은 지방 영양소이며 식품 전체의 산부하 분류 기준이 아니다.",
+      "유리지방산은 유지의 산가와 관계되지만 식품 전체 산성·알칼리성 구분 기준과 다르다.",
+      "하이드로과산화물은 유지 산화의 일차 생성물과 관련된다.",
+      "알코올은 식품 산부하의 대표 분류 기준 성분이 아니다."
+    ]
+  },
+  "ja20070401-26": {
+    "fingerprint": "c51f008897ae3e98e70016891e1ccc053b73f64e2bcc7f18435d6af5d5f27b44",
+    "archivedAnswer": 1,
+    "message": "레토르트 파우치 식품과 통조림은 포장재는 다르지만 FDA의 레토르트 열처리 장치는 금속 캔·유연성 파우치 모두를 대상으로 한다. 통조림이 레토르트 가공과 무관하다는 단정은 부정확하다.",
+    "sources": [
+      "https://www.fda.gov/guide-inspections-low-acid-canned-food-32"
+    ],
+    "choiceReasons": [
+      "금속 캔 통조림에도 레토르트 가압가열이 이용될 수 있다.",
+      "유연성 파우치는 레토르트 식품의 대표 포장재이다.",
+      "내열성 플라스틱 필름은 레토르트 포장재의 구성 소재이다.",
+      "가압가열 장치인 레토르트는 검증된 열처리 공정에 이용된다."
+    ]
+  },
+  "ja20070401-59": {
+    "fingerprint": "34133e5f57005cac704aefd206bd0f3600cf4d7f9133b90dc67a2eb7fae6f0be",
+    "archivedAnswer": 2,
+    "message": "발진티푸스의 리케차도 현대 분류에 따르면 세균이며 백일해도 세균성이다. 원문 2번과 3번 모두 해당된다.",
+    "sources": [
+      "https://www.cdc.gov/typhus/about/epidemic.html",
+      "https://www.cdc.gov/pertussis/about/index.html"
+    ],
+    "choiceReasons": [
+      "폴리오는 폴리오바이러스가 원인이다.",
+      "백일해는 보르데텔라 백일해균에 의한 질환이다.",
+      "발진티푸스의 리케차 프로바제키는 세균으로 분류된다.",
+      "홍역은 홍역바이러스가 원인이다."
+    ]
+  },
+  "ja20070128-53": {
+    "fingerprint": "acca9d7b57944e41f00a5baf23fc2d3003396cc26fecd697e4fbcf54f2a3c638",
+    "archivedAnswer": 2,
+    "message": "폴리오의 대표 감염 경로는 분변-경구이다. 원문 3번의 개달물이 매개물을 뜻하는 오기라면 결핵의 대표 공기감염과 표현이 맞지 않아 단일 오답이 불확실하다.",
+    "sources": [
+      "https://www.cdc.gov/polio/about/index.html",
+      "https://www.cdc.gov/tb/causes/index.html",
+      "https://www.cdc.gov/tetanus/causes/"
+    ],
+    "choiceReasons": [
+      "많은 성매개 감염병은 성적 직접 접촉 등을 통해 전파된다.",
+      "폴리오는 주로 분변-경구 경로를 통해 전파된다.",
+      "결핵은 주로 공기 중의 감염성 입자를 흡입하여 전파되며 개달물은 명확한 의학적 전파 용어가 아니다.",
+      "파상풍균 포자는 토양 등에 존재하고 상처를 통해 침입한다."
+    ]
+  },
+  "ja20061001-5": {
+    "fingerprint": "f09b5d3626c5254e0e66c33cd5a3edf007716362803929014fa9147d1af6a939",
+    "archivedAnswer": 1,
+    "message": "2006년 당시 시행규칙 제3조의 판매금지 병육 목록에 리스테리아병이 포함되며 특정 기생충질환인 구간낭충과 선모충증도 포함된다. 일반적인 기생충증·염증·종양은 종류와 침범 범위에 따라 처리 기준이 달라진다.",
+    "sources": [
+      "https://www.law.go.kr/lsLinkProc.do?efYd=20061001&joNo=000300&lsClsCd=L&lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95+%EC%8B%9C%ED%96%89%EA%B7%9C%EC%B9%99&mode=11"
+    ],
+    "choiceReasons": [
+      "리스테리아병은 당시 판매 등이 금지되는 병육의 질병으로 열거되었다.",
+      "염증은 원인이나 국소성·전신성에 따라 검사 및 판정 기준이 달라진다.",
+      "종양 역시 위치, 성격 및 전신 침범 등에 따라 검사 판정을 한다.",
+      "기생충증 중 구간낭충 및 선모충증 등은 당시 금지 목록에 포함되어 있으므로 기생충증 전반을 하나로 묶어 단정할 수 없다."
+    ]
+  },
+  "ja20061001-8": {
+    "fingerprint": "210663b83caa3ef31879edf775766256bf003d92cecbe687a9001800181042d5",
+    "archivedAnswer": 3,
+    "message": "테트로도톡신과 삭시톡신은 모두 심각한 신경독으로 치명적일 수 있다. 치사율은 섭취량·치료·환자집단에 따라 변하므로 고정된 최고 순위를 정할 수 없다.",
+    "sources": [
+      "https://www.fda.gov/files/food/published/SeafoodHazardsGuide-CompleteDocument-June2022.pdf"
+    ],
+    "choiceReasons": [
+      "삭시톡신은 마비성 패류독으로 호흡마비 등을 일으킬 수 있다.",
+      "베네루핀은 패류 중독 관련 전통적 독소명이지만 치사율을 다른 독소와 같은 조건에서 비교하기 어렵다.",
+      "테트로도톡신은 대표적인 복어 신경독소로 치명적인 마비를 유발할 수 있으나 치사율은 노출 조건에 달려 있다.",
+      "엔테로톡신은 장독소의 포괄적 명칭으로 구체 원인과 노출량에 따라 중증도가 다르다."
+    ]
+  },
+  "ja20060716-5": {
+    "fingerprint": "1a15256aa1abf1ed05d86b93521294550e7116e710792f0f720d60c5deaf0bee",
+    "archivedAnswer": 3,
+    "message": "보존 문제에는 현재 기관명인 식품의약품안전처가 들어 있으나 2006년 당시 기관은 식품의약품안전청이었다. 당시 법령과 2013년 이후 조직 변경을 구분하여 학습한다.",
+    "sources": [
+      "https://www.law.go.kr/lsLinkProc.do?efYd=20060716&joNo=000700&lsClsCd=L&lsNm=%EC%8B%9D%ED%92%88%EC%9C%84%EC%83%9D%EB%B2%95&mode=11"
+    ],
+    "choiceReasons": [
+      "환경부는 식품위생법 제7조의 기준·규격 고시권자가 아니었다.",
+      "노동부는 해당 식품위생행정의 주 담당기관이 아니었다.",
+      "현재 식품의약품안전처의 전신인 식품의약품안전청이 2006년 식품위생 기준·규격 업무를 담당했다.",
+      "행정자치부는 해당 식품 규격 설정의 주 담당기관이 아니었다."
+    ]
+  },
+  "ja20060716-39": {
+    "fingerprint": "58ce40ab088260a7a41ecc4d2df3093c4280ffd7f3a6d17f4e63813d38aa7b17",
+    "archivedAnswer": 1,
+    "message": "급식 단가의 시장조사는 예산·계약·품목·가격 변동에 맞추어 수행한다. 현재 학교급식 지침은 시장조사 방법 개선과 관련기관 자료 활용을 제시하고 보편적 월 2회 의무를 명시하지 않는다. 당시 교재 수치를 일반 규정으로 볼 수 없다.",
+    "sources": [
+      "https://www.goe.go.kr/resource/old/BBSMSTR_000000030174/BBS_202503261120138131.pdf",
+      "https://www.kprc.or.kr/foodService.do?modeType=foodServiceEnterprise"
+    ],
+    "choiceReasons": [
+      "월 2회는 내부 계획에서 가능한 빈도이지만 모든 급식의 법정 최소 조사 주기로 확정할 수 없다.",
+      "2개월 1회는 품목 가격변동 빈도에 따라 충분하지 않을 수 있다.",
+      "3개월 1회도 구매주기·시장변동 조건에 따라 달라진다.",
+      "4개월 2회는 평균 두 달 1회이며 시장 상황과 계약주기에 따라 적절성이 달라진다."
+    ]
+  },
+  "ja20060402-19": {
+    "fingerprint": "90a131783957409d6701707f6cfac98ead48319fb8119add42b54e319e1e6255",
+    "archivedAnswer": 1,
+    "message": "일반 두유는 발효하지 않고 제조할 수 있어 전통 개념에서 답 1번이다. 다만 유산균을 사용하지 않는 스위트크림 버터도 발효식품이 아니므로 버터 종류를 명시하지 않은 문항은 모호하다.",
+    "sources": [
+      "https://cdr.wisc.edu/butter-science-101"
+    ],
+    "choiceReasons": [
+      "일반 두유는 콩 성분 추출과 가열로 제조하며 별도 발효가 필수는 아니다.",
+      "김치는 미생물에 의한 발효를 이용한다.",
+      "된장은 콩의 발효 및 숙성을 이용한다.",
+      "발효버터는 유산균을 이용하지만 스위트크림 버터는 별도 발효 없이 만들 수 있다."
+    ]
+  },
+  "ja20060402-51": {
+    "fingerprint": "62b9f578a9b68f20be7d51494fb4aa3903e4727f263538fa9851aa28834ebdf0",
+    "archivedAnswer": 3,
+    "message": "매독은 태반을 통한 선천성 감염의 대표 사례이지만 활동성 결핵의 드문 선천성 감염도 태반 전파 가능성이 확인되어 있다. 단일 정답 조건에는 한계가 있다.",
+    "sources": [
+      "https://www.cdc.gov/syphilis/about/about-congenital-syphilis.html",
+      "https://stacks.cdc.gov/view/cdc/104329/cdc_104329_DS1.pdf"
+    ],
+    "choiceReasons": [
+      "이질은 주로 분변-경구로 전파된다.",
+      "홍역은 주로 공기전파 감염병이다.",
+      "매독은 임신 중 태아에게 전파되는 대표 선천성 감염병이다.",
+      "결핵은 주로 공기전파이나 활동성 결핵에서 드물게 태반을 통한 선천성 감염이 발생할 수 있다."
+    ]
+  },
+  "ja20060402-53": {
+    "fingerprint": "f7a64e683468a05b300f42d88c5a02d1c0cca2a028fa603a99b921327636816d",
+    "archivedAnswer": 3,
+    "message": "폴리오와 디프테리아 모두 예방접종으로 능동면역을 유도할 수 있다. 강하게 형성된다는 조건에 기준이 없어 두 보기 중 하나로 제한하기 어렵다.",
+    "sources": [
+      "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-18-poliomyelitis.html",
+      "https://portugues.cdc.gov/pinkbook/hcp/table-of-contents/chapter-1-principles-of-vaccination.html"
+    ],
+    "choiceReasons": [
+      "이질은 일반적인 예방접종 기출의 대표 사례와 구분한다.",
+      "말라리아는 감염 후에도 완전한 장기 면역이 형성되지 않을 수 있으며 백신 효과 역시 제품·조건에 따라 다르다.",
+      "폴리오 백신은 능동면역을 통해 마비성 질환을 효과적으로 예방한다.",
+      "디프테리아 톡소이드 백신도 능동면역을 유도하는 대표적 예방접종이다."
+    ]
+  },
+  "ja20060122-37": {
+    "fingerprint": "63eacb5467a0dd2ffcdb56f1a97c01cb997edbfdf5ace4cee42f2633cf5bc6cc",
+    "archivedAnswer": 4,
+    "message": "가열로 세포막이 손상되고 조직이 무를 수 있으나 투명도와 부유 여부는 과일과 조리액 조성에 따라 달라진다. 섬유소 자체의 분해와 조직 연화도 구별해야 한다.",
+    "sources": [
+      "https://s3.wp.wsu.edu/uploads/sites/2100/2018/07/Whats-On-Your-Plate-Exploring-Food-Science-Craig.pdf"
+    ],
+    "choiceReasons": [
+      "가열하면 선택적 투과성을 부여하는 세포막의 구조가 손상될 수 있다.",
+      "펙틴 및 세포조직의 변화로 과일이 연화되지만 셀룰로스 자체가 쉽게 분해된다는 뜻은 아니다.",
+      "세포 간 공기와 수분의 이동으로 투명도가 달라질 수 있다.",
+      "과일이 가라앉는지는 과실 밀도, 기포, 조리액 농도 등에 따라 달라진다."
+    ]
+  },
+  "ja20060122-50": {
+    "fingerprint": "23fe3c644b1d97a766999875505c6f198fdd03ed2d8ca284aecf76d6d9ea8af3",
+    "archivedAnswer": 4,
+    "message": "후드 배출효율은 측면 수만으로 결정할 수 없고 벽면형·섬형 여부, 후드 높이·크기, 열부하 및 보충 공기 등에 좌우된다. ASHRAE는 장비별 및 설치조건별 포집 성능 평가를 요구한다.",
+    "sources": [
+      "https://handbook.ashrae.org/Handbooks/A19/IP/a19_ch34/a19_ch34_ip.aspx",
+      "https://handbook.ashrae.org/handbooks/A19/SI/A19_Ch34/a19_ch34_si.aspx"
+    ],
+    "choiceReasons": [
+      "1방형이라는 정보만으로는 포집효율을 확정할 수 없다.",
+      "2방형은 설치 형식·공기 유동·배기량에 따라 효율이 달라진다.",
+      "3방형 역시 배출원 주변 차단과 배기 조건에 영향을 받는다.",
+      "4방형이 항상 가장 효율적이라는 근거는 없으며 섬형 후드는 횡기류의 영향을 크게 받을 수 있다."
+    ]
+  },
+  "ja20060122-56": {
+    "fingerprint": "9fc2f01cdce904cbf1e8577b18b01e37c7c92c60c1e0a5c6010d14b4edbca63b",
+    "archivedAnswer": 3,
+    "message": "식품 저온보존은 식품 매개 감염병 예방의 중요한 과정이다. CDC는 청결·분리·가열·냉장으로 식품 매개 질병을 예방하도록 한다. 원문 3번이 무조건 예방대책에 속하지 않는다는 서술은 부정확하다.",
+    "sources": [
+      "https://www.cdc.gov/food-safety/prevention/index.html"
+    ],
+    "choiceReasons": [
+      "병원소 관리와 제거는 감염원을 차단하는 예방 대책이다.",
+      "전파 가능 환자의 적절한 격리는 전파를 감소시킬 수 있다.",
+      "식품의 적절한 저온보존은 일부 식품 매개 미생물 증식을 억제하여 감염 예방에 기여한다.",
+      "전염력과 전파 가능성을 줄이는 것은 감염병 예방의 기본 방향이다."
+    ]
+  },
+  "ja20051002-17": {
+    "fingerprint": "0fcc08b1d01e3351a332d151ff02a3a969ce7447465db170d0bad18fbac1268e",
+    "archivedAnswer": 1,
+    "message": "발연점은 정제 정도와 유지 상태에 따라 달라진다. 대학 자료에서 정제 대두유 및 정제 참기름의 발연점은 동일 450°F이며 미정제 참기름은 미정제 대두유보다 높게 제시된다. 원문 1번을 모든 상태에 일반화할 수 없다.",
+    "sources": [
+      "https://content-hub.uidaho.edu/api/public/content/fa61be2d1f4840c0be856961a601d127"
+    ],
+    "choiceReasons": [
+      "대두유의 발연점은 정제 여부에 따라 달라진다.",
+      "참기름도 정제 여부에 따라 발연점이 달라지고 정제품은 대두유와 비슷할 수 있다.",
+      "돼지기름의 발연점 역시 정제 및 유리지방산 함량 등 조건에 좌우된다.",
+      "올리브유의 발연점도 엑스트라버진, 정제품 등 종류에 따라 다르다."
+    ]
+  },
+  "ja20051002-21": {
+    "fingerprint": "1208dad8656487f953eb7d6a6b955730d5b8844e7adafd42adb71191fede8e69",
+    "archivedAnswer": 3,
+    "message": "육장 단백질은 근육의 수용성 근형질 단백질을 가리킨다. 미오신은 근원섬유 단백질로 원문 답 3번과 다르며 헤모글로빈은 수용성 근형질 분획에 포함될 수 있다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8069727/"
+    ],
+    "choiceReasons": [
+      "헤모글로빈은 육질에서 수용성 단백질 분획에 포함될 수 있다.",
+      "콜라겐은 결합조직의 구조 단백질이다.",
+      "미오신은 근원섬유 단백질이다.",
+      "엘라스틴은 결합조직 단백질이다."
+    ]
+  },
+  "ja20051002-29": {
+    "fingerprint": "f6a9aceb48ba0708fdff48eb0672626ba4a38338c885753deec2f3f684e1b8e0",
+    "archivedAnswer": 3,
+    "message": "자기소화는 내재 효소에 의한 조직 분해이며 단백질 분해로 가용성 질소화합물이 늘 수 있다. 사후 해당에서 글리코겐은 젖산으로 분해되므로 3번 증가라는 원문 답은 오류다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9544505/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC3397352/"
+    ],
+    "choiceReasons": [
+      "휘발성 지방산이 항상 감소한다고 단정할 수 없다.",
+      "내재 단백질 분해효소에 의해 유리아미노산 등 가용성 질소화합물이 증가할 수 있다.",
+      "사후 해당에서 글리코겐은 소비되어 감소하므로 증가한다고 볼 수 없다.",
+      "사후 초기 해당 반응은 젖산 축적과 관련되며 단백질 자기소화와 구별한다."
+    ]
+  },
+  "ja20051002-56": {
+    "fingerprint": "11ff00d04d8916ab3bc42ee833788120c71d32a4b53dea9454ee2d170122464e",
+    "archivedAnswer": 3,
+    "message": "2005년 전염병예방법은 급 대신 군 분류를 사용하며 콜레라·세균성이질·장출혈성대장균감염증은 제1군이었다. 현행 급 분류로 수정된 주제라면 세 질환은 2급, 야토병은 1급이므로 보존 답 3번과 일치한다.",
+    "sources": [
+      "https://www.law.go.kr/lsLinkProc.do?efYd=20051002&joNo=000200&lsClsCd=L&lsNm=%EC%A0%84%EC%97%BC%EB%B3%91%EC%98%88%EB%B0%A9%EB%B2%95&mode=11",
+      "https://law.go.kr/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1008051453"
+    ],
+    "choiceReasons": [
+      "장출혈성대장균감염증은 2005년 제1군이며 현행 제2급이다.",
+      "콜레라는 2005년 제1군이며 현행 제2급이다.",
+      "야토병은 현행 제1급 감염병이다.",
+      "세균성이질은 2005년 제1군이며 현행 제2급이다."
+    ]
+  },
+  "ja20051002-60": {
+    "fingerprint": "df99720b8cf42b765c70dacc9d8e9acfa58bbf649d139444aa274f49cd483c01",
+    "archivedAnswer": 1,
+    "message": "알코올 90%는 소독 목적과 대상에 따라 유효 농도 범위에 포함될 수 있다. 수은계 승홍수 등 과거 소독제 농도도 현대 조리실 위생 지침으로 사용하면 안 된다. 제품 허가·라벨이 정한 조건을 적용해야 한다.",
+    "sources": [
+      "https://www.cdc.gov/infection-control/hcp/disinfection-sterilization/chemical-disinfectants.html"
+    ],
+    "choiceReasons": [
+      "알코올의 일반적인 살균 유효 농도 범위는 60~90%이며 농도만으로 일률적 오답이라 할 수 없다.",
+      "과산화수소 3%는 일부 용도에서 사용되며 식품 접촉 표면 등은 승인 제품 지침에 따른다.",
+      "페놀계 소독제 역시 제형과 용도에 따른 희석 비율이 있다.",
+      "승홍수는 독성이 있는 수은 화합물로 과거의 소독제 예시를 현대의 식품 취급용으로 적용하지 않는다."
+    ]
+  },
+  "ja20050717-13": {
+    "fingerprint": "4744f347ee817cb42e74ad205575d9401f79aab5e29673c45f8cf694eef1d254",
+    "archivedAnswer": 2,
+    "message": "가열로 미생물 수를 줄일 수 있지만 이후 재오염·온도관리 실패로 부패가 생길 수 있다. 어패류의 천연면역 소실만으로 가열 후 부패를 설명할 수 없고 용출성분이 많아지는 것과 오염 발생도 구분해야 한다.",
+    "sources": [
+      "https://www.cdc.gov/staph-food-poisoning/prevention/index.html",
+      "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=194&printable=1"
+    ],
+    "choiceReasons": [
+      "조리로 조직이 연화되어 재오염된 미생물에 의한 품질변화가 달라질 수 있다.",
+      "어패류의 천연면역 상실 자체는 조리식품의 부패를 설명하는 일반 원리라 보기 어렵다.",
+      "가열에 따른 수용성 성분과 수분활성 등은 재오염된 미생물의 생육에 영향을 줄 수 있다.",
+      "가용성 양분의 증가가 미생물 증식에 영향을 줄 수 있으나 외부 오염 발생의 직접 원인은 오염원과 접촉이다."
+    ]
+  },
+  "ja20050717-16": {
+    "fingerprint": "3ef5d76a612003e58e3e7dfb0f7b8644610824feb094d23642bb31ffa620616d",
+    "archivedAnswer": 2,
+    "message": "엄밀한 Osborne 분류에서는 알부민이 물에 녹고 글로불린 및 그 예인 에데스틴은 염 용액에 녹는다. 수용성을 물이나 묽은 염 용액을 포함한 비글루텐 단백질로 넓게 사용한 기출이므로 표현을 분명히 해야 한다.",
+    "sources": [
+      "https://ift.onlinelibrary.wiley.com/doi/full/10.1002/cche.10572",
+      "https://academic.oup.com/jxb/article/53/370/947/537249"
+    ],
+    "choiceReasons": [
+      "글로불린은 묽은 염 용액에 잘 녹는 단백질 분획이다.",
+      "글루테닌은 물과 묽은 염 용액에 잘 녹지 않는 글루텐 단백질이다.",
+      "에데스틴은 글로불린 계열이며 일반적인 물보다 염 용액에 대한 용해성이 크다.",
+      "류코신은 밀의 알부민 분획을 뜻하는 전통적 명칭이다."
+    ]
+  },
+  "ja20050717-18": {
+    "fingerprint": "b11331e5a77c368fcf4d6883969e4e52a129b5c005434b6a2853351cb90d44ba",
+    "archivedAnswer": 2,
+    "message": "전통적인 다당류 중심 분류에서는 라피노스는 삼당류라 2번으로 구분하지만 현대 식이섬유 정의는 일부 비소화성 올리고당도 포함할 수 있다. 정의 및 국가별 기준을 명시해야 한다.",
+    "sources": [
+      "https://www.fda.gov/food/nutrition-food-labeling-and-critical-foods/questions-and-answers-dietary-fiber",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC10350623/"
+    ],
+    "choiceReasons": [
+      "알긴산은 해조류 유래 비소화성 다당류이다.",
+      "라피노스는 비소화성 삼당류이며 전통적 다당류 분류에서 제외되지만 현대의 넓은 정의에서는 일부 올리고당을 포함한다.",
+      "한천은 해조류 유래 겔 형성 다당류이다.",
+      "펙틴은 식물 세포벽의 겔 형성 다당류이다."
+    ]
+  },
+  "ja20050717-19": {
+    "fingerprint": "36bb44eb129c8b633623ffdacc1a138f001cd57b55acd1cdfbb09795fd59e59a",
+    "archivedAnswer": 1,
+    "message": "1번은 물 부족이 호화를 촉진한다는 설명이 부적절하며 2번도 지질 증가가 호화를 항상 촉진한다는 일반화가 맞지 않는다. 원문 단일 정답에 복수 오류가 있다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6400748/",
+      "https://www.sciencedirect.com/science/article/pii/S1043452608004051",
+      "https://ift.onlinelibrary.wiley.com/doi/10.1111/1541-4337.13141"
+    ],
+    "choiceReasons": [
+      "호화에는 수분과 열이 필요하며 산과 염의 영향은 조건에 따라 다르다.",
+      "지질이 아밀로오스와 복합체를 형성하면 호화온도를 높이고 팽윤을 억제할 수 있다.",
+      "냉장 온도 부근은 많은 전분 식품에서 노화에 유리할 수 있지만 전분 종류와 수분에 따라 달라진다.",
+      "높은 온도에서는 재결합이 일반적으로 억제되지만 절대 온도 기준은 식품 조성에 좌우된다."
+    ]
+  },
+  "ja20050717-37": {
+    "fingerprint": "a069a47def122a088d92fe784085714298561410ef0d8e4a48eaeaf4952f041d",
+    "archivedAnswer": 4,
+    "message": "폰단트·퍼지는 가열 후 젓지 않고 냉각시키고 충분히 식은 과포화 시럽을 저어 작은 결정을 만든다. 보존 답 4번은 냉각 이후 교반이 생략되었다는 해석은 가능하나 2번의 뜨거운 시럽 교반도 잘못된 방법이다.",
+    "sources": [
+      "https://www.uiearchive.web.illinois.edu/jsw/downloads/54165.pdf#page=10",
+      "https://annex.exploratorium.edu/cooking/bread/fudge-story.html"
+    ],
+    "choiceReasons": [
+      "작은 결정이 많이 생성되도록 핵생성을 유도한다.",
+      "뜨거울 때 교반하면 너무 이르게 결정핵이 생성되어 결정이 크게 자랄 수 있다.",
+      "우유, 지방, 다른 당 등은 결정 성장에 영향을 주어 작은 결정 형성을 조절한다.",
+      "가열 후 냉각 중에는 교반하지 않고 충분히 식은 뒤 교반하는 것이 일반적인 절차이다."
+    ]
+  },
+  "ja20050717-40": {
+    "fingerprint": "ff335d68f2a20b9b461a5712e5e6abe4d0273eba9fa2716ffb87ef80fdf645a1",
+    "archivedAnswer": 2,
+    "message": "식품군 구성은 특정 단백질만 확보하기 위한 방법은 아니지만 적정 식품군의 분량을 적용하면 단백질을 포함한 영양소 목표를 충족하는 데 도움을 준다. 원문 2번도 완전히 틀린 진술이라 단정하기 어렵다.",
+    "sources": [
+      "https://www.kns.or.kr/Data/FileRoom/2010KDRIs_open_final.pdf",
+      "https://www.foodsafetykorea.go.kr/upload/20150804/20150804111802_1438654682476.pdf"
+    ],
+    "choiceReasons": [
+      "식품군별 권장량을 이용하면 균형잡힌 식단 배합에 도움이 된다.",
+      "고기·생선·달걀·콩류 등 적정 분량을 이용하면 단백질 확보에 도움이 되지만 모든 영양소 균형이 목표이다.",
+      "영양 구성이 비슷한 식품을 같은 식품군 안에서 대체하면 메뉴 다양성을 높일 수 있다.",
+      "식품군 내 대체는 영양 균형을 고려하면서 가격·수급 조건에 맞게 재료를 선택하도록 돕는다."
+    ]
+  },
+  "ja20050717-47": {
+    "fingerprint": "a73d506ea42d2678fa5c20da40855ae769df72876c3ce46501bb36fd8c95ab7f",
+    "archivedAnswer": 4,
+    "message": "원문은 4번을 답으로 두었지만 어류의 붉은살이 모두 아스타잔틴이라는 2번도 잘못된 일반화다. 붉은 근육은 미오글로빈이 주요하며 일부 연어류의 붉은색은 아스타잔틴이다.",
+    "sources": [
+      "https://www.fao.org/4/x5916e/x5916e01.htm"
+    ],
+    "choiceReasons": [
+      "고등어 등 지방이 많은 어류에서는 붉은 근육 비율과 지방 함량이 높을 수 있다.",
+      "어류 붉은 근육은 미오글로빈 등이 관여하며 아스타잔틴은 연어류 등 일부 어종에서 대표적이다.",
+      "어류의 자기소화효소는 사후 조직 변화에 기여하며 미생물성 부패와 함께 품질에 영향이 있다.",
+      "어류 근육은 근절이 배열된 층상 구조와 비교적 적은 결합조직이 특징이며 수육보다 근섬유가 길다는 단정은 부적절하다."
+    ]
+  },
+  "ja20050130-11": {
+    "fingerprint": "6226c7c48e75a8ade9104e1c473e41571656a5ca9f8c578cfa0001ab8f9a2942",
+    "archivedAnswer": 4,
+    "message": "황색포도상구균 식중독은 식품 내 미리 생성된 장독소에 의해 발생한다. 병원성 대장균 중 ETEC도 장독소를 생성하므로 장독소의 생성 장소를 지정하지 않으면 3번도 가능하다.",
+    "sources": [
+      "https://www.fda.gov/media/183699/download#page=3",
+      "https://www.fda.gov/media/183681/download#page=4"
+    ],
+    "choiceReasons": [
+      "살모넬라 식중독은 일반적으로 균 감염을 중심으로 설명한다.",
+      "장염비브리오는 균 감염과 다양한 독소·병원성 인자가 관여한다.",
+      "병원성 대장균에는 장독소를 생산하는 ETEC 유형도 포함된다.",
+      "황색포도상구균은 식품에서 생성한 장독소에 의해 일어나는 전형적인 독소형 식중독이다."
+    ]
+  },
+  "ja20050130-22": {
+    "fingerprint": "42dcbaab66c758c1ccc940983ec16d9a5b8fe8741d0dbe134c37c07ca9f03666",
+    "archivedAnswer": 1,
+    "message": "수분활성도는 식품 수분량의 단순 표시가 아니고 미생물이 이용할 수 있는 물의 상태를 나타내는 수증기압 비이다. 1번과 3번 모두 정확하지 않다.",
+    "sources": [
+      "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/inspection-technical-guides/water-activity-aw-foods"
+    ],
+    "choiceReasons": [
+      "미생물 생육에 중요한 것은 총수분함량뿐 아니라 수분활성도이다.",
+      "쌀의 수분함량은 주변 환경과의 평형에 따라 변할 수 있다.",
+      "수분활성도는 평형상대습도와 관계되는 비율이며 수분함량 자체를 표시하는 수치가 아니다.",
+      "염류나 당류 등 용질의 종류와 농도는 수분활성도에 영향을 준다."
+    ]
+  },
+  "ja20050130-24": {
+    "fingerprint": "461226a033da108d9cb53a86d9a66de3cad0b1d4ee31775a3dd8e1b7ae79062d",
+    "archivedAnswer": 2,
+    "message": "어육 겔 제조에서 소금은 근원섬유 단백질을 추출해 겔을 형성하고 전분은 수분을 보유하며 겔 강도와 점탄성에 영향을 준다. 어떤 역할을 뜻하는지 구분하지 않으면 두 선택지가 가능하다.",
+    "sources": [
+      "https://www.sciencedirect.com/science/article/pii/S0260877407002828",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC6268781/"
+    ],
+    "choiceReasons": [
+      "소금은 염용성 단백질을 용출하여 연제품의 겔 형성에 기여한다.",
+      "전분은 가열 시 호화되어 겔 강도와 점탄성에 영향을 준다.",
+      "설탕은 풍미 및 냉동 중 단백질 보호 등과 관련되며 일반적인 겔의 주요 결착 재료를 뜻하지 않는다.",
+      "술은 향미 및 잡내 제거 등에 이용하며 점탄성의 주요 형성 재료가 아니다."
+    ]
+  },
+  "ja20050130-26": {
+    "fingerprint": "b4f04c3a880f28e03364d18c849281ae6bdfc6ae2a59e93b0676138de3d1cf81",
+    "archivedAnswer": 4,
+    "message": "비타민 P는 현대의 필수 비타민 분류에 속하지 않는다. 2번의 악성빈혈은 B12 흡수 장애와 연결되지만 간질환을 대표적인 결핍 증상으로 일반화할 수 없어 복수 논란이 존재한다.",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "https://ods.od.nih.gov/factsheets/Thiamin-HealthProfessional/"
+    ],
+    "choiceReasons": [
+      "티아민 결핍은 피로, 식욕 저하, 말초 신경장애 등에 관련될 수 있다.",
+      "B12 결핍은 거대적아구성 빈혈과 신경 이상이 대표적이며 간질환 자체는 대표 특이 증상이 아니다.",
+      "비타민 C 결핍은 괴혈병과 잇몸 출혈 등의 증상을 일으킬 수 있다.",
+      "비타민 P는 과거 특정 플라보노이드에 사용된 용어로 필수 비타민 결핍증의 분류에 속하지 않는다."
+    ]
+  },
+  "ja20050130-36": {
+    "fingerprint": "497b8bf86bb7a15cdc910c879fb1509a2f818e5c5973dde5f979f4d1573e3262",
+    "archivedAnswer": 3,
+    "message": "각 선택지의 원본 배치도는 일렬형, 병렬형, ㄷ자형, 아일랜드형이다. 대규모 조리장의 규모만으로 최적 배치가 한 가지로 정해지지 않으며 작업 동선, 메뉴, 면적과 설비를 함께 고려해야 한다. 보존 정답은 ㄷ자형이다.",
+    "sources": [
+      "https://openlab.citytech.cuny.edu/arch3510springafternoon/resources/architectural-dimensions-and-resources/commercial-kitchens/"
+    ],
+    "choiceReasons": [
+      "일렬형은 좁고 긴 공간 등에서 설비를 한 줄로 배치하며 규모가 커지면 이동거리 검토가 필요하다.",
+      "병렬형은 마주 보는 두 열에 설비를 놓아 동시 작업에 이용할 수 있으나 통로의 폭과 동선을 고려한다.",
+      "ㄷ자형은 여러 벽면에 설비를 놓아 작업구역 연결이 가능하나 모든 대규모 주방에 항상 최적인 것은 아니다.",
+      "아일랜드형은 중앙의 설비와 주변 구역을 배치해 순환 작업 및 감독에 유리할 수 있다."
+    ]
+  },
+  "ja20041010-27": {
+    "fingerprint": "34bfad51f8ea86f42297b3b65252a8a21c9ad605e3453322b0ae91c1b5341917",
+    "archivedAnswer": 3,
+    "message": "칼륨은 우유와 콩에도 들어 있으므로 보존 정답 3번을 칼륨 급원식품이 아니라고 볼 수 없다. 나머지 보기들도 각 무기질이 함유될 수 있어 단일 오답이 불분명하다.",
+    "sources": [
+      "https://ods.od.nih.gov/factsheets/potassium-healthprofessional/"
+    ],
+    "choiceReasons": [
+      "간 등 동물의 내장 및 여러 식물성 식품은 구리 공급원에 해당할 수 있다.",
+      "간, 난황, 녹황색 채소는 철을 함유할 수 있다.",
+      "우유와 콩은 칼륨의 급원식품이다.",
+      "멸치, 우유, 난황은 인을 함유한다."
+    ]
+  },
+  "ja20041010-41": {
+    "fingerprint": "7d5fd0fbd1675fe906cf25d075dd96a6d7ab8460beacccb29a51bd577a2d8a8d",
+    "archivedAnswer": 3,
+    "message": "참기름의 산화 안정성에는 토코페롤과 세사믈 등 여러 항산화 성분이 기여한다. 특징적인 참깨 성분을 묻는다면 세사몰이나, 문항은 단순 함유 여부를 물어 두 보기가 맞는다.",
+    "sources": [
+      "https://www.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2023.1127926/full",
+      "https://www.mdpi.com/2072-6643/14/19/4079"
+    ],
+    "choiceReasons": [
+      "토코페롤은 참기름에 함유되는 지용성 항산화 성분이다.",
+      "고시폴은 목화씨의 천연 성분으로 참기름의 대표 항산화 성분이 아니다.",
+      "세사몰은 참깨·참기름에 관련되는 항산화 페놀성 성분이다.",
+      "유게놀은 정향 등의 특징적인 향기·페놀 성분이며 참기름의 대표 항산화 성분으로 분류하지 않는다."
+    ]
+  },
+  "ja20040718-9": {
+    "fingerprint": "0454f34a63eb06321dffe226f4376f74f9e92b1173c3f03dab09ad8242b5188a",
+    "archivedAnswer": 3,
+    "message": "보툴리눔 식중독은 신경독소에 의한 전형적 신경 증상이 특징이다. 리스테리아도 침습성 감염의 중추신경계 합병증이 가능하므로 대표적 신경독소형 식중독이라는 기전을 구분한다.",
+    "sources": [
+      "https://www.cdc.gov/botulism/signs-symptoms/",
+      "https://www.cdc.gov/listeria/signs-symptoms/index.html"
+    ],
+    "choiceReasons": [
+      "아리조나균 계열 감염은 주로 위장관 증상 등과 관련되며 전형적인 신경독소 식중독은 아니다.",
+      "리스테리아는 침습성 감염에서 수막염 등 신경계 질환을 일으킬 수 있다.",
+      "보툴리눔균의 신경독소는 신경전달에 영향을 주어 근력 저하와 마비를 유발하는 대표적 독소형 식중독이다.",
+      "장염비브리오는 주로 위장관 증상을 일으키는 대표 식중독균이다."
+    ]
+  },
+  "ja20040718-22": {
+    "fingerprint": "bec34bc24423117629efb033970f8728b6677c8ac063f1abfc9f7b839a1b8fce",
+    "archivedAnswer": 4,
+    "message": "파파인은 단백질 분해효소라 4번이 부적절하지만 우레아제도 요소를 분해하는 효소로 육류 자체를 기질이라 부르는 2번이 부정확하다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9527648/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC2142744/"
+    ],
+    "choiceReasons": [
+      "레닌(키모신)은 우유의 카제인에 작용하여 응고에 이용된다.",
+      "우레아제의 기질은 요소이며 일반적인 육류 자체가 기질이라는 표현은 부정확하다.",
+      "아밀라아제는 전분의 글리코시드 결합을 가수분해한다.",
+      "파파인은 단백질 분해효소로 지방의 에스터 결합을 분해하는 리파아제와 구분된다."
+    ]
+  },
+  "ja20040718-24": {
+    "fingerprint": "d6d80baaf0d60390cf99bb65e9ff248244ae9ea0ade93023fc11412cb9e4bfec",
+    "archivedAnswer": 3,
+    "message": "속살 경화는 대표적인 빵 노화 현상이지만 껍질은 수분이 속살에서 이동하면 오히려 부드러워질 수 있다. 흡수성 변화도 측정 조건과 제형에 따라 달라지므로 단일 정답이 모호하다.",
+    "sources": [
+      "https://pubmed.ncbi.nlm.nih.gov/33451240/",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4711428/"
+    ],
+    "choiceReasons": [
+      "껍질은 외부로 건조되면 딱딱해질 수 있으나 속살 수분을 받아 부드러워질 수도 있다.",
+      "노화 중 향미와 신선한 냄새가 저하될 수 있다.",
+      "흡수성은 식품 구성, 수분 재분포, 측정법에 따라 달라지므로 일반적 증가로 단정하기 어렵다.",
+      "속살의 경화와 부스러짐은 노화와 관련되는 조직 변화이다."
+    ]
+  },
+  "ja20040718-50": {
+    "fingerprint": "adee35885dc74946fb53016485d349e499eae561db20bc29235f85a4cd281976",
+    "archivedAnswer": 1,
+    "message": "영양 필요량 산정에는 연령, 성별, 신장, 체중, 신체활동 수준이 모두 활용된다. 일부 조건만 선택하는 문항에 각 선택지를 충분히 구분할 조건이 없다.",
+    "sources": [
+      "https://www.nal.usda.gov/human-nutrition-and-food-safety/dri-calculator"
+    ],
+    "choiceReasons": [
+      "연령·성별·노동강도는 필요량의 주요 고려요소이다.",
+      "연령·신장·체중 역시 필요량 산정에 활용된다.",
+      "연령·노동강도·신장은 에너지 요구량 계산에 활용될 수 있다.",
+      "연령·성별·체중 역시 필요량의 고려요소이다."
+    ]
+  },
+  "ja20040718-51": {
+    "fingerprint": "2ef12915e7c454b8a043f26cbf45d2381f72cdaf21b26b76d1d50599204e5ad6",
+    "archivedAnswer": 1,
+    "message": "WHO는 국제 보건 조정과 회원국 기술 지원 및 정신건강 증진에도 관여한다. 개인 직접 진료를 뜻한다면 주요 기능과 구별할 수 있으나 개인의 정신보건 향상이라는 표현만으로는 명확하지 않다.",
+    "sources": [
+      "https://www.who.int/about/governance/constitution",
+      "https://iris.who.int/bitstream/handle/10665/173696/EB_Constitution-2-2_eng.pdf?isAllowed=y&sequence=1"
+    ],
+    "choiceReasons": [
+      "WHO 헌장 제2조는 정신건강 활동의 촉진을 기능에 포함한다. 직접 개인 진료라는 뜻이라면 별도 해석이 필요하다.",
+      "회원국의 요청에 따른 기술 지원과 정보 제공은 헌장의 기능에 포함된다.",
+      "전문가를 통한 기술자문은 기술 지원 및 권고 기능에 해당한다.",
+      "국제 보건업무의 지휘와 조정은 헌장 제2조의 주요 기능이다."
+    ]
+  },
+  "ja20040404-7": {
+    "fingerprint": "f8ac68b16a291a3035a01787889bbb612610ada645e8893523c7f021e1bc7ed4",
+    "archivedAnswer": 1,
+    "message": "전통적 식품위생 분류에서 건조·흡습은 물리적 품질변화로 부패·산화와 구분한다. 그러나 직접·간접 변질의 분류는 교재별 표현이며 산소·온도·수분 모두 식품 품질에 영향을 준다.",
+    "sources": [
+      "https://www.open.edu/openlearncreate/mod/oucontent/view.php?id=194&printable=1"
+    ],
+    "choiceReasons": [
+      "건조 및 흡습은 물의 이동을 중심으로 하는 물리적 변질로 분류할 수 있다.",
+      "온도·일광에 의한 분해는 화학 반응이나 물성 변화의 원인이 된다.",
+      "미생물의 증식으로 식품 성분이 분해되는 것은 미생물성 부패이다.",
+      "산소에 의한 산화는 지방 산패 등의 화학적 변화 원인이다."
+    ]
+  },
+  "ja20040404-15": {
+    "fingerprint": "ff0b5d29d944a96a939f4a62b6c351d79eb77af580183eff7a53d0fed90871c3",
+    "archivedAnswer": 2,
+    "message": "설명에 맞는 기능은 증점제·안정제·유화제이며 네 선택지에 이 기능을 일반적으로 지칭하는 용어가 없다.",
+    "sources": [
+      "https://www.fao.org/gsfaonline/reference/techfuncs.html"
+    ],
+    "choiceReasons": [
+      "강화제는 영양 성분 보강에 사용된다.",
+      "효모는 발효에 이용되는 미생물이며 일반적인 유화 안정제 분류가 아니다.",
+      "팽창제는 반죽 등을 팽창시키기 위한 기체 발생 기능이다.",
+      "용제는 다른 물질을 용해하거나 분산하는 데 쓰이지만 점착성 증가·유화 안정이라는 기능을 직접 정의하지 않는다."
+    ]
+  },
+  "ja20040404-28": {
+    "fingerprint": "50376ee949e9726041aa65c8e640d122b7742f2edf0da5b9f80d49390e4ccb3e",
+    "archivedAnswer": 1,
+    "message": "붉은 수박의 주 색소는 라이코펜이다. 또한 신장병에 좋다는 일반화는 의료적 근거가 불충분하고 질환 상태에 따라 수분과 칼륨을 관리해야 하므로 이를 고정 암기하지 않는다.",
+    "sources": [
+      "https://www.ars.usda.gov/research/publications/publication/?seqNo115=144375",
+      "https://www.niddk.nih.gov/health-information/kidney-disease/chronic-kidney-disease-ckd/healthy-eating-adults-chronic-kidney-disease"
+    ],
+    "choiceReasons": [
+      "붉은 수박의 대표 색소는 안토시아닌이 아닌 라이코펜이다.",
+      "수박에는 칼륨과 비타민 등 영양소가 포함되나 함량은 종류 및 부위에 따라 다르다.",
+      "신장병에 대한 일괄 효능은 성립하지 않으며 수분과 칼륨 섭취량은 개인 상태에 따라 달라진다.",
+      "수박은 수분이 풍부하고 당분이 있어 여름 과일로 널리 이용된다."
+    ]
+  },
+  "ja20040404-49": {
+    "fingerprint": "90642037aa20ce38325cde8db4cd64b17775634219c60529327245db9d7dbfb6",
+    "archivedAnswer": 4,
+    "message": "올스파이스와 계피가 향미를 제공한다는 보기도 맞고, 매운 향신료를 기호와 식욕 증진에 이용한다는 설명도 통상적이다. 특정 교재의 기능 분류를 명시하지 않으면 단일 정답이 불명확하다.",
+    "sources": [
+      "https://www.aces.edu/blog/topics/health/embrace-fall-with-flavor-a-guide-to-fall-spices-for-flavor-and-health/"
+    ],
+    "choiceReasons": [
+      "마늘·생강·월계수는 향미용이며 대표적인 착색 향신료를 묶은 것은 아니다.",
+      "올스파이스와 계피는 향미를 강화하는 향신료이다.",
+      "파프리카와 레드페퍼에는 색과 향미가 있어서 무향작용이라는 설명이 적절하지 않다.",
+      "후추·겨자·레드페퍼는 매운 자극과 풍미를 제공하여 음식의 기호성에 활용된다."
+    ]
+  },
+  "ja20040404-54": {
+    "fingerprint": "665b967d841795cf50f3124875f6d7a0a8d1875147a664583ce1efc817c8224c",
+    "archivedAnswer": 3,
+    "message": "예방접종에 의한 인공능동면역은 폴리오와 디프테리아 양쪽에서 성립하며 강한 면역력이라는 비교 조건도 정의되지 않았다.",
+    "sources": [
+      "https://www.cdc.gov/pinkbook/hcp/table-of-contents/chapter-7-diphtheria.html",
+      "https://www.who.int/teams/health-product-policy-and-standards/standards-and-specifications/norms-and-standards/vaccine-standardization/poliomyelitis"
+    ],
+    "choiceReasons": [
+      "디프테리아 톡소이드 백신은 인공능동면역을 유도하여 높은 항독소 항체 수준을 형성한다.",
+      "세균성 이질은 이 문항 시기 일반 예방접종에 의해 강한 면역을 형성하는 대표 질환이 아니다.",
+      "폴리오 예방접종도 인공능동면역을 유도한다.",
+      "2004년에는 말라리아 예방백신의 일반 접종이 도입되지 않았다."
+    ]
+  },
+  "ja20040404-59": {
+    "fingerprint": "1ed8a1a9d92df620a6f932a7afacffa96e782641668bb8cc5fda8c051d0ecbc2",
+    "archivedAnswer": 1,
+    "message": "분변 처리에서는 대상 병원체 및 유기물 부하, 소독제 형태와 안전한 처리 절차를 함께 고려해야 한다. 석회 계열 처리법은 역사적 관련성이 있으나 생석회 자체가 모든 경우에 가장 적합하다는 단정은 피한다.",
+    "sources": [
+      "https://iris.who.int/bitstream/handle/10665/85349/9789241548564_eng.pdf_ua%3D1?sequence=1",
+      "https://www.afro.who.int/sites/default/files/2025-03/Cholera%20Management%20Guidelines%20Revision%20%282%29.pdf"
+    ],
+    "choiceReasons": [
+      "석회계 물질은 높은 유기물 부하가 있는 일부 감염성 폐기물 처리에 사용된 사례가 있다. 생석회는 물과 반응하며 발열하므로 실제 처리에는 지정된 절차가 필요하다.",
+      "약용비누는 주로 피부 세척과 관련되며 대량 분변 소독의 기준으로 보기 어렵다.",
+      "과산화수소의 소독 효과는 제형과 사용 조건에 좌우되며 분변의 유기물 부하를 고려해야 한다.",
+      "표백분은 염소계 소독제로 특정 감염 관리 프로토콜에서 사용될 수 있으나 유기물 부하 및 절차에 따라 적합성이 달라진다."
+    ]
+  },
+  "ja20040201-28": {
+    "fingerprint": "d239f0404c61ed474abcec3a905d4437e9d59fa87540ee3d6f77e2804a18b07c",
+    "archivedAnswer": 3,
+    "message": "갑각류의 가열에 따른 대표적인 적색은 단백질 복합체에서 유리된 아스타잔틴이다. 아스타신은 그 산화 생성물이며, 일반적인 삶기만으로 아스타신이 형성된다고 단정할 수 없다. 보존 답안의 옛 용어는 현대 설명과 구분한다.",
+    "sources": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC8125449/",
+      "https://www.jstage.jst.go.jp/article/bbb1961/40/4/40_4_711/_pdf",
+      "https://spo.nmfs.noaa.gov/sites/default/files/pdf-content/1972/701/kelley.pdf"
+    ],
+    "choiceReasons": [
+      "카로틴은 카로티노이드의 한 종류로 갑각류의 아스타잔틴과 동일 물질이 아니다.",
+      "헤모글로빈은 산소 운반 단백질로 일반적인 갑각류 가열 적색의 주 색소가 아니다.",
+      "아스타신은 아스타잔틴의 산화 생성물로 과거 교재에서 답으로 사용되었으나 일반 조리의 대표 원인은 아스타잔틴 유리이다.",
+      "안토시아닌은 주로 식물의 수용성 색소이다."
+    ]
+  },
+  "ja20040201-31": {
+    "fingerprint": "195143fa5bc85e8be871d5f67ab29ef3a4ed531d1b51038375c0b1e891a1d3b1",
+    "archivedAnswer": 4,
+    "message": "브레이징이 보존 정답이나 스튜 역시 건열과 습열을 결합하는 방식으로 할 수 있어 고기 크기나 액체량 조건이 없는 문항은 불충분하다.",
+    "sources": [
+      "https://www.ciachef.edu/blog/3-types-cooking-methods-foods-love/",
+      "https://ask.ifas.ufl.edu/publication/FS208"
+    ],
+    "choiceReasons": [
+      "스튜는 작은 조각의 고기를 액체로 익히며 선행 갈변을 포함할 수 있는 복합 조리법이다.",
+      "스팀은 수증기를 사용하는 습열 조리이다.",
+      "브로일링은 복사열을 사용한 건열 조리이다.",
+      "브레이징은 표면을 갈변시키고 적은 액체로 오래 익혀 결합조직이 많은 고기에 적합하다."
+    ]
+  },
+  "ja20040201-49": {
+    "fingerprint": "be819af8462be90241854146f3585bc207ee15b9695db030360cb15a310ea4b8",
+    "archivedAnswer": 4,
+    "message": "식물 액포의 세포액에는 물에 용해된 이온·당과 다양한 분산 성분이 존재한다. 모든 수용성 물질이 콜로이드 상태라고 할 수 없으며, 참용액이라는 명확한 보기도 제시되지 않았다.",
+    "sources": [
+      "https://www.open.edu/openlearn/science-maths-technology/a-tour-the-cell/content-section-4.12",
+      "https://tobacco.caes.uga.edu/content/dam/caes-subsite/tobacco/docs/retrofit/archive/bright-leaf-tobacco-curing.pdf#page=5"
+    ],
+    "choiceReasons": [
+      "유화는 서로 섞이지 않는 액체의 분산을 의미하며 액포의 일반 수용성 용질을 설명하지 않는다.",
+      "세포액은 여러 물질이 섞인 혼합물이지만 이 보기는 용해·분산 상태를 구체화하지 않는다.",
+      "현탁액은 불용성 입자가 분산된 경우를 뜻하며 용해된 당·염류에는 해당하지 않는다.",
+      "일부 고분자는 콜로이드 상태일 수 있으나 이온과 당 등 저분자 수용성 물질은 용액을 이루므로 모두 콜로이드라고 할 수 없다."
+    ]
+  },
+  "ja20040201-54": {
+    "fingerprint": "6778f8918273eb05e9c5ecbd637e713ceec69d0729f83fd209d095c5cafbdc83",
+    "archivedAnswer": 3,
+    "message": "출제 시기의 법은 제1군부터 제4군까지로 구분하여 콜레라 및 파라티푸스를 제1군, 디프테리아를 제2군, 결핵을 제3군에 분류했다. 저장된 문항은 후대의 급 분류로 문구가 변경된 것으로 보인다. 당시 기준과 현대 기준을 혼용하지 않는다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20031130&lsiSeq=59444",
+      "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20050331&lsiSeq=67512"
+    ],
+    "choiceReasons": [
+      "당시 콜레라는 제1군에 해당했다.",
+      "당시 파라티푸스도 제1군에 해당했다.",
+      "당시 디프테리아는 제2군에 해당했으며 현행 급 분류와 차이가 있다.",
+      "당시 결핵은 제3군에 해당했다."
+    ]
+  }
+}

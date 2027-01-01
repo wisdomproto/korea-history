@@ -1,6 +1,6 @@
 import { reviewBaking, bakingInvalidQuestions } from "./cert-baking-review.mjs";
 import { reviewAccounting } from "./cert-accounting-review.mjs";
-import { reviewDiat } from "./cert-diat-review.mjs";
+import { reviewDiat, diatInvalidQuestions } from "./cert-diat-review.mjs";
 import { reviewKoreanCooking } from "./cert-korean-cooking-review.mjs";
 import * as studyPolicy from '../lib/national-study-policy.ts';
 const { studyUnit } = studyPolicy.default ?? studyPolicy;
@@ -377,7 +377,7 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
   }
   if(addConcepts && /^diat-정보통신상식(?:구)?$/.test(pool.stem)) {
     const review = reviewDiat(papers);
-    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제\s*오류|오류 신고|복수\s*정답|정답 없음|그림파일이 없습니다/.test(q.text??'')).map(q=>[p,q.number]));
+    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제\s*오류|오류 신고|복수\s*정답|정답 없음|그림파일이 없습니다/.test(q.text??'')||diatInvalidQuestions.has(`${paper.exam_id}:${q.number}`)).map(q=>[p,q.number]));
     for(const [p,n] of invalidQuestions){
       const id=papers[p].exam_id;
       review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
@@ -388,7 +388,8 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
   }
   if(addConcepts && pool.stem === '한식조리기능사') {
     const review = reviewKoreanCooking(papers);
-    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류|오류 신고|복수\s*정답|정답 없음|그림파일이 없습니다/.test(q.text??'') || `${paper.exam_id}:${q.number}` === 'ja20110213:33').map(q=>[p,q.number]));
+    const adjudicated = new Set(review.individual.adjudicated.map(record=>record.id));
+    const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>/문제 오류|오류 신고|복수\s*정답|정답 없음|그림파일이 없습니다/.test(q.text??'') || adjudicated.has(`${paper.exam_id}:${q.number}`)).map(q=>[p,q.number]));
     for(const [p,n] of invalidQuestions){
       const id=papers[p].exam_id;
       review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);

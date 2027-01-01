@@ -1,0 +1,927 @@
+{
+  "j720110731:34": {
+    "examDate": "2011-07-31",
+    "fingerprint": "0c7059c117f0339b6477e43dc2148dc67a5d40e28978b7145940419e1cc9b15a",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "카카오매스는 카카오 고형분과 카카오 지방의 혼합물이다.",
+      "카카오기름은 일반적으로 카카오 지방을 뜻해 카카오버터와 동의어처럼 해석될 수 있다.",
+      "카카오버터는 글리세롤과 지방산으로 구성된 중성지방, 실온 고체 및 좁은 융점이 대표 특징이다.",
+      "코코아파우더는 카카오매스에서 지방을 일부 제거한 분말이다."
+    ],
+    "clarification": "카카오매스는 카카오 고형분과 카카오 지방의 혼합물이다. 카카오기름은 일반적으로 카카오 지방을 뜻해 카카오버터와 동의어처럼 해석될 수 있다. 카카오버터는 글리세롤과 지방산으로 구성된 중성지방, 실온 고체 및 좁은 융점이 대표 특징이다. 코코아파우더는 카카오매스에서 지방을 일부 제거한 분말이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://doi.usp.org/USPNF/USPNF_M19430_01_01.html",
+      "https://www.dol.gov/sites/dolgov/files/ILAB/Cocoa%20supply%20chain_final%20report.pdf"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720100711:31": {
+    "examDate": "2010-07-11",
+    "fingerprint": "7f8f85a7526a95b8436df8c3ce86417d169f352f98bc7969a1c46f48116ded73",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "프로테아제는 효모에서 단백질을 분해하는 효소.",
+      "말타아제는 효모가 맥아당을 분해할 때 작용.",
+      "사카리아제는 이 표현이 표준 효소명이 아니며, 사카라아제(수크라아제)를 뜻한다면 인버타아제와 같은 자당 분해효소로 볼 수 있어 보기의 언어가 모호함.",
+      "인버타아제는 효모가 자당을 포도당과 과당으로 분해하는 효소."
+    ],
+    "clarification": "프로테아제는 효모에서 단백질을 분해하는 효소. 말타아제는 효모가 맥아당을 분해할 때 작용. 사카리아제는 이 표현이 표준 효소명이 아니며, 사카라아제(수크라아제)를 뜻한다면 인버타아제와 같은 자당 분해효소로 볼 수 있어 보기의 언어가 모호함. 인버타아제는 효모가 자당을 포도당과 과당으로 분해하는 효소.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.u1.ac.kr/bakery/community/part-timers.do?articleNo=29049&attachNo=6025&mode=download",
+      "https://dspace.hansung.ac.kr/bitstream/2024.oak/6141/2/000001674264.pdf"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720081005:39": {
+    "examDate": "2008-10-05",
+    "fingerprint": "b545246fceb989076c2e56dc89c7ad0c26ae420e0c2da724df272875423de60e",
+    "status": "ambiguous",
+    "sourceAnswer": 1,
+    "reviewedAnswer": 1,
+    "choiceReasons": [
+      "일반적인 제과 이론에서 밀가루 단백질과 달걀이 구조를 지탱하며 당은 수분을 경쟁적으로 결합해 연화제로 작용한다.",
+      "저장 선택지 알칼리제도 당의 역할이 아니므로 답이 둘일 수 있다. 동일 회차 다른 자료에는 껍질색 형성으로 나와 일반 당 기능에 해당한다.",
+      "당의 보수성은 제품 건조와 노화를 지연시키는 역할이다.",
+      "당은 감미 재료로 사용된다."
+    ],
+    "clarification": "일반적인 제과 이론에서 밀가루 단백질과 달걀이 구조를 지탱하며 당은 수분을 경쟁적으로 결합해 연화제로 작용한다. 저장 선택지 알칼리제도 당의 역할이 아니므로 답이 둘일 수 있다. 동일 회차 다른 자료에는 껍질색 형성으로 나와 일반 당 기능에 해당한다. 당의 보수성은 제품 건조와 노화를 지연시키는 역할이다. 당은 감미 재료로 사용된다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://ddadacbt.com/round.php?round_id=3527",
+      "https://www.moducbt.com/exam/pdf/27903"
+    ],
+    "referenceCheckedOn": "2027-01-01",
+    "correctionEvidence": {
+      "originalStoredChoices": [
+        "구조 형성",
+        "알칼리제",
+        "수분 보유",
+        "단맛 부여"
+      ],
+      "alternateChoices": [
+        "구조 형성",
+        "껍질색 형성",
+        "수분 보유",
+        "단맛 부여"
+      ],
+      "alternateAnswer": 1,
+      "sourceRecords": [
+        "https://ddadacbt.com/round.php?round_id=3527"
+      ]
+    }
+  },
+  "j720081005:43": {
+    "examDate": "2008-10-05",
+    "fingerprint": "e0619cde91543278e24444342153d6a105e316dfc1558c4403eb083e4e3cef9b",
+    "status": "ambiguous",
+    "sourceAnswer": 2,
+    "reviewedAnswer": 1,
+    "choiceReasons": [
+      "현재 저장된 비타민 A는 일반적인 반죽 산화 개량제가 아니다. 같은 회차의 다른 자료에서는 비타민 C로 기재한다.",
+      "레몬즙의 산도는 종류와 사용량에 따라 글루텐에 영향을 줄 수 있다. 같은 회차의 다른 자료에서는 설탕으로 기재되므로 기존 선택지에 출처 불일치가 있다.",
+      "칼슘염은 물의 경도를 보완하여 반죽을 단단하게 하는 데 사용된다.",
+      "식염은 적당량에서 글루텐을 강화하며 발효 속도를 조절한다."
+    ],
+    "clarification": "현재 저장된 비타민 A는 일반적인 반죽 산화 개량제가 아니다. 같은 회차의 다른 자료에서는 비타민 C로 기재한다. 레몬즙의 산도는 종류와 사용량에 따라 글루텐에 영향을 줄 수 있다. 같은 회차의 다른 자료에서는 설탕으로 기재되므로 기존 선택지에 출처 불일치가 있다. 칼슘염은 물의 경도를 보완하여 반죽을 단단하게 하는 데 사용된다. 식염은 적당량에서 글루텐을 강화하며 발효 속도를 조절한다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://ddadacbt.com/round.php?round_id=3527",
+      "https://hanhap.com/s/기능사/제과기능사/2008-10-05",
+      "https://resources.escoffier.edu/textbooks/gisslen/professional_baking7th.pdf"
+    ],
+    "referenceCheckedOn": "2027-01-01",
+    "correctionEvidence": {
+      "originalStoredChoices": [
+        "비타민A",
+        "레몬즙",
+        "칼슘염",
+        "식염"
+      ],
+      "alternateChoices": [
+        "비타민C",
+        "설탕",
+        "칼슘염",
+        "식염"
+      ],
+      "alternateAnswer": 2,
+      "sourceRecords": [
+        "https://ddadacbt.com/round.php?round_id=3527"
+      ]
+    }
+  },
+  "j720081005:48": {
+    "examDate": "2008-10-05",
+    "fingerprint": "08bd62dd4c66c28242382e2049c9cf4cdfcdd25bcb90957706948dcf37482816",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "섭취 질소와 분변 질소가 올바르게 주어지지 않아 25%를 계산할 수 없다.",
+      "흡수 질소량 11g이라는 외부 수정본의 가정에서 36%는 체내 보유 비율이 아니라 소변으로 배출된 비율이다.",
+      "저장된 0.7g과 4g 조건으로 64%를 얻을 수 없다. 외부 한 수정본에서 흡수 질소량 11g을 주면 (11−4)÷11×100≈64%이다.",
+      "현재 발문의 수치만으로 92%도 산출할 수 없다. 원문 확인이 필요한 데이터 결함이다."
+    ],
+    "clarification": "섭취 질소와 분변 질소가 올바르게 주어지지 않아 25%를 계산할 수 없다. 흡수 질소량 11g이라는 외부 수정본의 가정에서 36%는 체내 보유 비율이 아니라 소변으로 배출된 비율이다. 저장된 0.7g과 4g 조건으로 64%를 얻을 수 없다. 외부 한 수정본에서 흡수 질소량 11g을 주면 (11−4)÷11×100≈64%이다. 현재 발문의 수치만으로 92%도 산출할 수 없다. 원문 확인이 필요한 데이터 결함이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://ddadacbt.com/round.php?round_id=3527",
+      "https://rlcnf.net/bbs/board.php?bo_table=confectionary&wr_id=768",
+      "https://cbtbank.kr/exam/j720081005"
+    ],
+    "referenceCheckedOn": "2027-01-01",
+    "correctionEvidence": {
+      "originalStoredPrompt": "단백질 식품을 섭취한 결과, 음식물 중의 질소량 이 0.7g, 소변중의 질소량이 4g 으로 나타났을 때 이 식품의 생물가 (B.V)는 약 얼마인가?",
+      "alternatePrompts": [
+        "흡수된 질소량이 11g, 소변 중의 질소량이 4g인 경우 생물가를 구한다.",
+        "음식물 중 질소량 13g, 대변 중 질소량 0.7g, 소변 중 질소량 4g인 경우 생물가를 구한다."
+      ],
+      "clarification": "첫째 수정본은 약 64%, 둘째 수정본은 약 67%가 된다. 현재 저장 문장에 필요한 흡수 질소량이 누락되어 있어 원문 확인이 필요하다.",
+      "sourceRecords": [
+        "https://ddadacbt.com/round.php?round_id=3527",
+        "https://rlcnf.net/bbs/board.php?bo_table=confectionary&wr_id=768",
+        "https://cbtbank.kr/exam/j720081005"
+      ]
+    }
+  },
+  "j720080330:57": {
+    "examDate": "2008-03-30",
+    "fingerprint": "008b857ae4c97519b3b96b44908a8db60734d1e7893b2c08a5b4db595add5f00",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "카드뮴은 주로 신장 및 뼈 등에 독성을 나타내는 유해금속이다.",
+      "PCB는 환경 잔류성 유기 오염물질이며 전형적인 메탄올성 시신경 독성과 다르다.",
+      "파라티푸스는 감염병의 명칭이므로 화학물질이 아니다. 해당 증상을 특징적으로 유발하는 메틸알코올이 현재 보기에서 누락되어 있다.",
+      "유기수은제는 신경계 독성이 있으나 문제의 전형적 메탄올 대사산물로 인한 시신경 손상 설명과 다르다."
+    ],
+    "clarification": "카드뮴은 주로 신장 및 뼈 등에 독성을 나타내는 유해금속이다. PCB는 환경 잔류성 유기 오염물질이며 전형적인 메탄올성 시신경 독성과 다르다. 파라티푸스는 감염병의 명칭이므로 화학물질이 아니다. 해당 증상을 특징적으로 유발하는 메틸알코올이 현재 보기에서 누락되어 있다. 유기수은제는 신경계 독성이 있으나 문제의 전형적 메탄올 대사산물로 인한 시신경 손상 설명과 다르다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.comcbt.com/cbt/page/4597/",
+      "https://www.cdc.gov/Niosh/npg/npgd0397.html"
+    ],
+    "referenceCheckedOn": "2027-01-01",
+    "correctionEvidence": {
+      "originalStoredChoices": [
+        "카드뮴(cd)",
+        "P.C.B",
+        "파라티푸스",
+        "유기수은제"
+      ],
+      "candidateChoices": [
+        "카드뮴(cd)",
+        "P.C.B",
+        "메틸알코올",
+        "유기수은제"
+      ],
+      "candidateAnswer": 3,
+      "clarification": "동일 회차 자료의 파라티푸스는 외부 오류 제보에서 메틸알코올로 정정할 필요가 있다고 지적한다. CDC NIOSH 자료는 메탄올 중독과 시신경 손상·실명 연관을 확인한다. 원문은 확정되지 않았다.",
+      "sourceRecords": [
+        "https://www.comcbt.com/cbt/page/4597/",
+        "https://www.cdc.gov/Niosh/npg/npgd0397.html"
+      ]
+    }
+  },
+  "j720080203:32": {
+    "examDate": "2008-02-03",
+    "fingerprint": "c20c277300a49b2c4c15f00bcde948fb12e5cf9ab516953a84460122ee3c7a47",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 4,
+    "choiceReasons": [
+      "칼슘·마그네슘이 많은 물은 경수이며 연수가 아니다.",
+      "임시 여부와 무관하게 경도 이온이 많으므로 연수는 아니다.",
+      "탄산수소이온이 경도의 주된 상대 이온이면 일시적 경수가 가능하므로 농도만으로 배제할 수 없다.",
+      "황산염·염화물과 같은 비탄산염 경도라면 영구적 경수이다. 현재 발문은 음이온이나 끓였을 때의 변화를 명시하지 않았다."
+    ],
+    "clarification": "칼슘·마그네슘이 많은 물은 경수이며 연수가 아니다. 임시 여부와 무관하게 경도 이온이 많으므로 연수는 아니다. 탄산수소이온이 경도의 주된 상대 이온이면 일시적 경수가 가능하므로 농도만으로 배제할 수 없다. 황산염·염화물과 같은 비탄산염 경도라면 영구적 경수이다. 현재 발문은 음이온이나 끓였을 때의 변화를 명시하지 않았다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://pubs.usgs.gov/wsp/0658/report.pdf",
+      "https://ddadacbt.com/round.php?round_id=3524"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720070916:51": {
+    "examDate": "2007-09-16",
+    "fingerprint": "ab9f091fd7cd43eeec0b7ccc533e65ce6e71b8afb70117fe1c1f5f88c6baa0ba",
+    "status": "conflict",
+    "sourceAnswer": 2,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "화학적·생물학적 팽창제에 의해 기체가 생기고 구운 제품에 다공성 조직이 형성된다.",
+      "식품첨가물공전은 황산알루미늄암모늄의 주용도에 팽창제를 명시한다.",
+      "화학팽창제 사용시 생성 기체뿐 아니라 반죽 속 공기와 수증기도 팽창에 기여할 수 있다.",
+      "효모에 의해 당이 발효되어 이산화탄소가 만들어지는 것은 생물학적 팽창이다."
+    ],
+    "clarification": "화학적·생물학적 팽창제에 의해 기체가 생기고 구운 제품에 다공성 조직이 형성된다. 식품첨가물공전은 황산알루미늄암모늄의 주용도에 팽창제를 명시한다. 화학팽창제 사용시 생성 기체뿐 아니라 반죽 속 공기와 수증기도 팽창에 기여할 수 있다. 효모에 의해 당이 발효되어 이산화탄소가 만들어지는 것은 생물학적 팽창이다.",
+    "adjudication": "source-key-conflict",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.foodsafetykorea.go.kr/foodcode/pdf/2/2-5.pdf#page=71",
+      "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf#page=73",
+      "https://gichulkok.com/jeppang-gineungsa/2008-4/57"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720070128:25": {
+    "examDate": "2007-01-28",
+    "fingerprint": "3ac80ccb0c456d1ece42c39baa8fe16cfd1b7aae38e59195cc4f0debb44b384a",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "고온 팬의 초기 접촉 열은 바닥 변형 원인으로 전통 교재에서 인정한다.",
+      "질은 반죽 역시 바닥 함몰 원인으로 교재에 분류되어 있다.",
+      "U1대 제빵이론 자료에는 실제 기름칠 과다도 바닥 함몰 원인으로 명시되어 있어 정답으로 유일하게 배제하기 어렵다.",
+      "발효실 습도가 높으면 팬·반죽 주변에 수분이 증가하고 탈형 결함을 유발할 수 있다."
+    ],
+    "clarification": "고온 팬의 초기 접촉 열은 바닥 변형 원인으로 전통 교재에서 인정한다. 질은 반죽 역시 바닥 함몰 원인으로 교재에 분류되어 있다. U1대 제빵이론 자료에는 실제 기름칠 과다도 바닥 함몰 원인으로 명시되어 있어 정답으로 유일하게 배제하기 어렵다. 발효실 습도가 높으면 팬·반죽 주변에 수분이 증가하고 탈형 결함을 유발할 수 있다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.u1.ac.kr/bakery/community/part-timers.do?articleNo=29056&attachNo=6037&mode=download",
+      "https://gichulkok.com/jeppang-gineungsa/2010-2/30"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720061001:6": {
+    "examDate": "2006-10-01",
+    "fingerprint": "1070463202e6f685a77773f1d0b69e456053cac8319af2cf66f2057ed8ebaf80",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "팽창제가 많으면 반죽이 구조의 지지 한계를 넘어 과팽창한 뒤 수축할 수 있다.",
+      "지나치게 혼입된 굵은 기포는 구조를 약하게 해 꺼짐을 일으킬 수 있다.",
+      "지정 정답은 글루텐의 표준치 미만이지만, 설탕·유지·밀가루 배합 균형과 구조 지지 능력에 따라 글루텐 부족도 수축 원인이 될 수 있어 실제로 유일하게 배제하기 어렵다.",
+      "오븐열 부족은 구조 고정 지연 및 수축을 유발할 수 있다."
+    ],
+    "clarification": "팽창제가 많으면 반죽이 구조의 지지 한계를 넘어 과팽창한 뒤 수축할 수 있다. 지나치게 혼입된 굵은 기포는 구조를 약하게 해 꺼짐을 일으킬 수 있다. 지정 정답은 글루텐의 표준치 미만이지만, 설탕·유지·밀가루 배합 균형과 구조 지지 능력에 따라 글루텐 부족도 수축 원인이 될 수 있어 실제로 유일하게 배제하기 어렵다. 오븐열 부족은 구조 고정 지연 및 수축을 유발할 수 있다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.govinfo.gov/content/pkg/GOVPUB-W-ed572b4ed69e0841da69a320f8bfb6cd/html/GOVPUB-W-ed572b4ed69e0841da69a320f8bfb6cd.htm",
+      "https://www.tandfonline.com/doi/full/10.1080/10408398.2020.1786003",
+      "https://downloads.unido.org/ot/46/72/4672281/SCHEBESTA_AGR_FSN_GLO_2010_101120_001.pdf"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720060716:46": {
+    "examDate": "2006-07-16",
+    "fingerprint": "3d46d7d14618dfc815b8346c6299afaca0d112d663d02b7f096f9b340349e797",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "구강은 알코올 주요 흡수 부위 아님",
+      "식도는 주로 음식 통과 기관",
+      "위에서도 흡수되므로 보기 중 선택지이나 실제 가장 많은 흡수는 제시되지 않은 소장",
+      "대장은 알코올 섭취시 주요 흡수 부위 아님"
+    ],
+    "clarification": "구강은 알코올 주요 흡수 부위 아님 식도는 주로 음식 통과 기관 위에서도 흡수되므로 보기 중 선택지이나 실제 가장 많은 흡수는 제시되지 않은 소장 대장은 알코올 섭취시 주요 흡수 부위 아님",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://arcr.niaaa.nih.gov/media/521/download?inline="
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720051002:26": {
+    "examDate": "2005-10-02",
+    "fingerprint": "32db346346fccf403542076c1ac99994b78be61337db203b7a4414e390501327",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 4,
+    "choiceReasons": [
+      "기계 청소는 반드시 전원을 차단하고 잠금 등 안전절차 필요.",
+      "생산 종료 후 잔류 반죽 제거 및 세척이 필요함.",
+      "물을 채워 회전시키는 방법은 장비가 지정한 별도 청소 모드와 안전절차가 있을 때만 가능하며 일반 작업 지침으로는 위험함.",
+      "금속 스크레이퍼는 표면 긁힘 및 이물·장치 손상의 위험이 있으므로 전통 기출의 부적절 선택지."
+    ],
+    "clarification": "기계 청소는 반드시 전원을 차단하고 잠금 등 안전절차 필요. 생산 종료 후 잔류 반죽 제거 및 세척이 필요함. 물을 채워 회전시키는 방법은 장비가 지정한 별도 청소 모드와 안전절차가 있을 때만 가능하며 일반 작업 지침으로는 위험함. 금속 스크레이퍼는 표면 긁힘 및 이물·장치 손상의 위험이 있으므로 전통 기출의 부적절 선택지.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+      "https://www.osha.gov/sites/default/files/publications/OSHA4407.pdf"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720050130:53": {
+    "examDate": "2005-01-30",
+    "fingerprint": "395863d42a1bbcc982de92566f2ccb204159471581935d2f75a776dd52064dde",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 4,
+    "choiceReasons": [
+      "구리는 필수 미량원소이지만 과다 노출 시 독성이 나타날 수 있으며 전형적 납성 빈혈과 구분한다.",
+      "아연은 필수 미량원소이며 과다 노출 시 구리 흡수에도 영향을 줄 수 있다.",
+      "카드뮴도 신장 손상과 칼슘대사 변화, 호흡기 손상 및 빈혈과 관련될 수 있어 증상의 조합만으로는 완전히 배제할 수 없다.",
+      "납은 헴 합성을 억제하여 혈색소 감소를 일으키고 신장 등의 기능에도 영향을 줄 수 있다. 기출의 지정 정답은 납이다."
+    ],
+    "clarification": "구리는 필수 미량원소이지만 과다 노출 시 독성이 나타날 수 있으며 전형적 납성 빈혈과 구분한다. 아연은 필수 미량원소이며 과다 노출 시 구리 흡수에도 영향을 줄 수 있다. 카드뮴도 신장 손상과 칼슘대사 변화, 호흡기 손상 및 빈혈과 관련될 수 있어 증상의 조합만으로는 완전히 배제할 수 없다. 납은 헴 합성을 억제하여 혈색소 감소를 일으키고 신장 등의 기능에도 영향을 줄 수 있다. 기출의 지정 정답은 납이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://ddadacbt.com/round.php?round_id=3504",
+      "https://www.atsdr.cdc.gov/toxguides/toxguide-5.pdf",
+      "https://wwwn.cdc.gov/tsp/mmg/MMGDetails.aspx?mmgid=1203&toxid=22",
+      "https://archive.cdc.gov/www_atsdr_cdc_gov/csem/cadmium/Clinical-Assessment.html"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720030126:59": {
+    "examDate": "2003-01-26",
+    "fingerprint": "395863d42a1bbcc982de92566f2ccb204159471581935d2f75a776dd52064dde",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 4,
+    "choiceReasons": [
+      "구리는 필수 미량원소이지만 과다 노출 시 독성이 나타날 수 있으며 전형적 납성 빈혈과 구분한다.",
+      "아연은 필수 미량원소이며 과다 노출 시 구리 흡수에도 영향을 줄 수 있다.",
+      "카드뮴도 신장 손상과 칼슘대사 변화, 호흡기 손상 및 빈혈과 관련될 수 있어 증상의 조합만으로는 완전히 배제할 수 없다.",
+      "납은 헴 합성을 억제하여 혈색소 감소를 일으키고 신장 등의 기능에도 영향을 줄 수 있다. 기출의 지정 정답은 납이다."
+    ],
+    "clarification": "구리는 필수 미량원소이지만 과다 노출 시 독성이 나타날 수 있으며 전형적 납성 빈혈과 구분한다. 아연은 필수 미량원소이며 과다 노출 시 구리 흡수에도 영향을 줄 수 있다. 카드뮴도 신장 손상과 칼슘대사 변화, 호흡기 손상 및 빈혈과 관련될 수 있어 증상의 조합만으로는 완전히 배제할 수 없다. 납은 헴 합성을 억제하여 혈색소 감소를 일으키고 신장 등의 기능에도 영향을 줄 수 있다. 기출의 지정 정답은 납이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://ddadacbt.com/round.php?round_id=3504",
+      "https://www.atsdr.cdc.gov/toxguides/toxguide-5.pdf",
+      "https://wwwn.cdc.gov/tsp/mmg/MMGDetails.aspx?mmgid=1203&toxid=22",
+      "https://archive.cdc.gov/www_atsdr_cdc_gov/csem/cadmium/Clinical-Assessment.html"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720040404:2": {
+    "examDate": "2004-04-04",
+    "fingerprint": "c01eaba07b23f7bd0853b0f4564524fbb94df5955b66a71f061ac249ff5fca15",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "팽창제가 많으면 반죽이 구조의 지지 한계를 넘어 과팽창한 뒤 수축할 수 있다.",
+      "지나치게 혼입된 굵은 기포는 구조를 약하게 해 꺼짐을 일으킬 수 있다.",
+      "지정 정답은 글루텐의 표준치 미만이지만, 설탕·유지·밀가루 배합 균형과 구조 지지 능력에 따라 글루텐 부족도 수축 원인이 될 수 있어 실제로 유일하게 배제하기 어렵다.",
+      "오븐열 부족은 구조 고정 지연 및 수축을 유발할 수 있다."
+    ],
+    "clarification": "팽창제가 많으면 반죽이 구조의 지지 한계를 넘어 과팽창한 뒤 수축할 수 있다. 지나치게 혼입된 굵은 기포는 구조를 약하게 해 꺼짐을 일으킬 수 있다. 지정 정답은 글루텐의 표준치 미만이지만, 설탕·유지·밀가루 배합 균형과 구조 지지 능력에 따라 글루텐 부족도 수축 원인이 될 수 있어 실제로 유일하게 배제하기 어렵다. 오븐열 부족은 구조 고정 지연 및 수축을 유발할 수 있다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.govinfo.gov/content/pkg/GOVPUB-W-ed572b4ed69e0841da69a320f8bfb6cd/html/GOVPUB-W-ed572b4ed69e0841da69a320f8bfb6cd.htm",
+      "https://www.tandfonline.com/doi/full/10.1080/10408398.2020.1786003",
+      "https://downloads.unido.org/ot/46/72/4672281/SCHEBESTA_AGR_FSN_GLO_2010_101120_001.pdf"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720040404:35": {
+    "examDate": "2004-04-04",
+    "fingerprint": "1b1f0776206ce68751813c958bcf1314432e89836d9bd146f1266b013d8db445",
+    "status": "conflict",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "밤만두피는 밀가루와 중조 등을 사용하는 반죽류.",
+      "파운드케이크는 밀가루와 유지가 포함되는 대표 반죽형.",
+      "일반 식빵의 발효 팽창은 베이킹파우더보다 이스트가 기본이므로 연결이 틀림.",
+      "카스텔라는 밀가루와 달걀 거품을 기본 재료로 사용한다."
+    ],
+    "clarification": "밤만두피는 밀가루와 중조 등을 사용하는 반죽류. 파운드케이크는 밀가루와 유지가 포함되는 대표 반죽형. 일반 식빵의 발효 팽창은 베이킹파우더보다 이스트가 기본이므로 연결이 틀림. 카스텔라는 밀가루와 달걀 거품을 기본 재료로 사용한다.",
+    "adjudication": "source-key-conflict",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.comcbt.com/xe/webhaesul/10144752?page=261",
+      "https://gichulkok.com/jeppang-gineungsa/2004-1/24"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720030720:55": {
+    "examDate": "2003-07-20",
+    "fingerprint": "21a2aa478f206fba82ebb7bd69eb20cae33558e44ebab3def799380cfcb63a87",
+    "status": "ambiguous",
+    "sourceAnswer": 1,
+    "reviewedAnswer": 1,
+    "choiceReasons": [
+      "장염비브리오균의 대표 특징은 염분이 있는 환경에서 성장하는 호염성이다.",
+      "장염비브리오균은 아포를 형성하지 않는 세균이다.",
+      "일반적으로 충분한 가열로 사멸할 수 있어 강한 내열성을 특징으로 삼지 않는다.",
+      "독소 등 병원성 인자가 있지만 균의 대표적인 분류 특징인 호염성과 구분되며 다른 세균에도 해당할 수 있다."
+    ],
+    "clarification": "장염비브리오균의 대표 특징은 염분이 있는 환경에서 성장하는 호염성이다. 장염비브리오균은 아포를 형성하지 않는 세균이다. 일반적으로 충분한 가열로 사멸할 수 있어 강한 내열성을 특징으로 삼지 않는다. 독소 등 병원성 인자가 있지만 균의 대표적인 분류 특징인 호염성과 구분되며 다른 세균에도 해당할 수 있다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.fda.gov/media/83271/download#page=26",
+      "https://www.fda.gov/media/183065/download#page=4"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720020721:47": {
+    "examDate": "2002-07-21",
+    "fingerprint": "fa6845a39600f0e85233d1944b6e6916726b5a1791a2fa753e8072b4b2d64ea8",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "면실유는 트리글리세라이드 중심 단순지질",
+      "스테롤은 일반 분류에서 유도지질로 보므로 단순지질 아님",
+      "인지질은 복합지질로 명백히 단순지질 아님",
+      "왁스는 지방산과 고급 알코올의 에스터인 단순지질"
+    ],
+    "clarification": "면실유는 트리글리세라이드 중심 단순지질 스테롤은 일반 분류에서 유도지질로 보므로 단순지질 아님 인지질은 복합지질로 명백히 단순지질 아님 왁스는 지방산과 고급 알코올의 에스터인 단순지질",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://accesspharmacy.mhmedical.com/content.aspx?bookid=3634&sectionid=304627773",
+      "https://www.sciencedirect.com/topics/biochemistry-genetics-and-molecular-biology/simple-lipid"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720020407:30": {
+    "examDate": "2002-04-07",
+    "fingerprint": "1c2351bf8887ba045438c256607cb692317139b49dde4337106cdabfad649c3c",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "고온 팬의 초기 접촉 열은 바닥 변형 원인으로 전통 교재에서 인정한다.",
+      "질은 반죽 역시 바닥 함몰 원인으로 교재에 분류되어 있다.",
+      "U1대 제빵이론 자료에는 실제 기름칠 과다도 바닥 함몰 원인으로 명시되어 있어 정답으로 유일하게 배제하기 어렵다.",
+      "발효실 습도가 높으면 팬·반죽 주변에 수분이 증가하고 탈형 결함을 유발할 수 있다."
+    ],
+    "clarification": "고온 팬의 초기 접촉 열은 바닥 변형 원인으로 전통 교재에서 인정한다. 질은 반죽 역시 바닥 함몰 원인으로 교재에 분류되어 있다. U1대 제빵이론 자료에는 실제 기름칠 과다도 바닥 함몰 원인으로 명시되어 있어 정답으로 유일하게 배제하기 어렵다. 발효실 습도가 높으면 팬·반죽 주변에 수분이 증가하고 탈형 결함을 유발할 수 있다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.u1.ac.kr/bakery/community/part-timers.do?articleNo=29056&attachNo=6037&mode=download",
+      "https://gichulkok.com/jeppang-gineungsa/2010-2/30"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720020407:56": {
+    "examDate": "2002-04-07",
+    "fingerprint": "d9c6751b1f44e3f05f00dd18f5496b34ded9159ef7814d6899a69e9942feaf0b",
+    "status": "conflict",
+    "sourceAnswer": 2,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "식품 보존료는 최종식품 내에서 지속적으로 미생물 증식을 억제하는 용도이며 과산화수소의 현행 주용도와 다르다.",
+      "과산화수소는 산화표백 작용을 하며 과거 시험 정답은 표백제이다. 현재 국내 식품용 주용도 규정은 살균제로 구분한다.",
+      "식품첨가물공전에서 과산화수소의 주용도는 살균제·제조용제로 표시되며 최종식품 완성 전에 분해 또는 제거해야 한다.",
+      "과산화수소는 산화성이 강한 물질이며 산화방지제로 분류하지 않는다."
+    ],
+    "clarification": "식품 보존료는 최종식품 내에서 지속적으로 미생물 증식을 억제하는 용도이며 과산화수소의 현행 주용도와 다르다. 과산화수소는 산화표백 작용을 하며 과거 시험 정답은 표백제이다. 현재 국내 식품용 주용도 규정은 살균제로 구분한다. 식품첨가물공전에서 과산화수소의 주용도는 살균제·제조용제로 표시되며 최종식품 완성 전에 분해 또는 제거해야 한다. 과산화수소는 산화성이 강한 물질이며 산화방지제로 분류하지 않는다.",
+    "adjudication": "source-key-conflict",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.foodsafetykorea.go.kr/foodcode/pdf/2/2-5.pdf#page=2",
+      "https://www.foodsafetykorea.go.kr/portal/board/boardDetail.do?bbs_no=bbs001&menu_no=3120&ntctxt_no=1101916",
+      "https://www.comcbt.com/cbt/page/14477/"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j720020127:8": {
+    "examDate": "2002-01-27",
+    "fingerprint": "581045a04e37e99e81fd902f2667c0283fe40db0ff7d60f4b92730785cf51802",
+    "status": "conflict",
+    "sourceAnswer": 2,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "30–32℃는 다크 초콜릿 템퍼링에서 최종 작업 범위에 가깝다.",
+      "38–40℃는 기존 지방 결정을 충분히 녹이기에는 낮을 수 있다.",
+      "45–47℃는 다크 초콜릿의 초기에 기존 결정들을 용융하는 일반적 범위에 든다.",
+      "52–54℃는 종류에 따라 과도할 수 있고 특히 밀크·화이트 초콜릿은 더 낮은 온도가 적합하다."
+    ],
+    "clarification": "30–32℃는 다크 초콜릿 템퍼링에서 최종 작업 범위에 가깝다. 38–40℃는 기존 지방 결정을 충분히 녹이기에는 낮을 수 있다. 45–47℃는 다크 초콜릿의 초기에 기존 결정들을 용융하는 일반적 범위에 든다. 52–54℃는 종류에 따라 과도할 수 있고 특히 밀크·화이트 초콜릿은 더 낮은 온도가 적합하다.",
+    "adjudication": "source-key-conflict",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://ddadacbt.com/round.php?round_id=3500",
+      "https://www.comcbt.com/xe/webhaesul/10011424?page=734"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820110213:22": {
+    "examDate": "2011-02-13",
+    "fingerprint": "f0e05a2fea75295ac8c88d3e6925e8e0062adf0a14af3bb14619c2a95af42e30",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 4,
+    "choiceReasons": [
+      "기계 청소는 반드시 전원을 차단하고 잠금 등 안전절차 필요.",
+      "생산 종료 후 잔류 반죽 제거 및 세척이 필요함.",
+      "물을 채워 회전시키는 방법은 장비가 지정한 별도 청소 모드와 안전절차가 있을 때만 가능하며 일반 작업 지침으로는 위험함.",
+      "금속 스크레이퍼는 표면 긁힘 및 이물·장치 손상의 위험이 있으므로 전통 기출의 부적절 선택지."
+    ],
+    "clarification": "기계 청소는 반드시 전원을 차단하고 잠금 등 안전절차 필요. 생산 종료 후 잔류 반죽 제거 및 세척이 필요함. 물을 채워 회전시키는 방법은 장비가 지정한 별도 청소 모드와 안전절차가 있을 때만 가능하며 일반 작업 지침으로는 위험함. 금속 스크레이퍼는 표면 긁힘 및 이물·장치 손상의 위험이 있으므로 전통 기출의 부적절 선택지.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.147",
+      "https://www.osha.gov/sites/default/files/publications/OSHA4407.pdf"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820101003:51": {
+    "examDate": "2010-10-03",
+    "fingerprint": "ba14c852bb7f882cf47860cdbe70eaeb59532a978c99358d6efcf00b76a0baf7",
+    "status": "ambiguous",
+    "sourceAnswer": 1,
+    "reviewedAnswer": 1,
+    "choiceReasons": [
+      "황색포도상구균이 음식에서 생성하는 장독소는 대표적인 독소형 식중독의 원인이다.",
+      "살모넬라균은 일반적으로 감염형 위장염을 일으킨다.",
+      "웰치균도 장독소를 생성할 수 있지만 보통 장내 포자형성 과정의 독소 발생이며 전통 비교에서는 음식에 미리 형성된 포도상구균 독소를 선택한다.",
+      "장염비브리오균도 장독소·병원성 인자가 있지만 전통 식중독 분류상 감염형으로 취급한다."
+    ],
+    "clarification": "황색포도상구균이 음식에서 생성하는 장독소는 대표적인 독소형 식중독의 원인이다. 살모넬라균은 일반적으로 감염형 위장염을 일으킨다. 웰치균도 장독소를 생성할 수 있지만 보통 장내 포자형성 과정의 독소 발생이며 전통 비교에서는 음식에 미리 형성된 포도상구균 독소를 선택한다. 장염비브리오균도 장독소·병원성 인자가 있지만 전통 식중독 분류상 감염형으로 취급한다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.fda.gov/media/183342/download",
+      "https://www.cdc.gov/staph-food-poisoning/about/"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820100711:28": {
+    "examDate": "2010-07-11",
+    "fingerprint": "493d73b88470b836adf2e792a61511a7edbbe085e2770393fa791b481f3d6c04",
+    "status": "conflict",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 2,
+    "choiceReasons": [
+      "당류 가열 및 마이야르 반응으로 빵 갈변과 향미가 생긴다.",
+      "굽기 후에도 내열성 Bacillus 등 세균 포자가 생존할 수 있어 모든 미생물 사멸 주장이 과학적으로 부정확하다.",
+      "수분과 열로 전분 팽윤·호화 및 구조 형성이 이루어진다.",
+      "표면 수분 증발로 크러스트의 호화가 제한될 수 있어 내부보다 덜 호화된다는 진술은 과학적으로 가능하다."
+    ],
+    "clarification": "당류 가열 및 마이야르 반응으로 빵 갈변과 향미가 생긴다. 굽기 후에도 내열성 Bacillus 등 세균 포자가 생존할 수 있어 모든 미생물 사멸 주장이 과학적으로 부정확하다. 수분과 열로 전분 팽윤·호화 및 구조 형성이 이루어진다. 표면 수분 증발로 크러스트의 호화가 제한될 수 있어 내부보다 덜 호화된다는 진술은 과학적으로 가능하다.",
+    "adjudication": "source-key-conflict",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://journals.asm.org/doi/10.1128/aem.69.4.2321-2329.2003",
+      "https://www.sciencedirect.com/science/article/pii/S0308814617311020"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820100328:8": {
+    "examDate": "2010-03-28",
+    "fingerprint": "e1a878e84f6dcba4bdc0d38e2c3c80ea139e9a374c2a6f3c2bf2df345d300eb5",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 2,
+    "choiceReasons": [
+      "우유의 주요 단백질은 카제인이다.",
+      "연유는 수분 일부 제거한 농축유이고 생크림은 유지방 분리 제품이다. 농축우유의 범위를 좁게 적용하면 두 번째가 틀리다.",
+      "전지분유는 농축 및 건조로 수분 제거·고형분율 증가시키므로 진술 자체는 과학적으로 참이다. 공식 정의에서도 농축과 분무건조를 명시한다.",
+      "유지방 구의 밀도 차 및 교반으로 지방 성분이 결집하거나 분리될 수 있다."
+    ],
+    "clarification": "우유의 주요 단백질은 카제인이다. 연유는 수분 일부 제거한 농축유이고 생크림은 유지방 분리 제품이다. 농축우유의 범위를 좁게 적용하면 두 번째가 틀리다. 전지분유는 농축 및 건조로 수분 제거·고형분율 증가시키므로 진술 자체는 과학적으로 참이다. 공식 정의에서도 농축과 분무건조를 명시한다. 유지방 구의 밀도 차 및 교반으로 지방 성분이 결집하거나 분리될 수 있다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.law.go.kr/LSW/flDownload.do?bylClsCd=200201&flSeq=133569875",
+      "https://gichulkok.com/jeppang-gineungsa/2010-2/8"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820090712:12": {
+    "examDate": "2009-07-12",
+    "fingerprint": "0de989dee1c23556bbd1e6c7f3c5a88e6f69184f056f477b5133bab13971e437",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 4,
+    "choiceReasons": [
+      "발효 상태와 가스 보유력은 오븐 팽창 및 브레이크·슈레드에 직접 영향",
+      "21~35도 보관은 굽기 이후 조건으로 문장 그대로는 브레이크·슈레드 형성과 직접 관련 없음",
+      "고율배합은 반죽 및 껍질 특성에 영향을 주어 터짐 정도가 달라짐",
+      "냉장 보관은 구운 빵의 노화와 관계되고 굽는 동안의 터짐을 직접 결정하지 않음, 2번과 함께 문항 모호"
+    ],
+    "clarification": "발효 상태와 가스 보유력은 오븐 팽창 및 브레이크·슈레드에 직접 영향 21~35도 보관은 굽기 이후 조건으로 문장 그대로는 브레이크·슈레드 형성과 직접 관련 없음 고율배합은 반죽 및 껍질 특성에 영향을 주어 터짐 정도가 달라짐 냉장 보관은 구운 빵의 노화와 관계되고 굽는 동안의 터짐을 직접 결정하지 않음, 2번과 함께 문항 모호",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2009-3/12"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820090118:36": {
+    "examDate": "2009-01-18",
+    "fingerprint": "90f4fbaffa605d7dacf1c039a5cf69a2e60d12209a66745bc76e59b1b6942aa0",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 4,
+    "choiceReasons": [
+      "글리아딘은 물에 불용이며 알코올에 용해되고 글루텐 형성",
+      "글루테닌은 물에 불용성이고 글루텐 형성",
+      "메소닌은 대표 글루텐 주성분이나 수용성 단백질 분류에 해당하지 않음",
+      "글로불린은 염용성으로 수용액에 녹는 비글루텐 분획이며 질문의 글루텐 형성 문구와 모순됨"
+    ],
+    "clarification": "글리아딘은 물에 불용이며 알코올에 용해되고 글루텐 형성 글루테닌은 물에 불용성이고 글루텐 형성 메소닌은 대표 글루텐 주성분이나 수용성 단백질 분류에 해당하지 않음 글로불린은 염용성으로 수용액에 녹는 비글루텐 분획이며 질문의 글루텐 형성 문구와 모순됨",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2009-3/18",
+      "https://gichulkok.com/jeppang-gineungsa/2009-1/36"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820090118:43": {
+    "examDate": "2009-01-18",
+    "fingerprint": "e3e1bf124411f02ea8cc0aca96ad921831c7def5cf217b7149db4fe9406579c7",
+    "status": "ambiguous",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 1,
+    "choiceReasons": [
+      "저장된 문장은 술의 이취 완화 작용을 부정하므로 틀린 설명이 된다. 외부 동일 회차 원문은 없앨 수 있다로 나타난다.",
+      "곡물·과일의 발효성 당을 효모로 발효하여 양조주를 만든다.",
+      "발효액을 증류해 알코올 농도를 높인 것이 증류주다.",
+      "혼성주는 증류주 등에 당과 향미 재료를 넣지만 도수가 제품별로 다르므로 대부분 낮다고 단정할 수 없다. 원문에서는 이 보기가 정답이다."
+    ],
+    "clarification": "저장된 문장은 술의 이취 완화 작용을 부정하므로 틀린 설명이 된다. 외부 동일 회차 원문은 없앨 수 있다로 나타난다. 곡물·과일의 발효성 당을 효모로 발효하여 양조주를 만든다. 발효액을 증류해 알코올 농도를 높인 것이 증류주다. 혼성주는 증류주 등에 당과 향미 재료를 넣지만 도수가 제품별로 다르므로 대부분 낮다고 단정할 수 없다. 원문에서는 이 보기가 정답이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2009-1/43",
+      "https://cbtkorea.kr/CBT/제빵기능사/j820090118.html"
+    ],
+    "referenceCheckedOn": "2027-01-01",
+    "correctionEvidence": {
+      "originalStoredChoices": [
+        "제과, 제빵에서 술을 사용하면 바람직하지 못한 냄새를 없앨 수 없다.",
+        "양조주란 곡물이나 과실을 원료로 하여 효모를 발효시킨 것이다.",
+        "증류주란 발효시킨 양조주를 증류한 것이다.",
+        "혼성주란 증류주를 기본으로 정제당을 넣고 과실 등의 추출물로 향미를 낸 것으로 대부분 알코올 농도가 낮다."
+      ],
+      "alternateChoices": [
+        "제과, 제빵에서 술을 사용하면 바람직하지 못한 냄새를 없앨 수 있다.",
+        "양조주란 곡물이나 과실을 원료로 하여 효모를 발효시킨 것이다.",
+        "증류주란 발효시킨 양조주를 증류한 것이다.",
+        "혼성주란 증류주를 기본으로 정제당을 넣고 과실 등의 추출물로 향미를 낸 것으로 대부분 알코올 농도가 낮다."
+      ],
+      "alternateAnswer": 4,
+      "sourceRecords": [
+        "https://gichulkok.com/jeppang-gineungsa/2009-1/43"
+      ]
+    }
+  },
+  "j820090118:58": {
+    "examDate": "2009-01-18",
+    "fingerprint": "a1e1c6f12ea857baab66173cd41c4a06b87c02ab0a5de2d64aa375ef3289fb4a",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "성홍열은 A군 연쇄상구균이며 주로 비말 전파",
+      "장티푸스는 경구 전파되는 Salmonella Typhi 세균 감염",
+      "홍역은 바이러스 감염이지만 공기·비말 전파가 주경로로 경구감염병에 해당하지 않아 질문 표현이 부적합",
+      "아메바성 이질은 경구 감염되지만 원충에 의함"
+    ],
+    "clarification": "성홍열은 A군 연쇄상구균이며 주로 비말 전파 장티푸스는 경구 전파되는 Salmonella Typhi 세균 감염 홍역은 바이러스 감염이지만 공기·비말 전파가 주경로로 경구감염병에 해당하지 않아 질문 표현이 부적합 아메바성 이질은 경구 감염되지만 원충에 의함",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.cdc.gov/measles/hcp/clinical-overview/"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820070916:56": {
+    "examDate": "2007-09-16",
+    "fingerprint": "a1e1c6f12ea857baab66173cd41c4a06b87c02ab0a5de2d64aa375ef3289fb4a",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "성홍열은 A군 연쇄상구균이며 주로 비말 전파",
+      "장티푸스는 경구 전파되는 Salmonella Typhi 세균 감염",
+      "홍역은 바이러스 감염이지만 공기·비말 전파가 주경로로 경구감염병에 해당하지 않아 질문 표현이 부적합",
+      "아메바성 이질은 경구 감염되지만 원충에 의함"
+    ],
+    "clarification": "성홍열은 A군 연쇄상구균이며 주로 비말 전파 장티푸스는 경구 전파되는 Salmonella Typhi 세균 감염 홍역은 바이러스 감염이지만 공기·비말 전파가 주경로로 경구감염병에 해당하지 않아 질문 표현이 부적합 아메바성 이질은 경구 감염되지만 원충에 의함",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.cdc.gov/measles/hcp/clinical-overview/"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820081005:57": {
+    "examDate": "2008-10-05",
+    "fingerprint": "e02e3bb218de2ce17de47ea7833883e0e00175c0488d736bf0f33b4c32e78f1e",
+    "status": "ambiguous",
+    "sourceAnswer": 2,
+    "reviewedAnswer": 2,
+    "choiceReasons": [
+      "팽창제에서 만들어진 기체는 반죽 내 기공을 형성한다.",
+      "과거 기출 정답은 이 보기이나, 현재 식품첨가물공전에서는 황산알루미늄암모늄의 주용도 중 팽창제를 명시하므로 현행 기준에서 옳다.",
+      "화학팽창제를 사용한 반죽에서도 공기·수증기의 팽창이 함께 발생할 수 있다.",
+      "효모의 발효는 생물학적 팽창에 해당한다."
+    ],
+    "clarification": "팽창제에서 만들어진 기체는 반죽 내 기공을 형성한다. 과거 기출 정답은 이 보기이나, 현재 식품첨가물공전에서는 황산알루미늄암모늄의 주용도 중 팽창제를 명시하므로 현행 기준에서 옳다. 화학팽창제를 사용한 반죽에서도 공기·수증기의 팽창이 함께 발생할 수 있다. 효모의 발효는 생물학적 팽창에 해당한다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://www.foodsafetykorea.go.kr/foodcode/pdf/2/2-5.pdf#page=71",
+      "https://www.foodsafetykorea.go.kr/upload/residue/2-2-5.pdf#page=73",
+      "https://gichulkok.com/jeppang-gineungsa/2008-4/57"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820070128:47": {
+    "examDate": "2007-01-28",
+    "fingerprint": "288ebb7c8a36929a47450f4667f41eacf9e594126f7ce76c8a6433f78a411013",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "비타민 A 결핍은 시각과 상피조직에 영향을 주며 심할 경우 실명을 일으킬 수 있다. 따라서 저장 문장의 실명은 A에 해당하는 단서다.",
+      "비타민 B1은 에너지 대사에 필요하며 결핍은 각기병과 신경 증상에 관련된다.",
+      "비타민 B2 결핍은 구각염·구순염·설염과 관련된다. 외부 동일 회차 문장은 실명 대신 설염으로 기재하여 B2가 정답이다.",
+      "비타민 B12 결핍은 거대적아구성 빈혈과 신경 증상을 일으킬 수 있다."
+    ],
+    "clarification": "비타민 A 결핍은 시각과 상피조직에 영향을 주며 심할 경우 실명을 일으킬 수 있다. 따라서 저장 문장의 실명은 A에 해당하는 단서다. 비타민 B1은 에너지 대사에 필요하며 결핍은 각기병과 신경 증상에 관련된다. 비타민 B2 결핍은 구각염·구순염·설염과 관련된다. 외부 동일 회차 문장은 실명 대신 설염으로 기재하여 B2가 정답이다. 비타민 B12 결핍은 거대적아구성 빈혈과 신경 증상을 일으킬 수 있다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2007-1/47",
+      "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "https://ods.od.nih.gov/factsheets/Riboflavin-HealthProfessional/"
+    ],
+    "referenceCheckedOn": "2027-01-01",
+    "correctionEvidence": {
+      "originalStoredPrompt": "성장촉진 작용을 하며 피부나 점막을 보호하고 부족하면 구각염이나 실명을 유발시키는 비타민은?",
+      "alternatePrompt": "성장촉진 작용을 하며 피부나 점막을 보호하고 부족하면 구각염이나 설염을 유발시키는 비타민은?",
+      "alternateAnswer": 3,
+      "sourceRecords": [
+        "https://gichulkok.com/jeppang-gineungsa/2007-1/47"
+      ]
+    }
+  },
+  "j820061001:4": {
+    "examDate": "2006-10-01",
+    "fingerprint": "8d705b70682e43be0e652861fd2c31f99751f06d9cdbb6786e8b28824999b88d",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "포집된 공기는 굽는 동안 열에 의해 팽창한다.",
+      "전분은 굽는 동안 수분과 열로 호화되어 구조를 형성한다.",
+      "밀가루 혼합은 반죽 공정에서 하는 것이며 굽기 현상이 아니다.",
+      "콩가루 혼합도 굽는 중 일어나는 현상이 아니므로 3과 4가 모두 해당되어 보기 중복이다."
+    ],
+    "clarification": "포집된 공기는 굽는 동안 열에 의해 팽창한다. 전분은 굽는 동안 수분과 열로 호화되어 구조를 형성한다. 밀가루 혼합은 반죽 공정에서 하는 것이며 굽기 현상이 아니다. 콩가루 혼합도 굽는 중 일어나는 현상이 아니므로 3과 4가 모두 해당되어 보기 중복이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://aocs.onlinelibrary.wiley.com/doi/full/10.1111/1541-4337.13147"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820051002:59": {
+    "examDate": "2005-10-02",
+    "fingerprint": "fab43645edc489e9e71b28ed62cab5c713aa00c96440ab6a27a4429a8d09f82c",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "잘못 사용된 유해 첨가물은 화학적 식중독 원인이다.",
+      "농약의 과다 잔류는 화학적 중독 원인이 될 수 있다.",
+      "코테르톡신은 정립된 이 문항의 독소 명칭이 아니다. 같은 발문의 다른 회차 보기 엔테로톡신은 세균성 독소형 식중독에 해당한다.",
+      "메탄올은 화학적 독성물질이다."
+    ],
+    "clarification": "잘못 사용된 유해 첨가물은 화학적 식중독 원인이다. 농약의 과다 잔류는 화학적 중독 원인이 될 수 있다. 코테르톡신은 정립된 이 문항의 독소 명칭이 아니다. 같은 발문의 다른 회차 보기 엔테로톡신은 세균성 독소형 식중독에 해당한다. 메탄올은 화학적 독성물질이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://cbtbank.kr/exam/j820051002",
+      "https://gichulkok.com/jeppang-gineungsa/2007-2/55"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820031005:12": {
+    "examDate": "2003-10-05",
+    "fingerprint": "ea4eb8e3eb34a68c0533291b77c3c7eae022fe50e13e5f5a29910aec3193db78",
+    "status": "conflict",
+    "sourceAnswer": 2,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "냉장에 가까운 2~5도는 환경과의 온도차에 의한 결로 위험.",
+      "8~10도까지 낮추는 값은 이 회차의 별도 온라인 자료 정답 25~30도와 다르며 온습도 조건에 따라 응결이 생길 수 있음.",
+      "이 회차 온라인 원문 기준은 25~30℃이다. 충분히 식혀 과도한 잔열과 수분 증기를 제거한다.",
+      "45~50도는 상당한 잔열이 있어 밀폐 후 응결 위험이 큼."
+    ],
+    "clarification": "냉장에 가까운 2~5도는 환경과의 온도차에 의한 결로 위험. 8~10도까지 낮추는 값은 이 회차의 별도 온라인 자료 정답 25~30도와 다르며 온습도 조건에 따라 응결이 생길 수 있음. 이 회차 온라인 원문 기준은 25~30℃이다. 충분히 식혀 과도한 잔열과 수분 증기를 제거한다. 45~50도는 상당한 잔열이 있어 밀폐 후 응결 위험이 큼.",
+    "adjudication": "source-key-conflict",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2003-4/12",
+      "https://cbtkorea.kr/CBT/%EC%A0%9C%EB%B9%B5%EA%B8%B0%EB%8A%A5%EC%82%AC/j820031005.html"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820030330:10": {
+    "examDate": "2003-03-30",
+    "fingerprint": "70aeae481ab57a90a0c39fc8df487cf0fb0932e3ca11afdcb6d1c713e9d5a75a",
+    "status": "conflict",
+    "sourceAnswer": 4,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "지방은 난백 거품막을 약화할 수 있어 공기 포집 주요 재료가 아니다.",
+      "설탕은 기포 안정 및 점도 형성 보조 물질.",
+      "스펀지의 달걀 거품이 공기를 포집하여 체적을 늘리고 비중을 낮춘다.",
+      "소금은 주로 향미와 반죽 상태에 관계하며 공기 포집 주재료 아님."
+    ],
+    "clarification": "지방은 난백 거품막을 약화할 수 있어 공기 포집 주요 재료가 아니다. 설탕은 기포 안정 및 점도 형성 보조 물질. 스펀지의 달걀 거품이 공기를 포집하여 체적을 늘리고 비중을 낮춘다. 소금은 주로 향미와 반죽 상태에 관계하며 공기 포집 주재료 아님.",
+    "adjudication": "source-key-conflict",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2003-2/10"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820021006:48": {
+    "examDate": "2002-10-06",
+    "fingerprint": "9139e216628638d9068411892fea0e0c727232039af67778a6a68468e386c0b0",
+    "status": "ambiguous",
+    "sourceAnswer": 3,
+    "reviewedAnswer": 3,
+    "choiceReasons": [
+      "면역글로불린인 항체는 단백질로 구성되어 단백질 기능이다.",
+      "근육, 피부 등 조직의 구조를 만드는 주요 생체 성분이다.",
+      "과거 기초영양학 분류에서 비타민·무기질의 대표 역할로 선택되지만 실제 효소와 조절 단백질도 대사 조절에 관여한다.",
+      "단백질의 이온화 가능한 작용기는 산-염기 완충에 기여한다. 정상 생리적 pH 유지와 정확한 중성을 유지한다는 표현은 구별해야 한다."
+    ],
+    "clarification": "면역글로불린인 항체는 단백질로 구성되어 단백질 기능이다. 근육, 피부 등 조직의 구조를 만드는 주요 생체 성분이다. 과거 기초영양학 분류에서 비타민·무기질의 대표 역할로 선택되지만 실제 효소와 조절 단백질도 대사 조절에 관여한다. 단백질의 이온화 가능한 작용기는 산-염기 완충에 기여한다. 정상 생리적 pH 유지와 정확한 중성을 유지한다는 표현은 구별해야 한다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2002-4/48",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC4670772/",
+      "https://www.ncbi.nlm.nih.gov/books/NBK26911/"
+    ],
+    "referenceCheckedOn": "2027-01-01"
+  },
+  "j820020127:36": {
+    "examDate": "2002-01-27",
+    "fingerprint": "484b6ea0087172d7990f5ff78945f4d1cce220a31cb1b7ac8ebb12652138de22",
+    "status": "ambiguous",
+    "sourceAnswer": 1,
+    "reviewedAnswer": 1,
+    "choiceReasons": [
+      "착색은 주로 굽는 과정의 당·아미노 화합물 반응에 의하며 체질 목적이 아니다.",
+      "체질하면 엉긴 가루가 풀리고 입자 분포가 균일해진다.",
+      "현재 저장된 지방은 체질 목적이 아니다. 외부 동일 회차 원문 선택지는 공기의 혼입이며 이는 체질 목적이다.",
+      "현재 저장된 탄수화물은 체질 목적이 아니다. 외부 동일 회차 원문 선택지는 불순물 제거이며 이는 체질 목적이다."
+    ],
+    "clarification": "착색은 주로 굽는 과정의 당·아미노 화합물 반응에 의하며 체질 목적이 아니다. 체질하면 엉긴 가루가 풀리고 입자 분포가 균일해진다. 현재 저장된 지방은 체질 목적이 아니다. 외부 동일 회차 원문 선택지는 공기의 혼입이며 이는 체질 목적이다. 현재 저장된 탄수화물은 체질 목적이 아니다. 외부 동일 회차 원문 선택지는 불순물 제거이며 이는 체질 목적이다.",
+    "adjudication": "ambiguous",
+    "adjudicatedOn": "2027-01-01",
+    "references": [
+      "https://gichulkok.com/jeppang-gineungsa/2002-1/36",
+      "https://cbtbank.kr/exam/j820020127"
+    ],
+    "referenceCheckedOn": "2027-01-01",
+    "correctionEvidence": {
+      "originalStoredChoices": [
+        "제품의 착색",
+        "입자의 균질",
+        "지방",
+        "탄수화물"
+      ],
+      "corroboratedChoices": [
+        "제품의 착색",
+        "입자의 균질",
+        "공기의 혼입",
+        "불순물의 제거"
+      ],
+      "corroboratedAnswer": 1,
+      "corroboratedChoiceReasons": [
+        "제품의 착색은 주로 굽기 중 마이야르 반응과 캐러멜화에 의해 생기므로 체질 목적과 거리가 멀다.",
+        "체를 이용해 뭉친 가루를 풀고 입자 상태를 균일하게 한다.",
+        "가루 사이에 공기가 들어가고 다른 재료와의 혼합이 쉬워진다.",
+        "체보다 큰 이물질이나 덩어리를 제거한다."
+      ],
+      "sourceRecords": [
+        "https://gichulkok.com/jeppang-gineungsa/2002-1/36",
+        "https://cbtbank.kr/exam/j820020127"
+      ]
+    }
+  }
+}

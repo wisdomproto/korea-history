@@ -1,6 +1,11 @@
 import fs from "node:fs";
+import { manualAccounting, independentlyClassify, independentDrills, blindAccounting, adjudicatedAccounting } from "./cert-accounting-individual-review.mjs";
 // Standalone accounting concepts linked only to matching source fields.
 const entries=[];
+const accountingExamDates=JSON.parse(fs.readFileSync(new URL("../lib/accounting-exam-dates.json", import.meta.url),"utf8"));
+function withTaxExamDate(text,date){
+ return date ? `출제 당시 법령 (${date}) · ${text}` : text;
+}
 function catalog(scope,text){
  for(const line of text.trim().split('\n')){
   const [title,pattern,summary,prompt,answer,distractor]=line.split('~');
@@ -122,6 +127,39 @@ export function accountingScope(stem,number,examId){
  }
  return number<=5?'A':number<=10?'C':'T';
 }
+// Equivalent titles share one concept in the study outline. Original review topics remain in the audit.
+const equivalentTopics=new Map([
+ ['유동부채와 비유동부채의 분류','유동성과 당좌자산'],
+ ['유동부채의 분류와 유동성장기부채','유동성과 당좌자산'],
+ ['회계상 거래의 인식','회계상 거래 및 자본변동'],
+ ['현금 및 현금성자산의 분류','현금과 현금성자산'],
+ ['평균법에 의한 완성품환산량','완성품환산량과 평균법'],
+ ['주식배당과 무상증자의 자본 변동','자본거래와 자기주식'],
+ ['원가행태에 따른 고정원가와 변동원가','원가행태와 조업도'],
+ ['개별원가계산과 종합원가계산','개별·종합원가계산'],
+ ['종합원가계산과 개별원가계산의 비교','개별·종합원가계산'],
+ ['재고자산의 단가 결정방법','재고자산 단가결정'],
+ ['선입선출법에 따른 기말재고 평가','재고자산 단가결정'],
+ ['자본적 지출과 수익적 지출','유형자산 취득과 후속 지출'],
+ ['원가의 분류기준','원가회계 목적과 분류'],
+ ['원가의 분류 기준','원가회계 목적과 분류'],
+ ['거래의 8요소와 분개','복식부기와 분개'],
+ ['대손충당금의 보충법','대손처리'],
+ ['대손충당금의 보충법과 대손상각비','대손처리'],
+ ['대손충당금 보충법과 매출채권 순장부가액','대손처리'],
+ ['재공품 계정의 원가 흐름','제조원가 흐름'],
+ ['제조기업의 당기제품제조원가와 매출원가','제조원가 흐름'],
+ ['수입재화의 부가가치세 과세표준','과세표준과 공급가액'],
+ ['연수합계법에 의한 감가상각','감가상각 방법 비교'],
+ ['단기매매증권 취득수수료와 처분손익','금융자산과 유가증권'],
+ ['단기매매증권의 기말평가와 배당금수익','금융자산과 유가증권'],
+ ['단기매매증권의 처분손익','금융자산과 유가증권'],
+ ['단기매매증권의 기말평가','금융자산과 유가증권'],
+ ['발생주의에 따른 노무비 계산','제조원가의 기간귀속'],
+ ['외상매입금 기초잔액 역산','매출채권·매입채무'],
+ ['손익계산서의 목적','재무제표 구성과 주석'],
+ ['재무제표 구성요소의 정의','재무상태표와 회계등식'],
+]);
 const invalidText=/문제\s*오류|오류 신고|모두\s*정답|복수\s*정답|정답이\s*(?:두|2)\s*개|그림파일이 없습니다/;
 const compact=text=>(text??'').normalize('NFC').replace(/\s+/g,'');
 const imageTextCache = new Map();
@@ -173,6 +211,35 @@ export function reviewAccounting(stem,papers){
     out.push([q.number,bits,direct[0],direct[1],'','','summary']);
     matched.push({topic:direct[0],bits});
     visuallyReviewed.push(id);
+   }
+   const independent=manualAccounting(id,q)??independentlyClassify(q)??blindAccounting(id,q);
+   if(independent&&!invalid&&q.correct_answer===independent.answer&&q.choices.find(c=>c.number===independent.answer)?.is_correct){
+    const bits=[0,...(q.images?.length?[1]:[]),...q.choices.map(choice=>choice.number+1)];
+    // Context-derived study note, independently checked against the answer key.
+    const scope=accountingScope(stem,q.number,paper.exam_id);
+    const topic=equivalentTopics.get(independent.topic)??independent.topic;
+    const taxDate=scope==='T' ? (independent.date??accountingExamDates[String(Number(paper.exam_id.slice(5,-2)))]) : undefined;
+    out.push([q.number,bits,topic,withTaxExamDate(independent.study,taxDate),'','','summary']);
+    const drill=independentDrills.get(independent.topic)??independent.drill;
+    if(drill){
+     const body=withTaxExamDate(drill[0],taxDate);
+     if(body.split(drill[1]).length===2)out.push([q.number,bits,topic,body,drill[1],drill[2]]);
+    }
+    matched.push({topic,bits});
+   }
+   const adjudication=adjudicatedAccounting(id,q);
+   if(adjudication){
+    if(!invalid)invalidQuestions.push(id);
+    const bits=[0,...(q.images?.length?[1]:[]),...q.choices.map(choice=>choice.number+1)];
+    const date=accountingScope(stem,q.number,paper.exam_id)==='T'?adjudication.date:undefined;
+    out.push([q.number,bits,adjudication.topic,withTaxExamDate(adjudication.study,date),'','','summary']);
+    const authored=adjudication.drill;
+    const drill=independentDrills.get(adjudication.topic)??(Array.isArray(authored)?authored:authored?[authored.body,authored.answer,authored.distractor]:undefined);
+    if(drill){
+     const body=withTaxExamDate(drill[0],date);
+     if(drill[1]&&drill[2]&&drill[1]!==drill[2]&&!body.includes(drill[2])&&body.split(drill[1]).length===2)out.push([q.number,bits,adjudication.topic,body,drill[1],drill[2]]);
+    }
+    matched.push({topic:adjudication.topic,bits});
    }
    if(!matched.length)unresolved.push(id);
    audits.push({id,fields:fields.map(([bit])=>bit),matched,hasImages});

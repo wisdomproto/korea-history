@@ -195,6 +195,10 @@ export default function QuestionCard({
         <span>고급 기출 · 이 문제의 풀이 기록은 오답노트에 저장되지 않아요.</span>
         <a className="font-bold underline" href={question.archiveSource} target="_blank" rel="noopener noreferrer">출처 확인 ↗</a>
       </div>}
+      {question.reviewNotice && <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-slate-800">
+        <p>{question.reviewNotice.message}</p>
+        {question.reviewNotice.sourceUrl && <a href={question.reviewNotice.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold text-teal-800 underline">검수 근거 확인 ↗</a>}
+      </div>}
       <p className="mb-4 text-[17px] font-bold leading-[28px] text-slate-800">
         {question.content}
       </p>

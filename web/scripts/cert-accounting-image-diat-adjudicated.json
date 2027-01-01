@@ -1,0 +1,192 @@
+{
+  "h311008700:10": {
+    "hash": "eb5f2ad97e579e99f266d80c0e8b4197bce81a61aaea72daa1cff686919c0136",
+    "answers": [],
+    "sourceReportedAnswers": [
+      2
+    ],
+    "date": "2019-11-30",
+    "topic": "종합원가계산의 표준 절차",
+    "reasons": [
+      "가에서 물량 파악 다음 나에서 완성품/기말재공 원가를 바로 구하면 아직 단위원가 자료가 준비되지 않았다.",
+      "가→마→라→다→나는 교재가 제시하는 표준적인 5단계 순서로 출제 답안과 일치한다.",
+      "가→라→마→다→나는 원가 집계와 환산량 계산을 바꿨다. 물량이 먼저 파악되면 두 작업은 독립적으로 수행 가능하고 둘 다 단위원가 계산 전에 완료하므로 계산 흐름 자체는 성립한다.",
+      "나를 가장 먼저 실행할 수 없다. 물량과 단위원가 자료가 없다."
+    ],
+    "study": "물량 흐름 파악 후 완성품환산량과 배분할 원가 총액을 구한 다음 원가를 환산량으로 나눠 단위원가를 계산하고 완성품 및 기말재공품 원가를 배분한다. 표준 교재 순서는 가→마→라→다→나이다.",
+    "evidence": "source-annotation-adjudicated",
+    "basis": "2012년 원가회계 교재 Chapter 17의 표준 5단계는 환산량 계산 뒤 원가집계이다. 다만 둘은 서로의 결과를 입력값으로 쓰지 않고 다음 단위원가 계산에 각각 쓰이므로 제목에 표준 교재 순서라는 조건이 필요하다. 독립 primaire 자료와 직접 본 원문이 일치한다.",
+    "sources": [
+      "https://nscpolteksby.ac.id/ebook/files/Ebook/Accounting/Cost%20Accounting%20%282012%29/Chapter17-%20Process%20Costing.pdf#page=5",
+      "https://openstax.org/books/principles-managerial-accounting/pages/5-3-explain-and-compute-equivalent-units-and-total-cost-of-production-in-an-initial-processing-stage"
+    ],
+    "independentVisualReceipt": {
+      "batch": "0128",
+      "transcription": "가 물량 흐름 파악, 나 완성품·기말재공 원가 계산, 다 재료·가공 환산량 단가 구함, 라 기초재공 및 당기제조원가 집계, 마 재료·가공 환산량 계산. ② 교재 표준 순서, ③ 독립적인 원가집계와 환산량 계산 순서를 교환한 것이라 계산 자체 성립.",
+      "reasons": [
+        "가에서 물량 파악 다음 나에서 완성품/기말재공 원가를 바로 구하면 아직 단위원가 자료가 준비되지 않았다.",
+        "가→마→라→다→나는 교재가 제시하는 표준적인 5단계 순서로 출제 답안과 일치한다.",
+        "가→라→마→다→나는 원가 집계와 환산량 계산을 바꿨다. 물량이 먼저 파악되면 두 작업은 독립적으로 수행 가능하고 둘 다 단위원가 계산 전에 완료하므로 계산 흐름 자체는 성립한다.",
+        "나를 가장 먼저 실행할 수 없다. 물량과 단위원가 자료가 없다."
+      ],
+      "firstCalculation": "가에서 물량흐름을 확인하고 마에서 원가요소별 완성품환산량을 계산한다. 라에서 배분할 원가를 집계한 뒤 다에서 단위원가를 산정하고 나에서 원가를 배분한다. 통상적인 교재의 표준 절차는 가→마→라→다→나이다.",
+      "sheetHash": "960478b7501242afa29bcf918706031d85bb2c17ef05d0bd1b970acc3839325c",
+      "hash": "eb5f2ad97e579e99f266d80c0e8b4197bce81a61aaea72daa1cff686919c0136",
+      "conditionalAnswer": 2
+    },
+    "conditionalAnswer": 2
+  },
+  "h311006400:8": {
+    "hash": "84dfffc0da1770ae9b34b4553cf9dfb5e05ae06e73520053e11eedf97060732d",
+    "answers": [],
+    "sourceReportedAnswers": [
+      4
+    ],
+    "date": null,
+    "topic": "제조간접비 과소배부와 조정",
+    "reasons": [
+      "개별원가계산에서도 예정배부를 사용하지만 종합원가계산 역시 부문별 예정배부율을 사용할 수 있다. 배부차액만으로 개별원가계산임을 추론할 수 없다.",
+      "920만원을 실제발생 원가로 해석하면 과소배부100만원을 뺀 예정배부액820만원이 된다. 실제 배부한액이라는 글자 그대로 해석하면 920만원 자체가 적용된 금액이며 820만원은 도출되지 않는다.",
+      "재공품·제품·매출원가에 비례배부하는 경우 해당 계정이 영향을 받는다. 매출원가에 전액 처리하는 경우 관련 재고는 변하지 않는다.",
+      "과소배부는 실제보다 제품 또는 판매분에 원가가 적게 반영됐다는 뜻이다. 배부차이를 차감하면 과소가 심해지므로 가산 또는 매출원가 증가 조정을 해야 한다."
+    ],
+    "study": "실제발생 제조간접비가 예정배부액보다 많으면 과소배부이며 관련 재고 및 매출원가에 비례 가산하거나 매출원가에 일괄 가산한다. 예정배부 자체만으로 개별원가계산과 종합원가계산을 구별할 수 없다.",
+    "evidence": "source-annotation-adjudicated",
+    "basis": "OpenStax 원가회계 교재는 개별 원가계산 및 종합원가계산 모두 예정배부율을 사용할 수 있다고 설명한다. 과소배부 차이는 매출원가 조정 또는 세 계정으로 배분 가능하다. 원문 920만원 실제배부액의 뜻을 실제발생액으로 제한할 때 ④가 가장 잘못된 방향을 명시한다.",
+    "sources": [
+      "https://openstax.org/books/principles-managerial-accounting/pages/5-5-prepare-journal-entries-for-a-process-costing-system",
+      "https://openstax.org/books/principles-managerial-accounting/pages/4-4-compute-a-predetermined-overhead-rate-and-apply-overhead-to-production",
+      "https://openstax.org/books/principles-managerial-accounting/pages/4-6-determine-and-dispose-of-underapplied-or-overapplied-overhead",
+      "https://ifotechpoly.edu.ng/elibrary/elibrary/accountancy/Managerial%20Accounting.pdf#page=93"
+    ],
+    "independentVisualReceipt": {
+      "batch": "0133",
+      "transcription": "원문 사진: A제조기업 제조간접비 실제배부액920만원, 제조간접비100만원 과소배부. 실제발생액으로 해석시 예정배부820만원, 적용된 배부액으로 해석시 예정배부액920만원 및 실제발생1020만원. ④ 차감이 틀리나 ① 근거 불충분.",
+      "reasons": [
+        "개별원가계산에서도 예정배부를 사용하지만 종합원가계산 역시 부문별 예정배부율을 사용할 수 있다. 배부차액만으로 개별원가계산임을 추론할 수 없다.",
+        "920만원을 실제발생 원가로 해석하면 과소배부100만원을 뺀 예정배부액820만원이 된다. 실제 배부한액이라는 글자 그대로 해석하면 920만원 자체가 적용된 금액이며 820만원은 도출되지 않는다.",
+        "재공품·제품·매출원가에 비례배부하는 경우 해당 계정이 영향을 받는다. 매출원가에 전액 처리하는 경우 관련 재고는 변하지 않는다.",
+        "과소배부는 실제보다 제품 또는 판매분에 원가가 적게 반영됐다는 뜻이다. 배부차이를 차감하면 과소가 심해지므로 가산 또는 매출원가 증가 조정을 해야 한다."
+      ],
+      "firstCalculation": "과소배부액 = 실제제조간접비−예정배부액 = 920만원−820만원 = 100만원. 과소배부차이는 관련 재고자산과 매출원가에 가산하거나 매출원가에 일괄 가산한다. ①은 자료만으로 단정하기 어렵지만 ④는 과소배부의 조정 방향에 명백히 반하므로 가장 잘못된 설명이다.",
+      "sheetHash": "3b226241542f4549702679e1f2e16a70695bacc9de13351a1a8612670d3013d3",
+      "hash": "84dfffc0da1770ae9b34b4553cf9dfb5e05ae06e73520053e11eedf97060732d",
+      "conditionalAnswer": 4
+    },
+    "conditionalAnswer": 4
+  },
+  "h311005600:7": {
+    "hash": "874d3a5728d84ea374393e5c2a2c23031ae6afe17e6f1890935429e3a4e98464",
+    "answers": [],
+    "sourceReportedAnswers": [
+      4
+    ],
+    "date": null,
+    "topic": "제조간접비 배부차이와 조정방향",
+    "reasons": [
+      "개별원가계산 및 종합원가계산에 모두 예정배부율 적용 가능하다. 원가계산방식이 제시되지 않아 개별원가계산이라고 확정할 수 없다.",
+      "980만원이 실제발생액이라면 과소배부100만원을 제외한 예정배부액880만원이다. 사진의 실제배부액을 실제 적용 금액으로 읽으면 980만원이 배부액이고 실제발생액은1080만원이다.",
+      "과소배부액은 원가를 증가시키는 방향으로 조정한다. 배부차이를 매출원가로 처리할지 재고와 매출원가로 배분할지는 별도 회계정책에 따라 결정되므로 제품제조원가에 언제나 가산한다는 표현은 과도하다.",
+      "배부차이는 제조간접비에 발생하며 직접재료비·직접노무비 자체를 재산정하는 것은 아니다. 직접원가까지 변한다는 설명은 틀렸다."
+    ],
+    "study": "과소배부액은 실제제조간접비−예정배부액이다. 과소배부는 관련 원가에 가산하지만 직접재료비와 직접노무비 자체를 변경하지 않는다.",
+    "evidence": "source-annotation-adjudicated",
+    "basis": "OpenStax 원가회계 교재의 예정배부 적용 및 과소배부 조정 기준과 2011년 원가 교재의 재공품·제품·매출원가 배분 설명을 검토했다. 원문 실제배부액을 실제발생액으로 해석하고 개별원가계산을 가정하면 원자료의 ④가 의도된 오답이며, ①에도 필수 조건이 누락되었다.",
+    "sources": [
+      "https://openstax.org/books/principles-managerial-accounting/pages/5-5-prepare-journal-entries-for-a-process-costing-system",
+      "https://openstax.org/books/principles-managerial-accounting/pages/4-4-compute-a-predetermined-overhead-rate-and-apply-overhead-to-production",
+      "https://openstax.org/books/principles-managerial-accounting/pages/4-6-determine-and-dispose-of-underapplied-or-overapplied-overhead",
+      "https://ifotechpoly.edu.ng/elibrary/elibrary/accountancy/Managerial%20Accounting.pdf#page=93"
+    ],
+    "independentVisualReceipt": {
+      "batch": "0135",
+      "transcription": "원문 사진: 제조간접비 실제배부액980만원, 과소배부100만원. 실제발생액을 뜻한다면 예정배부880만원. 실제 적용액 의미라면 예정배부980만원, 실제발생1080만원. ④의 직접재료·노무·간접비 모두 영향을 받는다는 설명은 틀리며 ① 원가계산 방식 특정은 불가.",
+      "reasons": [
+        "개별원가계산 및 종합원가계산에 모두 예정배부율 적용 가능하다. 원가계산방식이 제시되지 않아 개별원가계산이라고 확정할 수 없다.",
+        "980만원이 실제발생액이라면 과소배부100만원을 제외한 예정배부액880만원이다. 사진의 실제배부액을 실제 적용 금액으로 읽으면 980만원이 배부액이고 실제발생액은1080만원이다.",
+        "과소배부액은 원가를 증가시키는 방향으로 조정한다. 배부차이를 매출원가로 처리할지 재고와 매출원가로 배분할지는 별도 회계정책에 따라 결정되므로 제품제조원가에 언제나 가산한다는 표현은 과도하다.",
+        "배부차이는 제조간접비에 발생하며 직접재료비·직접노무비 자체를 재산정하는 것은 아니다. 직접원가까지 변한다는 설명은 틀렸다."
+      ],
+      "firstCalculation": "980만원－예정배부액＝100만원이므로 예정배부액은 880만원이다. ④는 명백히 틀리지만 ① 역시 자료만으로 성립 여부를 확정할 수 없고 ③의 조정 방법도 명시되지 않았다. 주어진 조건만으로 모든 선택지의 타당성을 확정할 수 없어 단일 정답을 유보한다.",
+      "sheetHash": "5f1bfbbf077281f777420c78121180e2faebe44095c570fd390542c9c33cb02c",
+      "hash": "874d3a5728d84ea374393e5c2a2c23031ae6afe17e6f1890935429e3a4e98464",
+      "conditionalAnswer": 4
+    },
+    "conditionalAnswer": 4
+  },
+  "h311001800:2": {
+    "hash": "9f7e41acc757ee84adc3cc5242e582cadc0d3c6f6c05aa785a3c941be57ed010",
+    "answers": [],
+    "sourceReportedAnswers": [
+      1
+    ],
+    "date": null,
+    "topic": "비정상 재고감모손실의 분개",
+    "reasons": [
+      "수량차이 50개×1000원=50000원의 손실은 맞지만 재고자산평가손실은 재고의 단위당 가치 하락이고 수량상 감모손실과 다르다. 원자료 정답 ①은 계정과목 오류다.",
+      "150000원은 남은 재고 150개의 장부원가이다. 감모손실은 50000원이며 전액 비정상적이라고 명시되어 정상적 감모를 매출원가로 처리할 수 없다.",
+      "상품이 부족하여 대변에서 감소시켜야 하며 자산수증 거래는 발생하지 않았다.",
+      "상품 50000원을 대변에서 감소하는 방향과 액수는 맞다. 다만 출제 당시 실제 공시에서도 감모손실은 영업외비용이고 특별손실은 별도 구분하였으므로 비정상감모 발생만으로 특별손실로 분류할 수 없다."
+    ],
+    "study": "장부수량과 실제수량 차이로 발생하는 감모손실은 정상적이면 매출원가, 비정상적이면 영업외비용의 재고자산감모손실로 인식한다. 이 문항의 분개는 차변 재고자산감모손실 50000원, 대변 상품 50000원이 적절하다.",
+    "evidence": "source-wrong-key-adjudicated",
+    "basis": "국세청 판례 2006구합1174는 1998년 회계처리에서 재고자산평가 및 감모손실을 영업외비용, 전기오류수정손실을 특별손실로 별도 표시한 사례를 명시한다. 2003년 실제 DART 재무제표에서도 재고자산감모손실과 특별손실이 구분된다. 2003년 공표 기업회계기준서 제10호(2004년 최초 개시 회계연도 적용)는 비정상감모 영업외비용 분류를 명시한다. 출제 시점 전후 자료 모두 원자료 정답을 지지하지 않는다.",
+    "sources": [
+      "https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=000000000000101211",
+      "https://financialfilings.com/filings/pulmuone-corporate/interim-quarterly-report/2003/71660460/",
+      "https://www.klca.or.kr/KLCADownload/eBook/P4601.pdf?Mode=PC#page=1",
+      "https://classic.taxnet.co.kr/sub/silmu/haesul/haesul_View.asp?nN=5&num=2125&pN=0&sN=1"
+    ],
+    "independentVisualReceipt": {
+      "batch": "0142",
+      "transcription": "장부상 재고200개, 실제재고150개, 원가1000원, 감모손실은 모두 비정상적인 것. 차이50개×1000=50000원. 차변 감모손실·대변 상품50000원. ①가격하락 계정이 잘못되고 ④특별손실 요건이 확인되지 않는다.",
+      "reasons": [
+        "수량차이 50개×1000원=50000원의 손실은 맞지만 재고자산평가손실은 재고의 단위당 가치 하락이고 수량상 감모손실과 다르다. 원자료 정답 ①은 계정과목 오류다.",
+        "150000원은 남은 재고 150개의 장부원가이다. 감모손실은 50000원이며 전액 비정상적이라고 명시되어 정상적 감모를 매출원가로 처리할 수 없다.",
+        "상품이 부족하여 대변에서 감소시켜야 하며 자산수증 거래는 발생하지 않았다.",
+        "상품 50000원을 대변에서 감소하는 방향과 액수는 맞다. 다만 출제 당시 실제 공시에서도 감모손실은 영업외비용이고 특별손실은 별도 구분하였으므로 비정상감모 발생만으로 특별손실로 분류할 수 없다."
+      ],
+      "firstCalculation": "감모수량 = 200 − 150 = 50개. 감모손실 = 50 × 1,000 = 50,000원. 비정상감모는 일반적으로 영업외비용에 해당한다. 보기에는 재고자산감모손실을 차변에 기록하는 분개가 없으며, 당시 특별손실 분류의 적용 근거가 확인되지 않아 정답을 확정하지 않았다.",
+      "sheetHash": "62be5213f822722b67371c834b6810a82fcd80086e110944eaad92ce29f2ce60",
+      "hash": "9f7e41acc757ee84adc3cc5242e582cadc0d3c6f6c05aa785a3c941be57ed010"
+    }
+  },
+  "h311002500:3": {
+    "hash": "f931e2dea3aa658688af9538290d1a4d06b428d7e47d25c5fa71b258f999cebc",
+    "answers": [
+      2
+    ],
+    "sourceReportedAnswers": [
+      2
+    ],
+    "date": null,
+    "topic": "토지 취득원가와 철거비",
+    "reasons": [
+      "토지 구입대금30000000원만 포함하므로 취득 직접부대비용을 빠뜨렸다.",
+      "토지 취득대금30000000＋철거비3700000−철거자재매각대금2100000＋취득세·등록세1400000＝33000000원이다.",
+      "33000000원에 재산세450000원까지 포함한 금액이다. 보유기간의 재산세는 취득과 직접 관련된 세금이 아니다.",
+      "철거비용과 취득관련 세금은 가산했으나 철거자재 매각대금2100000원을 차감하지 않은 값이다."
+    ],
+    "study": "토지를 새 건물 건설 목적으로 구입하면서 철거하는 기존 건물의 철거비용에서 부산물 매각대금을 차감하고 토지 취득대금에 가산한다. 취득세·등록세는 가산하며 일반 보유 재산세는 기간비용이다.",
+    "evidence": "source-image-manual-verified",
+    "basis": "당시 기업회계기준서 제5호의 토지 취득 관련 철거비 순액 자본화 원칙을 법원 판례가 직접 인용한다. 2005년 동시대 실무해설에서도 원칙을 확인하였다. 시험 원본 이미지를 직접 읽고 수식 산출, 원자료 정답 ②와 일치. CLI 일차 결과에는 이 문항이 누락되어 있었으므로 해당 결과를 독립 검토의 근거로 표기하지 않는다.",
+    "sources": [
+      "https://www.law.go.kr/LSW/precInfoP.do?evtNo=2011%EB%85%B81828%2C1819%28%EB%B3%91%ED%95%A9%29%2C2568%28%EB%B3%91%ED%95%A9%29",
+      "https://www.taxnet.co.kr/contents/practicecommentary/practicecommentary-detail?id=1024&practiceCode=PG0020",
+      "https://www.taxnet.co.kr/contents/practicecommentary/practicecommentary-detail?id=7066&practiceCode=PG0030"
+    ],
+    "independentVisualReceipt": {
+      "batch": "0141",
+      "transcription": "토지취득30000000원, 구건물철거3700000원, 철골자재매각2100000원, 취득세·등록세1400000원, 재산세450000원. 취득원가=30000000+3700000−2100000+1400000=33000000원.",
+      "reasons": [
+        "토지 구입대금30000000원만 포함하므로 취득 직접부대비용을 빠뜨렸다.",
+        "토지 취득대금30000000＋철거비3700000−철거자재매각대금2100000＋취득세·등록세1400000＝33000000원이다.",
+        "33000000원에 재산세450000원까지 포함한 금액이다. 보유기간의 재산세는 취득과 직접 관련된 세금이 아니다.",
+        "철거비용과 취득관련 세금은 가산했으나 철거자재 매각대금2100000원을 차감하지 않은 값이다."
+      ],
+      "firstCalculation": "독립 CLI 계산 미제출. 원문 그림과 당시 회계기준 제5호를 직접 확인하여 수식 검증함.",
+      "sheetHash": "37bc6b1383372a7faa466c7416deee272faaea33ae25b033ab8b85b01d3673be",
+      "hash": "f931e2dea3aa658688af9538290d1a4d06b428d7e47d25c5fa71b258f999cebc"
+    }
+  }
+}

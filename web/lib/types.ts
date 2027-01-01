@@ -51,6 +51,7 @@ export interface Question {
   choiceReasons?: string[];
   answerSource?: string;
   sourceUrl?: string;
+  reviewNotice?: { message: string; sourceUrl?: string };
   missingSharedPassage?: { url: string; originalNumber: number };
   keywords?: string[];
 }

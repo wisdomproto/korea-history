@@ -98,6 +98,7 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     choiceReasons: corrected??(languageReview?undefined:q.choiceReasons),
     answerSource: q.answerSource,
     sourceUrl: q.sourceUrl,
+    reviewNotice: q.reviewNotice,
     missingSharedPassage,
     choiceCount: q.choices.length,
     points: q.sourceUrl?.includes("q-net.or.kr") ? 2.5 : q.originalText ? 5 : 2,

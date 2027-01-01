@@ -2524,10 +2524,10 @@
   "ocr": 113,
   "unread": 0,
   "linked": 3040,
-  "concepts": 446,
-  "cards": 487,
+  "concepts": 540,
+  "cards": 693,
   "rounds": 76,
-  "drills": 196,
+  "drills": 275,
   "id": "fe915ef44a67bc90"
  },
  "diat-정보통신상식구": {
@@ -2537,10 +2537,10 @@
   "ocr": 5,
   "unread": 0,
   "linked": 2600,
-  "concepts": 412,
-  "cards": 422,
+  "concepts": 485,
+  "cards": 628,
   "rounds": 52,
-  "drills": 154,
+  "drills": 220,
   "id": "f50e27e25b277b23"
  },
  "erp-인사-2급-실무": {
@@ -6142,10 +6142,10 @@
   "ocr": 437,
   "unread": 1,
   "linked": 1245,
-  "concepts": 140,
-  "cards": 290,
+  "concepts": 1253,
+  "cards": 2657,
   "rounds": 83,
-  "drills": 139,
+  "drills": 1263,
   "id": "174a756705650437"
  },
  "전산세무-2급": {
@@ -6155,10 +6155,10 @@
   "ocr": 381,
   "unread": 12,
   "linked": 1665,
-  "concepts": 137,
-  "cards": 287,
+  "concepts": 1530,
+  "cards": 3328,
   "rounds": 111,
-  "drills": 136,
+  "drills": 1517,
   "id": "6f8d9473816ed930"
  },
  "전산응용건축제도기능사": {
@@ -6204,10 +6204,10 @@
   "ocr": 417,
   "unread": 0,
   "linked": 1455,
-  "concepts": 127,
-  "cards": 271,
+  "concepts": 1269,
+  "cards": 2505,
   "rounds": 97,
-  "drills": 126,
+  "drills": 911,
   "id": "1bc84b7e2592b6d0"
  },
  "전산회계-2급": {
@@ -6217,10 +6217,10 @@
   "ocr": 780,
   "unread": 2,
   "linked": 1440,
-  "concepts": 66,
-  "cards": 169,
+  "concepts": 1192,
+  "cards": 2887,
   "rounds": 96,
-  "drills": 66,
+  "drills": 1358,
   "id": "869efcfb984df6da"
  },
  "전산회계운용사-1급": {
@@ -6593,10 +6593,10 @@
   "ocr": 16,
   "unread": 1,
   "linked": 2400,
-  "concepts": 366,
-  "cards": 622,
+  "concepts": 429,
+  "cards": 707,
   "rounds": 40,
-  "drills": 91,
+  "drills": 228,
   "id": "d013c597b5ed662e"
  },
  "제과기능장": {
@@ -6618,10 +6618,10 @@
   "ocr": 25,
   "unread": 2,
   "linked": 2400,
-  "concepts": 355,
-  "cards": 632,
+  "concepts": 418,
+  "cards": 726,
   "rounds": 40,
-  "drills": 98,
+  "drills": 236,
   "id": "9ba32acc70da85ee"
  },
  "제선기능사": {
@@ -7941,10 +7941,10 @@
   "ocr": 71,
   "unread": 3,
   "linked": 2820,
-  "concepts": 314,
-  "cards": 614,
+  "concepts": 2297,
+  "cards": 2903,
   "rounds": 47,
-  "drills": 412,
+  "drills": 2334,
   "id": "9b34201515d5d5df"
  },
  "항공기관정비기능사": {

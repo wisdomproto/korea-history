@@ -62,7 +62,7 @@ async function worker(list: string[]) {
         let exam = fs.existsSync(file)
           ? JSON.parse(fs.readFileSync(file, "utf8"))
           : null;
-        for (let i = 0; i < 4 && !exam; i++) exam = await getCbtExam(stem, id);
+        for (let i = 0; i < 4 && !exam; i++) exam = await getCbtExam(stem, id, { archiveSource: true });
         if (!exam || exam.exam_id !== id || !exam.questions.length)
           throw Error(id);
         if (!fs.existsSync(file)) {

@@ -1,0 +1,290 @@
+{
+  "d220171216-1": {
+    "fingerprint": "fb08b1d7c37b0787ca3152f761208df913d8d37f11d7eddbcebdbdcf76470e90",
+    "archivedAnswer": 3,
+    "answer": 4,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/1",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "입력장치는 외부의 자료와 명령을 컴퓨터에 전달하는 5대 장치 중 하나이다.",
+      "기억장치는 프로그램과 데이터 및 처리 결과를 저장하는 5대 장치 중 하나이다.",
+      "연산장치는 산술 연산과 논리 연산을 수행하는 5대 장치 중 하나이다.",
+      "범용장치는 입력장치, 출력장치, 기억장치, 연산장치, 제어장치로 이루어진 컴퓨터의 5대 장치에 포함되지 않는다."
+    ],
+    "runtimeFingerprint": "fb08b1d7c37b0787ca3152f761208df913d8d37f11d7eddbcebdbdcf76470e90"
+  },
+  "d220171216-2": {
+    "fingerprint": "3c7c69a65b1eb05e5ebce38605bea9387a779cb22f30692f1ea0064f725417b6",
+    "archivedAnswer": 4,
+    "answer": 2,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/2",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "예측값도 정보가 될 수 있지만 정보의 생성 과정이 예측으로 한정되지는 않는다.",
+      "정보는 수집한 자료를 목적에 맞게 처리하여 의미와 가치를 부여한 결과이다.",
+      "관찰을 통해 수집한 가공 전의 사실은 자료에 해당한다.",
+      "관찰이나 측정으로 수집한 원래의 값은 정보 처리를 위한 자료에 해당한다."
+    ],
+    "runtimeFingerprint": "3c7c69a65b1eb05e5ebce38605bea9387a779cb22f30692f1ea0064f725417b6"
+  },
+  "d220171216-3": {
+    "fingerprint": "ff183f80ed6add3da8b574648e45ba162cb7ead09290a931317968bfe5f8b166",
+    "archivedAnswer": 2,
+    "answer": 1,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/3",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "레지스터는 중앙처리장치 내부에서 명령어, 데이터, 주소 및 연산의 중간 결과 등을 일시적으로 저장하는 고속 기억장치이다.",
+      "마스크 롬은 제조 과정에서 저장 내용이 결정되어 사용자가 일반적인 방법으로 변경할 수 없는 비휘발성 기억장치이다.",
+      "가상 메모리는 주소 변환과 보조기억장치 등을 활용하여 프로그램에 논리적인 메모리 공간을 제공하는 메모리 관리 기법이다.",
+      "플래시 메모리는 전원이 차단되어도 저장 내용이 유지되고 전기적으로 지우거나 기록할 수 있는 비휘발성 기억장치이다."
+    ],
+    "runtimeFingerprint": "ff183f80ed6add3da8b574648e45ba162cb7ead09290a931317968bfe5f8b166"
+  },
+  "d220171216-6": {
+    "fingerprint": "08f3148eb52fcbdc80131cb08fec035ba50b9e3b6b5fbc61bf16034be5421a53",
+    "archivedAnswer": 1,
+    "answer": 4,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/6",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "언어 번역 프로그램은 원시 프로그램을 목적 프로그램 등으로 번역하는 처리 프로그램이다.",
+      "서비스 프로그램은 정렬이나 병합 등 공통적인 작업을 수행하는 처리 프로그램이다.",
+      "문제 프로그램은 특정한 업무나 문제를 해결하기 위해 작성되는 처리 프로그램이다.",
+      "감시 프로그램은 시스템의 전반적인 동작을 감독하고 제어하는 제어 프로그램이다."
+    ],
+    "runtimeFingerprint": "08f3148eb52fcbdc80131cb08fec035ba50b9e3b6b5fbc61bf16034be5421a53"
+  },
+  "d220171216-7": {
+    "fingerprint": "23ead417814837414a951120551c1bb74e5cd8cfaf29f5e3d45549011d42a9c1",
+    "archivedAnswer": 2,
+    "answer": 4,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/7",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "자료 관리 프로그램은 자료의 저장과 검색 및 입출력 등을 관리하는 제어 프로그램이다.",
+      "언어 번역 프로그램은 프로그래밍 언어로 작성된 원시 프로그램을 다른 형태의 프로그램으로 번역한다.",
+      "문제 프로그램은 사용자의 특정 업무나 개별적인 문제를 해결하기 위해 작성된다.",
+      "서비스 프로그램은 여러 사용자가 자주 수행하는 작업을 위해 시스템 제공자가 미리 작성하여 제공한다."
+    ],
+    "runtimeFingerprint": "23ead417814837414a951120551c1bb74e5cd8cfaf29f5e3d45549011d42a9c1"
+  },
+  "d220171216-8": {
+    "fingerprint": "fcf73c6a7db7a0b1e0cb7ada831396626e7c3384fe9aa2dc7e437aeeb872bfe6",
+    "archivedAnswer": 2,
+    "answer": 1,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/8",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "프리웨어는 일반적으로 사용 기간이나 기능에 체험판과 같은 제한을 두지 않고 무료로 사용할 수 있는 소프트웨어이다.",
+      "데모소프트웨어는 제품의 기능을 시연하기 위해 일부 기능이나 사용 범위를 제한하는 경우가 많다.",
+      "트라이얼 버전은 제품을 시험해 볼 수 있도록 일반적으로 사용 기간을 제한한다.",
+      "상용 소프트웨어는 영리 목적으로 제공되며 일반적으로 정식 사용을 위해 비용을 지불한다."
+    ],
+    "runtimeFingerprint": "fcf73c6a7db7a0b1e0cb7ada831396626e7c3384fe9aa2dc7e437aeeb872bfe6"
+  },
+  "d220171216-12": {
+    "fingerprint": "1c0cdec58082f9b2c388d1c206f2a0adbef2743cb2e14f6ace6c95ae03e64ba1",
+    "archivedAnswer": 1,
+    "answer": 3,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/12",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "Windows는 Microsoft가 개발한 운영체제 계열로 벨 연구소의 켄 톰슨과 데니스 리치가 처음 개발한 시스템이 아니다.",
+      "OS X는 UNIX 계통의 기술을 기반으로 Apple이 개발한 운영체제이다.",
+      "UNIX는 벨 연구소의 켄 톰슨과 데니스 리치 등이 개발하고 주로 C 언어로 다시 작성하여 이식성을 높였으나 모든 UNIX가 오픈소스인 것은 아니다.",
+      "Linux는 리누스 토르발스가 처음 개발한 오픈소스 UNIX 유사 운영체제 커널이다."
+    ],
+    "runtimeFingerprint": "7dc5705683c2d0d3e2998471acd84c372c016a6bca59513cef12eda340cc0120"
+  },
+  "d220171216-13": {
+    "fingerprint": "4fc0fe20a00d57984edf0258aa99de0badaf385f2820df508d1fbd2c80c7b697",
+    "archivedAnswer": 3,
+    "answer": 1,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/13",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "Alt+Tab은 현재 열려 있는 창들을 순서대로 선택하여 활성 창을 전환하는 단축키이다.",
+      "Alt+Shift는 입력 언어가 여러 개 설정된 환경에서 입력 언어를 전환하는 데 사용될 수 있다.",
+      "Ctrl+Tab은 일반적으로 현재 프로그램 내부의 탭이나 문서 창을 순서대로 전환한다.",
+      "Ctrl+Shift는 설정에 따라 키보드 배열을 전환하는 데 사용될 수 있으며 실행 중인 프로그램을 순환하지 않는다."
+    ],
+    "runtimeFingerprint": "4fc0fe20a00d57984edf0258aa99de0badaf385f2820df508d1fbd2c80c7b697"
+  },
+  "d220171216-15": {
+    "fingerprint": "536bd49fd1034c1e114f9d9b7201c4d148260358c3162a569dc9d9dedd448df7",
+    "archivedAnswer": 1,
+    "answer": 2,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/15",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "BlackBery/BlackBerry 철자 차이만 확인",
+    "choiceReasons": [
+      "iOS는 Apple이 개발하여 자사 모바일 기기에 제공하는 독점 운영체제이다.",
+      "Android는 Google이 개발을 주도하며 오픈 소스 프로젝트인 AOSP를 통해 기본 운영체제의 소스 코드를 무료로 제공한다.",
+      "Windows Phone은 Microsoft가 개발한 독점 모바일 운영체제이다.",
+      "선지의 BlackBery OS는 BlackBerry OS의 오기로 보이며 해당 운영체제는 RIM이 개발한 독점 모바일 운영체제이다."
+    ],
+    "runtimeFingerprint": "536bd49fd1034c1e114f9d9b7201c4d148260358c3162a569dc9d9dedd448df7"
+  },
+  "d220171216-16": {
+    "fingerprint": "99aed3b9579ef415750be8616e7871eabdc4f2802d1047d8cf6929ec32d557c6",
+    "archivedAnswer": 4,
+    "answer": 3,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/16",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "그래픽은 그림이나 도형 등 시각적 표현을 포괄하며 사물의 움직임을 표현하는 기법으로 한정되지 않는다.",
+      "사운드는 음성이나 음악 및 효과음과 같은 청각 정보를 표현한다.",
+      "애니메이션은 컴퓨터 그래픽스 등으로 사물의 위치나 형태를 연속적으로 변화시켜 움직임을 표현한다.",
+      "비디오는 연속된 영상 정보를 담는 매체로 컴퓨터 그래픽스를 이용한 움직임의 제작 기법을 특정하지 않는다."
+    ],
+    "runtimeFingerprint": "99aed3b9579ef415750be8616e7871eabdc4f2802d1047d8cf6929ec32d557c6"
+  },
+  "d220171216-18": {
+    "fingerprint": "07d39ee932eb1661d80358cb748ade0f4ccea765efd753d56f3f7bc675d5d6d4",
+    "archivedAnswer": 4,
+    "answer": 2,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/18",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "Premiere는 영상 편집 소프트웨어이지만 Director는 대화형 멀티미디어 콘텐츠를 제작하는 저작 도구로 분류된다.",
+      "Premiere와 Vegas는 모두 영상 편집과 영상 작품 제작에 사용되는 비선형 편집 소프트웨어이다.",
+      "Vegas는 영상 편집 소프트웨어이지만 Flash는 주로 벡터 애니메이션과 대화형 콘텐츠를 제작하는 도구이다.",
+      "Flash는 애니메이션 제작 도구이고 Director는 멀티미디어 저작 도구이므로 두 제품 모두 전문 영상 편집 도구로 분류하기 어렵다."
+    ],
+    "runtimeFingerprint": "07d39ee932eb1661d80358cb748ade0f4ccea765efd753d56f3f7bc675d5d6d4"
+  },
+  "d220171216-21": {
+    "fingerprint": "1edb19d5518d68909f911ebfbfccacc6925919f19bd28208b820145f04d4390c",
+    "archivedAnswer": 3,
+    "answer": 1,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/21",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "네트워크는 분산된 컴퓨터와 장치를 서로 연결하여 데이터와 자원을 공유할 수 있도록 구성한 통신망이다.",
+      "프로토콜은 연결된 장치들이 정보를 주고받기 위해 따라야 하는 통신 규약이다.",
+      "인터페이스는 서로 다른 장치나 시스템이 상호작용하는 접점과 방식을 의미한다.",
+      "싱글사인온은 한 번의 인증으로 여러 시스템이나 서비스에 접근할 수 있게 하는 인증 방식이다."
+    ],
+    "runtimeFingerprint": "1edb19d5518d68909f911ebfbfccacc6925919f19bd28208b820145f04d4390c"
+  },
+  "d220171216-25": {
+    "fingerprint": "d5a55a10cfbfeb4eabd7ce86987f776f9a5b331bbde87e960bd9fbd2815f15a2",
+    "archivedAnswer": 2,
+    "answer": 1,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/25",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "ARPANET은 미국 국방부 산하 연구 기관이 구축한 초기 패킷 교환 네트워크로 인터넷의 시초로 평가된다.",
+      "TCP/IP는 서로 다른 네트워크 사이의 통신을 가능하게 하는 프로토콜 모음이다.",
+      "HTTP는 웹에서 클라이언트와 서버가 요청 및 응답을 주고받는 통신 규약이다.",
+      "WWW는 인터넷을 기반으로 하이퍼텍스트 문서와 자원을 연결하여 이용하는 정보 서비스이다."
+    ],
+    "runtimeFingerprint": "d5a55a10cfbfeb4eabd7ce86987f776f9a5b331bbde87e960bd9fbd2815f15a2"
+  },
+  "d220171216-27": {
+    "fingerprint": "72e68f4793b764b6c1f58cb20a82e843c307120b60b7d69381ad1e5fd4eff469",
+    "archivedAnswer": 1,
+    "answer": 4,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/27",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "1인 미디어는 개인이 직접 콘텐츠를 제작하고 다른 이용자에게 공유하는 소셜 네트워크 서비스의 활용 방식이다.",
+      "1인 커뮤니티는 개인의 프로필이나 공간을 중심으로 다른 이용자와 관계를 형성하는 소셜 네트워크 서비스의 형태이다.",
+      "친구관계 확장은 이용자들이 새로운 인맥을 형성하고 기존 관계를 넓히는 소셜 네트워크 서비스의 핵심 기능이다.",
+      "전자우편 서비스는 지정한 수신자의 주소로 메시지를 전달하는 기능이 중심이므로 인맥 형성과 관계망 공유를 중심으로 하는 서비스와의 연관성이 상대적으로 적다."
+    ],
+    "runtimeFingerprint": "72e68f4793b764b6c1f58cb20a82e843c307120b60b7d69381ad1e5fd4eff469"
+  },
+  "d220171216-28": {
+    "fingerprint": "a7217e357618a4c4c977db89732f58ceddabd24ebe5e79f1b9363567f5558cb8",
+    "archivedAnswer": 1,
+    "answer": 2,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/28",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "소셜미디어는 이용자 사이의 소통과 상호작용을 통해 사회적 관계를 형성하고 유지하도록 돕는다.",
+      "웹 2.0의 대표적인 가치는 개방·참여·공유이므로 이를 폐쇄·참여·고유로 설명한 부분이 잘못되었다.",
+      "소셜미디어에서는 이용자가 다른 사람의 콘텐츠를 소비하면서 직접 콘텐츠를 생산하고 공유할 수 있다.",
+      "소셜미디어는 소셜 네트워크 서비스와 블로그 및 위키 등 다양한 참여형 매체를 포괄하는 개념이다."
+    ],
+    "runtimeFingerprint": "a7217e357618a4c4c977db89732f58ceddabd24ebe5e79f1b9363567f5558cb8"
+  },
+  "d220171216-30": {
+    "fingerprint": "5bad0c8b51a225e1c0a2703012403830e8ce619b186492c54af4b1d8928f30f8",
+    "archivedAnswer": 4,
+    "answer": 1,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/30",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "Screncast/Screencast 철자 차이만 확인",
+    "choiceReasons": [
+      "미라캐스트는 Wi-Fi Direct를 이용해 모바일 기기의 화면과 소리를 호환되는 TV 등에 직접 무선으로 전송할 수 있는 표준이다.",
+      "더블캐스트는 모바일 기기와 TV 사이의 Wi-Fi 기반 직접 화면 전송 표준으로 통용되는 명칭이 아니다.",
+      "스크린캐스트는 일반적으로 화면의 동작을 녹화하여 영상으로 만드는 것을 뜻하며 특정 무선 화면 전송 표준을 지칭하지 않는다.",
+      "팟캐스팅은 인터넷을 통해 오디오나 영상 콘텐츠를 구독하고 수신할 수 있도록 배포하는 방식이다."
+    ],
+    "runtimeFingerprint": "5bad0c8b51a225e1c0a2703012403830e8ce619b186492c54af4b1d8928f30f8"
+  },
+  "d220171216-39": {
+    "fingerprint": "3e1c421140ad28a43604eae188e451820eaea71904d41e65b80f7fbc500b1d4b",
+    "archivedAnswer": 2,
+    "answer": 3,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/39",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "특허권은 산업상 이용할 수 있는 발명에 대해 인정되는 산업재산권이다.",
+      "실용신안권은 물품의 형상·구조 또는 조합에 관한 고안을 보호하는 산업재산권이다.",
+      "저작권은 인간의 사상이나 감정을 창작적으로 표현한 저작물을 보호하는 권리로 산업재산권과 구별된다.",
+      "상표권은 자기 상품을 타인의 상품과 구별하는 등록상표를 보호하는 산업재산권이다."
+    ],
+    "runtimeFingerprint": "3e1c421140ad28a43604eae188e451820eaea71904d41e65b80f7fbc500b1d4b"
+  },
+  "d220171216-40": {
+    "fingerprint": "540ee85c73dbb0baf9dbd0a500eb995dc1e7847ea38a81f886e03c3a1cd971e5",
+    "archivedAnswer": 3,
+    "answer": 4,
+    "sourceUrl": "https://gichulkok.com/diat-jeongbo-tongsin-sangsik/2017-9/40",
+    "archiveUrl": "https://www.comcbt.com/xe/webhaesul/9966304",
+    "officialAnswerAvailable": false,
+    "matchingNote": "지문과 선지 순서 및 내용 일치",
+    "choiceReasons": [
+      "특허법은 자연법칙을 이용한 기술적 사상의 창작인 발명을 보호하므로 제품의 외관 자체를 보호하는 일반적인 근거법이 아니다.",
+      "실용신안법은 물품의 형상·구조 또는 조합에 관한 기술적 고안을 보호하므로 외관의 미적 특징 자체를 보호하는 법과 구별된다.",
+      "저작권법은 일정한 요건을 갖춘 응용미술저작물도 보호할 수 있으나 제품 디자인 일반을 직접 대상으로 하는 법은 아니다.",
+      "디자인보호법은 물품의 형상·모양·색채 또는 그 결합으로 시각적 미감을 일으키는 디자인을 직접적인 보호 대상으로 삼는다."
+    ],
+    "runtimeFingerprint": "540ee85c73dbb0baf9dbd0a500eb995dc1e7847ea38a81f886e03c3a1cd971e5"
+  }
+}

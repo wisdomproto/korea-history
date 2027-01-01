@@ -43,6 +43,10 @@ export default function CbtQuestionCard({ question }: Props) {
         )}
       </header>
 
+      {question.reviewNotice && <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-slate-800">
+        <p>{question.reviewNotice.message}</p>
+        {question.reviewNotice.sourceUrl && <a href={question.reviewNotice.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold text-teal-800 underline">검수 근거 확인 ↗</a>}
+      </div>}
       {question.text && (
         <div className="text-base md:text-lg text-[var(--gc-ink)] leading-relaxed whitespace-pre-wrap">
           {question.text}

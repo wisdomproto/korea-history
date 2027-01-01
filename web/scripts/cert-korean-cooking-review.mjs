@@ -1,4 +1,5 @@
 import { supplementalCookingRows } from './cert-korean-cooking-supplement.mjs';
+import { individualCookingReview } from './cert-korean-cooking-individual.mjs';
 // Curated reusable theory drawn from terminology in historical Korean cooking papers.
 const theory = String.raw`
 황색포도상구균~황색\s*포도상구균|포도상구균|엔테로톡신|staphylococcus~황색포도상구균은 식품에서 내열성 장독소를 만들며, 이미 생성된 독소는 일반적인 재가열만으로 제거하기 어렵다. 손·상처를 통한 오염을 예방한다.~내열성 장독소~신경독소
@@ -219,11 +220,11 @@ visual('20120408:33','제조원가 계산','60,000원 + 100,000원 + 10,000원 +
 visual('20111009:45','선입선출법 계산','재고 10병은 27일 5병 × 3,500원 + 20일 5병 × 3,000원 = 32,500원.');
 visual('20131012:44','두부와 염류','새우젓국에서 두부를 끓인 기출에서는 부드러워지는 성질을 묻는다. 염 농도와 가열 조건은 응고 조직에 영향을 준다.');
 visual('20120722:12','열량 영양표시','과거 기출에서 열량을 5kcal 단위로 표시하는 기준을 묻는다. 해당 시점의 식품 표시기준을 확인한다.');
-visual('20111009:15','조리사 위생교육 기준','해당 기출의 위생교육 기관 및 주기는 개정 전후가 다를 수 있으므로 해당 시점 법령을 확인한다.');
+visual('20111009:15','조리사 위생교육 기준','2011년 당시 교육명령 권한자는 보건복지부장관, 집단급식소 조리사·영양사의 교육 주기는 2년이었다. 2013년 권한자가 식품의약품안전처장으로 바뀌었고 2021년 공포된 교육주기 개정은 2022년부터 1년으로 시행되었다. 저장된 답안은 이 시기별 조문과 일치하지 않는다.');
 visual('20110731:2','납 중독','납 노출은 빈혈과 신경계 장애 등과 관련된다. 도료·제련·배터리 등 관련 업종의 노출을 관리한다.');
 visual('20110731:17','단백질의 식품 기능','단백질의 기능에는 유화, 거품 형성, 젤화, 수화가 있다.');
 visual('20110731:37','식단 구성과 균형','콩밥, 된장국, 장조림, 달걀찜, 두부조림, 생선구이의 식단은 단백질 공급식품이 여러 개 겹친다.');
-visual('20110213:33','제조원가와 판매가격','제조원가 289,000원에 판매관리비 20%를 가산한 총원가는 346,800원이다. 기출 정답은 여기에 20%를 가산한 416,160원인데, 표의 판매가격 대비 이익률 표현과 계산식이 불일치한다.');
+visual('20110213:33','제조원가와 판매가격','제조원가 289,000원에 판매관리비 20%를 가산하면 판매원가 346,800원이다. 표에서 기대이익은 판매원가의 20%이므로 판매가격은 416,160원이다. 판매원가 기준 가산율과 판매가격 기준 이익률을 구분한다.');
 visual('20101003:18','안토시아닌의 pH 변화','기출의 대표 색은 산성 적색, 중성 자색, 알칼리성 청색이다. 실제 색은 색소 종류와 조건에 따라 달라진다.');
 visual('20101003:36 20060716:35','총원가 계산','150,000 + 50,000 + 100,000 + 20,000 + 5,000 + 100,000 + 10,000 = 435,000원.');
 visual('20100711:13','HACCP','원료부터 유통까지 위해요소를 분석하고 중요 단계에서 관리하는 식품안전관리인증기준이다.');
@@ -261,8 +262,15 @@ visual('20050130:36','조리 설비 배치','그림의 ㄷ자형 배치는 조�
 
 export function reviewKoreanCooking(papers) {
   const rows = {}, unresolved = [], audits = [];
+  const direct = individualCookingReview(papers);
   for (const paper of papers) {
     const output = rows[paper.exam_id] = [];
+    const individualRows = new Map();
+    for (const row of direct.rows[paper.exam_id] ?? []) {
+      const group = individualRows.get(row[0]) ?? [];
+      group.push(row);
+      individualRows.set(row[0], group);
+    }
     for (const question of paper.questions) {
       const fields = [[0, question.text], ...question.choices.map(choice => [choice.number + 1, choice.text])];
       const linked = new Set();
@@ -287,9 +295,14 @@ export function reviewKoreanCooking(papers) {
         row[1].forEach(bit=>linked.add(bit));
         matched=true;
       }
+      for (const row of individualRows.get(question.number) ?? []) {
+        output.push(row);
+        row[1].forEach(bit => linked.add(bit));
+        matched = true;
+      }
       if (!matched) unresolved.push(`${paper.exam_id}:${question.number}`);
       audits.push({id:`${paper.exam_id}:${question.number}`,covered:[...linked],missing:fields.filter(([bit,value]) => value && !linked.has(bit)).map(([bit]) => bit),images:(question.images?.length??0)+question.choices.reduce((sum,choice)=>sum+(choice.images?.length??0),0)});
     }
   }
-  return {rows,unresolved,audits};
+  return {rows,unresolved,audits,individual:direct};
 }

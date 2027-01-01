@@ -13,6 +13,12 @@ import { informationCraftManifest } from "./information-craft-exams";
 import { securityAssociateManifest } from "./security-associate-exams";
 import civilQuestionCorrections from "./civil-question-corrections.json";
 import accountingExamDates from "./accounting-exam-dates.json";
+import accountingReviewNotices from "./accounting-review-notices.json";
+import diatAnswerCorrections from "./diat-answer-corrections.json";
+import diatAdjudications from "../scripts/diat-adjudicated-review.json";
+import cookingReviewNotices from "./cooking-review-notices.json";
+import bakingReviewNotices from "../scripts/cert-baking-source-notices.json";
+import { createHash } from "node:crypto";
 
 const R2_PUBLIC_URL =
   process.env.R2_PUBLIC_URL || "https://pub-777d764118c647a2a715fb0b17072419.r2.dev";
@@ -64,6 +70,7 @@ export interface CbtQuestion {
   originalText?: string;
   answerSource?: string;
   sourceUrl?: string;
+  reviewNotice?: { message: string; sourceUrl?: string };
 }
 
 export interface CbtExamData {
@@ -153,7 +160,7 @@ function rewriteImageUrls(data: CbtExamData): CbtExamData {
  * CBT 시험 한 회차의 전체 문제.
  * 이미지 URL은 R2 미러로 자동 교체 (cbtbank.kr 403 차단 우회).
  */
-export async function getCbtExam(stem: string, examId: string): Promise<CbtExamData | null> {
+export async function getCbtExam(stem: string, examId: string, { archiveDiatSource = false, archiveSource = archiveDiatSource }: { archiveDiatSource?: boolean; archiveSource?: boolean } = {}): Promise<CbtExamData | null> {
   const local = estateExam(stem, examId) ?? nationalExam(stem, examId);
   if (local) return local;
   const url = buildUrl(stem, `exams/${examId}.json`);
@@ -165,6 +172,118 @@ export async function getCbtExam(stem: string, examId: string): Promise<CbtExamD
     }
     const data = correctExamDate((await res.json()) as CbtExamData);
     data.questions = data.questions.map(question => {
+      const diatCorrection = (diatAnswerCorrections as Record<string, {
+        runtimeFingerprint: string; archivedAnswer: number; answer: number;
+        choiceReasons: string[]; sourceUrl: string;
+      }>)[question.question_id];
+      if (diatCorrection && /^diat-/.test(stem) && !archiveSource) {
+        const fingerprint = createHash("sha256").update(JSON.stringify([question.text, question.images, question.choices, question.correct_answer])).digest("hex");
+        if (fingerprint === diatCorrection.runtimeFingerprint && question.correct_answer === diatCorrection.archivedAnswer) {
+          return {
+            ...question,
+            correct_answer: diatCorrection.answer,
+            choices: question.choices.map(choice => ({ ...choice, is_correct: choice.number === diatCorrection.answer })),
+            explanation: "보관 기출 정답 오류를 동일 지문·선지 대조와 개별 검수로 정정했습니다.\n" + diatCorrection.choiceReasons.map((reason, index) => "①②③④"[index] + " " + reason).join("\n"),
+            choiceReasons: diatCorrection.choiceReasons,
+            reviewNotice: { message: "보관 정답 오류를 동일 지문·선지 대조와 개별 검수로 정정했습니다. 공식 정답지는 확인하지 못했습니다.", sourceUrl: diatCorrection.sourceUrl },
+            answer_rate: null,
+          };
+        }
+      }
+      if (/^diat-/.test(stem) && !archiveSource) {
+        const adjudication = diatAdjudications.find(record =>
+          record.id.replace(":", "-") === question.question_id && !record.adjudication.startsWith("archived-key-supported"));
+        if (adjudication) {
+          const fingerprint = createHash("sha256").update(JSON.stringify([question.text, question.images?.map(rewriteImg) ?? null,
+            question.choices.map(choice => ({ ...choice, images: choice.images?.map(rewriteImg) ?? null })), question.correct_answer])).digest("hex");
+          if (fingerprint === adjudication.hash) {
+            return {
+              ...question,
+              answer_rate: null,
+              reviewNotice: { message: "출제 표현 또는 보관 정답에 모호함이 있어 학습·검수 참고용으로 확인하세요. " + adjudication.source_dates, sourceUrl: adjudication.sources[0] },
+              choiceReasons: adjudication.reasons,
+              explanation: adjudication.reasons.map((reason, index) => "①②③④"[index] + " " + reason).join("\n"),
+            };
+          }
+        }
+      }
+      if (/^전산(?:회계|세무)-[12]급$/.test(stem) && !archiveSource) {
+        const notice = (accountingReviewNotices as Record<string, {
+          fingerprint: string; archivedAnswer: number; message: string; sources: string[]; choiceReasons: string[];
+          adjudicatedAnswers: number[]; sourceReportedAnswers: number[]; conditionalAnswer?: number;
+        }>)[question.question_id];
+        if (notice && notice.archivedAnswer === question.correct_answer) {
+          const images = (values: CbtImage[] | null) => (values ?? []).map(value => value.local_path ?? value.url);
+          const fingerprint = createHash("sha256").update(JSON.stringify([
+            question.text, images(question.images),
+            question.choices.map(choice => [choice.number, choice.text, images(choice.images)]), question.correct_answer,
+          ])).digest("hex");
+          if (fingerprint === notice.fingerprint) {
+            const reported = notice.sourceReportedAnswers.length ? `원문 정답 처리 ${notice.sourceReportedAnswers.join("·")}번. ` : "";
+            const reviewed = notice.adjudicatedAnswers.length ? `검수 판단 ${notice.adjudicatedAnswers.join("·")}번. ` : "단일 정답을 확정하기 어려운 문항입니다. ";
+            return {
+              ...question,
+              answer_rate: null,
+              reviewNotice: { message: "기출 훈련에서는 제외했습니다. " + reported + reviewed + notice.message, sourceUrl: notice.sources[0] },
+              choiceReasons: notice.choiceReasons,
+              explanation: notice.choiceReasons.map((reason, index) => "①②③④"[index] + " " + reason).join("\n"),
+            };
+          }
+        }
+      }
+      if (stem === "한식조리기능사" && !archiveSource) {
+        const notice = (cookingReviewNotices as Record<string, {
+          fingerprint: string; archivedAnswer: number; message: string; sources: string[]; choiceReasons: string[];
+        }>)[question.question_id];
+        if (notice && notice.archivedAnswer === question.correct_answer) {
+          const images = (values: CbtImage[] | null) => (values ?? []).map(value => value.local_path ?? value.url);
+          const fingerprint=createHash("sha256").update(JSON.stringify([
+            question.text, images(question.images),
+            question.choices.map(choice => [choice.number, choice.text, images(choice.images)]), question.correct_answer,
+          ])).digest("hex");
+          if (fingerprint === notice.fingerprint) {
+            return {
+              ...question,
+              answer_rate: null,
+              reviewNotice: { message: notice.message, sourceUrl: notice.sources[0] },
+              choiceReasons: notice.choiceReasons,
+              explanation: notice.choiceReasons.map((reason, index) => "①②③④"[index] + " " + reason).join("\n"),
+            };
+          }
+        }
+      }
+      if ((stem === "제과기능사" || stem === "제빵기능사") && !archiveSource) {
+        const notice = (bakingReviewNotices as Record<string, {
+          fingerprint: string; sourceAnswer: number; clarification: string; choiceReasons: string[]; references: string[];
+          correctionEvidence?: { corroboratedChoices?: string[]; corroboratedAnswer?: number; corroboratedChoiceReasons?: string[] };
+        }>)[`${examId}:${question.number}`];
+        if (notice && question.correct_answer === notice.sourceAnswer) {
+          const fingerprint = createHash("sha256").update(JSON.stringify([question.text, question.choices.map(choice => choice.text ?? "")])).digest("hex");
+          if (fingerprint === notice.fingerprint) {
+            const corrected = notice.correctionEvidence;
+            if (corrected?.corroboratedChoices?.length === 4 && corrected.corroboratedAnswer && corrected.corroboratedChoiceReasons?.length === 4) {
+              const answer = corrected.corroboratedAnswer;
+              const reasons = corrected.corroboratedChoiceReasons;
+              return {
+                ...question,
+                correct_answer: answer,
+                choices: question.choices.map((choice, index) => ({ ...choice, text: corrected.corroboratedChoices![index], is_correct: choice.number === answer })),
+                choiceReasons: reasons,
+                explanation: reasons.map((reason, index) => "①②③④"[index] + " " + reason).join("\n"),
+                reviewNotice: { message: "복수의 동일 회차 자료와 개별 검수로 보관 선지를 정정했습니다.", sourceUrl: notice.references[0] },
+                answer_rate: null,
+              };
+            }
+            return {
+              ...question,
+              answer_rate: null,
+              reviewNotice: { message: notice.clarification, sourceUrl: notice.references[0] },
+              choiceReasons: notice.choiceReasons,
+              explanation: notice.choiceReasons.map((reason, index) => "①②③④"[index] + " " + reason).join("\n"),
+            };
+          }
+        }
+      }
       const correction = (civilQuestionCorrections as Record<string, {choices: CbtChoice[]; correct_answer: number; text?: string; images?: CbtImage[] | null}>)[question.question_id];
       return correction ? {...question, text: correction.text ?? question.text, images: correction.images === undefined ? question.images : correction.images, choices: correction.choices, correct_answer: correction.correct_answer} : question;
     });
