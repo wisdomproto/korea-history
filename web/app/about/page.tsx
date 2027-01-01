@@ -1,10 +1,11 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import { RecordHeader } from "@/components/StudyRecordUI";
 
 export const metadata: Metadata = {
-  title: "기출노트 소개 — 한능검 무료 기출문제 풀이 사이트",
+  title: "기출노트 소개 — 한능검·공무원·자격증 기출문제 학습 플랫폼",
   description:
-    "기출노트는 1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼입니다. 운영 동기, 콘텐츠 제작 원칙, 운영자 정보, 연락처를 안내합니다.",
+    "기출노트는 1인 개발자가 운영하는 한능검·공무원·자격증 학습 플랫폼입니다. 운영 동기, 콘텐츠 제작 원칙, 운영자 정보, 연락처를 안내합니다.",
   keywords: [
     "기출노트 소개",
     "기출노트 운영자",
@@ -14,11 +15,11 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "기출노트 소개 — 한능검 무료 기출문제 풀이 사이트",
+    title: "기출노트 소개 — 한능검·공무원·자격증 기출문제 학습 플랫폼",
     description: "1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼.",
     url: "/about",
     type: "profile",
-    siteName: "기출노트 한능검",
+    siteName: "기출노트",
   },
 };
 
@@ -34,7 +35,7 @@ export default function AboutPage() {
     inLanguage: "ko-KR",
     isPartOf: { "@id": `${SITE_URL}/#website` },
     description:
-      "기출노트는 1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼입니다.",
+      "기출노트는 1인 개발자가 운영하는 한능검·공무원·자격증 학습 플랫폼입니다.",
     mainEntity: {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
@@ -71,19 +72,8 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutJsonLd) }}
       />
 
-      {/* Header */}
-      <header className="mb-10 pb-6 border-b border-slate-200">
-        <p className="text-[11px] font-mono font-bold text-amber-700 uppercase tracking-wider mb-2">
-          About · 기출노트 소개
-        </p>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 leading-tight mb-3">
-          누구나 기출문제를 무료로 풀 수 있도록
-        </h1>
-        <p className="text-[15px] text-slate-600 leading-relaxed">
-          기출노트는 1인 개발자가 운영하는 한국사능력검정시험 학습 플랫폼입니다.
-          흩어져 있는 기출문제와 해설을 한곳에서 무료로 볼 수 있도록 만들었습니다.
-        </p>
-      </header>
+      <div className="mb-6"><RecordHeader eyebrow="기출노트 소개" title="누구나 기출문제를 무료로 풀 수 있도록" subtitle="한능검에서 시작해 공무원과 자격증까지 학습 자료를 제공하고 있습니다." action={{label:"시험 선택",href:"/"}}/></div>
+      <div className="exam-shelf !grid-cols-1 sm:!grid-cols-3 mb-8">{[["한능검","/한능검"],["9급 공무원","/9급-공무원"],["자격증","/certificates"]].map(([label,href])=><Link key={href} href={href} className="exam-sheet"><strong>{label}</strong><span aria-hidden>›</span></Link>)}</div>
 
       {/* Why we made this */}
       <section className="mb-10">

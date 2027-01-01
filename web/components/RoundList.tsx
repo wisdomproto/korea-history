@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { HomeIcon } from "./HomeIcons";
 import styles from "./round-list.module.css";
@@ -27,6 +27,7 @@ function dateLabel(date?: string) {
 }
 
 function RoundCard({ item }: { item: RoundListItem }) {
+  const [expanded,setExpanded]=useState(false);
   const date = dateLabel(item.date);
   const label = item.label || date || "기출문제";
   return <article className={styles.card}>
@@ -42,9 +43,9 @@ function RoundCard({ item }: { item: RoundListItem }) {
       </div>
       <span className={styles.start}><HomeIcon name="play" /> 풀기</span>
     </Link>
-    {!!item.quickLinks?.length && <details className={styles.quick}>
+    {!!item.quickLinks?.length && <details className={styles.quick} onToggle={event=>setExpanded(event.currentTarget.open)}>
       <summary>문제 번호로 이동</summary>
-      <div>{item.quickLinks.map(({number, href}) => <Link key={number} href={href} prefetch={false} aria-label={`${label} ${number}번 문제`}>{number}</Link>)}</div>
+      <div>{item.quickLinks.slice(0,expanded?item.quickLinks.length:10).map(({number, href}) => <Link key={number} href={href} prefetch={false} aria-label={`${label} ${number}번 문제`}>{number}</Link>)}</div>
     </details>}
   </article>;
 }
@@ -52,6 +53,15 @@ function RoundCard({ item }: { item: RoundListItem }) {
 export default function RoundList({ items }: { items: RoundListItem[] }) {
   const [year, setYear] = useState("");
   const [query, setQuery] = useState("");
+  useEffect(()=>{
+    const restore=()=>{const params=new URLSearchParams(location.search);setYear(params.get("year")??"");setQuery(params.get("q")??"");};
+    restore();window.addEventListener("popstate",restore);return ()=>window.removeEventListener("popstate",restore);
+  },[]);
+  function changeFilter(key:"q"|"year",value:string) {
+    const url=new URL(location.href);value?url.searchParams.set(key,value):url.searchParams.delete(key);
+    window.history.replaceState(null,"",url);
+    if(key==="q")setQuery(value);else setYear(value);
+  }
   const years = useMemo(() => [...new Set(items.map(yearOf).filter(Boolean))].sort((a, b) => b.localeCompare(a)), [items]);
   const visibleItems = useMemo(() => {
     const search = query.trim().toLowerCase().replace(/\s+/g, "");
@@ -71,9 +81,9 @@ export default function RoundList({ items }: { items: RoundListItem[] }) {
     <div className={styles.filters}>
       <label className={styles.search}>
         <svg aria-hidden="true" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
-        <input type="search" aria-label="회차 검색" placeholder={years.length ? "회차·시험일 검색" : "회차 검색"} value={query} onChange={event => setQuery(event.target.value)} />
+        <input type="search" aria-label="회차 검색" placeholder={years.length ? "회차·시험일 검색" : "회차 검색"} value={query} onChange={event => changeFilter("q",event.target.value)} />
       </label>
-      {!!years.length && <select aria-label="시험 연도" value={year} onChange={event => setYear(event.target.value)}>
+      {!!years.length && <select aria-label="시험 연도" value={year} onChange={event => changeFilter("year",event.target.value)}>
         <option value="">전체 연도</option>
         {years.map(value => <option key={value} value={value}>{value}년</option>)}
       </select>}

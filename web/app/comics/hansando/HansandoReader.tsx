@@ -101,7 +101,7 @@ export default function HansandoReader() {
   }
 
   return (
-    <main className={styles.reader}>
+    <div className={styles.reader}>
       <header className={styles.intro}>
         <p className={styles.eyebrow}>한국사 학습 만화 · 임진왜란</p>
         <h1>한산도 대첩</h1>
@@ -165,6 +165,6 @@ export default function HansandoReader() {
         </div>
       </section>
       <p className={styles.source}>만화의 대사는 학습용으로 재구성했습니다. <a href="https://contents.history.go.kr/front/hm/print.do?levelId=hm_079_0040&tabId=01&treeId=020105&whereStr=">사료로 본 한국사 · 이순신과 한산도 대첩</a></p>
-    </main>
+    </div>
   );
 }

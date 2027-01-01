@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { getAllKeywords } from "@/lib/data";
+import {RecordHeader} from "@/components/StudyRecordUI";
 import BreadCrumb from "@/components/BreadCrumb";
 import KeywordList from "./KeywordList";
 
@@ -29,10 +30,7 @@ export default function KeywordStudyPage() {
         ]}
       />
 
-      <h1 className="text-xl font-extrabold text-slate-900 mb-0.5">키워드별 풀기</h1>
-      <p className="text-slate-500 text-[13px] mb-4">
-        키워드를 선택하여 관련 문제를 풀어보세요 ({keywords.length.toLocaleString()}개)
-      </p>
+      <div className="mb-5"><RecordHeader title="키워드별 풀기" eyebrow="한능검" subtitle={`관련 기출을 골라 풀어보세요 · ${keywords.length.toLocaleString()}개 키워드`} action={{label:"전체 회차",href:"/exam"}}/></div>
 
       <KeywordList keywords={keywordsData} />
     </div>

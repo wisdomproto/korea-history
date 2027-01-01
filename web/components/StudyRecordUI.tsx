@@ -6,7 +6,7 @@ export function RecordHeader({title,subtitle,eyebrow,action,children}:{title:str
   return <header className={styles.header}>
     <div className={styles.copy}>
       <p>{eyebrow}</p><h1>{title}</h1>{subtitle&&<div className={styles.subtitle}>{subtitle}</div>}
-      <div className={styles.headerActions}>{action&&<Link href={action.href} className={styles.primary}><HomeIcon name="grid"/>{action.label}</Link>}{children}</div>
+      {(action||children)&&<div className={styles.headerActions}>{action&&<Link href={action.href} className={styles.primary}><HomeIcon name="grid"/>{action.label}</Link>}{children}</div>}
     </div>
     <div className={styles.buddy}><NotebookBuddy compact/></div>
   </header>;

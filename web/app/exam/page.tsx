@@ -25,7 +25,7 @@ export default function ExamListPage() {
     questionCount: questions.length,
     badge: exam.examType === "advanced" ? "심화" : "기본",
     href: `/exam/${exam.examNumber}/1`,
-    quickLinks: questions.filter(question => question.questionNumber <= 10).map(question => ({
+    quickLinks: questions.map(question => ({
       number: question.questionNumber,
       href: `/exam/${exam.examNumber}/${question.questionNumber}`,
     })),

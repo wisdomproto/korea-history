@@ -97,7 +97,7 @@ export default function MyRecord({label}:{label?:string} = {}) {
     const key=a.paperId??String(a.examId);counts[key]=(counts[key]??0)+1;return counts;
   },{})).sort((a,b)=>b[1]-a[1]);
   return <div className={styles.page}>
-    <RecordHeader title="내 학습 기록" eyebrow={label??(isHistory?"한능검":subjectSlug)} subtitle="풀이 기록과 정답률, 복습할 문제를 한 곳에서 확인하세요." action={{label:"기출 풀기",href:examPath}}>
+    <RecordHeader title="내 학습 기록" eyebrow={label??(isHistory?"한능검":subjectSlug)} subtitle="풀이 기록과 정답률, 복습할 문제를 한 곳에서 확인하세요." action={history.length>0||unresolvedCount>0?{label:"기출 풀기",href:examPath}:undefined}>
       {(history.length>0||wrongAnswers.length>0)&&<button onClick={reset} className={styles.danger}>기록 초기화</button>}
     </RecordHeader>
     <RecordMetrics items={[{label:"풀이한 회차",value:history.length},{label:"채점한 문항",value:answered},{label:"평균 정답률",value:stats?stats.avgPercentage+"%":"—"},{label:"미해결 오답",value:canReview?unresolvedCount:"—",tone:"wrong"}]}/>
@@ -115,7 +115,7 @@ export default function MyRecord({label}:{label?:string} = {}) {
     {canReview&&((isHistory&&(eraWeakness.length>0||categoryWeakness.length>0))||(!isHistory&&paperCounts.length>0))&&<section className={styles.panel}><h2>약점 분석</h2><div className={styles.grid}>
       {(isHistory?[{title:"시대별 오답",rows:eraWeakness.map(e=>[e.era,e.count] as [string,number])},{title:"유형별 오답",rows:categoryWeakness}]:[{title:"회차별 오답",rows:paperCounts.map(([id,count])=>[history.find(row=>row.paperId===id)?.paperLabel??id,count] as [string,number])}]).filter(group=>group.rows.length>0).map(group=><div className={styles.card} key={group.title}><h3 className="font-bold mb-3">{group.title}</h3>{group.rows.slice(0,5).map(([name,count])=><div key={name} className="mb-3"><div className="flex justify-between gap-2 text-sm mb-1"><span>{name}</span><strong className="text-rose-700 shrink-0">{count}문항</strong></div><div className={styles.bar}><span style={{width:`${count/group.rows[0][1]*100}%`,background:"#b33450"}}/></div></div>)}</div>)}
     </div></section>}
-    <div className={styles.actions}><Link className={styles.secondary} href={base+"/wrong-answers"}>오답노트 {canReview?`(${unresolvedCount})`:"· 이용권 확인"}</Link><Link className={styles.primary} href={examPath}>기출 풀기</Link></div>
+    <div className={styles.actions}><Link className={styles.secondary} href={base+"/wrong-answers"}>오답노트 {canReview?`(${unresolvedCount})`:"· 이용권 확인"}</Link></div>
     <StatisticsConsent settings/><PdfPromo/>
   </div>;
 }

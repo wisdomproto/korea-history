@@ -47,7 +47,7 @@ const IconPin = () => (
   </svg>
 );
 
-export default function PostDetail({ board, id }: { board: string; id: string }) {
+export default function PostDetail({ board, id, listHref }: { board: string; id: string; listHref:string }) {
   const router = useRouter();
   const [post, setPost] = useState<Post | null>(null);
   const [comments, setComments] = useState<Comment[]>([]);
@@ -152,7 +152,7 @@ export default function PostDetail({ board, id }: { board: string; id: string })
       });
       const data = await res.json();
       if (!res.ok) { setActionError(data.error || "삭제에 실패했습니다."); return; }
-      router.push(`/board?tab=${board}`);
+      router.push(listHref);
     } catch { setActionError("네트워크 오류가 발생했습니다."); }
     finally { setActionLoading(false); }
   };
@@ -236,14 +236,14 @@ export default function PostDetail({ board, id }: { board: string; id: string })
       <div className="py-20 text-center">
         <p className="text-4xl mb-3">😢</p>
         <p className="text-slate-400 mb-4">게시글을 찾을 수 없습니다.</p>
-        <Link href={`/board?tab=${board}`} className="text-emerald-600 font-semibold text-sm">목록으로 돌아가기</Link>
+        <Link href={listHref} className="text-emerald-600 font-semibold text-sm">목록으로 돌아가기</Link>
       </div>
     );
   }
 
   return (
     <div>
-      <BreadCrumb items={[{ label: "게시판", href: `/board?tab=${board}` }, { label: post.title }]} />
+      <BreadCrumb items={[{ label: "게시판", href: listHref }, { label: post.title }]} />
 
       {/* Post card */}
       <div className="mt-3 rounded-2xl border border-slate-200/80 bg-white overflow-hidden card-shadow">
@@ -385,7 +385,7 @@ export default function PostDetail({ board, id }: { board: string; id: string })
       {/* Back to list */}
       <div className="mt-4">
         <Link
-          href={`/board?tab=${board}`}
+          href={listHref}
           className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-500 hover:bg-slate-50 transition-colors"
         >
           <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>

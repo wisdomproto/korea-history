@@ -60,7 +60,7 @@ export default function ProgrammingCraftNotebook({study=programmingCraftStudy,un
   setPicked(answer);
   setScores(history=>({...history,[key]:answer===drill.answer}));
  };
- return <main className={styles.course}>
+ return <div className={styles.course}>
   <header data-study-intro className={styles.hero}>
    <div><p>국가기술자격 · 현행 출제기준</p><h1>{study.title}</h1><p>{study.basis}</p>
    <Link href={backHref}>{backLabel} ↗</Link></div>
@@ -106,5 +106,5 @@ export default function ProgrammingCraftNotebook({study=programmingCraftStudy,un
    </section>
   </div>
   <footer className={styles.sources}>{study.sources.map(source=><a key={source.url} href={source.url} target="_blank" rel="noreferrer">{source.label} ↗</a>)}</footer>
- </main>;
+ </div>;
 }

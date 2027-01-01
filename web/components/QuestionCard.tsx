@@ -342,23 +342,23 @@ export default function QuestionCard({
           {!hideRelatedNotes && relatedNotes && relatedNotes.length > 0 && (
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 px-1">
-                <div className="w-6 h-6 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-500 flex items-center justify-center shrink-0">
+                <div className="w-6 h-6 rounded-lg bg-[var(--gc-amber-soft)] text-[var(--gc-amber)] flex items-center justify-center shrink-0">
                   <GameIcon name="scroll"/>
                 </div>
-                <span className="text-sm font-bold text-slate-700">관련 요약노트</span>
+                <span className="text-sm font-bold text-[var(--gc-ink)]">관련 학습</span>
               </div>
               {relatedNotes.map((note) => (
                 <Link
                   key={note.id}
                   href={note.href ?? (note.id === IMJIN_NOTE && evidence ? evidence : `/notes/${note.id}`)}
                   onNavigate={note.id === IMJIN_NOTE && evidence ? rememberPosition : undefined}
-                  className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border border-emerald-200/60 bg-gradient-to-r from-emerald-50/80 to-teal-50/80 hover:from-emerald-100 hover:to-teal-100 transition-all group"
+                  className="flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border border-[var(--gc-hairline)] bg-[var(--gc-amber-soft)] hover:border-[var(--gc-amber)] transition-all group"
                 >
                   <div className="flex-1 min-w-0">
-                    <span className="text-sm font-semibold text-emerald-700 line-clamp-1">{note.title}</span>
-                    <span className="text-[11px] text-emerald-500 block">{note.eraLabel}</span>
+                    <span className="text-sm font-semibold text-[var(--gc-ink)] break-words">{note.title}</span>
+                    <span className="text-[11px] text-[var(--gc-subtle)] block">{note.eraLabel}</span>
                   </div>
-                  <svg className="w-4 h-4 text-emerald-400 shrink-0 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                  <svg className="w-4 h-4 text-[var(--gc-amber)] shrink-0 group-hover:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                   </svg>
                 </Link>

@@ -52,7 +52,7 @@ export default function NotesShell({
   }
 
   return (
-    <main className="bg-[var(--gc-bg)] min-h-[calc(100vh-68px)]">
+    <div className="bg-[var(--gc-bg)] min-h-[calc(100vh-68px)]">
       <div className="mx-auto max-w-[1200px] px-0 py-1 md:px-4">
         {/* Breadcrumbs */}
         {breadcrumb.length > 0 && (
@@ -213,7 +213,7 @@ export default function NotesShell({
           </div>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 

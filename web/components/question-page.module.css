@@ -17,9 +17,9 @@
 .navigator { display: flex; gap: 5px; align-items: center; min-width: 0; }
 .navigator button { width: 32px; height: 36px; border: 1px solid var(--gc-hairline); border-radius: 8px; font-size: 24px; font-weight: 650; color: var(--gc-amber); flex: none; background: white; }
 .numberStrip { display: flex; flex: 1; min-width: 0; gap: 5px; overflow-x: auto; scrollbar-width: thin; position: relative; padding: 3px 2px 6px; }
-.numberStrip a { display: flex; align-items: center; justify-content: center; flex: 0 0 37px; height: 37px; border-radius: 8px; background: var(--gc-bg); color: var(--gc-ink); border: 1px solid var(--gc-hairline); font-size: 13px; font-weight: 750; }
-.numberStrip a[data-answered=true] { background: #e3f6e9; color: #16634a; border-color: #badfc6; }
-.numberStrip a[aria-current=page] { background: var(--gc-amber); color: white; border-color: var(--gc-amber); }
+.numberStrip :is(a,button) { display: flex; align-items: center; justify-content: center; flex: 0 0 37px; height: 37px; border-radius: 8px; background: var(--gc-bg); color: var(--gc-ink); border: 1px solid var(--gc-hairline); font-size: 13px; font-weight: 750; }
+.numberStrip :is(a,button)[data-answered=true] { background: #e3f6e9; color: #16634a; border-color: #badfc6; }
+.numberStrip :is(a,button):is([aria-current=page],[aria-current=step]) { background: var(--gc-amber); color: white; border-color: var(--gc-amber); }
 .actions, .footer { display: flex; justify-content: space-between; gap: 8px; align-items: center; margin-top: 10px; }
 .actions > a, .actions > span, .footer > a, .footer > span { flex: 1; }
 .previous { background: white; }
@@ -27,7 +27,10 @@
 .disabled { background: var(--gc-bg); color: var(--gc-subtle); opacity: .55; }
 .share { flex: none; }
 .footer { padding: 12px; background: white; border: 1px solid var(--gc-hairline); border-radius: 15px; margin-top: 20px; }
-@media (hover:hover) { .rounds:hover, .previous:hover, .navigator button:hover, .numberStrip a:hover { border-color: var(--gc-amber); } .next:hover { opacity: .88; } }
-@media (max-width:620px) { .header { padding: 14px 12px 12px; border-radius: 16px; margin: 10px 0 12px; } .titleText h1 { font-size: 25px; } .titleText p { font-size: 12px; } .rounds, .previous, .next, .disabled { font-size: 12px; padding: 7px 8px; min-height: 38px; } .navigator button { width: 26px; } .numberStrip a { flex-basis: 33px; height: 34px; } .actions { flex-wrap: wrap; } .share { order: 3; flex-basis: 100%; display: flex; justify-content: flex-end; } .footer { padding: 9px; gap: 5px; } }
+@media (hover:hover) { .rounds:hover, .previous:hover, .navigator button:hover, .numberStrip :is(a,button):hover { border-color: var(--gc-amber); } .next:hover { opacity: .88; } }
+@media (max-width:620px) { .header { padding: 14px 12px 12px; border-radius: 16px; margin: 10px 0 12px; } .titleText h1 { font-size: 25px; } .titleText p { font-size: 12px; } .rounds, .previous, .next, .disabled { font-size: 12px; padding: 7px 8px; min-height: 38px; } .navigator button { width: 26px; } .numberStrip :is(a,button) { flex-basis: 33px; height: 34px; } .actions { flex-wrap: wrap; } .share { order: 3; flex-basis: 100%; display: flex; justify-content: flex-end; } .footer { padding: 9px; gap: 5px; } }
 
 .headerLinks{display:flex;flex-direction:column;gap:5px;flex:none}.headerLinks>a{min-height:34px}
+
+.navigator .numberStrip button {flex:0 0 37px;height:37px;font-size:13px;font-weight:750;width:auto;padding:0}
+@media(max-width:620px){.navigator .numberStrip button{flex-basis:33px;height:34px}}

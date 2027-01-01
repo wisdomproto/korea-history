@@ -160,6 +160,10 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
   const linkTo = (number:number) => `${baseUrl}/${number}${suffix}`;
   const resultHref = baseUrl + "/result";
   const nextAction = next!==undefined ? {href:linkTo(next),label:"다음 문제"} : {href:resultHref,label:"결과 보기"};
+  const conceptHref=(exam.slug!==generalAdmin || commonCivilFor(stem)) && poolFor(stem)
+    ? exam.routes.main+"/"+subject.slug+"/notes?view="+(isHistorySubject(subject.id)?"archive&mode=summary":"summary")+"&paper="+encodeURIComponent(examId)+"&no="+qNum
+    : undefined;
+  const studyLinks=conceptHref ? [{id:"question-concepts",title:"이 문항의 핵심 개념 · 빈칸 도전",eraLabel:subject.label,sectionId:"",href:conceptHref},...relatedNotes.filter(note=>note.href!==conceptHref)] : relatedNotes;
 
   return (
     <QuestionPageFrame list={listHref} finish={resultHref} prev={prev!==undefined?linkTo(prev):undefined} next={next!==undefined?linkTo(next):undefined}>
@@ -199,15 +203,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
           title={`${exam.shortLabel === subject.label ? subject.label : `${exam.shortLabel} · ${subject.label}`} · ${examData.date || meta?.label || examId}`} listHref={listHref} resultHref={resultHref} baseHref={baseUrl} numbers={numbers} suffix={suffix} scope={`cbt:${stem}:${examId}`}
           detail={old && old[1]!==qNum ? `원문 ${old[1]}번` : undefined} />
 
-        {(exam.slug!==generalAdmin || commonCivilFor(stem)) && poolFor(stem) && <Link prefetch={false}
-          href={exam.routes.main+"/"+subject.slug+"/notes?view="+(isHistorySubject(subject.id)?"archive&mode=summary":"summary")+"&paper="+encodeURIComponent(examId)+"&no="+qNum}
-          className="mb-4 inline-block rounded-xl bg-violet-50 p-3 text-sm font-bold text-violet-800">
-          이 문항의 개념 찾기 · 빈칸 도전 →
-        </Link>}
         {old && old[3].startsWith("공통 지문 누락") && <p>원본 데이터에 공통 지문이 빠져 있습니다.</p>}
-        {linked.length>0 && <div className="mb-4 flex flex-wrap gap-2">{relatedNotes.map(n=><Link key={n.id} prefetch={false} className="rounded-xl bg-violet-50 p-3 text-sm font-bold text-violet-800" href={n.href}>
-          관련 요약노트 · {n.title} →
-        </Link>)}</div>}
         {(() => {
           if (manual && relatedNotes.length && !relatedNotes[0].id.startsWith("auto-")) {
             return (
@@ -215,6 +211,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
                 question={question}
                 exam={adaptedExam}
                 relatedNotes={relatedNotes}
+                conceptHref={conceptHref}
                 noteSlug={manual.slug}
                 course={linked.length > 0}
                 notesIndexHref={`${exam.routes.main}/${subject.slug}/notes`}
@@ -226,7 +223,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
             <QuestionWithTracking key={question.statsKey} nextAction={nextAction}
               question={question}
               exam={adaptedExam}
-              relatedNotes={relatedNotes.length > 0 ? relatedNotes : undefined}
+              relatedNotes={studyLinks.length > 0 ? studyLinks : undefined}
             />
           );
         })()}

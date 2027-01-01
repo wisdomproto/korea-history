@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect,useState } from "react";
 import Link from "next/link";
 import styles from "@/app/home.module.css";
 
@@ -25,6 +25,15 @@ export default function HomeExamPicker({ exams, kind }: { exams: HomeExamEntry[]
   const [query, setQuery] = useState("");
   const [group, setGroup] = useState("");
   const [limit, setLimit] = useState(8);
+  useEffect(()=>{
+    const restore=()=>{const params=new URLSearchParams(location.search);setQuery(params.get(kind+"Q")??"");setGroup(params.get(kind+"Group")??"");setLimit(Math.max(8,Math.min(exams.length,Number(params.get(kind+"Limit"))||8)));};
+    restore();window.addEventListener("popstate",restore);return ()=>window.removeEventListener("popstate",restore);
+  },[kind,exams.length]);
+  function filter(nextQuery:string,nextGroup:string,nextLimit:number) {
+    const url=new URL(location.href);
+    [[kind+"Q",nextQuery],[kind+"Group",nextGroup],[kind+"Limit",nextLimit>8?String(nextLimit):""]].forEach(([key,value])=>value?url.searchParams.set(key,value):url.searchParams.delete(key));
+    window.history.replaceState(null,"",url);setQuery(nextQuery);setGroup(nextGroup);setLimit(nextLimit);
+  }
   const groups = [...new Set(exams.map(exam => exam.group))];
   const term = normalize(query);
   const matches = exams.filter(exam =>
@@ -39,10 +48,10 @@ export default function HomeExamPicker({ exams, kind }: { exams: HomeExamEntry[]
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
         <input type="search" aria-label={labels.search}
           placeholder={labels.placeholder}
-          value={query} onChange={event => { setQuery(event.target.value); setLimit(8); }}/>
+          value={query} onChange={event => filter(event.target.value,group,8)}/>
       </label>
       <select aria-label={labels.group} value={group}
-        onChange={event => {setGroup(event.target.value);setLimit(8);}}>
+        onChange={event => filter(query,event.target.value,8)}>
         <option value="">{labels.all}</option>
         {groups.map(value => <option key={value} value={value}>{value}</option>)}
       </select>
@@ -56,6 +65,6 @@ export default function HomeExamPicker({ exams, kind }: { exams: HomeExamEntry[]
       </Link>)}
     </div>
     {!ordered.length && <p className={styles.noResults}>일치하는 시험이 없어요. 다른 이름으로 검색해 보세요.</p>}
-    {ordered.length > limit && <button type="button" className={styles.moreExams} onClick={() => setLimit(value => value + 16)}>{labels.unit} 더 보기 <span>＋</span></button>}
+    {ordered.length > limit && <button type="button" className={styles.moreExams} onClick={() => filter(query,group,limit+16)}>{labels.unit} 더 보기 <span>＋</span></button>}
   </div>;
 }

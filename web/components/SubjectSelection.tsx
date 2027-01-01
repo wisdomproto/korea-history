@@ -106,6 +106,7 @@ export default async function SubjectSelection({exam}:{exam:ExamTypeWithSubjects
       <div><h2>시험 과목</h2><p>과목별 기출문제와 요약노트, 빈칸 도전을 골라 학습하세요.</p></div>
       <span>{fmt(ordinary.length+combined.reduce((sum,item)=>sum+item.sections.length,0))}개 과목</span>
     </div>
+    <div className={styles.mobileRecords}><Link href={exam.routes.main+"/wrong-answers"}><HomeIcon name="pencil"/> 전체 오답노트</Link><Link href={exam.routes.main+"/my-record"}><HomeIcon name="grid"/> 내 기록</Link></div>
     {!!ordinary.length && <div className={styles.grid}>{ordinary.map(({card})=><SubjectTile key={card.title} card={card}/>)}</div>}
     {combined.map(({card,sections,noteUrl})=><div key={card.title} className={styles.group}>
       <div className={styles.groupHeading}>

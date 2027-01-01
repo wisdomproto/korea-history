@@ -159,7 +159,7 @@ export default function RootLayout({
               {children}
             </main>
             <SideRails />
-            <Footer />
+            <Footer examNumbers={getAllExamNumbers()} />
           </div>
         </AuthProvider>
       </body>

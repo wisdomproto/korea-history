@@ -68,7 +68,7 @@ export default async function CbtRoundListPage({ params }: PageProps) {
 
   if (!stem || ref?.status !== "live") {
     return (
-      <main className="bg-[var(--gc-bg)] min-h-screen">
+      <div className="bg-[var(--gc-bg)] min-h-screen">
         <div className="mx-auto max-w-3xl px-5 py-16 text-center">
           <h1 className="font-serif-kr text-3xl font-black mb-4">{subject.label}</h1>
           <p className="text-[var(--gc-ink2)]">콘텐츠 준비중입니다.</p>
@@ -76,7 +76,7 @@ export default async function CbtRoundListPage({ params }: PageProps) {
             {exam.shortLabel}로 돌아가기
           </Link>
         </div>
-      </main>
+      </div>
     );
   }
 
@@ -84,12 +84,12 @@ export default async function CbtRoundListPage({ params }: PageProps) {
 
   if (!manifest) {
     return (
-      <main className="bg-[var(--gc-bg)] min-h-screen">
+      <div className="bg-[var(--gc-bg)] min-h-screen">
         <div className="mx-auto max-w-3xl px-5 py-16 text-center">
           <h1 className="font-serif-kr text-3xl font-black mb-4">{subject.label}</h1>
           <p className="text-[var(--gc-ink2)]">데이터를 불러오지 못했습니다.</p>
         </div>
-      </main>
+      </div>
     );
   }
 

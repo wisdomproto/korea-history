@@ -137,7 +137,7 @@ export default function PoolNotebook(props: Props) {
     return () => ac.abort();
   }, [pool, props.id, props.stem]);
   return (
-    <main className={`${shell.course} ${styles.wrap}`}>
+    <div className={`${shell.course} ${styles.wrap}`}>
       {scopedPool ? (
         <Book key={`${props.stem}:${activeSection}`} {...props} pool={scopedPool} visualCatalog={visuals.stem === props.stem ? visuals.catalog : {}} visualReady={visuals.stem === props.stem} certOptions={options} certSection={activeSection} selectCertSection={selectSection} />
       ) : error ? (
@@ -148,7 +148,7 @@ export default function PoolNotebook(props: Props) {
       ) : (
         <div className={shell.intro} data-study-intro data-screen-only><div><h1>{props.title} 요약노트</h1><p role="status">기출 개념을 불러오는 중…</p></div></div>
       )}
-    </main>
+    </div>
   );
 }
 

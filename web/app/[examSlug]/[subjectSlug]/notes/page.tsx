@@ -217,7 +217,7 @@ async function PerSubjectNotes({ params, searchParams }: PageProps) {
 
   // 매칭 안 됨 — 기존 placeholder
   return (
-    <main className="bg-[var(--gc-bg)] min-h-screen">
+    <div className="bg-[var(--gc-bg)] min-h-screen">
       <div className="mx-auto max-w-3xl px-5 py-16 text-center">
         <h1 className="font-serif-kr text-3xl md:text-4xl font-black mb-4 text-[var(--gc-ink)]">
           {subject.label} 요약노트
@@ -243,7 +243,7 @@ async function PerSubjectNotes({ params, searchParams }: PageProps) {
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 

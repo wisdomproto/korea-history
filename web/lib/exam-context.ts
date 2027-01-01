@@ -31,6 +31,8 @@ const LEGACY_OR_SITE_SEGMENTS = new Set([
   "account",
   "invite",
   "auth",
+  "blog",
+  "about",
 ]);
 
 // 서브 라우트 segment (실제 시험-과목이 아님). 두 번째 segment가 이거면 subject가 아님.
@@ -113,4 +115,9 @@ export function useCurrentSubjectSlug(): string {
 export function useIsHubRoute(): boolean {
   const pathname = usePathname();
   return pathname === "/" || pathname === "";
+}
+
+// Shared editorial, community and account routes have no active exam or subject.
+export function isSiteWideRoute(pathname: string): boolean {
+  return /^\/(blog|board|about|privacy|terms|login|account|invite|auth|admin)(\/|$)/.test(pathname);
 }

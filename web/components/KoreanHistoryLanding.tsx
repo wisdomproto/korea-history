@@ -8,9 +8,9 @@ import { HistorySection } from "./HomeCategorySections";
 import { contentOverview } from "@/lib/home-content";
 
 const shortcuts = [
-  ["play","사료 이미지 맞히기","사진을 보고 유물·유적 맞히기","/study/image-quiz"],
   ["quiz","맞춤형 학습","시대와 유형 선택","/study/custom"],
   ["pencil","빈칸 도전","삼국시대 왕 업적","/notes/s1-04?view=board"],
+  ["book","키워드별 학습","핵심 개념으로 기출 찾기","/study/keyword"],
   ["book","오답노트","틀린 문제 다시 풀기","/wrong-answers"],
   ["grid","내 기록","학습 성과 확인","/my-record"],
 ] as const;

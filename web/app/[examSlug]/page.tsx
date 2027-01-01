@@ -2,7 +2,6 @@ import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
 import { HomeIcon } from "@/components/HomeIcons";
 import SubjectSelection from "@/components/SubjectSelection";
-import { certificateSections } from "@/lib/cert-sections";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -22,7 +21,6 @@ import BreadCrumb from "@/components/BreadCrumb";
 import KoreanHistoryLanding from "@/components/KoreanHistoryLanding";
 import { CivilSection } from "@/components/HomeCategorySections";
 import { contentOverview } from "@/lib/home-content";
-import NationalPractice from "@/components/NationalPractice";
 import OtherExamsSection from "@/components/OtherExamsSection";
 import { getNoteForSubjectLabel } from "@/lib/civil-notes";
 
@@ -108,7 +106,7 @@ export default async function ExamSlugPage({ params }: PageProps) {
   const jsonLd = buildExamPageJsonLd(exam, category?.label ?? "시험", childExams);
 
   return (
-    <main className="bg-[var(--gc-bg)] min-h-screen">
+    <div className="bg-[var(--gc-bg)] min-h-screen">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -129,13 +127,12 @@ export default async function ExamSlugPage({ params }: PageProps) {
             <JobSeriesSection parentId={exam.id} />
             <JobSeriesCategoryGuide parentId={exam.id} />
             <KoreanHistoryHub exam={exam} />
-            <CommonSubjectsStrategy exam={exam} />
+            <details className="mt-6 rounded-2xl border border-[var(--gc-hairline)] bg-white p-4"><summary className="font-bold text-[var(--exam-dark)]">공통 과목 학습 안내</summary><CommonSubjectsStrategy exam={exam}/></details>
           </>
         ) : (
           <>
             <SubjectSelection exam={exam} />
-            {exam.id === "civil-9n-haengjeong" && <NationalPractice />}
-            {exam.category === "civil" && exam.id !== "civil-9n-haengjeong" && <SubjectStrategyByJobSeries exam={exam} />}
+            {exam.category === "civil" && exam.id !== "civil-9n-haengjeong" && <details className="mt-6 rounded-2xl border border-[var(--gc-hairline)] bg-white p-4"><summary className="font-bold text-[var(--exam-dark)]">과목별 학습 안내</summary><SubjectStrategyByJobSeries exam={exam}/></details>}
           </>
         )}
 
@@ -162,8 +159,8 @@ export default async function ExamSlugPage({ params }: PageProps) {
         </>}
       </div>
 
-      <OtherExamsSection currentExamId={exam.id} />
-    </main>
+      <OtherExamsSection />
+    </div>
   );
 }
 
@@ -183,23 +180,10 @@ function ExamHero({
   const subjects = [...exam.subjects.required,...exam.subjects.selectable];
   const first = subjects.find(s=>s.status==="live" && s.subject.id !== "korean-history");
   const single = subjects.length === 1 ? first : undefined;
-  const url = first && `${exam.routes.main}/${first.subject.slug}`;
-  const actions: NonNullable<Parameters<typeof ExamCover>[0]["actions"]> = [];
-  if (exam.isContainer) {
-    actions.push({label:"직렬 선택",href:"#exam-subjects",icon:"grid"});
-    if (exam.id==="civil-9-national") actions.push({label:"일반행정 기출",href:"/9급-국가직-일반행정",icon:"quiz"});
-  } else if (single && url) {
-    const sectionCount = certificateSections(single.stem ?? single.subject.questionPool?.stem ?? "").length;
-    if (sectionCount > 1) actions.push({label:"과목 선택",href:"#exam-subjects",icon:"grid"});
-    actions.push({label:"회차별 기출",href:url+"/exam",icon:"quiz"});
-    if (poolFor(single.stem??single.subject.questionPool?.stem) || getNoteForSubjectLabel(single.subject.label)) actions.push({label:"요약노트",href:url+"/notes"+(sectionCount > 1 ? "?section=all&view=summary" : ""),icon:"note"});
-    actions.push({label:"오답노트",href:url+"/wrong-answers",icon:"pencil"});
-  } else if (subjects.length) {
-    actions.push({label:"과목 선택",href:"#exam-subjects",icon:"grid"});
-    if (exam.id==="civil-9n-haengjeong") actions.push({label:"최신 기출",href:"#national-practice",icon:"quiz"});
-  }
-  if (civil) actions.push({label:"공무원 노트",href:"/civil-notes",icon:"note"});
-  if (exam.category==="cert") actions.push({label:"자격증 찾기",href:"/certificates",icon:"grid"});
+  const actions: NonNullable<Parameters<typeof ExamCover>[0]["actions"]> = (exam.isContainer?getJobSeriesChildren(exam.id).length:subjects.length) ? [
+    {label:exam.isContainer ? "직렬 선택" : "과목 선택",href:"#exam-subjects",icon:"grid"},
+  ] : [];
+  if (exam.isContainer && exam.id==="civil-9-national") actions.push({label:"일반행정직",href:"/9급-국가직-일반행정",icon:"quiz"});
   return <>
     <ExamCover theme={civil?"civil":"cert"} title={exam.label}
       tag={civil ? "공무원 시험" : exam.category==="cert" ? "자격증 시험" : "시험별 학습"}

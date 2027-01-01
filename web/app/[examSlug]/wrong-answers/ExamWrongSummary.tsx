@@ -41,10 +41,11 @@ export default function ExamWrongSummary({
 
   useEffect(() => {
     const enriched = subjects.map<SubjectWithCounts>((s) => {
-      const all = getWrongAnswers(exam.slug, s.slug);
+      const scope=s.id==="korean-history"?"한능검":exam.slug;
+      const all = getWrongAnswers(scope, s.slug);
       return {
         ...s,
-        local: guestReviewCount(exam.slug,s.slug),
+        local: guestReviewCount(scope,s.slug),
         total: all.length,
         unresolved: all.filter((a) => !a.resolved).length,
       };
@@ -61,8 +62,8 @@ export default function ExamWrongSummary({
     <ReviewStatus/>
     {mounted&&<>
       <RecordMetrics items={[{label:"전체 오답",value:withCounts.reduce((sum,s)=>sum+s.total,0)},{label:"미해결",value:withCounts.reduce((sum,s)=>sum+s.unresolved,0),tone:"wrong"},{label:"해결",value:withCounts.reduce((sum,s)=>sum+s.total-s.unresolved,0),tone:"correct"}]}/>
-      {!withData.length&&<RecordEmpty title="아직 오답 기록이 없어요" href={exam.routesMain+"#exam-subjects"} label="과목 선택"/>}
-      {!!withCounts.length&&<section className={styles.panel}><h2>과목별 오답</h2><div className={styles.grid}>{[...withData,...empty].map(s=><Link key={s.id} href={`${exam.routesMain}/${encodeURIComponent(s.slug)}/wrong-answers`} className={`${styles.card} ${styles.recordLink}`}><strong>{s.label}</strong><span>{s.local?`가져오기 ${s.local}개`:`미해결 ${s.unresolved} · 해결 ${s.total-s.unresolved}`}</span><span>오답노트 보기 ›</span></Link>)}</div></section>}
+      {!withCounts.length&&<RecordEmpty title="아직 오답 기록이 없어요" href={exam.routesMain+"#exam-subjects"} label="과목 선택"/>}
+      {!!withCounts.length&&<section className={styles.panel}><h2>과목별 오답</h2><div className={styles.grid}>{[...withData,...empty].map(s=><Link key={s.id} href={s.id==="korean-history"?"/wrong-answers":`${exam.routesMain}/${encodeURIComponent(s.slug)}/wrong-answers`} className={`${styles.card} ${styles.recordLink}`}><strong>{s.label}{s.id==="korean-history"?" · 한능검 공통":""}</strong><span>{s.local?`가져오기 ${s.local}개`:`미해결 ${s.unresolved} · 해결 ${s.total-s.unresolved}`}</span><span>오답노트 보기 ›</span></Link>)}</div></section>}
     </>}
     <PdfPromo/>
   </div>;

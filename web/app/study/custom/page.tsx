@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import { getEraCategoryCounts } from "@/lib/data";
+import {RecordHeader} from "@/components/StudyRecordUI";
 import BreadCrumb from "@/components/BreadCrumb";
 import CustomSelector from "./CustomSelector";
 
@@ -34,10 +35,7 @@ export default function CustomStudyPage() {
         ]}
       />
 
-      <h1 className="text-xl font-extrabold text-slate-900 mb-0.5">맞춤형 학습</h1>
-      <p className="text-slate-500 text-[13px] mb-4">
-        시대와 유형을 선택하여 집중 학습하세요
-      </p>
+      <div className="mb-5"><RecordHeader title="맞춤형 학습" eyebrow="한능검" subtitle="시대와 유형을 선택하여 집중 학습하세요." action={{label:"전체 회차",href:"/exam"}}/></div>
 
       <CustomSelector
         eras={data.eras}

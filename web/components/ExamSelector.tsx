@@ -35,14 +35,16 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
     const handler = (e: MouseEvent) => {
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     };
+    const closeOnEscape = (event: KeyboardEvent) => {if (event.key === "Escape") setOpen(false);};
     document.addEventListener("mousedown", handler);
-    return () => document.removeEventListener("mousedown", handler);
+    document.addEventListener("keydown", closeOnEscape);
+    return () => {document.removeEventListener("mousedown", handler);document.removeEventListener("keydown",closeOnEscape);};
   }, [open]);
 
   // 자동 펼침: 현재 시험 카테고리 + 시험은 펼친 상태로 시작
   useEffect(() => {
     if (open && current) {
-      setExpanded((prev) => new Set([...prev, current.category, current.id]));
+      setExpanded((prev) => new Set([...prev, current.category, current.id, ...(current.parentExamId ? [current.parentExamId] : [])]));
     }
   }, [open, current]);
 
@@ -120,8 +122,8 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
 
       {open && (
         <div
-          className="absolute -left-24 sm:left-0 mt-2 w-[min(320px,90vw)] sm:w-[380px] max-h-[75vh] overflow-y-auto rounded-2xl border border-[var(--gc-hairline)] bg-white shadow-xl z-50"
-          role="menu"
+          className="fixed left-2 right-2 top-[68px] sm:absolute sm:left-0 sm:right-auto sm:top-auto sm:mt-2 sm:w-[min(380px,90vw)] max-h-[75dvh] overflow-y-auto rounded-2xl border border-[var(--gc-hairline)] bg-white shadow-xl z-50"
+          role="navigation" aria-label="시험 선택 목록"
         >
           <div className="p-2">
             <Link
@@ -145,7 +147,7 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
                 <div key={categoryId}>
                   <button
                     type="button"
-                    onClick={() => toggleNode(categoryId)}
+                    onClick={() => toggleNode(categoryId)} aria-expanded={isCatOpen}
                     className="w-full flex items-center gap-1.5 px-2 py-1.5 text-[11px] font-mono uppercase tracking-wider text-[var(--gc-ink2)] hover:text-[var(--gc-ink)] hover:bg-[var(--gc-bg)] rounded-md"
                   >
                     <span className="text-[10px] w-3">{isCatOpen ? "▾" : "▸"}</span>
@@ -180,7 +182,7 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
                               {isExpandable ? (
                                 <button
                                   type="button"
-                                  onClick={() => toggleNode(exam.id)}
+                                  onClick={() => toggleNode(exam.id)} aria-expanded={isExamOpen}
                                   className="flex items-center gap-1 px-1.5 py-1 text-[10px] text-[var(--gc-ink2)] hover:text-[var(--gc-ink)] rounded"
                                   aria-label={isExamOpen ? "접기" : "펼치기"}
                                 >

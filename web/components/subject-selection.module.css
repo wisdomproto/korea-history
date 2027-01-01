@@ -5,3 +5,6 @@
 @media(hover:hover){.card:hover{border-color:var(--gc-amber);box-shadow:0 5px 15px #233e7a15}.action:not([data-disabled=true]):hover,.groupLinks a:hover{border-color:var(--gc-amber);box-shadow:0 2px 6px #233e7a12}}
 @media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.panel{padding:16px 13px 19px;border-radius:18px}.heading h2{font-size:23px}.heading p{font-size:12px}.heading>span{padding:6px 8px;font-size:11px}.grid{grid-template-columns:1fr;gap:9px}.card{padding:12px}.cardHeading{min-height:35px;margin-bottom:9px}.icon{width:33px;height:33px}.icon svg{width:18px;height:18px}.cardTitle h3{font-size:16px}.action{min-height:59px}.groupHeading{align-items:flex-start;flex-direction:column;padding:10px}.groupLinks{justify-content:flex-start}.groupLinks a{font-size:11px;padding:7px}.groupHeading h3{font-size:16px}.caption{font-size:11px}}
+
+.mobileRecords{display:none}
+@media(max-width:1023px){.mobileRecords{display:flex;gap:8px;margin:-3px 0 15px}.mobileRecords a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;border:1px solid var(--gc-hairline);border-radius:10px;padding:9px;color:var(--gc-amber);background:var(--gc-amber-soft);font-size:13px;font-weight:750}.mobileRecords svg{width:16px;height:16px}}

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Post } from "@/lib/supabase";
+import {RecordHeader,recordStyles as styles} from "@/components/StudyRecordUI";
 
 const TABS = [
   { id: "notice", label: "공지", icon: "📢", color: "text-amber-600", bg: "bg-amber-50" },
@@ -28,60 +29,43 @@ function formatDate(dateStr: string) {
 export default function BoardTabs() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const initialTab = searchParams.get("tab") || "notice";
+  const activeTab=TABS.find(tab=>tab.id===searchParams.get("tab"))?.id??"notice";
+  const requestedPage=Number(searchParams.get("page"));
+  const page=Number.isFinite(requestedPage)?Math.max(1,Math.floor(requestedPage)):1;
+  const searchQuery=searchParams.get("q")??"";
+  const [posts,setPosts]=useState<Post[]>([]);
+  const [loading,setLoading]=useState(true);
+  const [failed,setFailed]=useState(false);
+  const [retry,setRetry]=useState(0);
+  const [totalPages,setTotalPages]=useState(1);
+  const [total,setTotal]=useState(0);
+  const [searchInput,setSearchInput]=useState(searchQuery);
+  useEffect(()=>setSearchInput(searchQuery),[searchQuery,activeTab]);
 
-  const [activeTab, setActiveTab] = useState(initialTab);
-  const [posts, setPosts] = useState<Post[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
-  const [total, setTotal] = useState(0);
+  function boardUrl(tab:string,p:number,search:string) {
+    const params=new URLSearchParams({tab});
+    if(p>1)params.set("page",String(p));
+    if(search)params.set("q",search);
+    return "/board?"+params.toString();
+  }
+  const currentList=boardUrl(activeTab,page,searchQuery);
+  useEffect(()=>{
+    const controller=new AbortController();
+    setLoading(true);setFailed(false);
+    const params=new URLSearchParams({page:String(page)});
+    if(searchQuery)params.set("search",searchQuery);
+    fetch(`/api/board/${activeTab}?${params}`,{signal:controller.signal})
+      .then(res=>{if(!res.ok)throw Error();return res.json()})
+      .then(data=>{if(controller.signal.aborted)return;setPosts(data.posts||[]);setTotalPages(data.totalPages||1);setTotal(data.total||0);})
+      .catch(()=>{if(!controller.signal.aborted){setPosts([]);setTotal(0);setTotalPages(1);setFailed(true);}})
+      .finally(()=>{if(!controller.signal.aborted)setLoading(false)});
+    return ()=>controller.abort();
+  },[activeTab,page,searchQuery,retry]);
 
-  // Search
-  const [searchInput, setSearchInput] = useState("");
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const fetchPosts = (tab: string, p: number, search: string) => {
-    setLoading(true);
-    const params = new URLSearchParams({ page: String(p) });
-    if (search) params.set("search", search);
-    fetch(`/api/board/${tab}?${params}`)
-      .then((r) => r.json())
-      .then((data) => {
-        setPosts(data.posts || []);
-        setTotalPages(data.totalPages || 1);
-        setTotal(data.total || 0);
-      })
-      .catch(() => setPosts([]))
-      .finally(() => setLoading(false));
-  };
-
-  useEffect(() => {
-    setPage(1);
-    setSearchInput("");
-    setSearchQuery("");
-    fetchPosts(activeTab, 1, "");
-  }, [activeTab]);
-
-  useEffect(() => {
-    fetchPosts(activeTab, page, searchQuery);
-  }, [page, searchQuery]);
-
-  const handleTabChange = (tab: string) => {
-    setActiveTab(tab);
-    router.replace(`/board?tab=${tab}`, { scroll: false });
-  };
-
-  const handleSearch = () => {
-    setPage(1);
-    setSearchQuery(searchInput);
-  };
-
-  const clearSearch = () => {
-    setSearchInput("");
-    setSearchQuery("");
-    setPage(1);
-  };
+  const handleTabChange=(tab:string)=>router.push(boardUrl(tab,1,""),{scroll:false});
+  const handleSearch=()=>router.push(boardUrl(activeTab,1,searchInput.trim()),{scroll:false});
+  const clearSearch=()=>{setSearchInput("");router.push(boardUrl(activeTab,1,""),{scroll:false});};
+  const setPage=(next:number|((current:number)=>number))=>router.push(boardUrl(activeTab,typeof next==="function"?next(page):next,searchQuery),{scroll:false});
 
   const [showAdminModal, setShowAdminModal] = useState(false);
   const [adminPw, setAdminPw] = useState("");
@@ -108,28 +92,15 @@ export default function BoardTabs() {
 
   return (
     <div>
-      {/* Header */}
-      <div className="flex items-center gap-3 mb-6">
-        <svg className="w-6 h-6 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-        </svg>
-        <div>
-          <h1 className="text-2xl font-extrabold text-gray-900">게시판</h1>
-          <p className="text-sm text-gray-400">한국사능력검정시험 학습 커뮤니티</p>
-        </div>
-      </div>
+      <div className="mb-5"><RecordHeader eyebrow="기출노트 커뮤니티" title="게시판" subtitle="공지사항, 자유 게시판, 서비스 개선 건의"/></div>
 
       {/* Tabs */}
-      <div className="flex gap-1.5 rounded-2xl bg-gray-100 p-1.5 mb-4">
+      <div className={styles.tabs+" mb-4"} role="group" aria-label="게시판 선택">
         {TABS.map((tab) => (
           <button
             key={tab.id}
             onClick={() => handleTabChange(tab.id)}
-            className={`flex-1 flex items-center justify-center gap-1.5 rounded-xl py-2.5 text-[13px] font-bold transition-all ${
-              activeTab === tab.id
-                ? "bg-white text-gray-800 shadow-sm"
-                : "text-gray-400 hover:text-gray-600"
-            }`}
+            className={styles.tab+" flex items-center justify-center gap-1.5"} aria-pressed={activeTab===tab.id}
           >
             <span>{tab.icon}</span>
             <span>{tab.label}</span>
@@ -148,8 +119,8 @@ export default function BoardTabs() {
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
             onKeyDown={(e) => e.key === "Enter" && handleSearch()}
-            placeholder="제목, 내용, 닉네임 검색"
-            className="w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 py-2.5 text-sm text-gray-700 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-emerald-100 focus:border-emerald-300 transition-colors"
+            aria-label="게시글 검색" placeholder="제목, 내용, 닉네임 검색"
+            className="w-full rounded-xl border border-gray-200 bg-white pl-9 pr-3 py-2.5 text-sm text-gray-700 placeholder:text-gray-300 focus:outline-none focus:ring-2 focus:ring-[var(--gc-amber-soft)] focus:border-[var(--gc-amber)] transition-colors"
           />
           {searchQuery && (
             <button onClick={clearSearch} className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-slate-500">
@@ -161,7 +132,7 @@ export default function BoardTabs() {
         </div>
         <button
           onClick={handleSearch}
-          className="rounded-xl bg-gray-100 px-4 py-2.5 text-sm font-semibold text-gray-500 hover:bg-gray-200 transition-colors shrink-0"
+          className={styles.secondary+" shrink-0"}
         >
           검색
         </button>
@@ -174,7 +145,7 @@ export default function BoardTabs() {
         </span>
         <button
           onClick={handleWriteClick}
-          className="flex items-center gap-1 rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-emerald-700 transition-colors"
+          className={styles.primary+" flex items-center gap-1"}
         >
           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -188,20 +159,15 @@ export default function BoardTabs() {
         <div className="py-16 text-center">
           <div className="inline-block w-6 h-6 border-2 border-emerald-200 border-t-emerald-500 rounded-full animate-spin" />
         </div>
+      ) : failed ? (
+        <div className={styles.empty}><h2>게시글을 불러오지 못했어요</h2><button className={styles.primary} onClick={()=>setRetry(value=>value+1)}>다시 시도</button></div>
       ) : posts.length === 0 ? (
         <div className="py-16 text-center">
           <p className="text-4xl mb-3">{searchQuery ? "🔍" : activeTabInfo.icon}</p>
           <p className="text-sm text-slate-400">
             {searchQuery ? "검색 결과가 없습니다." : "아직 게시글이 없습니다."}
           </p>
-          {!searchQuery && (
-            <Link
-              href={`/board/${activeTab}/write`}
-              className="inline-block mt-3 text-sm font-semibold text-emerald-600 hover:text-emerald-700"
-            >
-              첫 번째 글을 작성해보세요
-            </Link>
-          )}
+
         </div>
       ) : (
         <>
@@ -219,11 +185,11 @@ export default function BoardTabs() {
           </div>
 
           {/* Post rows */}
-          <div className="divide-y divide-slate-100">
+          <div className="divide-y divide-slate-100 rounded-2xl overflow-hidden border border-[var(--gc-hairline)] bg-white card-shadow">
             {posts.map((post) => (
               <Link
                 key={post.id}
-                href={`/board/${activeTab}/${post.id}`}
+                href={`/board/${activeTab}/${post.id}?return=${encodeURIComponent(currentList)}`}
                 className={`block px-4 py-3 hover:bg-slate-50/80 transition-colors ${post.pinned ? "bg-amber-50/30" : ""}`}
               >
                 {/* Desktop — table row */}

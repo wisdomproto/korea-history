@@ -1,6 +1,5 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import BoardList from "./BoardList";
+import { notFound, redirect } from "next/navigation";
 
 const BOARD_META: Record<string, { label: string; description: string }> = {
   free: { label: "자유 게시판", description: "자유롭게 이야기를 나눠보세요" },
@@ -10,6 +9,7 @@ const BOARD_META: Record<string, { label: string; description: string }> = {
 
 interface Props {
   params: Promise<{ board: string }>;
+  searchParams: Promise<{page?:string;q?:string;search?:string}>;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -19,17 +19,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${meta.label} - 기출노트 한능검`,
     description: meta.description,
-    alternates: { canonical: `/board/${board}` },
+    alternates: { canonical: `/board?tab=${board}` },
   };
 }
 
-export default async function BoardPage({ params }: Props) {
+export default async function BoardPage({ params, searchParams }: Props) {
   const { board } = await params;
   if (!BOARD_META[board]) notFound();
-
-  const meta = BOARD_META[board];
-
-  return (
-    <BoardList board={board} label={meta.label} description={meta.description} />
-  );
+  const query=await searchParams;
+  const next=new URLSearchParams({tab:board});
+  if(query.page)next.set("page",query.page);
+  if(query.q||query.search)next.set("q",query.q??query.search??"");
+  redirect("/board?"+next.toString());
 }

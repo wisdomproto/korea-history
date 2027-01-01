@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useAccount } from "@/components/AuthProvider";
 import Link from "next/link";
@@ -9,6 +9,8 @@ import QuestionCard, { type RelatedNoteLink } from "@/components/QuestionCard";
 import type { Question } from "@/lib/types";
 import { handleAnswerResult } from "@/lib/wrong-answers";
 import { useCurrentExamSlug, useCurrentSubjectSlug } from "@/lib/exam-context";
+import { RecordHeader, RecordMetrics, recordStyles } from "@/components/StudyRecordUI";
+import styles from "@/components/question-page.module.css";
 import { readStudyProgress, STUDY_PROGRESS_KEY, type StudySessionData } from "@/lib/study-progress";
 
 interface StudyQuestion extends Question {
@@ -29,6 +31,8 @@ export default function StudySession() {
   const [title, setTitle] = useState("학습");
   const [answers, setAnswers] = useState<Record<number, number>>({});
   const [sessionData, setSessionData] = useState<StudySessionData | null>(null);
+  const [finished,setFinished]=useState(false);
+  const strip=useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const saved = new URLSearchParams(window.location.search).get("resume") === "1" ? readStudyProgress() : null;
@@ -38,7 +42,8 @@ export default function StudySession() {
       return;
     }
 
-    const session: StudySessionData = JSON.parse(raw);
+    let session: StudySessionData;
+    try {session=JSON.parse(raw);if(!Array.isArray(session.ids))throw Error();}catch{router.replace("/study");return;}
     setTitle(session.title);
     setSessionData(session);
     setAnswers(saved?.answers || {});
@@ -69,6 +74,8 @@ export default function StudySession() {
     if (loading || !sessionData || !questions.length) return;
     localStorage.setItem(STUDY_PROGRESS_KEY, JSON.stringify({session:sessionData,currentQuestionId:questions[current]?.id,answers}));
   }, [loading,sessionData,questions,current,answers]);
+
+  useEffect(()=>{const selected=strip.current?.querySelector<HTMLElement>("[aria-current=step]");if(selected&&strip.current)strip.current.scrollTo({left:selected.offsetLeft-strip.current.clientWidth/2+selected.clientWidth/2,behavior:"instant"});},[current,loading]);
 
   if (sessionData?.reviewOwner !== undefined && (account.loading || (sessionData.reviewOwner === null
     ? !account.preview || !!account.user
@@ -122,69 +129,32 @@ export default function StudySession() {
   const progress = questions.filter(q => answers[q.id] !== undefined).length;
   const total = questions.length;
 
+  const returnHref=sessionData?.reviewOwner!==undefined?"/wrong-answers":"/study";
+  if(finished){
+    const correct=questions.filter(q=>(q.acceptedAnswers??[q.correctAnswer]).includes(answers[q.id])).length;
+    return <div className={recordStyles.page}>
+      <RecordHeader eyebrow="한능검 · 맞춤 학습" title={`${title} 결과`} subtitle={`${progress}문항 채점 · ${total-progress}문항 미풀이`} action={{label:"학습 선택",href:returnHref}}/>
+      <RecordMetrics items={[{label:"풀이한 문항",value:`${progress} / ${total}`},{label:"정답",value:correct,tone:"correct"},{label:"오답",value:progress-correct,tone:"wrong"},{label:"정답률",value:progress?Math.round(correct/progress*100)+"%":"—"}]}/>
+      {progress<total&&<button className={recordStyles.primary} onClick={()=>{setCurrent(questions.findIndex(q=>answers[q.id]===undefined));setFinished(false);}}>남은 문항 이어 풀기</button>}
+    </div>;
+  }
   return (
-    <div>
-      {/* Header */}
-      <div className="flex items-center justify-between mb-3">
-        <button
-          onClick={() => router.back()}
-          className="flex items-center gap-1 text-sm font-semibold text-slate-400 hover:text-slate-600"
-        >
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-          나가기
-        </button>
-        <span className="text-xs font-bold text-slate-400">{title}</span>
-      </div>
-
-      {/* Progress bar */}
-      <div className="mb-4">
-        <div className="flex items-center justify-between mb-1.5">
-          <span className="text-2xl font-black text-indigo-500">
-            {current + 1}
-            <span className="text-sm font-bold text-slate-300 ml-1">/ {total}</span>
-          </span>
-          <span className="text-xs font-semibold text-slate-400">
-            {progress}문제 완료
-          </span>
+    <div className={styles.page}>
+      <section className={styles.header} aria-label="학습 진행">
+        <div className={styles.titleRow}>
+          <div className={styles.titleText}><p>{title}</p><h1>{current+1}번 <small>/ {total}문항</small><span className={styles.points}>{q.points}점</span></h1><span className={styles.detail}>제{q.examNumber}회 · {q.questionNumber}번</span></div>
+          <button className={styles.rounds} onClick={()=>router.back()}>학습 나가기</button>
         </div>
-        <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-300"
-            style={{ width: `${(progress / total) * 100}%` }}
-          />
+        <div className={styles.progressRow}><span>풀이 진행</span><strong>{progress} / {total}</strong></div>
+        <div className={styles.progress} role="progressbar" aria-label="풀이 진행" aria-valuenow={progress} aria-valuemax={total}><span style={{width:`${progress/total*100}%`}}/></div>
+        <div className={styles.navigator}>
+          <button aria-label="이전 번호 보기" onClick={()=>strip.current?.scrollBy({left:-220,behavior:"smooth"})}>‹</button>
+          <div className={styles.numberStrip} ref={strip}>
+            {questions.map((item,i)=><button key={item.id} aria-current={current===i?"step":undefined} data-answered={answers[item.id]!==undefined} aria-label={`${i+1}번${answers[item.id]!==undefined?" 풀이 완료":""}`} onClick={()=>goTo(i)}>{i+1}</button>)}
+          </div>
+          <button aria-label="다음 번호 보기" onClick={()=>strip.current?.scrollBy({left:220,behavior:"smooth"})}>›</button>
         </div>
-      </div>
-
-      {/* Question navigator dots */}
-      <div className="flex flex-wrap gap-1.5 mb-4">
-        {questions.map((item, i) => (
-          <button
-            key={i}
-            onClick={() => goTo(i)}
-            className={`w-7 h-7 rounded-lg text-[11px] font-bold transition-all ${
-              i === current
-                ? "bg-indigo-500 text-white shadow-sm"
-                : answers[item.id] !== undefined
-                ? "bg-emerald-100 text-emerald-600"
-                : "bg-slate-100 text-slate-400 hover:bg-slate-200"
-            }`}
-          >
-            {i + 1}
-          </button>
-        ))}
-      </div>
-
-      {/* Question info */}
-      <div className="flex items-baseline gap-2 mb-2">
-        <span className="text-xl font-black text-indigo-500">
-          제{q.examNumber}회 · {q.questionNumber}번
-        </span>
-        <span className="text-sm font-medium text-slate-400">
-          [{q.points}점]
-        </span>
-      </div>
+      </section>
 
       {/* Question card */}
       <QuestionCard
@@ -198,27 +168,27 @@ export default function StudySession() {
       />
 
       {/* Navigation */}
-      <div className="flex gap-2.5 mt-5 mb-4">
+      <div className={styles.footer}>
         <button
           onClick={() => goTo(current - 1)}
           disabled={current === 0}
-          className="flex-1 rounded-xl border border-slate-200 py-3 text-sm font-bold text-slate-500 hover:bg-slate-50 disabled:opacity-30 transition-colors"
+          className={styles.previous+" flex-1 disabled:opacity-40"}
         >
           이전
         </button>
         {current < total - 1 ? (
           <button
             onClick={() => goTo(current + 1)}
-            className="flex-1 btn-primary !rounded-xl !py-3 text-sm"
+            className={styles.next+" flex-1"}
           >
             다음
           </button>
         ) : (
           <button
-            onClick={() => { if (progress === total) localStorage.removeItem(STUDY_PROGRESS_KEY); router.back(); }}
-            className="flex-1 btn-primary !rounded-xl !py-3 text-sm"
+            onClick={() => { if (progress === total) {localStorage.removeItem(STUDY_PROGRESS_KEY);sessionStorage.removeItem("studySession");} setFinished(true);window.scrollTo({top:0,behavior:"smooth"}); }}
+            className={styles.next+" flex-1"}
           >
-            완료
+            결과 보기
           </button>
         )}
       </div>

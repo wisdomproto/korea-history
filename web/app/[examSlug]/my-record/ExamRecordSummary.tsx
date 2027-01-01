@@ -38,7 +38,7 @@ export default function ExamRecordSummary({
 
   useEffect(() => {
     const enriched = subjects.map<SubjectStats>((s) => {
-      const records: ExamRecord[] = getExamHistory(exam.slug, s.slug);
+      const records: ExamRecord[] = getExamHistory(s.id==="korean-history"?"한능검":exam.slug, s.slug);
       const attempts = records.length;
       const totalScore = records.reduce((sum, r) => sum + r.score, 0);
       const totalAnswered = records.reduce((sum, r) => sum + r.total, 0);
@@ -62,8 +62,8 @@ export default function ExamRecordSummary({
     <RecordHeader title="내 학습 기록" eyebrow={exam.shortLabel} subtitle="과목별 풀이 회차와 정답률" action={{label:"과목 선택",href:exam.routesMain+"#exam-subjects"}}/>
     {!mounted?<p className={styles.subtle}>기록 불러오는 중…</p>:<>
       <RecordMetrics items={[{label:"풀이한 과목",value:withData.length},{label:"풀이한 회차",value:stats.reduce((sum,s)=>sum+s.attempts,0)},{label:"최고 정답률",value:withData.length?Math.max(...withData.map(s=>s.bestPercentage))+"%":"—"}]}/>
-      {!withData.length&&<RecordEmpty title="아직 학습 기록이 없어요" href={exam.routesMain+"#exam-subjects"} label="과목 선택"/>}
-      {!!stats.length&&<section className={styles.panel}><h2>과목별 기록</h2><div className={styles.grid}>{[...withData,...empty].map(s=><Link key={s.id} href={`${exam.routesMain}/${encodeURIComponent(s.slug)}/my-record`} className={`${styles.card} ${styles.recordLink}`}><strong>{s.label}</strong><span>{s.attempts?`${s.attempts}회차 · 평균 ${s.avgPercentage}% · 최고 ${s.bestPercentage}%`:"풀이 기록 없음"}</span><div className={styles.bar}><span style={{width:`${s.avgPercentage}%`}}/></div><span>내 기록 보기 ›</span></Link>)}</div></section>}
+      {!stats.length&&<RecordEmpty title="아직 학습 기록이 없어요" href={exam.routesMain+"#exam-subjects"} label="과목 선택"/>}
+      {!!stats.length&&<section className={styles.panel}><h2>과목별 기록</h2><div className={styles.grid}>{[...withData,...empty].map(s=><Link key={s.id} href={s.id==="korean-history"?"/my-record":`${exam.routesMain}/${encodeURIComponent(s.slug)}/my-record`} className={`${styles.card} ${styles.recordLink}`}><strong>{s.label}{s.id==="korean-history"?" · 한능검 공통":""}</strong><span>{s.attempts?`${s.attempts}회차 · 평균 ${s.avgPercentage}% · 최고 ${s.bestPercentage}%`:"풀이 기록 없음"}</span><div className={styles.bar}><span style={{width:`${s.avgPercentage}%`}}/></div><span>내 기록 보기 ›</span></Link>)}</div></section>}
     </>}
   </div>;
 }

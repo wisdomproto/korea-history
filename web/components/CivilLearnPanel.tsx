@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { Question, Exam } from "@/lib/types";
 import QuestionWithTracking from "./QuestionWithTracking";
 import NoteDrawer from "./NoteDrawer";
@@ -14,6 +15,7 @@ interface Props {
   exam: Exam;
   relatedNotes?: RelatedNoteLink[];
   noteSlug: string;
+  conceptHref?: string;
   course: boolean;
   /** examSlug + subjectSlug for "전체 노트 페이지로" link. */
   notesIndexHref?: string;
@@ -30,6 +32,7 @@ export default function CivilLearnPanel({
   exam,
   relatedNotes,
   noteSlug,
+  conceptHref,
   course,
   notesIndexHref,
 }: Props) {
@@ -61,6 +64,7 @@ export default function CivilLearnPanel({
             </div>
           </header>
 
+          {conceptHref&&<Link className={game.relatedButton} href={conceptHref}><GameIcon name="book" size={28}/><div className="flex-1 min-w-0"><strong>핵심 개념 · 빈칸 도전</strong><p className="text-xs text-[var(--gc-subtle)]">이 문항과 연결된 개념 복습</p></div><span aria-hidden>›</span></Link>}
           <button
             onClick={() => setDrawerOpen(true)}
             className={game.relatedButton}

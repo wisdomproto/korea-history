@@ -56,7 +56,7 @@ export default async function CbtExamRoundPage({ params }: PageProps) {
 
   const associateRound = securityAssociateRound(stem, examId);
   if (associateRound) return (
-    <main className="mx-auto max-w-4xl px-4 py-8">
+    <div className="mx-auto max-w-4xl px-4 py-8">
       <Link href={`${exam.routes.main}/${subject.slug}/exam`} className="text-sm font-bold text-violet-700">← 기출 회차 목록</Link>
       <h1 className="mt-4 text-2xl font-bold">{associateRound.label}</h1>
       <p className="mt-2 text-slate-600">출처 지안에듀 공개 CBT · {associateRound.question_count}문항</p>
@@ -69,7 +69,7 @@ export default async function CbtExamRoundPage({ params }: PageProps) {
         </section>)}
       </div>
       <Link href={`${exam.routes.main}/${subject.slug}/notes`} className="mt-6 inline-block rounded-xl bg-violet-700 px-5 py-3 font-bold text-white">기출 기반 요약노트</Link>
-    </main>
+    </div>
   );
 
   // Verify the round actually exists, then redirect.
