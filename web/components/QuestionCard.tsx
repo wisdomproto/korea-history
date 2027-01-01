@@ -50,6 +50,7 @@ interface QuestionCardProps {
   /** Hide the in-card YouTube embed (parent renders it elsewhere, e.g. page bottom) */
   hideYouTubeInCard?: boolean;
   embedded?: boolean;
+  nextAction?: {href:string;label:string};
 }
 
 export default function QuestionCard({
@@ -63,6 +64,7 @@ export default function QuestionCard({
   hideRelatedNotes,
   hideYouTubeInCard,
   embedded = false,
+  nextAction,
 }: QuestionCardProps) {
   const [selected, setSelected] = useState<number | null>(initialAnswer ?? null);
   const [revealed, setRevealed] = useState(initialAnswer !== undefined);
@@ -172,7 +174,7 @@ export default function QuestionCard({
   const isCorrect = selected !== null && (question.acceptedAnswers ?? [question.correctAnswer]).includes(selected);
 
   return (
-    <div className={game.round} data-question-practice="">
+    <div className={`${game.round} ${nextAction ? game.pageCard : ""}`} data-question-practice="">
       {(examNumber===undefined||question.archiveSource)&&<div className={game.hud}><Combo/><SoundSwitch/></div>}
       {examNumber !== undefined && !question.archiveSource && (
         <div className={game.hud}>
@@ -200,7 +202,7 @@ export default function QuestionCard({
         {revealed && question.reviewNotice.detail && <p className="mt-1">{question.reviewNotice.detail}</p>}
         {question.reviewNotice.sourceUrl && <a href={question.reviewNotice.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold text-teal-800 underline">검수 근거 확인 ↗</a>}
       </div>}
-      <p className="mb-4 text-[17px] font-bold leading-[28px] text-slate-800">
+      <p className={game.questionText}>
         {question.content}
       </p>
       {question.sourceUrl && <div className="mb-3 text-xs text-slate-600"><a href={question.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-800 underline">한국산업인력공단 Q-Net 공식 문제지 · 공공누리 제1유형 ↗</a><p className="mt-1">원본 이미지에서 지문과 선지를 확인하세요. 텍스트 보기는 OCR 인식 결과입니다.</p></div>}
@@ -217,7 +219,7 @@ export default function QuestionCard({
       ))}
 
       {/* Choices */}
-      <div className={question.fullQuestionImage && !question.choices.some(Boolean) && !question.choiceImages?.some(Boolean) ? `grid ${question.choiceCount === 5 ? "grid-cols-5" : "grid-cols-4"} gap-2 mb-4` : "space-y-2 mb-4"}>
+      <div className={question.fullQuestionImage && !question.choices.some(Boolean) && !question.choiceImages?.some(Boolean) ? `${game.compactChoices} grid ${question.choiceCount === 5 ? "grid-cols-5" : "grid-cols-4"} gap-2 mb-4` : "space-y-2 mb-4"}>
         {question.choices.slice(0,question.choiceCount).map((choice, i) => {
           const choiceNum = i + 1;
           const isChoiceCorrect = (question.acceptedAnswers ?? [question.correctAnswer]).includes(choiceNum);
@@ -271,7 +273,7 @@ export default function QuestionCard({
                     loading="lazy"
                   />
                 ))}
-                <span className={`text-[15px] leading-[22px] ${textClass}`}>
+                <span className={`${game.choiceText} ${textClass}`}>
                   {choice}
                 </span>
               </div>
@@ -304,28 +306,28 @@ export default function QuestionCard({
       {/* Feedback + Explanation */}
       {revealed && (
         <div ref={feedbackRef} className="mt-4 space-y-4">
-          <Verdict right={isCorrect} choice={selected??0} answer={question.correctAnswer} acceptedAnswers={question.acceptedAnswers} animate={graded} run={graded?run:null} points={question.points}/>
-          {statsId && <AnswerStats key={statsId} id={statsId} selected={selected} correct={question.correctAnswer} acceptedAnswers={question.acceptedAnswers}/>}
-          {question.explanation && (
-            <div className="explanation-box">
-              <div className="flex items-center gap-2 mb-3">
-                <GameIcon name="book" size={34}/>
-                <span className="text-sm font-black text-slate-800">{question.choiceReasons ? "선지별 해설" : "해설"}</span>
-                {question.answerSource && <a href={question.answerSource} className="ml-auto text-xs text-teal-800 underline" target="_blank" rel="noopener noreferrer">{question.sourceUrl ? "Q-Net 최종정답" : "인사혁신처 최종정답"} ↗</a>}
-              </div>
-              {question.choiceReasons ? <ol className="space-y-2">
+          <Verdict right={isCorrect} choice={selected??0} answer={question.correctAnswer} acceptedAnswers={question.acceptedAnswers} animate={graded} run={graded?run:null} points={question.statsKey?.startsWith("cbt:") ? undefined : question.points}/>
+          {(question.explanation || question.choiceReasons?.length) && (
+            <section className={game.explanation} aria-label="정답 해설">
+              <header className={game.explanationHeader}>
+                <GameIcon name="book" size={30}/>
+                <h2>{question.choiceReasons?.length ? "선지별 해설" : "정답 해설"}</h2>
+                {question.answerSource && <a href={question.answerSource} target="_blank" rel="noopener noreferrer">최종정답 출처 ↗</a>}
+              </header>
+              {question.choiceReasons?.length ? <ol className={game.reasonList}>
                 {question.choiceReasons.map((reason,i) => {
                   const answer = (question.acceptedAnswers ?? [question.correctAnswer]).includes(i+1);
                   const mine = i+1 === selected;
-                  return <li key={i} className={`rounded-xl px-4 py-3 text-[15px] leading-7 ${answer ? "bg-emerald-50 text-emerald-950" : mine ? "bg-rose-50 text-rose-950" : "bg-white text-slate-700"}`}>
-                    <strong className="mr-2">{i+1}번{answer ? " · 정답" : mine ? " · 내 선택" : ""}</strong>{reason}
+                  return <li key={i} className={game.reason} data-answer={answer} data-mine={mine}>
+                    <div className={game.reasonHeading}><span>{i+1}</span><strong>{answer ? "정답" : mine ? "오답" : "해설"}</strong>{mine && <small>내 선택</small>}</div>
+                    <p>{reason}</p>
                   </li>;
                 })}
-              </ol> : <p className="text-[15px] text-slate-700 leading-7 whitespace-pre-line">
-                {question.explanation}
-              </p>}
-            </div>
+              </ol> : <p className={game.explanationText}>{question.explanation}</p>}
+            </section>
           )}
+          {nextAction && <Link className={game.nextAction} href={nextAction.href}>{nextAction.label} <span>›</span></Link>}
+          {statsId && <AnswerStats key={statsId} id={statsId} selected={selected} correct={question.correctAnswer} acceptedAnswers={question.acceptedAnswers}/>}
 
           {embedded && <button type="button" className="rounded-xl border border-teal-200 px-4 py-2 text-sm font-bold text-teal-800"
             onClick={() => {

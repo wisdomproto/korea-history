@@ -6,6 +6,8 @@ import QuestionWithTracking from "./QuestionWithTracking";
 import NoteDrawer from "./NoteDrawer";
 import YouTubeEmbed from "./YouTubeEmbed";
 import type { RelatedNoteLink } from "./QuestionCard";
+import game from "./study-game.module.css";
+import { GameIcon } from "./StudyGame";
 import { IMJIN_NOTE, evidenceHref } from "@/lib/imjin";
 
 interface YouTubeData {
@@ -15,6 +17,7 @@ interface YouTubeData {
 }
 
 interface Props {
+  nextAction?: {href:string;label:string};
   question: Question;
   exam: Exam;
   youtube?: YouTubeData | null;
@@ -33,6 +36,7 @@ interface Props {
  */
 export default function QuestionWithRelatedPanel({
   question,
+  nextAction,
   exam,
   youtube,
   relatedNotes,
@@ -45,6 +49,7 @@ export default function QuestionWithRelatedPanel({
     <>
       <QuestionWithTracking
         question={question}
+        nextAction={nextAction}
         exam={exam}
         youtube={youtube}
         relatedNotes={relatedNotes}
@@ -56,22 +61,22 @@ export default function QuestionWithRelatedPanel({
       {/* 정답 후: 관련 요약노트 박스 (drawer trigger) */}
       {answered && hasNotes && (
         <section
-          className="mt-6 rounded-2xl border border-amber-200/60 bg-white shadow-sm overflow-hidden"
+          className={game.relatedPanel}
           aria-label="더 학습하기"
         >
-          <header className="px-5 py-3 bg-gradient-to-br from-amber-50 to-orange-50 border-b border-amber-100">
+          <header className={game.relatedHeader}>
             <div className="flex items-center gap-2">
-              <span className="text-base">🎓</span>
+              <GameIcon name="book" size={24}/>
               <h3 className="font-bold text-slate-900 text-[15px]">더 학습하기</h3>
             </div>
           </header>
 
           <button
             onClick={() => setDrawerOpen(true)}
-            className="w-full px-5 py-4 flex items-center gap-3 hover:bg-amber-50/40 transition-colors text-left"
+            className={game.relatedButton}
             aria-label="관련 요약노트 펼치기"
           >
-            <span className="text-xl shrink-0">📝</span>
+            <GameIcon name="scroll" size={28}/>
             <div className="flex-1 min-w-0">
               <div className="font-bold text-slate-900 text-[14px]">
                 관련 요약노트 ({(relatedNotes ?? []).length}편)

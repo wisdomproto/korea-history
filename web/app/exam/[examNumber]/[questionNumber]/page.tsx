@@ -8,7 +8,7 @@ import BreadCrumb from "@/components/BreadCrumb";
 import QuestionWithRelatedPanel from "@/components/QuestionWithRelatedPanel";
 import QuestionSEOContent from "@/components/QuestionSEOContent";
 import QuestionNav from "@/components/QuestionNav";
-import PrevNextNav from "@/components/PrevNextNav";
+import QuestionPageFrame from "@/components/QuestionPageFrame";
 import ShareButtons from "@/components/ShareButtons";
 
 interface Props {
@@ -51,7 +51,7 @@ export default async function QuestionPage({ params }: Props) {
   ];
 
   return (
-    <div>
+    <QuestionPageFrame prev={questionNumber>1?`/exam/${examNumber}/${questionNumber-1}`:undefined} next={questionNumber<totalQuestions?`/exam/${examNumber}/${questionNumber+1}`:undefined} list="/exam" finish={`/exam/${examNumber}/result`}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
@@ -73,32 +73,14 @@ export default async function QuestionPage({ params }: Props) {
         ]}
       />
 
-      {/* Navigator — top position like original app */}
-      <QuestionNav
-        examNumber={examNumber}
-        currentQuestion={questionNumber}
-        totalQuestions={totalQuestions}
-      />
-
-      {/* Question header + share */}
-      <div className="flex items-center justify-between mb-4 mt-4">
-        <div className="flex items-baseline gap-2">
-          <span className="text-2xl font-black text-indigo-500">
-            {questionNumber}.
-          </span>
-          <span className="text-sm font-medium text-slate-400">
-            [{question.points}점]
-          </span>
-        </div>
-        <ShareButtons
-          title={`제${examNumber}회 한능검 ${questionNumber}번 — 정답은?`}
-          description={`${question.era} · ${question.category} | 정답과 해설 보기`}
-          buttonText="문제 풀어보기"
-        />
-      </div>
+      <QuestionNav examNumber={examNumber} currentQuestion={questionNumber} totalQuestions={totalQuestions}
+        title={`한능검 · 제${examNumber}회 ${exam.examType === "advanced" ? "심화" : "기본"}`} listHref="/exam" baseHref={`/exam/${examNumber}`} points={question.points} resultHref={`/exam/${examNumber}/result`}>
+        <ShareButtons title={`제${examNumber}회 한능검 ${questionNumber}번 — 정답은?`} description={`${question.era} · ${question.category} | 정답과 해설 보기`} buttonText="문제 풀어보기" />
+      </QuestionNav>
 
       {/* Question card + post-answer 통합 학습 박스 (노트 drawer + SEO 자료 inline) + 영상 (하단) */}
-      <QuestionWithRelatedPanel
+      <QuestionWithRelatedPanel key={question.id}
+        nextAction={questionNumber<totalQuestions ? {href:`/exam/${examNumber}/${questionNumber+1}`,label:"다음 문제"} : {href:`/exam/${examNumber}/result`,label:"결과 보기"}}
         question={question}
         exam={exam}
         youtube={getYouTubeTimestamp(examNumber, questionNumber)}
@@ -118,20 +100,6 @@ export default async function QuestionPage({ params }: Props) {
         )}
       />
 
-      {/* Bottom prev/next navigation */}
-      <PrevNextNav
-        prev={
-          questionNumber > 1
-            ? { href: `/exam/${examNumber}/${questionNumber - 1}`, label: `${questionNumber - 1}번` }
-            : undefined
-        }
-        next={
-          questionNumber < totalQuestions
-            ? { href: `/exam/${examNumber}/${questionNumber + 1}`, label: `${questionNumber + 1}번` }
-            : undefined
-        }
-        center={{ href: `/exam/${examNumber}/1`, label: `제${examNumber}회 전체` }}
-      />
-    </div>
+    </QuestionPageFrame>
   );
 }

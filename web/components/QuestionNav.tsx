@@ -2,171 +2,93 @@
 
 import Link from "next/link";
 import { useRef, useEffect, useState } from "react";
+import { HomeIcon } from "./HomeIcons";
+import styles from "./question-page.module.css";
 
 interface QuestionNavProps {
   examNumber: number;
   currentQuestion: number;
   totalQuestions: number;
+  title: string;
+  listHref: string;
+  baseHref: string;
+  numbers?: number[];
+  suffix?: string;
+  scope?: string;
+  points?: number;
+  detail?: string;
+  resultHref?: string;
+  children?: React.ReactNode;
 }
 
 const ANSWERED_KEY_PREFIX = "answered-";
-
-function getAnsweredSet(examNumber: number): Set<number> {
+function getAnsweredSet(scope: number | string): Set<number> {
   if (typeof window === "undefined") return new Set();
   try {
-    const raw = localStorage.getItem(`${ANSWERED_KEY_PREFIX}${examNumber}`);
+    const raw = localStorage.getItem(`${ANSWERED_KEY_PREFIX}${scope}`);
     return raw ? new Set(JSON.parse(raw)) : new Set();
   } catch {
     return new Set();
   }
 }
 
-export function markAnswered(examNumber: number, questionNumber: number) {
+export function markAnswered(scope: number | string, questionNumber: number) {
   if (typeof window === "undefined") return;
-  const set = getAnsweredSet(examNumber);
-  set.add(questionNumber);
-  localStorage.setItem(
-    `${ANSWERED_KEY_PREFIX}${examNumber}`,
-    JSON.stringify([...set])
-  );
+  try {
+    const set = getAnsweredSet(scope);
+    set.add(questionNumber);
+    localStorage.setItem(`${ANSWERED_KEY_PREFIX}${scope}`, JSON.stringify([...set]));
+  } catch {}
 }
 
-export default function QuestionNav({
-  examNumber,
-  currentQuestion,
-  totalQuestions,
-}: QuestionNavProps) {
-  const hasPrev = currentQuestion > 1;
-  const hasNext = currentQuestion < totalQuestions;
+export default function QuestionNav({ examNumber, currentQuestion, totalQuestions, title, listHref, baseHref, numbers, suffix = "", scope, points, detail, resultHref, children }: QuestionNavProps) {
+  const questionNumbers = numbers ?? Array.from({length: totalQuestions}, (_, index) => index + 1);
+  const index = questionNumbers.indexOf(currentQuestion);
+  const previous = questionNumbers[index - 1];
+  const next = questionNumbers[index + 1];
+  const href = (number: number) => `${baseHref}/${number}${suffix}`;
+  const storageScope = scope ?? examNumber;
   const scrollRef = useRef<HTMLDivElement>(null);
   const currentRef = useRef<HTMLAnchorElement>(null);
   const [answered, setAnswered] = useState<Set<number>>(new Set());
 
   useEffect(() => {
-    setAnswered(getAnsweredSet(examNumber));
-  }, [examNumber]);
+    const update = () => setAnswered(getAnsweredSet(storageScope));
+    update();
+    window.addEventListener("answer-revealed", update);
+    window.addEventListener("storage", update);
+    return () => { window.removeEventListener("answer-revealed", update); window.removeEventListener("storage", update); };
+  }, [storageScope]);
 
   useEffect(() => {
-    const handler = () => setAnswered(getAnsweredSet(examNumber));
-    window.addEventListener("answer-revealed", handler);
-    return () => window.removeEventListener("answer-revealed", handler);
-  }, [examNumber]);
-
-  useEffect(() => {
-    if (currentRef.current && scrollRef.current) {
-      const el = currentRef.current;
-      const container = scrollRef.current;
-      const scrollLeft =
-        el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2;
-      container.scrollTo({ left: scrollLeft, behavior: "smooth" });
-    }
+    const el = currentRef.current;
+    const container = scrollRef.current;
+    if (el && container) container.scrollTo({left: el.offsetLeft - container.clientWidth / 2 + el.clientWidth / 2, behavior: "instant"});
   }, [currentQuestion]);
 
-  const scroll = (dir: "left" | "right") => {
-    if (!scrollRef.current) return;
-    const amount = scrollRef.current.clientWidth * 0.6;
-    scrollRef.current.scrollBy({
-      left: dir === "left" ? -amount : amount,
-      behavior: "smooth",
-    });
-  };
-
-  return (
-    <div className="space-y-2">
-      {/* Dot navigator */}
-      <div className="card flex items-center gap-1 !rounded-2xl overflow-hidden py-2 px-1">
-        <button
-          onClick={() => scroll("left")}
-          className="flex h-9 w-7 shrink-0 items-center justify-center text-slate-300 hover:text-indigo-500 transition-colors"
-          aria-label="스크롤 왼쪽"
-        >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-          </svg>
-        </button>
-
-        <div
-          ref={scrollRef}
-          className="flex flex-1 gap-1.5 overflow-x-auto py-0.5 hide-scrollbar"
-        >
-          {Array.from({ length: totalQuestions }, (_, i) => {
-            const num = i + 1;
-            const isCurrent = num === currentQuestion;
-            const isAnswered = answered.has(num);
-
-            let dotClass = "nav-dot ";
-            if (isCurrent) dotClass += "nav-dot-current";
-            else if (isAnswered) dotClass += "nav-dot-answered";
-            else dotClass += "nav-dot-unanswered";
-
-            return (
-              <Link
-                key={num}
-                prefetch={false}
-                ref={isCurrent ? currentRef : undefined}
-                href={`/exam/${examNumber}/${num}`}
-                className={dotClass}
-              >
-                {num}
-              </Link>
-            );
-          })}
-        </div>
-
-        <button
-          onClick={() => scroll("right")}
-          className="flex h-9 w-7 shrink-0 items-center justify-center text-slate-300 hover:text-indigo-500 transition-colors"
-          aria-label="스크롤 오른쪽"
-        >
-          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+  const completed = questionNumbers.filter(number => answered.has(number)).length;
+  return <section className={styles.header} aria-label="문제 이동">
+    <div className={styles.titleRow}>
+      <div className={styles.titleText}>
+        <p>{title}</p>
+        <h1>{currentQuestion}번 <small>/ {totalQuestions}문항</small>{points !== undefined && <span className={styles.points}>{points}점</span>}</h1>
+        {detail && <span className={styles.detail}>{detail}</span>}
       </div>
-
-      {/* Action bar */}
-      <div className="card flex items-center gap-2 !rounded-2xl p-2.5">
-        {hasPrev ? (
-          <Link
-            href={`/exam/${examNumber}/${currentQuestion - 1}`}
-            className="btn-secondary flex-1 flex items-center justify-center gap-1 !rounded-xl py-2.5 text-sm"
-          >
-            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
-            </svg>
-            이전
-          </Link>
-        ) : (
-          <div className="flex-1 rounded-xl bg-slate-50 py-2.5 text-center text-sm font-semibold text-slate-300">
-            이전
-          </div>
-        )}
-
-        <div className="px-3 text-center">
-          <span className="text-xs font-bold text-slate-400">
-            {currentQuestion} / {totalQuestions}
-          </span>
-        </div>
-
-        {hasNext ? (
-          <Link
-            href={`/exam/${examNumber}/${currentQuestion + 1}`}
-            className="btn-secondary flex-1 flex items-center justify-center gap-1 !rounded-xl py-2.5 text-sm"
-          >
-            다음
-            <svg className="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-            </svg>
-          </Link>
-        ) : (
-          <Link
-            href={`/exam/${examNumber}/result`}
-            className="btn-primary flex-1 !rounded-xl py-2.5 text-center text-sm"
-          >
-            제출하기
-          </Link>
-        )}
-      </div>
+      <Link href={listHref} className={styles.rounds}><HomeIcon name="grid"/> 전체 회차</Link>
     </div>
-  );
+    <div className={styles.progressRow}><span>풀이 진행</span><strong>{completed} / {questionNumbers.length}</strong></div>
+    <div className={styles.progress} role="progressbar" aria-label="풀이 진행" aria-valuenow={completed} aria-valuemax={questionNumbers.length}><span style={{width:`${questionNumbers.length ? completed/questionNumbers.length*100 : 0}%`}}/></div>
+    <div className={styles.navigator}>
+      <button type="button" aria-label="문제 번호 왼쪽으로 이동" onClick={()=>scrollRef.current?.scrollBy({left:-220,behavior:"smooth"})}>‹</button>
+      <div ref={scrollRef} className={styles.numberStrip}>
+        {questionNumbers.map(number => <Link key={number} ref={number===currentQuestion?currentRef:undefined} href={href(number)} prefetch={false} aria-current={number===currentQuestion?"page":undefined} aria-label={`${number}번${answered.has(number)?" 풀이 완료":""}`} data-answered={answered.has(number)}>{number}</Link>)}
+      </div>
+      <button type="button" aria-label="문제 번호 오른쪽으로 이동" onClick={()=>scrollRef.current?.scrollBy({left:220,behavior:"smooth"})}>›</button>
+    </div>
+    <div className={styles.actions}>
+      {previous !== undefined ? <Link href={href(previous)} className={styles.previous}>‹ 이전 문제</Link> : <span className={styles.disabled}>‹ 이전 문제</span>}
+      {children && <div className={styles.share}>{children}</div>}
+      {next !== undefined ? <Link href={href(next)} className={styles.next}>다음 문제 ›</Link> : <Link href={resultHref ?? listHref} className={styles.next}>{resultHref?"결과 보기":"전체 회차"} ›</Link>}
+    </div>
+  </section>;
 }

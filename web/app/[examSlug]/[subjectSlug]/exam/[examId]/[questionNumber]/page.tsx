@@ -14,6 +14,8 @@ import {
 } from "@/lib/korean-history-redirect";
 import { adaptCbtQuestion, adaptCbtExamMeta } from "@/lib/cbt-adapter";
 import QuestionWithTracking from "@/components/QuestionWithTracking";
+import QuestionNav from "@/components/QuestionNav";
+import QuestionPageFrame from "@/components/QuestionPageFrame";
 import CivilLearnPanel from "@/components/CivilLearnPanel";
 import BreadCrumb from "@/components/BreadCrumb";
 import {
@@ -147,14 +149,19 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
   }
 
   const total = examData.question_count;
-  const prev = qNum > 1 ? qNum - 1 : null;
-  const next = qNum < total ? qNum + 1 : null;
+  const numbers = examData.questions.map(q => q.number);
+  const index = numbers.indexOf(qNum);
+  const prev = numbers[index - 1];
+  const next = numbers[index + 1];
 
   const baseUrl = `${exam.routes.main}/${subject.slug}/exam/${examId}`;
+  const listHref = `${exam.routes.main}/${subject.slug}/exam`;
+  const suffix = isHistorySubject(subject.id) ? "?fromPool=1" : "";
+  const linkTo = (number:number) => `${baseUrl}/${number}${suffix}`;
+  const nextAction = next!==undefined ? {href:linkTo(next),label:"다음 문제"} : {href:listHref,label:"전체 회차"};
 
   return (
-    <main className="bg-[var(--gc-bg)] min-h-screen">
-      <div className="mx-auto max-w-3xl px-5 sm:px-6 md:px-8 py-6 md:py-10">
+    <QuestionPageFrame list={listHref} prev={prev!==undefined?linkTo(prev):undefined} next={next!==undefined?linkTo(next):undefined}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -187,18 +194,9 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
           ]}
         />
 
-        <div className="mt-4 mb-6 flex items-baseline justify-between">
-          <h1 className="font-serif-kr text-xl md:text-2xl font-bold text-[var(--gc-ink)]">
-            {(old || cbtQ.originalText) && `${examData.date.slice(0,4)}년 ${subject.label} · `}{qNum} / {total}
-            {old && old[1]!==qNum && <small> (원문 {old[1]}번)</small>}
-          </h1>
-          <Link
-            href={`${exam.routes.main}/${subject.slug}/exam`}
-            className="text-xs font-bold text-[var(--gc-amber)] hover:underline"
-          >
-            전체 회차 →
-          </Link>
-        </div>
+        <QuestionNav examNumber={adaptedExam.examNumber} currentQuestion={qNum} totalQuestions={total}
+          title={`${exam.shortLabel === subject.label ? subject.label : `${exam.shortLabel} · ${subject.label}`} · ${examData.date || meta?.label || examId}`} listHref={listHref} baseHref={baseUrl} numbers={numbers} suffix={suffix} scope={`cbt:${stem}:${examId}`}
+          detail={old && old[1]!==qNum ? `원문 ${old[1]}번` : undefined} />
 
         {(exam.slug!==generalAdmin || commonCivilFor(stem)) && poolFor(stem) && <Link prefetch={false}
           href={exam.routes.main+"/"+subject.slug+"/notes?view="+(isHistorySubject(subject.id)?"archive&mode=summary":"summary")+"&paper="+encodeURIComponent(examId)+"&no="+qNum}
@@ -212,7 +210,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
         {(() => {
           if (manual && relatedNotes.length && !relatedNotes[0].id.startsWith("auto-")) {
             return (
-              <CivilLearnPanel
+              <CivilLearnPanel key={question.statsKey} nextAction={nextAction}
                 question={question}
                 exam={adaptedExam}
                 relatedNotes={relatedNotes}
@@ -224,7 +222,7 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
           }
           // fallback: 기존 링크형 (auto guide / 매칭 없음)
           return (
-            <QuestionWithTracking
+            <QuestionWithTracking key={question.statsKey} nextAction={nextAction}
               question={question}
               exam={adaptedExam}
               relatedNotes={relatedNotes.length > 0 ? relatedNotes : undefined}
@@ -232,35 +230,6 @@ export default async function CbtQuestionPage({ params,searchParams }: PageProps
           );
         })()}
 
-        <nav className="mt-8 flex items-center justify-between gap-2">
-          {prev ? (
-            <Link
-              href={baseUrl+"/"+prev+(isHistorySubject(subject.id)?"?fromPool=1":"")}
-              className="rounded-full border border-[var(--gc-hairline)] bg-white px-4 py-2 text-sm font-bold text-[var(--gc-ink)] hover:border-[var(--gc-amber)]"
-            >
-              ← {prev}번
-            </Link>
-          ) : (
-            <span />
-          )}
-          <details className="relative">
-            <summary className="cursor-pointer rounded-full bg-[var(--gc-ink)] text-white px-4 py-2 text-sm font-bold">문제 목록</summary>
-            <div className="absolute bottom-full left-1/2 mb-2 grid w-64 -translate-x-1/2 grid-cols-5 gap-1 rounded-xl border border-stone-200 bg-white p-2 shadow-xl max-h-60 overflow-auto">
-              {examData.questions.map(({number}) => <Link key={number} prefetch={false} href={baseUrl+"/"+number+(isHistorySubject(subject.id)?"?fromPool=1":"")} aria-current={qNum === number ? "page" : undefined} className="rounded-md p-2 text-center hover:bg-stone-100 aria-[current=page]:bg-teal-800 aria-[current=page]:text-white">{number}</Link>)}
-            </div>
-          </details>
-          {next ? (
-            <Link
-              href={baseUrl+"/"+next+(isHistorySubject(subject.id)?"?fromPool=1":"")}
-              className="rounded-full bg-[var(--gc-amber)] text-white px-4 py-2 text-sm font-bold hover:opacity-90"
-            >
-              {next}번 →
-            </Link>
-          ) : (
-            <span />
-          )}
-        </nav>
-      </div>
-    </main>
+    </QuestionPageFrame>
   );
 }

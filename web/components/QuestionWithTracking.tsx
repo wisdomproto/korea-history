@@ -24,6 +24,7 @@ interface Props {
   /** Hide the in-card YouTube embed (parent renders it elsewhere, e.g. page bottom) */
   hideYouTubeInCard?: boolean;
   embedded?: boolean;
+  nextAction?: {href:string;label:string};
 }
 
 /**
@@ -54,7 +55,9 @@ export function useAnswerTracking(question: Question, exam: Exam, onAnswered?: (
     );
 
     // Mark answered for nav dot
-    markAnswered(exam.examNumber, question.questionNumber);
+    const roundScope = question.statsKey?.startsWith("cbt:")
+      ? question.statsKey.slice(0, question.statsKey.lastIndexOf(":")) : exam.examNumber;
+    markAnswered(roundScope, question.questionNumber);
 
     // Notify QuestionNav to re-render
     window.dispatchEvent(new Event("answer-revealed"));
@@ -64,10 +67,10 @@ export function useAnswerTracking(question: Question, exam: Exam, onAnswered?: (
   };
 }
 
-export default function QuestionWithTracking({ question, exam, youtube, relatedNotes, onAnswered, hideRelatedNotes, hideYouTubeInCard, embedded }: Props) {
+export default function QuestionWithTracking({ question, exam, youtube, relatedNotes, onAnswered, hideRelatedNotes, hideYouTubeInCard, embedded, nextAction }: Props) {
   const handleSubmit = useAnswerTracking(question, exam, onAnswered);
   // Older single questions have no /exam/[number] route. Preserve the
   // embedded attempt without adding a broken link to the wrong-answer list.
   if (question.archiveSource) return <QuestionCard question={question} examNumber={exam.examNumber} embedded hideRelatedNotes hideYouTubeInCard onAnswerSubmit={onAnswered} />;
-  return <QuestionCard question={question} examNumber={exam.examNumber} onAnswerSubmit={handleSubmit} onRestore={onAnswered} youtube={youtube} relatedNotes={relatedNotes} hideRelatedNotes={hideRelatedNotes} hideYouTubeInCard={hideYouTubeInCard} embedded={embedded} />;
+  return <QuestionCard question={question} examNumber={exam.examNumber} onAnswerSubmit={handleSubmit} onRestore={onAnswered} youtube={youtube} relatedNotes={relatedNotes} hideRelatedNotes={hideRelatedNotes} hideYouTubeInCard={hideYouTubeInCard} embedded={embedded} nextAction={nextAction} />;
 }
