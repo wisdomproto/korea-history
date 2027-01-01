@@ -1,7 +1,8 @@
 import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
 import { HomeIcon } from "@/components/HomeIcons";
-import { getNoteTopicsIndex } from "@/lib/civil-notes";
+import SubjectSelection from "@/components/SubjectSelection";
+import { certificateSections } from "@/lib/cert-sections";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -99,13 +100,6 @@ export default async function ExamSlugPage({ params }: PageProps) {
   const schedule = getExamSchedule(exam.id);
   const nextEvent = getNextExamEvent(exam.id);
 
-  // Phase 0: 한국사 콘텐츠 = 한능검 routes 재사용
-  const HISTORY_ROUTES = {
-    exam: "/exam",
-    notes: "/notes",
-    study: "/study",
-  };
-
   const certBadge = exam.subjects.required.find(
     (r) => r.subject.id === "korean-history" && r.certAccepted?.length,
   );
@@ -129,7 +123,6 @@ export default async function ExamSlugPage({ params }: PageProps) {
         />
 
         <ExamHero exam={exam} certBadge={certBadge} nextEvent={nextEvent} />
-        {exam.id === "civil-9n-haengjeong" && <NationalPractice />}
 
         {exam.isContainer ? (
           <>
@@ -140,12 +133,8 @@ export default async function ExamSlugPage({ params }: PageProps) {
           </>
         ) : (
           <>
-            <SubjectsSection
-              required={exam.subjects.required}
-              selectable={exam.subjects.selectable}
-              historyRoutes={HISTORY_ROUTES}
-              examSlug={exam.slug}
-            />
+            <SubjectSelection exam={exam} />
+            {exam.id === "civil-9n-haengjeong" && <NationalPractice />}
             {exam.category === "civil" && exam.id !== "civil-9n-haengjeong" && <SubjectStrategyByJobSeries exam={exam} />}
           </>
         )}
@@ -200,11 +189,14 @@ function ExamHero({
     actions.push({label:"직렬 선택",href:"#exam-subjects",icon:"grid"});
     if (exam.id==="civil-9-national") actions.push({label:"일반행정 기출",href:"/9급-국가직-일반행정",icon:"quiz"});
   } else if (single && url) {
+    const sectionCount = certificateSections(single.stem ?? single.subject.questionPool?.stem ?? "").length;
+    if (sectionCount > 1) actions.push({label:"과목 선택",href:"#exam-subjects",icon:"grid"});
     actions.push({label:"회차별 기출",href:url+"/exam",icon:"quiz"});
-    if (poolFor(single.stem??single.subject.questionPool?.stem) || getNoteForSubjectLabel(single.subject.label)) actions.push({label:"요약노트",href:url+"/notes",icon:"note"});
+    if (poolFor(single.stem??single.subject.questionPool?.stem) || getNoteForSubjectLabel(single.subject.label)) actions.push({label:"요약노트",href:url+"/notes"+(sectionCount > 1 ? "?section=all&view=summary" : ""),icon:"note"});
     actions.push({label:"오답노트",href:url+"/wrong-answers",icon:"pencil"});
   } else if (subjects.length) {
-    actions.push({label:exam.id==="civil-9n-haengjeong"?"최신 기출":"과목 선택",href:exam.id==="civil-9n-haengjeong"?"#national-practice":"#exam-subjects",icon:"quiz"});
+    actions.push({label:"과목 선택",href:"#exam-subjects",icon:"grid"});
+    if (exam.id==="civil-9n-haengjeong") actions.push({label:"최신 기출",href:"#national-practice",icon:"quiz"});
   }
   if (civil) actions.push({label:"공무원 노트",href:"/civil-notes",icon:"note"});
   if (exam.category==="cert") actions.push({label:"자격증 찾기",href:"/certificates",icon:"grid"});
@@ -698,9 +690,9 @@ function CommonSubjectsStrategy({ exam }: { exam: ExamTypeWithSubjects }) {
             어법·비문학·문학 빈출 위주. 사자성어와 한자어, 띄어쓰기·맞춤법 같은 반복 출제 영역을
             먼저 정리하면 안정 점수 확보.
           </p>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--gc-ink2)]">
-            준비중 — 2026 하반기
-          </span>
+          <Link href="/civil-notes" className="text-xs font-bold text-[var(--gc-amber)] hover:underline">
+            공통 요약노트 보기 →
+          </Link>
         </div>
 
         <div className="rounded-2xl border border-[var(--gc-hairline)] bg-white p-5">
@@ -712,9 +704,9 @@ function CommonSubjectsStrategy({ exam }: { exam: ExamTypeWithSubjects }) {
             독해·문법·어휘 위주. 공무원 영어는 비즈니스 영어와 다르게 정형화된 문법·논리 독해 중심.
             기출 5년치 반복으로 출제 패턴 익히기.
           </p>
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--gc-ink2)]">
-            준비중 — 2026 하반기
-          </span>
+          <Link href="/civil-notes" className="text-xs font-bold text-[var(--gc-amber)] hover:underline">
+            공통 요약노트 보기 →
+          </Link>
         </div>
       </div>
 
@@ -816,13 +808,13 @@ function SubjectStrategyByJobSeries({ exam }: { exam: ExamTypeWithSubjects }) {
                 <span className="font-serif-kr text-sm font-bold text-[var(--gc-ink)]">
                   {r.subject.label}
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--gc-ink2)]">
-                  준비중
-                </span>
+                {(poolFor(r.stem ?? r.subject.questionPool?.stem) || getNoteForSubjectLabel(r.subject.label)) && <Link href={`${exam.routes.main}/${r.subject.slug}/notes`} className="text-xs font-bold text-[var(--gc-amber)] hover:underline">
+                  요약노트 →
+                </Link>}
               </div>
               <p className="text-xs text-[var(--gc-ink2)] leading-relaxed">
                 {r.subject.description ||
-                  "기출 5년치 반복 + 빈출 영역 정리. 2026 하반기 콘텐츠 추가 예정."}
+                  "기출 반복 학습과 빈출 영역 정리."}
               </p>
             </div>
           ))}
@@ -964,147 +956,6 @@ function JobSeriesCard({ exam }: { exam: ExamType }) {
         선택 <span className="transition-transform group-hover:translate-x-1 inline-block">→</span>
       </div>
     </Link>
-  );
-}
-
-// ============================================================
-// Subject cards
-// ============================================================
-
-function SubjectsSection({
-  required,
-  selectable,
-  historyRoutes,
-  examSlug,
-}: {
-  required: ResolvedSubjectRef[];
-  selectable: ResolvedSubjectRef[];
-  historyRoutes: { exam: string; notes: string; study: string };
-  examSlug: string;
-}) {
-  const all = [...required, ...selectable];
-  if (all.length === 0) return null;
-
-  return (
-    <section id="exam-subjects" className="mt-14 scroll-mt-36">
-      <h2 className="font-serif-kr text-2xl md:text-3xl font-bold text-[var(--gc-ink)]">
-        시험 과목</h2>
-      <p className="mt-2 text-sm text-[var(--gc-ink2)]">
-        {examSlug === "9급-국가직-일반행정" ? "국어·영어와 전공 두 과목을 공부하고, 한국사는 한능검에서 준비하세요." : "과목을 선택해 기출문제와 학습 자료를 확인하세요."}
-      </p>
-
-      <div className="mt-6 grid gap-4 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {required.map((sr) => (
-          <SubjectCard key={sr.subject.id} data={sr} historyRoutes={historyRoutes} examSlug={examSlug} />
-        ))}
-        {selectable.filter(sr => examSlug !== "9급-국가직-일반행정" || ["admin-law","admin-science"].includes(sr.subject.id)).map((sr) => (
-          <SubjectCard key={sr.subject.id} data={sr} historyRoutes={historyRoutes} examSlug={examSlug} optional={examSlug !== "9급-국가직-일반행정"} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function SubjectCard({
-  data,
-  historyRoutes,
-  examSlug,
-  optional,
-}: {
-  data: ResolvedSubjectRef;
-  historyRoutes: { exam: string; notes: string; study: string };
-  examSlug: string;
-  optional?: boolean;
-}) {
-  const isLive = data.status === "live";
-  const isHistory = data.subject.id === "korean-history";
-
-  // 9급 공무원 자동 단권화 매칭 (Subject label로)
-  const civilNote = getNoteForSubjectLabel(data.subject.label);
-
-  // 한국사 통합 (2026-05-24): 모든 한국사 → 한능검 콘텐츠 (자체 CBT stem 24개도 통합)
-  // 다른 LIVE 과목 → /[examSlug]/[subjectSlug] subject landing으로
-  // 단권화 있으면 → notes 직접 링크
-  const href = isHistory
-    ? "/한능검"
-    : isLive
-      ? `/${encodeURIComponent(examSlug)}/${encodeURIComponent(data.subject.slug)}`
-      : civilNote
-        ? `/${encodeURIComponent(examSlug)}/${encodeURIComponent(data.subject.slug)}/notes`
-        : null;
-
-  const clickable = isHistory || isLive || Boolean(civilNote);
-  const cardClass =
-    "block rounded-2xl border p-5 transition-all " +
-    (isHistory
-      ? "border-[var(--gc-amber)] bg-gradient-to-br from-[#FFF7ED] to-white hover:shadow-md hover:scale-[1.01]"
-      : clickable
-        ? "border-[var(--gc-hairline)] bg-white hover:border-[var(--gc-amber)] hover:shadow-sm"
-        : "border-dashed border-[var(--gc-hairline)] bg-white/60 text-[var(--gc-ink2)] cursor-default");
-
-  const inner = (
-    <>
-      <div className="flex items-center justify-between gap-2 flex-wrap">
-        <h3 className="font-serif-kr text-lg font-bold text-[var(--gc-ink)]">
-          {data.subject.label}
-        </h3>
-        <div className="flex gap-1.5">
-          {isHistory && (
-            <span className="rounded-full px-2 py-0.5 text-[10px] font-bold bg-[var(--gc-amber)] text-white">
-              🏛️ 한능검 무료
-            </span>
-          )}
-          {!isHistory && civilNote && (
-            <span className="rounded-full px-2 py-0.5 text-[10px] font-bold bg-[var(--gc-amber-soft)] text-[var(--gc-amber)]">
-              요약노트
-            </span>
-          )}
-          {!isHistory && (
-            <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
-                isLive ? "bg-[#CCFBF1] text-[#115E59]" : "bg-[#F3F4F6] text-[#6B7280]"
-              }`}
-            >
-              {isLive ? "기출 풀기 →" : "기출 준비중"}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {optional && (
-        <p className="mt-1 text-[10px] uppercase tracking-wider text-[var(--gc-ink2)]">
-          선택 과목
-        </p>
-      )}
-
-      <p className="mt-2 text-sm text-[var(--gc-ink2)]">{data.subject.description}</p>
-
-      {isHistory && (
-        <p className="mt-2 text-xs text-[var(--gc-amber)] font-mono">
-          1,900+ 기출 · 87 시대별 요약노트 · 자동 오답노트
-        </p>
-      )}
-
-      {!isHistory && civilNote && (
-        <p className="mt-2 text-xs text-[var(--gc-amber)] font-mono">
-          {getNoteTopicsIndex(civilNote.slug).length}단원 · {civilNote.keywords}개 키워드
-        </p>
-      )}
-
-      {!isLive && !civilNote && !isHistory && data.subject.etaQuarter && (
-        <p className="mt-3 text-xs font-mono text-[var(--gc-amber)]">
-          출시: {data.subject.etaQuarter}
-        </p>
-      )}
-    </>
-  );
-
-  return href ? (
-    <Link href={href} className={cardClass}>
-      {inner}
-    </Link>
-  ) : (
-    <div className={cardClass}>{inner}</div>
   );
 }
 

@@ -1,0 +1,1320 @@
+{
+ "common": {
+  "civil-common-korean": {
+   "questions": 1542,
+   "cards": 3822,
+   "drills": 2505
+  },
+  "civil-common-english": {
+   "questions": 1767,
+   "cards": 4189,
+   "drills": 2425
+  },
+  "civil-common-f1a5f581789f57ff": {
+   "questions": 1960,
+   "cards": 1858,
+   "drills": 1181
+  },
+  "civil-common-4e9394450002d4bb": {
+   "questions": 1155,
+   "cards": 6699,
+   "drills": 2128
+  },
+  "civil-common-ae51b7aaefec5d19": {
+   "questions": 1020,
+   "cards": 6114,
+   "drills": 2115
+  },
+  "civil-common-9b487b0d2ceffe51": {
+   "questions": 860,
+   "cards": 4297,
+   "drills": 857
+  },
+  "civil-common-daece133d4414633": {
+   "questions": 860,
+   "cards": 4299,
+   "drills": 860
+  },
+  "civil-common-50a25db2c4e2e1f6": {
+   "questions": 740,
+   "cards": 3695,
+   "drills": 738
+  },
+  "civil-common-470cbc4894d8c3a0": {
+   "questions": 840,
+   "cards": 3567,
+   "drills": 210
+  },
+  "civil-common-15daacc4b0bd4102": {
+   "questions": 840,
+   "cards": 3488,
+   "drills": 140
+  },
+  "civil-common-9c93573ca6c337f3": {
+   "questions": 720,
+   "cards": 3120,
+   "drills": 244
+  },
+  "civil-common-b494fc31b2909926": {
+   "questions": 1020,
+   "cards": 5045,
+   "drills": 972
+  },
+  "civil-common-33f6ab5c6635d503": {
+   "questions": 540,
+   "cards": 2685,
+   "drills": 526
+  },
+  "civil-common-7034907c94e68c1c": {
+   "questions": 840,
+   "cards": 3572,
+   "drills": 230
+  },
+  "civil-common-fe3caa3af73b217c": {
+   "questions": 920,
+   "cards": 4307,
+   "drills": 634
+  },
+  "civil-common-550a40b940e2e59e": {
+   "questions": 1200,
+   "cards": 5378,
+   "drills": 1024
+  },
+  "civil-common-5c67e8578836de39": {
+   "questions": 1140,
+   "cards": 1249,
+   "drills": 129
+  },
+  "civil-common-d8b865dd90f1bfd7": {
+   "questions": 740,
+   "cards": 3144,
+   "drills": 190
+  },
+  "civil-common-3f8453727494553c": {
+   "questions": 520,
+   "cards": 2210,
+   "drills": 130
+  },
+  "civil-common-7541156673ff4cd2": {
+   "questions": 820,
+   "cards": 1830,
+   "drills": 117
+  },
+  "civil-common-b1621d7f9910a797": {
+   "questions": 760,
+   "cards": 3107,
+   "drills": 147
+  },
+  "civil-common-919655ef4aeb9152": {
+   "questions": 520,
+   "cards": 2194,
+   "drills": 129
+  },
+  "civil-common-bc12523073a5673b": {
+   "questions": 720,
+   "cards": 3055,
+   "drills": 176
+  },
+  "civil-common-8afc8dd033f64f8b": {
+   "questions": 760,
+   "cards": 2194,
+   "drills": 165
+  },
+  "civil-common-986e6ef9e60e563d": {
+   "questions": 840,
+   "cards": 1470,
+   "drills": 134
+  },
+  "civil-common-f574ecbfbecea200": {
+   "questions": 520,
+   "cards": 2171,
+   "drills": 92
+  },
+  "civil-common-024c2959c029bc85": {
+   "questions": 560,
+   "cards": 2727,
+   "drills": 489
+  },
+  "civil-common-293e8d51eea271aa": {
+   "questions": 280,
+   "cards": 1160,
+   "drills": 40
+  },
+  "civil-common-4f013b7c7c1d6f3f": {
+   "questions": 760,
+   "cards": 3170,
+   "drills": 133
+  },
+  "civil-common-0391bbdcdd82fa0c": {
+   "questions": 1100,
+   "cards": 5270,
+   "drills": 870
+  },
+  "civil-common-d98d9723a28496d6": {
+   "questions": 800,
+   "cards": 3385,
+   "drills": 188
+  },
+  "civil-common-e67d52ec0f7abaef": {
+   "questions": 720,
+   "cards": 3090,
+   "drills": 210
+  },
+  "civil-common-c17813af8a6d9c5c": {
+   "questions": 820,
+   "cards": 4071,
+   "drills": 791
+  },
+  "civil-common-9f28f076b18deb90": {
+   "questions": 420,
+   "cards": 2021,
+   "drills": 341
+  },
+  "civil-common-e7204a9cac48e06b": {
+   "questions": 400,
+   "cards": 1684,
+   "drills": 86
+  },
+  "civil-common-db5f3478ff55b766": {
+   "questions": 400,
+   "cards": 1688,
+   "drills": 89
+  },
+  "civil-common-29f31447a183c11c": {
+   "questions": 380,
+   "cards": 1753,
+   "drills": 234
+  },
+  "civil-common-cb06dfb75c2031fe": {
+   "questions": 420,
+   "cards": 2031,
+   "drills": 353
+  },
+  "civil-common-a1be37278faef685": {
+   "questions": 420,
+   "cards": 1706,
+   "drills": 26
+  },
+  "civil-common-0be70243c62afc55": {
+   "questions": 360,
+   "cards": 1487,
+   "drills": 53
+  },
+  "civil-common-60b6af3cc5c8aeb5": {
+   "questions": 320,
+   "cards": 1313,
+   "drills": 33
+  },
+  "civil-common-a17b6a35e94beb81": {
+   "questions": 415,
+   "cards": 1497,
+   "drills": 91
+  },
+  "civil-common-e50cccd2ed594aea": {
+   "questions": 215,
+   "cards": 1041,
+   "drills": 184
+  },
+  "civil-common-7b51a376fe753d46": {
+   "questions": 240,
+   "cards": 799,
+   "drills": 34
+  }
+ },
+ "sections": {
+  "공인중개사-1차": [
+   {
+    "id": "s1",
+    "title": "부동산학개론",
+    "questions": 880,
+    "cards": 356,
+    "drills": 153
+   },
+   {
+    "id": "s2",
+    "title": "민법 및 민사특별법",
+    "questions": 880,
+    "cards": 410,
+    "drills": 122
+   }
+  ],
+  "공인중개사-2차": [
+   {
+    "id": "s1",
+    "title": "공인중개사법령 및 중개실무",
+    "questions": 880,
+    "cards": 202,
+    "drills": 76
+   },
+   {
+    "id": "s2",
+    "title": "부동산공법",
+    "questions": 880,
+    "cards": 215,
+    "drills": 85
+   },
+   {
+    "id": "s3",
+    "title": "부동산공시법령 및 부동산 관련 세법",
+    "questions": 880,
+    "cards": 147,
+    "drills": 52
+   }
+  ],
+  "정보처리기사": [
+   {
+    "id": "s1",
+    "title": "소프트웨어 개발",
+    "questions": 320,
+    "cards": 215,
+    "drills": 78
+   },
+   {
+    "id": "s2",
+    "title": "데이터베이스 구축",
+    "questions": 160,
+    "cards": 125,
+    "drills": 43
+   },
+   {
+    "id": "s3",
+    "title": "프로그래밍 언어 활용",
+    "questions": 160,
+    "cards": 144,
+    "drills": 38
+   },
+   {
+    "id": "s4",
+    "title": "정보시스템 구축관리",
+    "questions": 160,
+    "cards": 140,
+    "drills": 47
+   }
+  ],
+  "정보처리산업기사": [
+   {
+    "id": "s1",
+    "title": "데이터베이스",
+    "questions": 1360,
+    "cards": 307,
+    "drills": 63
+   },
+   {
+    "id": "s2",
+    "title": "전자계산기 구조",
+    "questions": 1360,
+    "cards": 227,
+    "drills": 41
+   },
+   {
+    "id": "s3",
+    "title": "시스템 분석 및 설계",
+    "questions": 1360,
+    "cards": 232,
+    "drills": 84
+   },
+   {
+    "id": "s4",
+    "title": "운영체제",
+    "questions": 1360,
+    "cards": 197,
+    "drills": 76
+   },
+   {
+    "id": "s5",
+    "title": "정보통신개론",
+    "questions": 1360,
+    "cards": 286,
+    "drills": 93
+   }
+  ],
+  "건설안전기사": [
+   {
+    "id": "s1",
+    "title": "산업재해 예방 및 안전보건교육",
+    "questions": 2360,
+    "cards": 364,
+    "drills": 116
+   },
+   {
+    "id": "s2",
+    "title": "인간공학 및 위험성 평가·관리",
+    "questions": 1180,
+    "cards": 238,
+    "drills": 96
+   },
+   {
+    "id": "s3",
+    "title": "건설재료",
+    "questions": 1180,
+    "cards": 112,
+    "drills": 42
+   },
+   {
+    "id": "s4",
+    "title": "건설시공",
+    "questions": 1180,
+    "cards": 56,
+    "drills": 36
+   },
+   {
+    "id": "s5",
+    "title": "건설공사 안전 관리",
+    "questions": 1180,
+    "cards": 201,
+    "drills": 63
+   }
+  ],
+  "건설안전산업기사": [
+   {
+    "id": "s1",
+    "title": "산업재해 예방 및 안전보건교육",
+    "questions": 1140,
+    "cards": 347,
+    "drills": 100
+   },
+   {
+    "id": "s2",
+    "title": "인간공학 및 위험성 평가·관리",
+    "questions": 1140,
+    "cards": 303,
+    "drills": 115
+   },
+   {
+    "id": "s3",
+    "title": "건설재료및시공",
+    "questions": 2280,
+    "cards": 256,
+    "drills": 104
+   },
+   {
+    "id": "s4",
+    "title": "건설공사 안전 관리",
+    "questions": 1140,
+    "cards": 231,
+    "drills": 65
+   }
+  ],
+  "미용사네일": [
+   {
+    "id": "s1",
+    "title": "공중보건학",
+    "questions": 52,
+    "cards": 25,
+    "drills": 13
+   },
+   {
+    "id": "s2",
+    "title": "소독학",
+    "questions": 47,
+    "cards": 24,
+    "drills": 12
+   },
+   {
+    "id": "s3",
+    "title": "피부학",
+    "questions": 49,
+    "cards": 24,
+    "drills": 15
+   },
+   {
+    "id": "s4",
+    "title": "공중위생관리법규",
+    "questions": 49,
+    "cards": 19,
+    "drills": 6
+   },
+   {
+    "id": "s5",
+    "title": "화장품학",
+    "questions": 48,
+    "cards": 25,
+    "drills": 13
+   },
+   {
+    "id": "s6",
+    "title": "네일미용개론",
+    "questions": 98,
+    "cards": 37,
+    "drills": 24
+   },
+   {
+    "id": "s7",
+    "title": "네일미용기술",
+    "questions": 77,
+    "cards": 28,
+    "drills": 15
+   }
+  ],
+  "미용사일반": [
+   {
+    "id": "s1",
+    "title": "미용이론",
+    "questions": 640,
+    "cards": 184,
+    "drills": 63
+   },
+   {
+    "id": "s2",
+    "title": "공중보건학",
+    "questions": 320,
+    "cards": 91,
+    "drills": 28
+   },
+   {
+    "id": "s3",
+    "title": "소독학",
+    "questions": 320,
+    "cards": 82,
+    "drills": 18
+   },
+   {
+    "id": "s4",
+    "title": "피부학·화장품학",
+    "questions": 320,
+    "cards": 107,
+    "drills": 35
+   },
+   {
+    "id": "s5",
+    "title": "공중위생관리법규",
+    "questions": 320,
+    "cards": 51,
+    "drills": 18
+   }
+  ],
+  "미용사피부": [
+   {
+    "id": "s1",
+    "title": "피부미용학",
+    "questions": 234,
+    "cards": 84,
+    "drills": 57
+   },
+   {
+    "id": "s2",
+    "title": "피부학",
+    "questions": 117,
+    "cards": 61,
+    "drills": 48
+   },
+   {
+    "id": "s3",
+    "title": "해부생리학",
+    "questions": 91,
+    "cards": 40,
+    "drills": 36
+   },
+   {
+    "id": "s4",
+    "title": "피부미용기기학",
+    "questions": 78,
+    "cards": 43,
+    "drills": 24
+   },
+   {
+    "id": "s5",
+    "title": "화장품학",
+    "questions": 91,
+    "cards": 43,
+    "drills": 34
+   },
+   {
+    "id": "s6",
+    "title": "공중위생학",
+    "questions": 104,
+    "cards": 36,
+    "drills": 19
+   },
+   {
+    "id": "s7",
+    "title": "공중위생관리법규",
+    "questions": 65,
+    "cards": 53,
+    "drills": 14
+   }
+  ],
+  "산업안전기사": [
+   {
+    "id": "s1",
+    "title": "산업재해 예방 및 안전보건교육",
+    "questions": 1200,
+    "cards": 227,
+    "drills": 89
+   },
+   {
+    "id": "s2",
+    "title": "인간공학 및 위험성 평가·관리",
+    "questions": 1200,
+    "cards": 253,
+    "drills": 78
+   },
+   {
+    "id": "s3",
+    "title": "기계·기구 및 설비 안전 관리",
+    "questions": 1200,
+    "cards": 213,
+    "drills": 60
+   },
+   {
+    "id": "s4",
+    "title": "전기설비 안전 관리",
+    "questions": 1200,
+    "cards": 220,
+    "drills": 61
+   },
+   {
+    "id": "s5",
+    "title": "화학설비 안전 관리",
+    "questions": 1200,
+    "cards": 150,
+    "drills": 63
+   },
+   {
+    "id": "s6",
+    "title": "건설공사 안전 관리",
+    "questions": 1199,
+    "cards": 150,
+    "drills": 62
+   }
+  ],
+  "산업안전산업기사": [
+   {
+    "id": "s1",
+    "title": "산업재해 예방 및 안전보건교육",
+    "questions": 1100,
+    "cards": 350,
+    "drills": 106
+   },
+   {
+    "id": "s2",
+    "title": "인간공학 및 위험성 평가·관리",
+    "questions": 1100,
+    "cards": 378,
+    "drills": 134
+   },
+   {
+    "id": "s3",
+    "title": "기계·기구 및 건설공사 안전관리",
+    "questions": 2200,
+    "cards": 502,
+    "drills": 118
+   },
+   {
+    "id": "s4",
+    "title": "전기 및 화학설비 안전 관리",
+    "questions": 1100,
+    "cards": 352,
+    "drills": 105
+   }
+  ],
+  "소방설비기사기계분야": [
+   {
+    "id": "s1",
+    "title": "소방원론",
+    "questions": 1180,
+    "cards": 321,
+    "drills": 95
+   },
+   {
+    "id": "s2",
+    "title": "소방유체역학",
+    "questions": 1180,
+    "cards": 389,
+    "drills": 109
+   },
+   {
+    "id": "s3",
+    "title": "소방관계법규",
+    "questions": 1180,
+    "cards": 468,
+    "drills": 45
+   },
+   {
+    "id": "s4",
+    "title": "소방기계시설의 구조 및 원리",
+    "questions": 1180,
+    "cards": 581,
+    "drills": 80
+   }
+  ],
+  "소방설비기사전기분야": [
+   {
+    "id": "s1",
+    "title": "소방원론",
+    "questions": 1180,
+    "cards": 273,
+    "drills": 89
+   },
+   {
+    "id": "s2",
+    "title": "소방전기일반",
+    "questions": 1180,
+    "cards": 840,
+    "drills": 288
+   },
+   {
+    "id": "s3",
+    "title": "소방관계법규",
+    "questions": 1180,
+    "cards": 446,
+    "drills": 44
+   },
+   {
+    "id": "s4",
+    "title": "소방전기시설의 구조 및 원리",
+    "questions": 1180,
+    "cards": 446,
+    "drills": 75
+   }
+  ],
+  "소방설비산업기사기계": [
+   {
+    "id": "s1",
+    "title": "소방원론",
+    "questions": 1120,
+    "cards": 372,
+    "drills": 123
+   },
+   {
+    "id": "s2",
+    "title": "소방유체역학",
+    "questions": 1120,
+    "cards": 500,
+    "drills": 116
+   },
+   {
+    "id": "s3",
+    "title": "소방관계법규",
+    "questions": 1120,
+    "cards": 512,
+    "drills": 60
+   },
+   {
+    "id": "s4",
+    "title": "소방기계시설의 구조 및 원리",
+    "questions": 1120,
+    "cards": 632,
+    "drills": 106
+   }
+  ],
+  "소방설비산업기사전기": [
+   {
+    "id": "s1",
+    "title": "소방원론",
+    "questions": 1040,
+    "cards": 341,
+    "drills": 115
+   },
+   {
+    "id": "s2",
+    "title": "소방전기일반",
+    "questions": 1040,
+    "cards": 865,
+    "drills": 294
+   },
+   {
+    "id": "s3",
+    "title": "소방관계법규",
+    "questions": 1040,
+    "cards": 459,
+    "drills": 55
+   },
+   {
+    "id": "s4",
+    "title": "소방전기시설의 구조 및 원리",
+    "questions": 1040,
+    "cards": 489,
+    "drills": 101
+   }
+  ],
+  "위험물기능사": [
+   {
+    "id": "s1",
+    "title": "화재예방과 소화방법",
+    "questions": 1240,
+    "cards": 606,
+    "drills": 157
+   },
+   {
+    "id": "s2",
+    "title": "위험물의 화학적 성질 및 취급",
+    "questions": 2480,
+    "cards": 685,
+    "drills": 216
+   }
+  ],
+  "위험물산업기사": [
+   {
+    "id": "s1",
+    "title": "물질의 물리·화학적 성질",
+    "questions": 1140,
+    "cards": 441,
+    "drills": 148
+   },
+   {
+    "id": "s2",
+    "title": "화재예방과 소화방법",
+    "questions": 1140,
+    "cards": 608,
+    "drills": 147
+   },
+   {
+    "id": "s3",
+    "title": "위험물 성상 및 취급",
+    "questions": 1140,
+    "cards": 325,
+    "drills": 97
+   }
+  ],
+  "전기공사기사": [
+   {
+    "id": "s1",
+    "title": "전기응용 및 공사재료",
+    "questions": 1160,
+    "cards": 495,
+    "drills": 166
+   },
+   {
+    "id": "s2",
+    "title": "전력공학",
+    "questions": 1160,
+    "cards": 336,
+    "drills": 106
+   },
+   {
+    "id": "s3",
+    "title": "전기기기",
+    "questions": 1160,
+    "cards": 428,
+    "drills": 151
+   },
+   {
+    "id": "s4",
+    "title": "회로이론 및 제어공학",
+    "questions": 1160,
+    "cards": 383,
+    "drills": 133
+   },
+   {
+    "id": "s5",
+    "title": "전기설비기술기준",
+    "questions": 1160,
+    "cards": 829,
+    "drills": 98
+   }
+  ],
+  "전기공사산업기사": [
+   {
+    "id": "s1",
+    "title": "전기응용",
+    "questions": 980,
+    "cards": 478,
+    "drills": 132
+   },
+   {
+    "id": "s2",
+    "title": "전력공학",
+    "questions": 980,
+    "cards": 325,
+    "drills": 110
+   },
+   {
+    "id": "s3",
+    "title": "전기기기",
+    "questions": 980,
+    "cards": 396,
+    "drills": 147
+   },
+   {
+    "id": "s4",
+    "title": "회로이론",
+    "questions": 980,
+    "cards": 291,
+    "drills": 104
+   },
+   {
+    "id": "s5",
+    "title": "전기설비기술기준",
+    "questions": 980,
+    "cards": 714,
+    "drills": 84
+   }
+  ],
+  "전기기능사": [
+   {
+    "id": "s1",
+    "title": "전기이론",
+    "questions": 1112,
+    "cards": 300,
+    "drills": 93
+   },
+   {
+    "id": "s2",
+    "title": "전기기기",
+    "questions": 979,
+    "cards": 273,
+    "drills": 86
+   },
+   {
+    "id": "s3",
+    "title": "전기설비",
+    "questions": 1329,
+    "cards": 166,
+    "drills": 81
+   }
+  ],
+  "전기기사": [
+   {
+    "id": "s1",
+    "title": "전기자기학",
+    "questions": 1180,
+    "cards": 393,
+    "drills": 109
+   },
+   {
+    "id": "s2",
+    "title": "전력공학",
+    "questions": 1180,
+    "cards": 269,
+    "drills": 97
+   },
+   {
+    "id": "s3",
+    "title": "전기기기",
+    "questions": 1180,
+    "cards": 398,
+    "drills": 122
+   },
+   {
+    "id": "s4",
+    "title": "회로이론 및 제어공학",
+    "questions": 1180,
+    "cards": 376,
+    "drills": 112
+   },
+   {
+    "id": "s5",
+    "title": "전기설비기술기준",
+    "questions": 1180,
+    "cards": 798,
+    "drills": 90
+   }
+  ],
+  "전기산업기사": [
+   {
+    "id": "s1",
+    "title": "전기자기학",
+    "questions": 1120,
+    "cards": 462,
+    "drills": 135
+   },
+   {
+    "id": "s2",
+    "title": "전력공학",
+    "questions": 1120,
+    "cards": 287,
+    "drills": 96
+   },
+   {
+    "id": "s3",
+    "title": "전기기기",
+    "questions": 1120,
+    "cards": 422,
+    "drills": 144
+   },
+   {
+    "id": "s4",
+    "title": "회로이론",
+    "questions": 1120,
+    "cards": 413,
+    "drills": 119
+   },
+   {
+    "id": "s5",
+    "title": "전기설비기술기준",
+    "questions": 1120,
+    "cards": 761,
+    "drills": 84
+   }
+  ],
+  "전산세무-1급": [
+   {
+    "id": "s1",
+    "title": "재무회계",
+    "questions": 415,
+    "cards": 934,
+    "drills": 445
+   },
+   {
+    "id": "s2",
+    "title": "원가회계",
+    "questions": 415,
+    "cards": 841,
+    "drills": 394
+   },
+   {
+    "id": "s3",
+    "title": "세무회계",
+    "questions": 415,
+    "cards": 882,
+    "drills": 424
+   }
+  ],
+  "전산세무-2급": [
+   {
+    "id": "s1",
+    "title": "재무회계",
+    "questions": 555,
+    "cards": 1207,
+    "drills": 580
+   },
+   {
+    "id": "s2",
+    "title": "원가회계",
+    "questions": 555,
+    "cards": 1088,
+    "drills": 500
+   },
+   {
+    "id": "s3",
+    "title": "세무회계",
+    "questions": 555,
+    "cards": 1033,
+    "drills": 437
+   }
+  ],
+  "전산회계-1급": [
+   {
+    "id": "s1",
+    "title": "재무회계",
+    "questions": 780,
+    "cards": 1374,
+    "drills": 517
+   },
+   {
+    "id": "s2",
+    "title": "원가회계",
+    "questions": 414,
+    "cards": 715,
+    "drills": 267
+   },
+   {
+    "id": "s3",
+    "title": "세무회계",
+    "questions": 261,
+    "cards": 416,
+    "drills": 127
+   }
+  ],
+  "전산회계-2급": [
+   {
+    "id": "s1",
+    "title": "회계원리",
+    "questions": 1440,
+    "cards": 2887,
+    "drills": 1358
+   }
+  ],
+  "정보보안기사": [
+   {
+    "id": "s1",
+    "title": "시스템 보안",
+    "questions": 420,
+    "cards": 307,
+    "drills": 149
+   },
+   {
+    "id": "s2",
+    "title": "네트워크 보안",
+    "questions": 420,
+    "cards": 272,
+    "drills": 129
+   },
+   {
+    "id": "s3",
+    "title": "애플리케이션 보안",
+    "questions": 420,
+    "cards": 219,
+    "drills": 86
+   },
+   {
+    "id": "s4",
+    "title": "정보보안 일반",
+    "questions": 420,
+    "cards": 174,
+    "drills": 80
+   },
+   {
+    "id": "s5",
+    "title": "정보보안 관리 및 법규",
+    "questions": 420,
+    "cards": 147,
+    "drills": 71
+   }
+  ],
+  "정보처리기능사-실기베타": [
+   {
+    "id": "s1",
+    "title": "데이터베이스",
+    "questions": 155,
+    "cards": 142,
+    "drills": 50
+   },
+   {
+    "id": "s2",
+    "title": "신기술 동향",
+    "questions": 155,
+    "cards": 221,
+    "drills": 74
+   },
+   {
+    "id": "s3",
+    "title": "전산 영어",
+    "questions": 155,
+    "cards": 219,
+    "drills": 71
+   }
+  ],
+  "정보처리기사구": [
+   {
+    "id": "s1",
+    "title": "데이터베이스",
+    "questions": 1160,
+    "cards": 170,
+    "drills": 67
+   },
+   {
+    "id": "s2",
+    "title": "전자계산기 구조",
+    "questions": 1160,
+    "cards": 94,
+    "drills": 40
+   },
+   {
+    "id": "s3",
+    "title": "운영체제",
+    "questions": 1160,
+    "cards": 184,
+    "drills": 54
+   },
+   {
+    "id": "s4",
+    "title": "소프트웨어 공학",
+    "questions": 1160,
+    "cards": 144,
+    "drills": 63
+   },
+   {
+    "id": "s5",
+    "title": "데이터 통신",
+    "questions": 1160,
+    "cards": 150,
+    "drills": 43
+   }
+  ],
+  "제과기능사": [
+   {
+    "id": "s1",
+    "title": "과자류 제조",
+    "questions": 600,
+    "cards": 198,
+    "drills": 67
+   },
+   {
+    "id": "s2",
+    "title": "빵류 제조",
+    "questions": 600,
+    "cards": 169,
+    "drills": 45
+   },
+   {
+    "id": "s3",
+    "title": "재료과학",
+    "questions": 600,
+    "cards": 152,
+    "drills": 52
+   },
+   {
+    "id": "s4",
+    "title": "영양",
+    "questions": 200,
+    "cards": 77,
+    "drills": 34
+   },
+   {
+    "id": "s5",
+    "title": "식품위생",
+    "questions": 400,
+    "cards": 111,
+    "drills": 30
+   }
+  ],
+  "제빵기능사": [
+   {
+    "id": "s1",
+    "title": "과자류 제조",
+    "questions": 600,
+    "cards": 199,
+    "drills": 67
+   },
+   {
+    "id": "s2",
+    "title": "빵류 제조",
+    "questions": 600,
+    "cards": 168,
+    "drills": 48
+   },
+   {
+    "id": "s3",
+    "title": "재료과학",
+    "questions": 600,
+    "cards": 169,
+    "drills": 58
+   },
+   {
+    "id": "s4",
+    "title": "영양",
+    "questions": 200,
+    "cards": 69,
+    "drills": 29
+   },
+   {
+    "id": "s5",
+    "title": "식품위생",
+    "questions": 400,
+    "cards": 121,
+    "drills": 34
+   }
+  ],
+  "컴퓨터활용능력-1급": [
+   {
+    "id": "s1",
+    "title": "컴퓨터 일반",
+    "questions": 1160,
+    "cards": 345,
+    "drills": 111
+   },
+   {
+    "id": "s2",
+    "title": "스프레드시트 일반",
+    "questions": 1160,
+    "cards": 420,
+    "drills": 195
+   },
+   {
+    "id": "s3",
+    "title": "데이터베이스 일반",
+    "questions": 1160,
+    "cards": 324,
+    "drills": 153
+   }
+  ],
+  "컴퓨터활용능력-2급": [
+   {
+    "id": "s1",
+    "title": "컴퓨터 일반",
+    "questions": 1260,
+    "cards": 352,
+    "drills": 112
+   },
+   {
+    "id": "s2",
+    "title": "스프레드시트 일반",
+    "questions": 1260,
+    "cards": 381,
+    "drills": 168
+   }
+  ],
+  "한식조리기능사": [
+   {
+    "id": "s1",
+    "title": "식품위생 및 법규",
+    "questions": 705,
+    "cards": 650,
+    "drills": 497
+   },
+   {
+    "id": "s2",
+    "title": "식품학",
+    "questions": 705,
+    "cards": 770,
+    "drills": 647
+   },
+   {
+    "id": "s3",
+    "title": "조리이론 및 원가관리",
+    "questions": 940,
+    "cards": 1011,
+    "drills": 797
+   },
+   {
+    "id": "s4",
+    "title": "공중보건",
+    "questions": 470,
+    "cards": 472,
+    "drills": 393
+   }
+  ],
+  "정보처리기능사": [
+   {
+    "id": "s1",
+    "title": "전자계산기 일반",
+    "questions": 860,
+    "cards": 233,
+    "drills": 91
+   },
+   {
+    "id": "s2",
+    "title": "패키지 활용",
+    "questions": 430,
+    "cards": 155,
+    "drills": 63
+   },
+   {
+    "id": "s3",
+    "title": "PC 운영체제",
+    "questions": 859,
+    "cards": 189,
+    "drills": 69
+   },
+   {
+    "id": "s4",
+    "title": "정보통신 일반",
+    "questions": 431,
+    "cards": 361,
+    "drills": 131
+   }
+  ],
+  "정보보안산업기사": [
+   {
+    "id": "s1",
+    "title": "시스템 보안",
+    "questions": 40,
+    "cards": 71,
+    "drills": 31
+   },
+   {
+    "id": "s2",
+    "title": "네트워크 보안",
+    "questions": 40,
+    "cards": 73,
+    "drills": 33
+   },
+   {
+    "id": "s3",
+    "title": "애플리케이션 보안",
+    "questions": 40,
+    "cards": 127,
+    "drills": 47
+   },
+   {
+    "id": "s4",
+    "title": "정보보안 일반",
+    "questions": 40,
+    "cards": 67,
+    "drills": 27
+   }
+  ]
+ }
+}

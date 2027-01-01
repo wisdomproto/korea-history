@@ -1,5 +1,6 @@
 import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
+import { HomeIcon } from "@/components/HomeIcons";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Metadata } from "next";
@@ -116,6 +117,7 @@ export default async function SubjectLanding({ params }: PageProps) {
     Boolean(civilNote) ||
     Boolean(autoMeta && autoTopics.length > 0);
   const baseUrl = `${exam.routes.main}/${subject.slug}`;
+  const hasBlank = Boolean(ref && poolFor(stem) && poolFor(stem)?.drills !== 0);
 
   // RoundList items
   const roundItems: RoundListItem[] =
@@ -145,26 +147,28 @@ export default async function SubjectLanding({ params }: PageProps) {
       />
 
       <ExamCover compact theme={exam.category==="civil"?"civil":"cert"} title={subject.label} tag={exam.shortLabel}
-        description={manifest ? `${manifest.category.examCount}회차 · ${manifest.category.questionCount.toLocaleString()}문항` : subject.description}/>
+        description={manifest ? `${manifest.category.examCount}회차 · ${manifest.category.questionCount.toLocaleString()}문항` : subject.description}
+        actions={[{label:"과목 선택",href:exam.routes.main+"#exam-subjects",icon:"grid"}]}/>
 
       {/* CTA grid */}
-      <div className="grid gap-3 grid-cols-2 md:grid-cols-4 mb-10">
+      <div className="grid gap-3 grid-cols-2 md:grid-cols-5 mb-10">
         <CtaCard
           href={`${baseUrl}/exam`}
           label="기출 풀기"
-          icon="📝"
+          icon="quiz"
           available={!!stem}
           primary
         />
         <CtaCard
           href={`${baseUrl}/notes`}
           label={civilNote || poolFor(stem) ? "요약노트" : autoMeta ? "학습가이드" : "요약노트"}
-          icon="📚"
+          icon="book"
           available={!!hasNotes}
           unavailableLabel="준비중"
         />
-        <CtaCard href={`${baseUrl}/wrong-answers`} label="오답노트" icon="✗" available />
-        <CtaCard href={`${baseUrl}/my-record`} label="내 기록" icon="📊" available />
+        <CtaCard href={`${baseUrl}/notes?view=blank`} label="빈칸 도전" icon="pencil" available={hasBlank} />
+        <CtaCard href={`${baseUrl}/wrong-answers`} label="오답노트" icon="pencil" available />
+        <CtaCard href={`${baseUrl}/my-record`} label="내 기록" icon="person" available />
       </div>
 
       {/* 회차 미리보기 */}
@@ -228,7 +232,7 @@ function CtaCard({
 }: {
   href: string;
   label: string;
-  icon: string;
+  icon: Parameters<typeof HomeIcon>[0]["name"];
   available: boolean;
   primary?: boolean;
   unavailableLabel?: string;
@@ -239,7 +243,7 @@ function CtaCard({
         className="rounded-2xl border border-dashed border-slate-200 bg-white/60 p-4 text-center text-slate-400"
         title="준비중"
       >
-        <div className="text-2xl mb-1">{icon}</div>
+        <div className="mx-auto mb-2 flex justify-center [&>svg]:h-6 [&>svg]:w-6"><HomeIcon name={icon}/></div>
         <div className="text-sm font-bold">{label}</div>
         <div className="text-[10px] mt-1 font-mono uppercase">{unavailableLabel}</div>
       </div>
@@ -254,7 +258,7 @@ function CtaCard({
           : "border-slate-200 bg-white text-slate-900 hover:border-[var(--gc-amber)]"
       }`}
     >
-      <div className="text-2xl mb-1">{icon}</div>
+      <div className="mx-auto mb-2 flex justify-center [&>svg]:h-6 [&>svg]:w-6"><HomeIcon name={icon}/></div>
       <div className="text-sm font-bold">{label}</div>
     </Link>
   );
