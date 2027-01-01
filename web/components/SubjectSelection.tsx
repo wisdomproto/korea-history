@@ -12,7 +12,7 @@ import styles from "./subject-selection.module.css";
 
 type Counts = { questions:number; cards:number; drills:number };
 type Section = { id:string; title:string } & Counts;
-const index = subjectIndex as { common:Record<string,Counts>; sections:Record<string,Section[]> };
+const index = subjectIndex as { common:Record<string,Counts>; pools:Record<string,Counts>; sections:Record<string,Section[]> };
 const fmt = (value:number) => value.toLocaleString("ko-KR");
 
 type Action = {
@@ -74,8 +74,9 @@ function makeSubject(exam:ExamTypeWithSubjects, ref:ResolvedSubjectRef, optional
   const shared=common?index.common[common.id]:undefined;
   // The exam's question count stays specific to this exam; shared note counts
   // are from the same deduplicated pool that the notebook displays.
-  const notes=common?shared?.cards:pool?.cards;
-  const drills=common?shared?.drills:pool?.drills;
+  const source=stem?index.pools[stem]:undefined;
+  const notes=common?shared?.cards:source?.cards??pool?.cards;
+  const drills=common?shared?.drills:source?.drills;
   const sections=exam.category==="cert"&&stem&&pool?index.sections[stem]??[]:[];
   const noteUrl=base+"/notes";
   const summary=noteUrl+(sections.length?"?view=summary&section=all":"?view=summary");

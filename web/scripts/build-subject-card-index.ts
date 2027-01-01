@@ -24,11 +24,14 @@ for(const group of commonCivilSubjects()){
   common[group.id]=counts(pool);
 }
 const sections:Record<string,Array<{id:string;title:string}&Counts>>={};
-for(const [stem,meta] of Object.entries(poolIndex)){
+const pools:Record<string,Counts>={};
+const sourceIndex:typeof poolIndex=published ? JSON.parse(execFileSync("git",["show","HEAD:web/lib/pool-index.json"],{encoding:"utf8"})) : poolIndex;
+for(const [stem,meta] of Object.entries(sourceIndex)){
+  const pool=load(meta.id);
+  pools[stem]=counts(pool);
   const list=certificateSections(stem);
   if(!list.length)continue;
-  const pool=load(meta.id);
   sections[stem]=list.map(section=>({...section,...counts(certificateSectionPool(pool,section.id))}));
 }
-fs.writeFileSync("lib/subject-card-index.json",JSON.stringify({common,sections},null,1)+"\n");
-console.log(Object.keys(common).length+" common pools; "+Object.keys(sections).length+" certificate groups; "+Object.values(sections).flat().length+" subject sections");
+fs.writeFileSync("lib/subject-card-index.json",JSON.stringify({common,pools,sections},null,1)+"\n");
+console.log(Object.keys(pools).length+" source pools; "+Object.keys(common).length+" common pools; "+Object.keys(sections).length+" certificate groups; "+Object.values(sections).flat().length+" subject sections");

@@ -1,6 +1,7 @@
 import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
 import { HomeIcon } from "@/components/HomeIcons";
+import subjectCardIndex from "@/lib/subject-card-index.json";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Metadata } from "next";
@@ -117,7 +118,8 @@ export default async function SubjectLanding({ params }: PageProps) {
     Boolean(civilNote) ||
     Boolean(autoMeta && autoTopics.length > 0);
   const baseUrl = `${exam.routes.main}/${subject.slug}`;
-  const hasBlank = Boolean(ref && poolFor(stem) && poolFor(stem)?.drills !== 0);
+  const sourceCounts = stem ? (subjectCardIndex.pools as Record<string, {drills:number}>)[stem] : undefined;
+  const hasBlank = Boolean(ref && poolFor(stem) && sourceCounts?.drills !== 0);
 
   // RoundList items
   const roundItems: RoundListItem[] =

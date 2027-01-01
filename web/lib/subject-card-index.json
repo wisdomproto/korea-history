@@ -221,6 +221,3523 @@
    "drills": 34
   }
  },
+ "pools": {
+  "9급-국가직-공무원-국어": {
+   "questions": 457,
+   "cards": 1388,
+   "drills": 947
+  },
+  "9급-국가직-공무원-영어": {
+   "questions": 460,
+   "cards": 1593,
+   "drills": 1125
+  },
+  "9급-국가직-공무원-행정법총론": {
+   "questions": 440,
+   "cards": 2177,
+   "drills": 436
+  },
+  "9급-국가직-공무원-행정학개론": {
+   "questions": 460,
+   "cards": 2299,
+   "drills": 460
+  },
+  "9급-국가직-공무원-형법": {
+   "questions": 300,
+   "cards": 1500,
+   "drills": 300
+  },
+  "9급-국가직-공무원-형사소송법": {
+   "questions": 300,
+   "cards": 1500,
+   "drills": 300
+  },
+  "9급-국가직-공무원-사회복지학개론": {
+   "questions": 380,
+   "cards": 1900,
+   "drills": 380
+  },
+  "9급-국가직-공무원-건축계획": {
+   "questions": 380,
+   "cards": 1667,
+   "drills": 147
+  },
+  "9급-국가직-공무원-건축구조": {
+   "questions": 380,
+   "cards": 1582,
+   "drills": 66
+  },
+  "9급-국가직-공무원-경제학개론": {
+   "questions": 300,
+   "cards": 1265,
+   "drills": 69
+  },
+  "9급-국가직-공무원-공업화학": {
+   "questions": 380,
+   "cards": 1599,
+   "drills": 82
+  },
+  "9급-국가직-공무원-공직선거법": {
+   "questions": 260,
+   "cards": 1069,
+   "drills": 30
+  },
+  "9급-국가직-공무원-과학": {
+   "questions": 180,
+   "cards": 900,
+   "drills": 180
+  },
+  "9급-국가직-공무원-관세법개론": {
+   "questions": 380,
+   "cards": 1647,
+   "drills": 127
+  },
+  "9급-국가직-공무원-교육학개론": {
+   "questions": 380,
+   "cards": 1887,
+   "drills": 368
+  },
+  "9급-국가직-공무원-교정학개론": {
+   "questions": 420,
+   "cards": 2079,
+   "drills": 399
+  },
+  "9급-국가직-공무원-국제법개론": {
+   "questions": 380,
+   "cards": 1544,
+   "drills": 25
+  },
+  "9급-국가직-공무원-기계설계": {
+   "questions": 380,
+   "cards": 1635,
+   "drills": 127
+  },
+  "9급-국가직-공무원-기계일반": {
+   "questions": 380,
+   "cards": 1732,
+   "drills": 214
+  },
+  "9급-국가직-공무원-네트워크보안": {
+   "questions": 200,
+   "cards": 824,
+   "drills": 24
+  },
+  "9급-국가직-공무원-노동법개론": {
+   "questions": 160,
+   "cards": 675,
+   "drills": 35
+  },
+  "9급-국가직-공무원-무선공학개론": {
+   "questions": 380,
+   "cards": 1619,
+   "drills": 99
+  },
+  "9급-국가직-공무원-사회": {
+   "questions": 180,
+   "cards": 823,
+   "drills": 180
+  },
+  "9급-국가직-공무원-세법개론": {
+   "questions": 420,
+   "cards": 2067,
+   "drills": 387
+  },
+  "9급-국가직-공무원-수학": {
+   "questions": 180,
+   "cards": 303,
+   "drills": 123
+  },
+  "9급-국가직-공무원-식용작물": {
+   "questions": 380,
+   "cards": 1631,
+   "drills": 113
+  },
+  "9급-국가직-공무원-안전관리론": {
+   "questions": 220,
+   "cards": 943,
+   "drills": 63
+  },
+  "9급-국가직-공무원-응용역학개론": {
+   "questions": 380,
+   "cards": 812,
+   "drills": 93
+  },
+  "9급-국가직-공무원-임업경영": {
+   "questions": 380,
+   "cards": 1605,
+   "drills": 88
+  },
+  "9급-국가직-공무원-재난관리론": {
+   "questions": 220,
+   "cards": 947,
+   "drills": 71
+  },
+  "9급-국가직-공무원-재배학개론": {
+   "questions": 360,
+   "cards": 1571,
+   "drills": 131
+  },
+  "9급-국가직-공무원-전기기기": {
+   "questions": 380,
+   "cards": 1105,
+   "drills": 137
+  },
+  "9급-국가직-공무원-전기이론": {
+   "questions": 380,
+   "cards": 689,
+   "drills": 61
+  },
+  "9급-국가직-공무원-전자공학개론": {
+   "questions": 380,
+   "cards": 1583,
+   "drills": 64
+  },
+  "9급-국가직-공무원-정보보호론": {
+   "questions": 240,
+   "cards": 1162,
+   "drills": 204
+  },
+  "9급-국가직-공무원-정보시스템보안": {
+   "questions": 200,
+   "cards": 822,
+   "drills": 22
+  },
+  "9급-국가직-공무원-조경계획및설계": {
+   "questions": 120,
+   "cards": 518,
+   "drills": 38
+  },
+  "9급-국가직-공무원-조경학": {
+   "questions": 120,
+   "cards": 506,
+   "drills": 26
+  },
+  "9급-국가직-공무원-조림": {
+   "questions": 380,
+   "cards": 1613,
+   "drills": 95
+  },
+  "9급-국가직-공무원-직업상담심리학개론": {
+   "questions": 160,
+   "cards": 681,
+   "drills": 42
+  },
+  "9급-국가직-공무원-컴퓨터일반": {
+   "questions": 400,
+   "cards": 1912,
+   "drills": 312
+  },
+  "9급-국가직-공무원-토목설계": {
+   "questions": 380,
+   "cards": 1683,
+   "drills": 163
+  },
+  "9급-국가직-공무원-통계학개론": {
+   "questions": 140,
+   "cards": 610,
+   "drills": 51
+  },
+  "9급-국가직-공무원-형법총론": {
+   "questions": 380,
+   "cards": 1900,
+   "drills": 380
+  },
+  "9급-국가직-공무원-형사소송법개론": {
+   "questions": 380,
+   "cards": 1900,
+   "drills": 380
+  },
+  "9급-국가직-공무원-화학공학일반": {
+   "questions": 380,
+   "cards": 1632,
+   "drills": 112
+  },
+  "9급-국가직-공무원-회계원리": {
+   "questions": 380,
+   "cards": 1881,
+   "drills": 361
+  },
+  "9급-국가직-공무원-회계학": {
+   "questions": 420,
+   "cards": 2086,
+   "drills": 406
+  },
+  "9급-지방직-공무원-국어": {
+   "questions": 416,
+   "cards": 977,
+   "drills": 524
+  },
+  "9급-지방직-공무원-영어": {
+   "questions": 420,
+   "cards": 819,
+   "drills": 387
+  },
+  "9급-지방직-공무원-행정법총론": {
+   "questions": 420,
+   "cards": 2100,
+   "drills": 434
+  },
+  "9급-지방직-공무원-행정학개론": {
+   "questions": 420,
+   "cards": 2099,
+   "drills": 419
+  },
+  "9급-지방직-공무원-사회복지학개론": {
+   "questions": 300,
+   "cards": 1499,
+   "drills": 300
+  },
+  "9급-지방직-공무원-간호관리": {
+   "questions": 260,
+   "cards": 1245,
+   "drills": 205
+  },
+  "9급-지방직-공무원-건축계획": {
+   "questions": 320,
+   "cards": 1333,
+   "drills": 54
+  },
+  "9급-지방직-공무원-건축구조": {
+   "questions": 320,
+   "cards": 1335,
+   "drills": 58
+  },
+  "9급-지방직-공무원-공업화학": {
+   "questions": 260,
+   "cards": 1151,
+   "drills": 111
+  },
+  "9급-지방직-공무원-과학": {
+   "questions": 280,
+   "cards": 1400,
+   "drills": 280
+  },
+  "9급-지방직-공무원-교육학개론": {
+   "questions": 160,
+   "cards": 798,
+   "drills": 158
+  },
+  "9급-지방직-공무원-기계설계": {
+   "questions": 320,
+   "cards": 1367,
+   "drills": 89
+  },
+  "9급-지방직-공무원-기계일반": {
+   "questions": 320,
+   "cards": 1551,
+   "drills": 273
+  },
+  "9급-지방직-공무원-사회": {
+   "questions": 280,
+   "cards": 1323,
+   "drills": 280
+  },
+  "9급-지방직-공무원-수학": {
+   "questions": 260,
+   "cards": 395,
+   "drills": 135
+  },
+  "9급-지방직-공무원-식용작물": {
+   "questions": 280,
+   "cards": 1180,
+   "drills": 61
+  },
+  "9급-지방직-공무원-안전관리론": {
+   "questions": 200,
+   "cards": 851,
+   "drills": 51
+  },
+  "9급-지방직-공무원-응용역학개론": {
+   "questions": 320,
+   "cards": 533,
+   "drills": 18
+  },
+  "9급-지방직-공무원-임업경영": {
+   "questions": 280,
+   "cards": 1101,
+   "drills": 43
+  },
+  "9급-지방직-공무원-자료조직개론": {
+   "questions": 300,
+   "cards": 1274,
+   "drills": 74
+  },
+  "9급-지방직-공무원-재난관리론": {
+   "questions": 200,
+   "cards": 842,
+   "drills": 42
+  },
+  "9급-지방직-공무원-재배학개론": {
+   "questions": 280,
+   "cards": 1155,
+   "drills": 36
+  },
+  "9급-지방직-공무원-전기기기": {
+   "questions": 260,
+   "cards": 750,
+   "drills": 22
+  },
+  "9급-지방직-공무원-전기이론": {
+   "questions": 260,
+   "cards": 462,
+   "drills": 47
+  },
+  "9급-지방직-공무원-정보보호론": {
+   "questions": 220,
+   "cards": 1069,
+   "drills": 189
+  },
+  "9급-지방직-공무원-정보봉사개론": {
+   "questions": 300,
+   "cards": 1271,
+   "drills": 72
+  },
+  "9급-지방직-공무원-조림": {
+   "questions": 280,
+   "cards": 1142,
+   "drills": 23
+  },
+  "9급-지방직-공무원-지방세법": {
+   "questions": 280,
+   "cards": 1296,
+   "drills": 176
+  },
+  "9급-지방직-공무원-지역사회간호학": {
+   "questions": 280,
+   "cards": 1353,
+   "drills": 233
+  },
+  "9급-지방직-공무원-지적전산학개론": {
+   "questions": 280,
+   "cards": 1162,
+   "drills": 43
+  },
+  "9급-지방직-공무원-지적측량": {
+   "questions": 280,
+   "cards": 1143,
+   "drills": 23
+  },
+  "9급-지방직-공무원-컴퓨터일반": {
+   "questions": 300,
+   "cards": 1464,
+   "drills": 264
+  },
+  "9급-지방직-공무원-토목설계": {
+   "questions": 300,
+   "cards": 1217,
+   "drills": 18
+  },
+  "9급-지방직-공무원-화학": {
+   "questions": 280,
+   "cards": 1159,
+   "drills": 42
+  },
+  "9급-지방직-공무원-화학공학일반": {
+   "questions": 260,
+   "cards": 1131,
+   "drills": 91
+  },
+  "9급-지방직-공무원-환경공학개론": {
+   "questions": 240,
+   "cards": 988,
+   "drills": 28
+  },
+  "9급-지방직-공무원-회계학": {
+   "questions": 300,
+   "cards": 1488,
+   "drills": 288
+  },
+  "psat-언어논리": {
+   "questions": 494,
+   "cards": 46,
+   "drills": 24
+  },
+  "psat-자료해석": {
+   "questions": 456,
+   "cards": 608,
+   "drills": 47
+  },
+  "psat-상황판단": {
+   "questions": 494,
+   "cards": 37,
+   "drills": 17
+  },
+  "psat-헌법": {
+   "questions": 200,
+   "cards": 1000,
+   "drills": 200
+  },
+  "경찰공무원순경-국어": {
+   "questions": 327,
+   "cards": 607,
+   "drills": 460
+  },
+  "경찰공무원순경-영어": {
+   "questions": 549,
+   "cards": 995,
+   "drills": 433
+  },
+  "경찰공무원순경-형법": {
+   "questions": 560,
+   "cards": 2800,
+   "drills": 560
+  },
+  "경찰공무원순경-형사소송법": {
+   "questions": 560,
+   "cards": 2799,
+   "drills": 560
+  },
+  "경찰공무원순경-경찰학개론": {
+   "questions": 560,
+   "cards": 2786,
+   "drills": 546
+  },
+  "경찰공무원순경-과학": {
+   "questions": 360,
+   "cards": 1745,
+   "drills": 312
+  },
+  "경찰공무원순경-사회": {
+   "questions": 360,
+   "cards": 1699,
+   "drills": 262
+  },
+  "경찰공무원순경-수사": {
+   "questions": 280,
+   "cards": 1273,
+   "drills": 233
+  },
+  "경찰공무원순경-수학": {
+   "questions": 360,
+   "cards": 488,
+   "drills": 128
+  },
+  "경찰공무원순경-행정법": {
+   "questions": 220,
+   "cards": 985,
+   "drills": 105
+  },
+  "경찰공무원순경-한국사": {
+   "questions": 460,
+   "cards": 719,
+   "drills": 507
+  },
+  "소방공무원공개-소방관계법규": {
+   "questions": 75,
+   "cards": 313,
+   "drills": 13
+  },
+  "소방공무원공개-행정법총론": {
+   "questions": 75,
+   "cards": 404,
+   "drills": 106
+  },
+  "소방공무원경력-생활영어구": {
+   "questions": 99,
+   "cards": 166,
+   "drills": 60
+  },
+  "소방공무원경력-소방관계법규": {
+   "questions": 120,
+   "cards": 503,
+   "drills": 23
+  },
+  "소방공무원경력-소방관계법규구": {
+   "questions": 100,
+   "cards": 438,
+   "drills": 38
+  },
+  "소방공무원경력-응급처치학개론": {
+   "questions": 120,
+   "cards": 519,
+   "drills": 105
+  },
+  "소방공무원경력-컴퓨터일반": {
+   "questions": 120,
+   "cards": 580,
+   "drills": 100
+  },
+  "소방공무원경력-화학개론": {
+   "questions": 120,
+   "cards": 600,
+   "drills": 120
+  },
+  "소방공무원공개경력-국어구": {
+   "questions": 122,
+   "cards": 307,
+   "drills": 174
+  },
+  "소방공무원공개경력-소방학개론": {
+   "questions": 75,
+   "cards": 365,
+   "drills": 65
+  },
+  "소방공무원공개경력-소방학개론구": {
+   "questions": 140,
+   "cards": 677,
+   "drills": 119
+  },
+  "소방공무원공개경력-영어구": {
+   "questions": 100,
+   "cards": 158,
+   "drills": 51
+  },
+  "소방공무원공개-과학구": {
+   "questions": 80,
+   "cards": 400,
+   "drills": 80
+  },
+  "소방공무원공개-사회구": {
+   "questions": 80,
+   "cards": 392,
+   "drills": 72
+  },
+  "소방공무원공개-소방관계법규구": {
+   "questions": 120,
+   "cards": 510,
+   "drills": 30
+  },
+  "소방공무원공개-수학구": {
+   "questions": 80,
+   "cards": 146,
+   "drills": 66
+  },
+  "소방공무원공개-한국사구": {
+   "questions": 140,
+   "cards": 238,
+   "drills": 236
+  },
+  "소방공무원공개-행정법총론구": {
+   "questions": 100,
+   "cards": 502,
+   "drills": 105
+  },
+  "공인중개사-1차": {
+   "questions": 1760,
+   "cards": 766,
+   "drills": 275
+  },
+  "공인중개사-2차": {
+   "questions": 2640,
+   "cards": 564,
+   "drills": 213
+  },
+  "정보처리기사": {
+   "questions": 800,
+   "cards": 624,
+   "drills": 206
+  },
+  "정보처리산업기사": {
+   "questions": 6800,
+   "cards": 1249,
+   "drills": 357
+  },
+  "사회복지사-1급1교시": {
+   "questions": 600,
+   "cards": 808,
+   "drills": 808
+  },
+  "사회복지사-1급2교시": {
+   "questions": 900,
+   "cards": 811,
+   "drills": 811
+  },
+  "사회복지사-1급3교시": {
+   "questions": 900,
+   "cards": 1247,
+   "drills": 1247
+  },
+  "사회복지사-1급1교시구": {
+   "questions": 120,
+   "cards": 163,
+   "drills": 163
+  },
+  "사회복지사-1급2교시구": {
+   "questions": 180,
+   "cards": 126,
+   "drills": 126
+  },
+  "사회복지사-1급3교시구": {
+   "questions": 180,
+   "cards": 267,
+   "drills": 267
+  },
+  "9급-지방직-공무원-서울시-간호관리8급": {
+   "questions": 160,
+   "cards": 776,
+   "drills": 136
+  },
+  "9급-지방직-공무원-서울시-건축계획": {
+   "questions": 140,
+   "cards": 567,
+   "drills": 9
+  },
+  "9급-지방직-공무원-서울시-건축구조": {
+   "questions": 140,
+   "cards": 571,
+   "drills": 16
+  },
+  "9급-지방직-공무원-서울시-공업화학": {
+   "questions": 80,
+   "cards": 370,
+   "drills": 51
+  },
+  "9급-지방직-공무원-서울시-공중보건": {
+   "questions": 160,
+   "cards": 777,
+   "drills": 137
+  },
+  "9급-지방직-공무원-서울시-과학": {
+   "questions": 120,
+   "cards": 600,
+   "drills": 120
+  },
+  "9급-지방직-공무원-서울시-국어": {
+   "questions": 220,
+   "cards": 551,
+   "drills": 358
+  },
+  "9급-지방직-공무원-서울시-기계설계": {
+   "questions": 140,
+   "cards": 574,
+   "drills": 14
+  },
+  "9급-지방직-공무원-서울시-기계일반": {
+   "questions": 220,
+   "cards": 1025,
+   "drills": 147
+  },
+  "9급-지방직-공무원-서울시-물리": {
+   "questions": 80,
+   "cards": 400,
+   "drills": 80
+  },
+  "9급-지방직-공무원-서울시-보건행정": {
+   "questions": 140,
+   "cards": 666,
+   "drills": 106
+  },
+  "9급-지방직-공무원-서울시-사회": {
+   "questions": 200,
+   "cards": 978,
+   "drills": 200
+  },
+  "9급-지방직-공무원-서울시-사회유공자": {
+   "questions": 100,
+   "cards": 500,
+   "drills": 100
+  },
+  "9급-지방직-공무원-서울시-사회복지학개론": {
+   "questions": 60,
+   "cards": 300,
+   "drills": 60
+  },
+  "9급-지방직-공무원-서울시-생물": {
+   "questions": 140,
+   "cards": 697,
+   "drills": 140
+  },
+  "9급-지방직-공무원-서울시-선박일반": {
+   "questions": 80,
+   "cards": 345,
+   "drills": 33
+  },
+  "9급-지방직-공무원-서울시-수학": {
+   "questions": 180,
+   "cards": 275,
+   "drills": 95
+  },
+  "9급-지방직-공무원-서울시-수학지적": {
+   "questions": 80,
+   "cards": 134,
+   "drills": 54
+  },
+  "9급-지방직-공무원-서울시-식용작물": {
+   "questions": 80,
+   "cards": 336,
+   "drills": 16
+  },
+  "9급-지방직-공무원-서울시-안전관리론": {
+   "questions": 100,
+   "cards": 416,
+   "drills": 16
+  },
+  "9급-지방직-공무원-서울시-영어": {
+   "questions": 139,
+   "cards": 273,
+   "drills": 120
+  },
+  "9급-지방직-공무원-서울시-응용역학개론": {
+   "questions": 120,
+   "cards": 485,
+   "drills": 6
+  },
+  "9급-지방직-공무원-서울시-의료관계법규": {
+   "questions": 120,
+   "cards": 545,
+   "drills": 66
+  },
+  "9급-지방직-공무원-서울시-임업경영": {
+   "questions": 100,
+   "cards": 402,
+   "drills": 16
+  },
+  "9급-지방직-공무원-서울시-자동차구조원리": {
+   "questions": 140,
+   "cards": 588,
+   "drills": 28
+  },
+  "9급-지방직-공무원-서울시-자동차구조원리유공자": {
+   "questions": 100,
+   "cards": 413,
+   "drills": 14
+  },
+  "9급-지방직-공무원-서울시-자료조직개론": {
+   "questions": 100,
+   "cards": 411,
+   "drills": 12
+  },
+  "9급-지방직-공무원-서울시-재난관리론": {
+   "questions": 100,
+   "cards": 415,
+   "drills": 16
+  },
+  "9급-지방직-공무원-서울시-재배학개론": {
+   "questions": 80,
+   "cards": 329,
+   "drills": 9
+  },
+  "9급-지방직-공무원-서울시-전기기기": {
+   "questions": 120,
+   "cards": 339,
+   "drills": 6
+  },
+  "9급-지방직-공무원-서울시-전기이론": {
+   "questions": 200,
+   "cards": 319,
+   "drills": 26
+  },
+  "9급-지방직-공무원-서울시-전자공학개론": {
+   "questions": 140,
+   "cards": 588,
+   "drills": 28
+  },
+  "9급-지방직-공무원-서울시-정보보호론": {
+   "questions": 100,
+   "cards": 496,
+   "drills": 96
+  },
+  "9급-지방직-공무원-서울시-정보봉사개론": {
+   "questions": 100,
+   "cards": 417,
+   "drills": 17
+  },
+  "9급-지방직-공무원-서울시-조경계획및생태관리": {
+   "questions": 180,
+   "cards": 748,
+   "drills": 29
+  },
+  "9급-지방직-공무원-서울시-조경학": {
+   "questions": 160,
+   "cards": 654,
+   "drills": 14
+  },
+  "9급-지방직-공무원-서울시-조림": {
+   "questions": 100,
+   "cards": 415,
+   "drills": 15
+  },
+  "9급-지방직-공무원-서울시-지방세법": {
+   "questions": 100,
+   "cards": 458,
+   "drills": 58
+  },
+  "9급-지방직-공무원-서울시-지역사회간호": {
+   "questions": 140,
+   "cards": 679,
+   "drills": 120
+  },
+  "9급-지방직-공무원-서울시-지적법규": {
+   "questions": 140,
+   "cards": 575,
+   "drills": 22
+  },
+  "9급-지방직-공무원-서울시-지적측량": {
+   "questions": 140,
+   "cards": 563,
+   "drills": 3
+  },
+  "9급-지방직-공무원-서울시-컴퓨터일반": {
+   "questions": 100,
+   "cards": 470,
+   "drills": 70
+  },
+  "9급-지방직-공무원-서울시-토목설계": {
+   "questions": 120,
+   "cards": 487,
+   "drills": 7
+  },
+  "9급-지방직-공무원-서울시-통신이론": {
+   "questions": 140,
+   "cards": 579,
+   "drills": 21
+  },
+  "9급-지방직-공무원-서울시-한국사": {
+   "questions": 220,
+   "cards": 385,
+   "drills": 298
+  },
+  "9급-지방직-공무원-서울시-한국사유공자": {
+   "questions": 100,
+   "cards": 206,
+   "drills": 176
+  },
+  "9급-지방직-공무원-서울시-항해": {
+   "questions": 80,
+   "cards": 345,
+   "drills": 25
+  },
+  "9급-지방직-공무원-서울시-행정법총론": {
+   "questions": 120,
+   "cards": 592,
+   "drills": 119
+  },
+  "9급-지방직-공무원-서울시-행정학개론": {
+   "questions": 140,
+   "cards": 700,
+   "drills": 140
+  },
+  "9급-지방직-공무원-서울시-화학": {
+   "questions": 80,
+   "cards": 328,
+   "drills": 11
+  },
+  "9급-지방직-공무원-서울시-화학공학일반": {
+   "questions": 80,
+   "cards": 327,
+   "drills": 7
+  },
+  "9급-지방직-공무원-서울시-환경공학개론": {
+   "questions": 80,
+   "cards": 325,
+   "drills": 5
+  },
+  "9급-지방직-공무원-서울시-회계학": {
+   "questions": 100,
+   "cards": 497,
+   "drills": 97
+  },
+  "diat-정보통신상식": {
+   "questions": 3040,
+   "cards": 693,
+   "drills": 275
+  },
+  "diat-정보통신상식구": {
+   "questions": 2600,
+   "cards": 628,
+   "drills": 220
+  },
+  "erp-인사-2급-실무": {
+   "questions": 340,
+   "cards": 22,
+   "drills": 22
+  },
+  "erp-인사-2급-이론": {
+   "questions": 460,
+   "cards": 181,
+   "drills": 181
+  },
+  "erp-회계-2급-실무": {
+   "questions": 320,
+   "cards": 23,
+   "drills": 23
+  },
+  "erp-회계-2급-이론": {
+   "questions": 460,
+   "cards": 93,
+   "drills": 93
+  },
+  "fat-1급": {
+   "questions": 630,
+   "cards": 110,
+   "drills": 110
+  },
+  "fat-1급구": {
+   "questions": 70,
+   "cards": 16,
+   "drills": 16
+  },
+  "fat-2급": {
+   "questions": 630,
+   "cards": 110,
+   "drills": 110
+  },
+  "fat-2급구": {
+   "questions": 70,
+   "cards": 15,
+   "drills": 15
+  },
+  "tat-1급": {
+   "questions": 630,
+   "cards": 81,
+   "drills": 81
+  },
+  "tat-2급": {
+   "questions": 630,
+   "cards": 112,
+   "drills": 112
+  },
+  "tat-2급구": {
+   "questions": 70,
+   "cards": 18,
+   "drills": 18
+  },
+  "가구제작기능사": {
+   "questions": 480,
+   "cards": 258,
+   "drills": 258
+  },
+  "가스기능사": {
+   "questions": 3480,
+   "cards": 1086,
+   "drills": 1086
+  },
+  "가스기능장": {
+   "questions": 1980,
+   "cards": 648,
+   "drills": 648
+  },
+  "가스기사": {
+   "questions": 5600,
+   "cards": 1938,
+   "drills": 1938
+  },
+  "가스산업기사": {
+   "questions": 4320,
+   "cards": 1579,
+   "drills": 1579
+  },
+  "감정평가사-1차-1교시": {
+   "questions": 1200,
+   "cards": 1735,
+   "drills": 1735
+  },
+  "감정평가사-1차-1교시구": {
+   "questions": 560,
+   "cards": 854,
+   "drills": 854
+  },
+  "감정평가사-1차-2교시": {
+   "questions": 1360,
+   "cards": 1375,
+   "drills": 1375
+  },
+  "건설기계설비기사": {
+   "questions": 3500,
+   "cards": 831,
+   "drills": 831
+  },
+  "건설기계설비산업기사": {
+   "questions": 1920,
+   "cards": 725,
+   "drills": 725
+  },
+  "건설기계정비기능사": {
+   "questions": 1140,
+   "cards": 411,
+   "drills": 411
+  },
+  "건설기계정비기능장": {
+   "questions": 420,
+   "cards": 121,
+   "drills": 121
+  },
+  "건설기계정비기사": {
+   "questions": 300,
+   "cards": 96,
+   "drills": 96
+  },
+  "건설기계정비산업기사": {
+   "questions": 1200,
+   "cards": 478,
+   "drills": 478
+  },
+  "건설안전기사": {
+   "questions": 7080,
+   "cards": 971,
+   "drills": 353
+  },
+  "건설안전산업기사": {
+   "questions": 5700,
+   "cards": 1137,
+   "drills": 384
+  },
+  "건설재료시험기능사": {
+   "questions": 1080,
+   "cards": 411,
+   "drills": 411
+  },
+  "건설재료시험기사": {
+   "questions": 4400,
+   "cards": 2420,
+   "drills": 2420
+  },
+  "건설재료시험산업기사": {
+   "questions": 2320,
+   "cards": 1201,
+   "drills": 1201
+  },
+  "건축기사": {
+   "questions": 5800,
+   "cards": 3457,
+   "drills": 3457
+  },
+  "건축목공산업기사": {
+   "questions": 300,
+   "cards": 204,
+   "drills": 204
+  },
+  "건축목재시공기능장": {
+   "questions": 300,
+   "cards": 207,
+   "drills": 207
+  },
+  "건축산업기사": {
+   "questions": 5100,
+   "cards": 2881,
+   "drills": 2881
+  },
+  "건축설비기사": {
+   "questions": 5200,
+   "cards": 2700,
+   "drills": 2700
+  },
+  "건축설비산업기사": {
+   "questions": 3680,
+   "cards": 2032,
+   "drills": 2032
+  },
+  "건축일반시공기능장": {
+   "questions": 240,
+   "cards": 150,
+   "drills": 150
+  },
+  "건축일반시공산업기사": {
+   "questions": 300,
+   "cards": 165,
+   "drills": 165
+  },
+  "경비지도사-1차법학개론민간경비론": {
+   "questions": 1600,
+   "cards": 1892,
+   "drills": 1892
+  },
+  "경비지도사-2차경비업법": {
+   "questions": 800,
+   "cards": 813,
+   "drills": 813
+  },
+  "경비지도사-2차경호학": {
+   "questions": 800,
+   "cards": 961,
+   "drills": 961
+  },
+  "경비지도사-2차기계경비개론": {
+   "questions": 760,
+   "cards": 547,
+   "drills": 547
+  },
+  "경비지도사-2차기계경비기획및설계": {
+   "questions": 760,
+   "cards": 507,
+   "drills": 507
+  },
+  "경비지도사-2차범죄학": {
+   "questions": 760,
+   "cards": 568,
+   "drills": 568
+  },
+  "경비지도사-2차소방학": {
+   "questions": 760,
+   "cards": 420,
+   "drills": 420
+  },
+  "경영지도사-1차": {
+   "questions": 375,
+   "cards": 427,
+   "drills": 427
+  },
+  "경영지도사-1차-1교시": {
+   "questions": 150,
+   "cards": 156,
+   "drills": 156
+  },
+  "경영지도사-1차-1교시구": {
+   "questions": 960,
+   "cards": 927,
+   "drills": 927
+  },
+  "경영지도사-1차-2교시": {
+   "questions": 100,
+   "cards": 118,
+   "drills": 118
+  },
+  "경영지도사-1차-2교시구": {
+   "questions": 960,
+   "cards": 829,
+   "drills": 829
+  },
+  "계리직-공무원-금융상식": {
+   "questions": 20,
+   "cards": 94,
+   "drills": 20
+  },
+  "계리직-공무원-우편": {
+   "questions": 20,
+   "cards": 92,
+   "drills": 20
+  },
+  "계리직공무원-우편-및-금융상식": {
+   "questions": 160,
+   "cards": 677,
+   "drills": 94
+  },
+  "계리직공무원-컴퓨터-일반": {
+   "questions": 180,
+   "cards": 844,
+   "drills": 124
+  },
+  "계리직공무원-한국사": {
+   "questions": 180,
+   "cards": 289,
+   "drills": 242
+  },
+  "공유압기능사": {
+   "questions": 1260,
+   "cards": 530,
+   "drills": 530
+  },
+  "공인노무사-1차경영학개론": {
+   "questions": 80,
+   "cards": 68,
+   "drills": 68
+  },
+  "공인노무사-1차경영학개론구": {
+   "questions": 250,
+   "cards": 238,
+   "drills": 238
+  },
+  "공인노무사-1차경제학원론": {
+   "questions": 80,
+   "cards": 74,
+   "drills": 74
+  },
+  "공인노무사-1차경제학원론구": {
+   "questions": 400,
+   "cards": 215,
+   "drills": 215
+  },
+  "공인노무사-1차노동법1": {
+   "questions": 80,
+   "cards": 194,
+   "drills": 194
+  },
+  "공인노무사-1차노동법1구": {
+   "questions": 400,
+   "cards": 746,
+   "drills": 746
+  },
+  "공인노무사-1차노동법2": {
+   "questions": 80,
+   "cards": 40,
+   "drills": 40
+  },
+  "공인노무사-1차노동법2구": {
+   "questions": 400,
+   "cards": 306,
+   "drills": 306
+  },
+  "공인노무사-1차민법": {
+   "questions": 80,
+   "cards": 138,
+   "drills": 138
+  },
+  "공인노무사-1차민법구": {
+   "questions": 400,
+   "cards": 581,
+   "drills": 581
+  },
+  "공인노무사-1차사회보험법": {
+   "questions": 80,
+   "cards": 128,
+   "drills": 128
+  },
+  "공인노무사-1차사회보험법구": {
+   "questions": 250,
+   "cards": 329,
+   "drills": 329
+  },
+  "공조냉동기계기능사": {
+   "questions": 3480,
+   "cards": 1222,
+   "drills": 1222
+  },
+  "공조냉동기계기사": {
+   "questions": 160,
+   "cards": 71,
+   "drills": 71
+  },
+  "공조냉동기계기사구": {
+   "questions": 4900,
+   "cards": 1688,
+   "drills": 1688
+  },
+  "공조냉동기계산업기사": {
+   "questions": 4160,
+   "cards": 1507,
+   "drills": 1507
+  },
+  "관광통역안내사": {
+   "questions": 300,
+   "cards": 184,
+   "drills": 184
+  },
+  "관광통역안내사-1교시구": {
+   "questions": 650,
+   "cards": 529,
+   "drills": 529
+  },
+  "관광통역안내사-2교시구": {
+   "questions": 700,
+   "cards": 365,
+   "drills": 365
+  },
+  "관세사-관세법개론": {
+   "questions": 440,
+   "cards": 588,
+   "drills": 588
+  },
+  "관세사-내국소비세법": {
+   "questions": 440,
+   "cards": 673,
+   "drills": 673
+  },
+  "관세사-무역영어": {
+   "questions": 440,
+   "cards": 55,
+   "drills": 55
+  },
+  "관세사-회계학": {
+   "questions": 440,
+   "cards": 301,
+   "drills": 301
+  },
+  "광고도장기능사": {
+   "questions": 780,
+   "cards": 432,
+   "drills": 432
+  },
+  "광학기능사": {
+   "questions": 360,
+   "cards": 90,
+   "drills": 90
+  },
+  "광학기사": {
+   "questions": 960,
+   "cards": 251,
+   "drills": 251
+  },
+  "교통기사": {
+   "questions": 6000,
+   "cards": 1861,
+   "drills": 1861
+  },
+  "교통산업기사": {
+   "questions": 300,
+   "cards": 109,
+   "drills": 109
+  },
+  "국내여행안내사-1차": {
+   "questions": 600,
+   "cards": 376,
+   "drills": 376
+  },
+  "귀금속가공기능사": {
+   "questions": 540,
+   "cards": 241,
+   "drills": 241
+  },
+  "귀금속가공기능장": {
+   "questions": 240,
+   "cards": 99,
+   "drills": 99
+  },
+  "귀금속가공산업기사": {
+   "questions": 400,
+   "cards": 189,
+   "drills": 189
+  },
+  "금속도장기능사": {
+   "questions": 1140,
+   "cards": 606,
+   "drills": 606
+  },
+  "금속재료기능장": {
+   "questions": 1320,
+   "cards": 657,
+   "drills": 657
+  },
+  "금속재료기사": {
+   "questions": 1500,
+   "cards": 847,
+   "drills": 847
+  },
+  "금속재료산업기사": {
+   "questions": 3280,
+   "cards": 1802,
+   "drills": 1802
+  },
+  "금속재료시험기능사": {
+   "questions": 1020,
+   "cards": 501,
+   "drills": 501
+  },
+  "금형기능사": {
+   "questions": 840,
+   "cards": 315,
+   "drills": 315
+  },
+  "금형제작기능장": {
+   "questions": 780,
+   "cards": 249,
+   "drills": 249
+  },
+  "기계가공기능장": {
+   "questions": 1680,
+   "cards": 650,
+   "drills": 650
+  },
+  "기계가공조립기능사": {
+   "questions": 1080,
+   "cards": 422,
+   "drills": 422
+  },
+  "기계설계기사": {
+   "questions": 880,
+   "cards": 296,
+   "drills": 296
+  },
+  "기계설계산업기사": {
+   "questions": 4400,
+   "cards": 1642,
+   "drills": 1642
+  },
+  "기계정비기능사": {
+   "questions": 360,
+   "cards": 135,
+   "drills": 135
+  },
+  "기계조립산업기사": {
+   "questions": 1500,
+   "cards": 575,
+   "drills": 575
+  },
+  "기상기사": {
+   "questions": 2500,
+   "cards": 1031,
+   "drills": 1031
+  },
+  "남성복기능사": {
+   "questions": 240,
+   "cards": 84,
+   "drills": 84
+  },
+  "네트워크관리사-1급": {
+   "questions": 2640,
+   "cards": 1259,
+   "drills": 1259
+  },
+  "네트워크관리사-2급": {
+   "questions": 4400,
+   "cards": 2156,
+   "drills": 2156
+  },
+  "농기계운전기능사": {
+   "questions": 720,
+   "cards": 257,
+   "drills": 257
+  },
+  "농림토양평가관리산업기사": {
+   "questions": 240,
+   "cards": 97,
+   "drills": 97
+  },
+  "농업기계기사": {
+   "questions": 400,
+   "cards": 103,
+   "drills": 103
+  },
+  "농업기계산업기사": {
+   "questions": 560,
+   "cards": 226,
+   "drills": 226
+  },
+  "농업기계정비기능사": {
+   "questions": 1620,
+   "cards": 474,
+   "drills": 474
+  },
+  "농작업안전보건기사": {
+   "questions": 320,
+   "cards": 131,
+   "drills": 131
+  },
+  "누설비파괴검사기사": {
+   "questions": 1120,
+   "cards": 453,
+   "drills": 453
+  },
+  "누설비파괴검사기사구": {
+   "questions": 600,
+   "cards": 258,
+   "drills": 258
+  },
+  "대기환경기사": {
+   "questions": 6099,
+   "cards": 2632,
+   "drills": 2632
+  },
+  "대기환경산업기사": {
+   "questions": 4560,
+   "cards": 1549,
+   "drills": 1549
+  },
+  "도시계획기사": {
+   "questions": 5900,
+   "cards": 2317,
+   "drills": 2317
+  },
+  "도자기공예기능사": {
+   "questions": 420,
+   "cards": 196,
+   "drills": 196
+  },
+  "디지털인쇄산업기사": {
+   "questions": 1120,
+   "cards": 606,
+   "drills": 606
+  },
+  "리눅스마스터-1급": {
+   "questions": 4300,
+   "cards": 2228,
+   "drills": 2228
+  },
+  "리눅스마스터-2급": {
+   "questions": 4880,
+   "cards": 2477,
+   "drills": 2477
+  },
+  "목공예기능사": {
+   "questions": 540,
+   "cards": 238,
+   "drills": 238
+  },
+  "무선설비기능사": {
+   "questions": 960,
+   "cards": 296,
+   "drills": 296
+  },
+  "무선설비기사": {
+   "questions": 7000,
+   "cards": 1674,
+   "drills": 1674
+  },
+  "무선설비산업기사": {
+   "questions": 4880,
+   "cards": 1152,
+   "drills": 1152
+  },
+  "물류관리사-1교시": {
+   "questions": 2279,
+   "cards": 2924,
+   "drills": 2924
+  },
+  "물류관리사-2교시": {
+   "questions": 1520,
+   "cards": 1956,
+   "drills": 1956
+  },
+  "미용사네일": {
+   "questions": 420,
+   "cards": 182,
+   "drills": 98
+  },
+  "미용사일반": {
+   "questions": 1920,
+   "cards": 515,
+   "drills": 162
+  },
+  "미용사피부": {
+   "questions": 780,
+   "cards": 360,
+   "drills": 232
+  },
+  "바리스타-2급": {
+   "questions": 1320,
+   "cards": 466,
+   "drills": 466
+  },
+  "바이오화학제품제조기사": {
+   "questions": 1900,
+   "cards": 825,
+   "drills": 825
+  },
+  "반도체커스텀레이아웃산업기사": {
+   "questions": 560,
+   "cards": 240,
+   "drills": 240
+  },
+  "방사선비파괴검사기능사": {
+   "questions": 2400,
+   "cards": 942,
+   "drills": 942
+  },
+  "방사선비파괴검사기사": {
+   "questions": 1120,
+   "cards": 505,
+   "drills": 505
+  },
+  "방사선비파괴검사기사구": {
+   "questions": 2000,
+   "cards": 910,
+   "drills": 910
+  },
+  "방사선비파괴검사산업기사": {
+   "questions": 660,
+   "cards": 276,
+   "drills": 276
+  },
+  "방사선비파괴검사산업기사구": {
+   "questions": 1600,
+   "cards": 591,
+   "drills": 591
+  },
+  "방송통신기능사": {
+   "questions": 900,
+   "cards": 246,
+   "drills": 246
+  },
+  "방송통신기사": {
+   "questions": 100,
+   "cards": 33,
+   "drills": 33
+  },
+  "방송통신기사구": {
+   "questions": 4000,
+   "cards": 1076,
+   "drills": 1076
+  },
+  "방송통신산업기사": {
+   "questions": 80,
+   "cards": 36,
+   "drills": 36
+  },
+  "방송통신산업기사구": {
+   "questions": 3120,
+   "cards": 868,
+   "drills": 868
+  },
+  "방수산업기사": {
+   "questions": 560,
+   "cards": 314,
+   "drills": 314
+  },
+  "방재기사": {
+   "questions": 500,
+   "cards": 210,
+   "drills": 210
+  },
+  "배관기능사": {
+   "questions": 660,
+   "cards": 413,
+   "drills": 413
+  },
+  "배관기능장": {
+   "questions": 1620,
+   "cards": 865,
+   "drills": 865
+  },
+  "버섯종균기능사": {
+   "questions": 960,
+   "cards": 394,
+   "drills": 394
+  },
+  "변리사-1차1교시": {
+   "questions": 640,
+   "cards": 1410,
+   "drills": 1410
+  },
+  "변리사-1차2교시": {
+   "questions": 640,
+   "cards": 1115,
+   "drills": 1115
+  },
+  "변리사-1차3교시": {
+   "questions": 640,
+   "cards": 174,
+   "drills": 174
+  },
+  "보석가공기능사": {
+   "questions": 240,
+   "cards": 129,
+   "drills": 129
+  },
+  "보석감정사기능사": {
+   "questions": 1800,
+   "cards": 879,
+   "drills": 879
+  },
+  "비서-1급": {
+   "questions": 1180,
+   "cards": 144,
+   "drills": 144
+  },
+  "비서-2급": {
+   "questions": 1187,
+   "cards": 219,
+   "drills": 219
+  },
+  "비서-3급": {
+   "questions": 775,
+   "cards": 139,
+   "drills": 139
+  },
+  "사무자동화산업기사": {
+   "questions": 4800,
+   "cards": 1833,
+   "drills": 1833
+  },
+  "사진기능사": {
+   "questions": 2100,
+   "cards": 1053,
+   "drills": 1053
+  },
+  "사출프레스금형산업기사": {
+   "questions": 2340,
+   "cards": 876,
+   "drills": 876
+  },
+  "사출프레스금형설계기사": {
+   "questions": 800,
+   "cards": 350,
+   "drills": 350
+  },
+  "사회조사분석사-1급": {
+   "questions": 800,
+   "cards": 381,
+   "drills": 381
+  },
+  "사회조사분석사-2급": {
+   "questions": 4600,
+   "cards": 1850,
+   "drills": 1850
+  },
+  "산림기능사": {
+   "questions": 2160,
+   "cards": 984,
+   "drills": 984
+  },
+  "산림기사": {
+   "questions": 5500,
+   "cards": 2852,
+   "drills": 2852
+  },
+  "산림산업기사": {
+   "questions": 3360,
+   "cards": 1622,
+   "drills": 1622
+  },
+  "산림산업기사구60문항": {
+   "questions": 240,
+   "cards": 59,
+   "drills": 59
+  },
+  "산업보건지도사": {
+   "questions": 975,
+   "cards": 1081,
+   "drills": 1081
+  },
+  "산업안전기사": {
+   "questions": 7199,
+   "cards": 1213,
+   "drills": 413
+  },
+  "산업안전산업기사": {
+   "questions": 5500,
+   "cards": 1582,
+   "drills": 463
+  },
+  "산업안전지도사": {
+   "questions": 975,
+   "cards": 977,
+   "drills": 977
+  },
+  "산업위생관리기사": {
+   "questions": 5900,
+   "cards": 2161,
+   "drills": 2161
+  },
+  "산업위생관리산업기사": {
+   "questions": 3840,
+   "cards": 1350,
+   "drills": 1350
+  },
+  "생물분류기사동물": {
+   "questions": 1100,
+   "cards": 500,
+   "drills": 500
+  },
+  "생물분류기사식물": {
+   "questions": 1000,
+   "cards": 434,
+   "drills": 434
+  },
+  "생산자동화기능사": {
+   "questions": 1380,
+   "cards": 541,
+   "drills": 541
+  },
+  "생산자동화산업기사": {
+   "questions": 3840,
+   "cards": 1523,
+   "drills": 1523
+  },
+  "석공예기능사": {
+   "questions": 240,
+   "cards": 95,
+   "drills": 95
+  },
+  "선박기관정비기능사": {
+   "questions": 180,
+   "cards": 91,
+   "drills": 91
+  },
+  "선체건조기능사": {
+   "questions": 420,
+   "cards": 226,
+   "drills": 226
+  },
+  "선체설계기능사": {
+   "questions": 300,
+   "cards": 147,
+   "drills": 147
+  },
+  "설비보전기능사": {
+   "questions": 1080,
+   "cards": 493,
+   "drills": 493
+  },
+  "설비보전기사": {
+   "questions": 160,
+   "cards": 130,
+   "drills": 130
+  },
+  "설비보전기사구": {
+   "questions": 2500,
+   "cards": 1126,
+   "drills": 1126
+  },
+  "설비보전산업기사": {
+   "questions": 3840,
+   "cards": 1509,
+   "drills": 1509
+  },
+  "섬유디자인산업기사": {
+   "questions": 240,
+   "cards": 114,
+   "drills": 114
+  },
+  "세탁기능사": {
+   "questions": 2099,
+   "cards": 1049,
+   "drills": 1049
+  },
+  "소방시설관리사": {
+   "questions": 1875,
+   "cards": 983,
+   "drills": 983
+  },
+  "소비자전문상담사-2급": {
+   "questions": 2000,
+   "cards": 1152,
+   "drills": 1152
+  },
+  "소음진동기사": {
+   "questions": 80,
+   "cards": 47,
+   "drills": 47
+  },
+  "소음진동기사구": {
+   "questions": 3400,
+   "cards": 902,
+   "drills": 902
+  },
+  "소음진동산업기사": {
+   "questions": 1120,
+   "cards": 294,
+   "drills": 294
+  },
+  "손해평가사": {
+   "questions": 825,
+   "cards": 780,
+   "drills": 780
+  },
+  "수산양식기능사": {
+   "questions": 360,
+   "cards": 166,
+   "drills": 166
+  },
+  "수산양식산업기사": {
+   "questions": 1100,
+   "cards": 506,
+   "drills": 506
+  },
+  "수산제조기사": {
+   "questions": 400,
+   "cards": 219,
+   "drills": 219
+  },
+  "시설원예기사": {
+   "questions": 900,
+   "cards": 460,
+   "drills": 460
+  },
+  "소방설비기사기계분야": {
+   "questions": 4720,
+   "cards": 1759,
+   "drills": 329
+  },
+  "소방설비기사전기분야": {
+   "questions": 4720,
+   "cards": 2005,
+   "drills": 496
+  },
+  "소방설비산업기사기계": {
+   "questions": 4480,
+   "cards": 2016,
+   "drills": 405
+  },
+  "소방설비산업기사전기": {
+   "questions": 4160,
+   "cards": 2154,
+   "drills": 565
+  },
+  "수산양식기사": {
+   "questions": 3600,
+   "cards": 1752,
+   "drills": 1752
+  },
+  "수질환경기사": {
+   "questions": 5900,
+   "cards": 2438,
+   "drills": 2438
+  },
+  "수질환경산업기사": {
+   "questions": 4400,
+   "cards": 1510,
+   "drills": 1510
+  },
+  "승강기기능사": {
+   "questions": 2760,
+   "cards": 963,
+   "drills": 963
+  },
+  "승강기기사": {
+   "questions": 3680,
+   "cards": 1606,
+   "drills": 1606
+  },
+  "승강기산업기사": {
+   "questions": 2400,
+   "cards": 962,
+   "drills": 962
+  },
+  "시각디자인기사": {
+   "questions": 1900,
+   "cards": 1031,
+   "drills": 1031
+  },
+  "시각디자인산업기사": {
+   "questions": 4320,
+   "cards": 2182,
+   "drills": 2182
+  },
+  "식물보호기사": {
+   "questions": 5700,
+   "cards": 2802,
+   "drills": 2802
+  },
+  "식물보호산업기사": {
+   "questions": 2880,
+   "cards": 1460,
+   "drills": 1460
+  },
+  "식육가공기사": {
+   "questions": 200,
+   "cards": 157,
+   "drills": 157
+  },
+  "식품가공기능사": {
+   "questions": 600,
+   "cards": 291,
+   "drills": 291
+  },
+  "식품산업기사": {
+   "questions": 2500,
+   "cards": 1365,
+   "drills": 1365
+  },
+  "식품산업기사구": {
+   "questions": 2240,
+   "cards": 1210,
+   "drills": 1210
+  },
+  "식품안전기사": {
+   "questions": 6000,
+   "cards": 3329,
+   "drills": 3329
+  },
+  "신발류제조기능사": {
+   "questions": 240,
+   "cards": 87,
+   "drills": 87
+  },
+  "신재생에너지발전설비기능사": {
+   "questions": 300,
+   "cards": 73,
+   "drills": 73
+  },
+  "신재생에너지발전설비기사": {
+   "questions": 640,
+   "cards": 213,
+   "drills": 213
+  },
+  "신재생에너지발전설비기사구": {
+   "questions": 1500,
+   "cards": 477,
+   "drills": 477
+  },
+  "신재생에너지발전설비산업기사": {
+   "questions": 960,
+   "cards": 278,
+   "drills": 278
+  },
+  "실내건축기능사": {
+   "questions": 3659,
+   "cards": 2414,
+   "drills": 2414
+  },
+  "실내건축기사": {
+   "questions": 160,
+   "cards": 156,
+   "drills": 156
+  },
+  "실내건축기사구": {
+   "questions": 6000,
+   "cards": 3845,
+   "drills": 3845
+  },
+  "실내건축산업기사": {
+   "questions": 3360,
+   "cards": 2328,
+   "drills": 2328
+  },
+  "압연기능사": {
+   "questions": 960,
+   "cards": 465,
+   "drills": 465
+  },
+  "압연기능장": {
+   "questions": 1140,
+   "cards": 522,
+   "drills": 522
+  },
+  "어로산업기사": {
+   "questions": 1120,
+   "cards": 547,
+   "drills": 547
+  },
+  "어업생산관리기사": {
+   "questions": 600,
+   "cards": 334,
+   "drills": 334
+  },
+  "에너지관리기능사": {
+   "questions": 3540,
+   "cards": 1445,
+   "drills": 1445
+  },
+  "에너지관리기능장": {
+   "questions": 1560,
+   "cards": 725,
+   "drills": 725
+  },
+  "에너지관리기사": {
+   "questions": 5400,
+   "cards": 1747,
+   "drills": 1747
+  },
+  "에너지관리산업기사": {
+   "questions": 2640,
+   "cards": 1030,
+   "drills": 1030
+  },
+  "여성복기능사": {
+   "questions": 2280,
+   "cards": 1160,
+   "drills": 1160
+  },
+  "연삭기능사": {
+   "questions": 480,
+   "cards": 184,
+   "drills": 184
+  },
+  "열처리기능사": {
+   "questions": 1020,
+   "cards": 504,
+   "drills": 504
+  },
+  "염색기능사": {
+   "questions": 180,
+   "cards": 77,
+   "drills": 77
+  },
+  "영사기능사": {
+   "questions": 900,
+   "cards": 343,
+   "drills": 343
+  },
+  "온실가스관리기사": {
+   "questions": 1500,
+   "cards": 660,
+   "drills": 660
+  },
+  "와전류비파괴검사기사": {
+   "questions": 640,
+   "cards": 242,
+   "drills": 242
+  },
+  "와전류비파괴검사기사구": {
+   "questions": 800,
+   "cards": 358,
+   "drills": 358
+  },
+  "용접기능사": {
+   "questions": 1740,
+   "cards": 821,
+   "drills": 821
+  },
+  "용접기능장": {
+   "questions": 1200,
+   "cards": 492,
+   "drills": 492
+  },
+  "용접기사": {
+   "questions": 3400,
+   "cards": 1293,
+   "drills": 1293
+  },
+  "용접산업기사": {
+   "questions": 2580,
+   "cards": 1203,
+   "drills": 1203
+  },
+  "원예기능사": {
+   "questions": 660,
+   "cards": 298,
+   "drills": 298
+  },
+  "원자력기사": {
+   "questions": 1700,
+   "cards": 757,
+   "drills": 757
+  },
+  "원형기능사": {
+   "questions": 180,
+   "cards": 100,
+   "drills": 100
+  },
+  "웹디자인개발기능사": {
+   "questions": 2340,
+   "cards": 1299,
+   "drills": 1299
+  },
+  "위험물기능사": {
+   "questions": 3720,
+   "cards": 1291,
+   "drills": 373
+  },
+  "위험물기능장": {
+   "questions": 1980,
+   "cards": 884,
+   "drills": 884
+  },
+  "위험물산업기사": {
+   "questions": 3420,
+   "cards": 1374,
+   "drills": 392
+  },
+  "유기농업기능사": {
+   "questions": 1320,
+   "cards": 621,
+   "drills": 621
+  },
+  "유기농업기사": {
+   "questions": 4200,
+   "cards": 1803,
+   "drills": 1803
+  },
+  "유기농업산업기사": {
+   "questions": 800,
+   "cards": 362,
+   "drills": 362
+  },
+  "응용지질기사": {
+   "questions": 4000,
+   "cards": 1713,
+   "drills": 1713
+  },
+  "의공기사": {
+   "questions": 1900,
+   "cards": 1010,
+   "drills": 1010
+  },
+  "의공산업기사": {
+   "questions": 1300,
+   "cards": 611,
+   "drills": 611
+  },
+  "의료전자기능사": {
+   "questions": 600,
+   "cards": 205,
+   "drills": 205
+  },
+  "의류기사": {
+   "questions": 500,
+   "cards": 193,
+   "drills": 193
+  },
+  "이용사": {
+   "questions": 1500,
+   "cards": 610,
+   "drills": 610
+  },
+  "이용장": {
+   "questions": 360,
+   "cards": 150,
+   "drills": 150
+  },
+  "인간공학기사": {
+   "questions": 2480,
+   "cards": 965,
+   "drills": 965
+  },
+  "인쇄기능사": {
+   "questions": 900,
+   "cards": 343,
+   "drills": 343
+  },
+  "인쇄설계기사": {
+   "questions": 1400,
+   "cards": 698,
+   "drills": 698
+  },
+  "일반기계기사": {
+   "questions": 5100,
+   "cards": 1097,
+   "drills": 1097
+  },
+  "임베디드기능사": {
+   "questions": 2040,
+   "cards": 733,
+   "drills": 733
+  },
+  "임산가공기능사": {
+   "questions": 480,
+   "cards": 206,
+   "drills": 206
+  },
+  "임산가공기사": {
+   "questions": 800,
+   "cards": 523,
+   "drills": 523
+  },
+  "임산가공산업기사": {
+   "questions": 240,
+   "cards": 92,
+   "drills": 92
+  },
+  "임상심리사-1급": {
+   "questions": 600,
+   "cards": 330,
+   "drills": 330
+  },
+  "임상심리사-2급": {
+   "questions": 2500,
+   "cards": 1520,
+   "drills": 1520
+  },
+  "임업종묘기능사": {
+   "questions": 780,
+   "cards": 333,
+   "drills": 333
+  },
+  "임업종묘기사": {
+   "questions": 1040,
+   "cards": 633,
+   "drills": 633
+  },
+  "자기비파괴검사기능사": {
+   "questions": 2100,
+   "cards": 904,
+   "drills": 904
+  },
+  "자기비파괴검사기사": {
+   "questions": 1280,
+   "cards": 507,
+   "drills": 507
+  },
+  "자기비파괴검사기사구": {
+   "questions": 2200,
+   "cards": 996,
+   "drills": 996
+  },
+  "자기비파괴검사산업기사": {
+   "questions": 660,
+   "cards": 341,
+   "drills": 341
+  },
+  "자기비파괴검사산업기사구": {
+   "questions": 1440,
+   "cards": 573,
+   "drills": 573
+  },
+  "자동차보수도장기능사": {
+   "questions": 1080,
+   "cards": 486,
+   "drills": 486
+  },
+  "자동차정비기능사": {
+   "questions": 3060,
+   "cards": 1075,
+   "drills": 1075
+  },
+  "자동차정비기능장": {
+   "questions": 1620,
+   "cards": 730,
+   "drills": 730
+  },
+  "자동차정비기사": {
+   "questions": 3200,
+   "cards": 1440,
+   "drills": 1440
+  },
+  "자동차정비산업기사": {
+   "questions": 2080,
+   "cards": 1091,
+   "drills": 1091
+  },
+  "자동차차체수리기능사": {
+   "questions": 1740,
+   "cards": 661,
+   "drills": 661
+  },
+  "자연생태복원기사": {
+   "questions": 160,
+   "cards": 115,
+   "drills": 115
+  },
+  "자연생태복원기사구": {
+   "questions": 4400,
+   "cards": 1788,
+   "drills": 1788
+  },
+  "자연생태복원산업기사": {
+   "questions": 1040,
+   "cards": 454,
+   "drills": 454
+  },
+  "잠수기능사": {
+   "questions": 1200,
+   "cards": 469,
+   "drills": 469
+  },
+  "잠수산업기사": {
+   "questions": 320,
+   "cards": 33,
+   "drills": 33
+  },
+  "잠수산업기사구": {
+   "questions": 300,
+   "cards": 94,
+   "drills": 94
+  },
+  "전기공사기사": {
+   "questions": 5800,
+   "cards": 2471,
+   "drills": 654
+  },
+  "전기공사산업기사": {
+   "questions": 4900,
+   "cards": 2204,
+   "drills": 577
+  },
+  "전기기능사": {
+   "questions": 3420,
+   "cards": 739,
+   "drills": 260
+  },
+  "전기기능장": {
+   "questions": 1500,
+   "cards": 426,
+   "drills": 426
+  },
+  "전기기사": {
+   "questions": 5900,
+   "cards": 2234,
+   "drills": 530
+  },
+  "전기산업기사": {
+   "questions": 5600,
+   "cards": 2345,
+   "drills": 578
+  },
+  "전기철도기사": {
+   "questions": 2480,
+   "cards": 639,
+   "drills": 639
+  },
+  "전기철도산업기사": {
+   "questions": 480,
+   "cards": 128,
+   "drills": 128
+  },
+  "전산세무-1급": {
+   "questions": 1245,
+   "cards": 2657,
+   "drills": 1263
+  },
+  "전산세무-2급": {
+   "questions": 1665,
+   "cards": 3328,
+   "drills": 1517
+  },
+  "전산응용건축제도기능사": {
+   "questions": 3300,
+   "cards": 2082,
+   "drills": 2082
+  },
+  "전산응용기계제도기능사": {
+   "questions": 3300,
+   "cards": 1443,
+   "drills": 1443
+  },
+  "전산응용토목제도기능사": {
+   "questions": 1800,
+   "cards": 776,
+   "drills": 776
+  },
+  "전산회계-1급": {
+   "questions": 1455,
+   "cards": 2505,
+   "drills": 911
+  },
+  "전산회계-2급": {
+   "questions": 1440,
+   "cards": 2887,
+   "drills": 1358
+  },
+  "전산회계운용사-1급": {
+   "questions": 720,
+   "cards": 168,
+   "drills": 168
+  },
+  "전산회계운용사-2급": {
+   "questions": 720,
+   "cards": 209,
+   "drills": 209
+  },
+  "전산회계운용사-3급": {
+   "questions": 450,
+   "cards": 92,
+   "drills": 92
+  },
+  "전자계산기제어산업기사": {
+   "questions": 1120,
+   "cards": 436,
+   "drills": 436
+  },
+  "전자계산기제어산업기사구": {
+   "questions": 1100,
+   "cards": 429,
+   "drills": 429
+  },
+  "전자기능사": {
+   "questions": 3540,
+   "cards": 1242,
+   "drills": 1242
+  },
+  "전자기능장": {
+   "questions": 1500,
+   "cards": 463,
+   "drills": 463
+  },
+  "전자기사": {
+   "questions": 5300,
+   "cards": 1350,
+   "drills": 1350
+  },
+  "전자산업기사": {
+   "questions": 4160,
+   "cards": 1070,
+   "drills": 1070
+  },
+  "전자상거래관리사-1급": {
+   "questions": 1100,
+   "cards": 275,
+   "drills": 275
+  },
+  "전자상거래관리사-2급": {
+   "questions": 880,
+   "cards": 297,
+   "drills": 297
+  },
+  "전자상거래운용사": {
+   "questions": 2403,
+   "cards": 730,
+   "drills": 730
+  },
+  "전자출판기능사": {
+   "questions": 1980,
+   "cards": 834,
+   "drills": 834
+  },
+  "전자캐드기능사": {
+   "questions": 2040,
+   "cards": 684,
+   "drills": 684
+  },
+  "전파전자기능사구": {
+   "questions": 1140,
+   "cards": 454,
+   "drills": 454
+  },
+  "전파전자통신기능사": {
+   "questions": 1320,
+   "cards": 390,
+   "drills": 390
+  },
+  "전파전자통신기사": {
+   "questions": 1800,
+   "cards": 441,
+   "drills": 441
+  },
+  "전파통신기능사구": {
+   "questions": 180,
+   "cards": 63,
+   "drills": 63
+  },
+  "정밀측정기능사": {
+   "questions": 240,
+   "cards": 90,
+   "drills": 90
+  },
+  "정밀측정산업기사": {
+   "questions": 480,
+   "cards": 198,
+   "drills": 198
+  },
+  "정보기기운용기능사": {
+   "questions": 2580,
+   "cards": 980,
+   "drills": 980
+  },
+  "정보보안기사": {
+   "questions": 2100,
+   "cards": 1119,
+   "drills": 515
+  },
+  "정보처리기능사-실기베타": {
+   "questions": 465,
+   "cards": 582,
+   "drills": 195
+  },
+  "정보처리기사구": {
+   "questions": 5800,
+   "cards": 742,
+   "drills": 267
+  },
+  "정보통신기능사": {
+   "questions": 1020,
+   "cards": 317,
+   "drills": 317
+  },
+  "정보통신기사": {
+   "questions": 500,
+   "cards": 144,
+   "drills": 144
+  },
+  "정보통신기사구": {
+   "questions": 6000,
+   "cards": 1645,
+   "drills": 1645
+  },
+  "정보통신산업기사": {
+   "questions": 5040,
+   "cards": 1404,
+   "drills": 1404
+  },
+  "제강기능사": {
+   "questions": 780,
+   "cards": 343,
+   "drills": 343
+  },
+  "제강기능장": {
+   "questions": 420,
+   "cards": 252,
+   "drills": 252
+  },
+  "제과기능사": {
+   "questions": 2400,
+   "cards": 707,
+   "drills": 228
+  },
+  "제과기능장": {
+   "questions": 480,
+   "cards": 248,
+   "drills": 248
+  },
+  "제빵기능사": {
+   "questions": 2400,
+   "cards": 726,
+   "drills": 236
+  },
+  "제선기능사": {
+   "questions": 720,
+   "cards": 343,
+   "drills": 343
+  },
+  "제선기능장": {
+   "questions": 420,
+   "cards": 211,
+   "drills": 211
+  },
+  "제품디자인기사": {
+   "questions": 200,
+   "cards": 109,
+   "drills": 109
+  },
+  "제품디자인산업기사": {
+   "questions": 560,
+   "cards": 294,
+   "drills": 294
+  },
+  "제품응용모델링기능사": {
+   "questions": 300,
+   "cards": 167,
+   "drills": 167
+  },
+  "조경기능사": {
+   "questions": 3000,
+   "cards": 1499,
+   "drills": 1499
+  },
+  "조경기사": {
+   "questions": 7200,
+   "cards": 3490,
+   "drills": 3490
+  },
+  "조경산업기사": {
+   "questions": 4480,
+   "cards": 2085,
+   "drills": 2085
+  },
+  "조리기능장": {
+   "questions": 540,
+   "cards": 295,
+   "drills": 295
+  },
+  "조리산업기사공통": {
+   "questions": 1040,
+   "cards": 603,
+   "drills": 603
+  },
+  "조선기사": {
+   "questions": 500,
+   "cards": 185,
+   "drills": 185
+  },
+  "조선산업기사": {
+   "questions": 400,
+   "cards": 164,
+   "drills": 164
+  },
+  "조주기능사": {
+   "questions": 3360,
+   "cards": 1416,
+   "drills": 1416
+  },
+  "종자기능사": {
+   "questions": 1800,
+   "cards": 712,
+   "drills": 712
+  },
+  "종자기사": {
+   "questions": 5500,
+   "cards": 2291,
+   "drills": 2291
+  },
+  "종자산업기사": {
+   "questions": 2480,
+   "cards": 1105,
+   "drills": 1105
+  },
+  "주조기능사": {
+   "questions": 180,
+   "cards": 103,
+   "drills": 103
+  },
+  "주조기능장": {
+   "questions": 240,
+   "cards": 115,
+   "drills": 115
+  },
+  "주조산업기사": {
+   "questions": 400,
+   "cards": 220,
+   "drills": 220
+  },
+  "주택관리사보-1차": {
+   "questions": 2160,
+   "cards": 3061,
+   "drills": 3061
+  },
+  "주택관리사보-2차": {
+   "questions": 1440,
+   "cards": 1650,
+   "drills": 1650
+  },
+  "지적기능사": {
+   "questions": 1320,
+   "cards": 279,
+   "drills": 279
+  },
+  "지적기사": {
+   "questions": 5300,
+   "cards": 2081,
+   "drills": 2081
+  },
+  "지적산업기사": {
+   "questions": 4300,
+   "cards": 1460,
+   "drills": 1460
+  },
+  "직업상담사-1급구": {
+   "questions": 300,
+   "cards": 174,
+   "drills": 174
+  },
+  "직업상담사-2급": {
+   "questions": 3900,
+   "cards": 2283,
+   "drills": 2283
+  },
+  "직업상담사-2급구": {
+   "questions": 1600,
+   "cards": 834,
+   "drills": 834
+  },
+  "철도신호기사": {
+   "questions": 2640,
+   "cards": 684,
+   "drills": 684
+  },
+  "철도신호산업기사": {
+   "questions": 1200,
+   "cards": 355,
+   "drills": 355
+  },
+  "철도운송산업기사": {
+   "questions": 1260,
+   "cards": 512,
+   "drills": 512
+  },
+  "철도차량기사": {
+   "questions": 600,
+   "cards": 186,
+   "drills": 186
+  },
+  "철도차량정비기능사": {
+   "questions": 120,
+   "cards": 59,
+   "drills": 59
+  },
+  "철도차량정비기능사구": {
+   "questions": 660,
+   "cards": 214,
+   "drills": 214
+  },
+  "철도차량정비기능장": {
+   "questions": 720,
+   "cards": 290,
+   "drills": 290
+  },
+  "철도토목기능사": {
+   "questions": 480,
+   "cards": 139,
+   "drills": 139
+  },
+  "철도토목산업기사": {
+   "questions": 500,
+   "cards": 162,
+   "drills": 162
+  },
+  "청소년상담사-1급1교시": {
+   "questions": 750,
+   "cards": 670,
+   "drills": 670
+  },
+  "청소년상담사-1급1교시구": {
+   "questions": 270,
+   "cards": 201,
+   "drills": 201
+  },
+  "청소년상담사-1급2교시": {
+   "questions": 1000,
+   "cards": 994,
+   "drills": 994
+  },
+  "청소년상담사-1급2교시구": {
+   "questions": 360,
+   "cards": 328,
+   "drills": 328
+  },
+  "청소년상담사-2급1교시": {
+   "questions": 1000,
+   "cards": 1060,
+   "drills": 1060
+  },
+  "청소년상담사-2급1교시구": {
+   "questions": 360,
+   "cards": 347,
+   "drills": 347
+  },
+  "청소년상담사-2급2교시": {
+   "questions": 1000,
+   "cards": 995,
+   "drills": 995
+  },
+  "청소년상담사-2급2교시구": {
+   "questions": 360,
+   "cards": 337,
+   "drills": 337
+  },
+  "청소년상담사-3급1교시": {
+   "questions": 1000,
+   "cards": 1130,
+   "drills": 1130
+  },
+  "청소년상담사-3급1교시구": {
+   "questions": 360,
+   "cards": 445,
+   "drills": 445
+  },
+  "청소년상담사-3급2교시": {
+   "questions": 750,
+   "cards": 695,
+   "drills": 695
+  },
+  "청소년상담사-3급2교시구": {
+   "questions": 270,
+   "cards": 276,
+   "drills": 276
+  },
+  "초음파비파괴검사기능사": {
+   "questions": 2460,
+   "cards": 1032,
+   "drills": 1032
+  },
+  "초음파비파괴검사기사": {
+   "questions": 1280,
+   "cards": 518,
+   "drills": 518
+  },
+  "초음파비파괴검사기사구": {
+   "questions": 2100,
+   "cards": 926,
+   "drills": 926
+  },
+  "초음파비파괴검사산업기사": {
+   "questions": 720,
+   "cards": 353,
+   "drills": 353
+  },
+  "초음파비파괴검사산업기사구": {
+   "questions": 1840,
+   "cards": 752,
+   "drills": 752
+  },
+  "축로기능사": {
+   "questions": 300,
+   "cards": 135,
+   "drills": 135
+  },
+  "축산기능사": {
+   "questions": 480,
+   "cards": 188,
+   "drills": 188
+  },
+  "축산기사": {
+   "questions": 4000,
+   "cards": 1583,
+   "drills": 1583
+  },
+  "축산산업기사": {
+   "questions": 2640,
+   "cards": 1117,
+   "drills": 1117
+  },
+  "측량기능사": {
+   "questions": 1560,
+   "cards": 482,
+   "drills": 482
+  },
+  "측량및지형공간정보기사": {
+   "questions": 5900,
+   "cards": 2652,
+   "drills": 2652
+  },
+  "측량및지형공간정보산업기사": {
+   "questions": 4560,
+   "cards": 1600,
+   "drills": 1600
+  },
+  "치공구설계산업기사": {
+   "questions": 400,
+   "cards": 146,
+   "drills": 146
+  },
+  "침투비파괴검사기능사": {
+   "questions": 2640,
+   "cards": 1068,
+   "drills": 1068
+  },
+  "침투비파괴검사기사": {
+   "questions": 1760,
+   "cards": 733,
+   "drills": 733
+  },
+  "침투비파괴검사기사구": {
+   "questions": 2200,
+   "cards": 1090,
+   "drills": 1090
+  },
+  "침투비파괴검사산업기사": {
+   "questions": 840,
+   "cards": 406,
+   "drills": 406
+  },
+  "침투비파괴검사산업기사구": {
+   "questions": 1760,
+   "cards": 758,
+   "drills": 758
+  },
+  "컨벤션기획사-2급": {
+   "questions": 160,
+   "cards": 78,
+   "drills": 78
+  },
+  "컨벤션기획사-2급구": {
+   "questions": 1400,
+   "cards": 558,
+   "drills": 558
+  },
+  "컬러리스트기사": {
+   "questions": 5300,
+   "cards": 3230,
+   "drills": 3230
+  },
+  "컬러리스트산업기사": {
+   "questions": 4800,
+   "cards": 2747,
+   "drills": 2747
+  },
+  "컴퓨터그래픽스기능사": {
+   "questions": 3060,
+   "cards": 1783,
+   "drills": 1783
+  },
+  "컴퓨터시스템기사a형": {
+   "questions": 4000,
+   "cards": 1871,
+   "drills": 1871
+  },
+  "컴퓨터시스템기사b형": {
+   "questions": 2400,
+   "cards": 1106,
+   "drills": 1106
+  },
+  "컴퓨터응용밀링기능사": {
+   "questions": 1740,
+   "cards": 753,
+   "drills": 753
+  },
+  "컴퓨터응용선반기능사": {
+   "questions": 2100,
+   "cards": 884,
+   "drills": 884
+  },
+  "컴퓨터활용능력-3급폐지": {
+   "questions": 1600,
+   "cards": 343,
+   "drills": 343
+  },
+  "콘크리트기능사": {
+   "questions": 1860,
+   "cards": 754,
+   "drills": 754
+  },
+  "콘크리트산업기사": {
+   "questions": 2160,
+   "cards": 1205,
+   "drills": 1205
+  },
+  "통신기기기능사통합변경": {
+   "questions": 300,
+   "cards": 113,
+   "drills": 113
+  },
+  "판금제관기능장": {
+   "questions": 360,
+   "cards": 115,
+   "drills": 115
+  },
+  "판금제관산업기사": {
+   "questions": 300,
+   "cards": 117,
+   "drills": 117
+  },
+  "컴퓨터응용가공산업기사": {
+   "questions": 4480,
+   "cards": 1740,
+   "drills": 1740
+  },
+  "컴퓨터활용능력-1급": {
+   "questions": 3480,
+   "cards": 1089,
+   "drills": 459
+  },
+  "컴퓨터활용능력-2급": {
+   "questions": 2520,
+   "cards": 733,
+   "drills": 280
+  },
+  "콘크리트기사": {
+   "questions": 2559,
+   "cards": 1872,
+   "drills": 1872
+  },
+  "토목기사": {
+   "questions": 6840,
+   "cards": 2190,
+   "drills": 2190
+  },
+  "토목산업기사": {
+   "questions": 4920,
+   "cards": 1405,
+   "drills": 1405
+  },
+  "토양환경기사": {
+   "questions": 3200,
+   "cards": 1457,
+   "drills": 1457
+  },
+  "통신선로산업기사통합편입": {
+   "questions": 1200,
+   "cards": 351,
+   "drills": 351
+  },
+  "통신설비기능장": {
+   "questions": 2100,
+   "cards": 570,
+   "drills": 570
+  },
+  "특수용접기능사": {
+   "questions": 3300,
+   "cards": 1411,
+   "drills": 1411
+  },
+  "패션디자인산업기사": {
+   "questions": 1440,
+   "cards": 722,
+   "drills": 722
+  },
+  "패션머천다이징산업기사": {
+   "questions": 3000,
+   "cards": 1637,
+   "drills": 1637
+  },
+  "폐기물처리기사": {
+   "questions": 5700,
+   "cards": 2134,
+   "drills": 2134
+  },
+  "폐기물처리산업기사": {
+   "questions": 4000,
+   "cards": 1313,
+   "drills": 1313
+  },
+  "포장기사": {
+   "questions": 200,
+   "cards": 70,
+   "drills": 70
+  },
+  "포장산업기사": {
+   "questions": 320,
+   "cards": 153,
+   "drills": 153
+  },
+  "표면실장장비기능사": {
+   "questions": 600,
+   "cards": 179,
+   "drills": 179
+  },
+  "표면처리기능사": {
+   "questions": 240,
+   "cards": 98,
+   "drills": 98
+  },
+  "표면처리기능장": {
+   "questions": 300,
+   "cards": 144,
+   "drills": 144
+  },
+  "표면처리산업기사": {
+   "questions": 360,
+   "cards": 174,
+   "drills": 174
+  },
+  "품질경영기사": {
+   "questions": 3700,
+   "cards": 1265,
+   "drills": 1265
+  },
+  "품질경영산업기사": {
+   "questions": 1600,
+   "cards": 609,
+   "drills": 609
+  },
+  "프로그래밍기능사": {
+   "questions": 2580,
+   "cards": 1062,
+   "drills": 1062
+  },
+  "플라스틱창호기능사": {
+   "questions": 420,
+   "cards": 245,
+   "drills": 245
+  },
+  "피아노조율기능사": {
+   "questions": 900,
+   "cards": 285,
+   "drills": 285
+  },
+  "피아노조율산업기사": {
+   "questions": 480,
+   "cards": 206,
+   "drills": 206
+  },
+  "한복기능사": {
+   "questions": 420,
+   "cards": 160,
+   "drills": 160
+  },
+  "한복산업기사": {
+   "questions": 180,
+   "cards": 70,
+   "drills": 70
+  },
+  "한식조리기능사": {
+   "questions": 2820,
+   "cards": 2903,
+   "drills": 2334
+  },
+  "항공기관정비기능사": {
+   "questions": 2760,
+   "cards": 1136,
+   "drills": 1136
+  },
+  "항공기사": {
+   "questions": 500,
+   "cards": 153,
+   "drills": 153
+  },
+  "항공기체정비기능사": {
+   "questions": 2700,
+   "cards": 1328,
+   "drills": 1328
+  },
+  "항공산업기사": {
+   "questions": 4480,
+   "cards": 1885,
+   "drills": 1885
+  },
+  "항공장비정비기능사": {
+   "questions": 420,
+   "cards": 200,
+   "drills": 200
+  },
+  "항공전자정비기능사": {
+   "questions": 660,
+   "cards": 265,
+   "drills": 265
+  },
+  "항로표지기능사": {
+   "questions": 660,
+   "cards": 237,
+   "drills": 237
+  },
+  "항로표지기사": {
+   "questions": 1200,
+   "cards": 455,
+   "drills": 455
+  },
+  "항로표지산업기사": {
+   "questions": 400,
+   "cards": 136,
+   "drills": 136
+  },
+  "해양공학기사": {
+   "questions": 900,
+   "cards": 346,
+   "drills": 346
+  },
+  "해양자원개발기사": {
+   "questions": 1000,
+   "cards": 448,
+   "drills": 448
+  },
+  "해양조사산업기사": {
+   "questions": 1360,
+   "cards": 632,
+   "drills": 632
+  },
+  "해양환경기사": {
+   "questions": 1900,
+   "cards": 818,
+   "drills": 818
+  },
+  "화공기사": {
+   "questions": 160,
+   "cards": 54,
+   "drills": 54
+  },
+  "화공기사구": {
+   "questions": 2698,
+   "cards": 749,
+   "drills": 749
+  },
+  "화공기사구구": {
+   "questions": 1680,
+   "cards": 447,
+   "drills": 447
+  },
+  "화약류관리기사": {
+   "questions": 3700,
+   "cards": 1329,
+   "drills": 1329
+  },
+  "화약류관리산업기사": {
+   "questions": 2400,
+   "cards": 805,
+   "drills": 805
+  },
+  "화약취급기능사": {
+   "questions": 1320,
+   "cards": 442,
+   "drills": 442
+  },
+  "화재감식평가기사": {
+   "questions": 1300,
+   "cards": 661,
+   "drills": 661
+  },
+  "화재감식평가산업기사": {
+   "questions": 240,
+   "cards": 131,
+   "drills": 131
+  },
+  "화학분석기능사": {
+   "questions": 540,
+   "cards": 194,
+   "drills": 194
+  },
+  "화학분석기사": {
+   "questions": 800,
+   "cards": 420,
+   "drills": 420
+  },
+  "화학분석기사구": {
+   "questions": 1760,
+   "cards": 778,
+   "drills": 778
+  },
+  "화훼장식기능사": {
+   "questions": 1680,
+   "cards": 1151,
+   "drills": 1151
+  },
+  "화훼장식기사": {
+   "questions": 1300,
+   "cards": 908,
+   "drills": 908
+  },
+  "환경기능사": {
+   "questions": 2760,
+   "cards": 910,
+   "drills": 910
+  },
+  "iot지식능력검정": {
+   "questions": 450,
+   "cards": 232,
+   "drills": 232
+  },
+  "pc정비사-1급": {
+   "questions": 2880,
+   "cards": 997,
+   "drills": 997
+  },
+  "pc정비사-2급": {
+   "questions": 4400,
+   "cards": 1733,
+   "drills": 1733
+  },
+  "rfid-gl": {
+   "questions": 720,
+   "cards": 208,
+   "drills": 208
+  },
+  "가맹거래사": {
+   "questions": 2160,
+   "cards": 3347,
+   "drills": 3347
+  },
+  "검량사": {
+   "questions": 825,
+   "cards": 464,
+   "drills": 464
+  },
+  "굴착기운전기능사": {
+   "questions": 1860,
+   "cards": 577,
+   "drills": 577
+  },
+  "농산물품질관리사-1차": {
+   "questions": 1400,
+   "cards": 1048,
+   "drills": 1048
+  },
+  "디지털영상편집-1급": {
+   "questions": 300,
+   "cards": 182,
+   "drills": 182
+  },
+  "디지털영상편집-2급": {
+   "questions": 275,
+   "cards": 159,
+   "drills": 159
+  },
+  "멀티미디어콘텐츠제작전문가": {
+   "questions": 1440,
+   "cards": 847,
+   "drills": 847
+  },
+  "멀티미디어콘텐츠제작전문가구": {
+   "questions": 2500,
+   "cards": 1093,
+   "drills": 1093
+  },
+  "모터그레이더운전기능사": {
+   "questions": 540,
+   "cards": 154,
+   "drills": 154
+  },
+  "미용장": {
+   "questions": 660,
+   "cards": 282,
+   "drills": 282
+  },
+  "법조윤리": {
+   "questions": 640,
+   "cards": 690,
+   "drills": 690
+  },
+  "수산물품질관리사-1차": {
+   "questions": 1100,
+   "cards": 730,
+   "drills": 730
+  },
+  "스포츠경영관리사": {
+   "questions": 700,
+   "cards": 389,
+   "drills": 389
+  },
+  "양화장치운전기능사": {
+   "questions": 840,
+   "cards": 437,
+   "drills": 437
+  },
+  "연구실안전관리사": {
+   "questions": 560,
+   "cards": 326,
+   "drills": 326
+  },
+  "영상정보관리사": {
+   "questions": 680,
+   "cards": 346,
+   "drills": 346
+  },
+  "워드프로세서-구-1급": {
+   "questions": 3840,
+   "cards": 961,
+   "drills": 961
+  },
+  "워드프로세서-2급폐지": {
+   "questions": 2460,
+   "cards": 681,
+   "drills": 681
+  },
+  "워드프로세서-3급폐지": {
+   "questions": 1600,
+   "cards": 428,
+   "drills": 428
+  },
+  "유통관리사-1급": {
+   "questions": 1300,
+   "cards": 1426,
+   "drills": 1426
+  },
+  "유통관리사-2급": {
+   "questions": 3510,
+   "cards": 3402,
+   "drills": 3402
+  },
+  "유통관리사-3급": {
+   "questions": 1485,
+   "cards": 1442,
+   "drills": 1442
+  },
+  "육상무선통신사": {
+   "questions": 1100,
+   "cards": 285,
+   "drills": 285
+  },
+  "인터넷보안전문가-2급": {
+   "questions": 2340,
+   "cards": 740,
+   "drills": 740
+  },
+  "인터넷정보관리사-2급": {
+   "questions": 3760,
+   "cards": 1804,
+   "drills": 1804
+  },
+  "정수시설운영관리사-1급-1차": {
+   "questions": 1120,
+   "cards": 894,
+   "drills": 894
+  },
+  "정수시설운영관리사-2급-1차": {
+   "questions": 960,
+   "cards": 650,
+   "drills": 650
+  },
+  "정수시설운영관리사-3급-1차": {
+   "questions": 960,
+   "cards": 509,
+   "drills": 509
+  },
+  "지게차운전기능사": {
+   "questions": 1920,
+   "cards": 572,
+   "drills": 572
+  },
+  "지게차유사롤러기중기등": {
+   "questions": 1140,
+   "cards": 475,
+   "drills": 475
+  },
+  "지능형홈관리사": {
+   "questions": 800,
+   "cards": 289,
+   "drills": 289
+  },
+  "천장크레인운전기능사": {
+   "questions": 2640,
+   "cards": 915,
+   "drills": 915
+  },
+  "컨테이너크레인운전기능사": {
+   "questions": 480,
+   "cards": 252,
+   "drills": 252
+  },
+  "타워크레인운전기능사": {
+   "questions": 480,
+   "cards": 175,
+   "drills": 175
+  },
+  "텔레마케팅관리사": {
+   "questions": 4200,
+   "cards": 1768,
+   "drills": 1768
+  },
+  "한국수어교원자격검정": {
+   "questions": 40,
+   "cards": 20,
+   "drills": 20
+  },
+  "항공무선통신사": {
+   "questions": 1540,
+   "cards": 473,
+   "drills": 473
+  },
+  "해상무선통신사": {
+   "questions": 180,
+   "cards": 59,
+   "drills": 59
+  },
+  "9급-국가직-공무원-한국사": {
+   "questions": 440,
+   "cards": 659,
+   "drills": 518
+  },
+  "9급-지방직-공무원-한국사": {
+   "questions": 420,
+   "cards": 704,
+   "drills": 522
+  },
+  "정보처리기능사": {
+   "questions": 2580,
+   "cards": 938,
+   "drills": 354
+  },
+  "정보보안산업기사": {
+   "questions": 160,
+   "cards": 338,
+   "drills": 138
+  }
+ },
  "sections": {
   "공인중개사-1차": [
    {
