@@ -9,6 +9,7 @@ import MembershipNotice from "@/components/MembershipNotice";
 import { examMenu } from "@/lib/exam-menu";
 import "./globals.css";
 import "./exam-theme.css";
+import "./study-notebook.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://gcnote.co.kr"),

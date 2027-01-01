@@ -1,3 +1,4 @@
+import { RecordHeader } from "@/components/StudyRecordUI";
 import PdfPromo from "@/components/PdfPromo";
 import { premiumPage } from "@/components/PremiumPage";
 import { Metadata } from "next";
@@ -28,12 +29,12 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://gcnote.co.kr";
 
 function NotesOutline() {
   return <section className="mx-auto max-w-3xl pb-8">
-    <PdfPromo className="mb-5" />
-    <h2 className="mb-4 text-xl font-bold">한능검 요약노트 목차</h2>
+    <div className="mb-4"><RecordHeader eyebrow="한국사능력검정시험" title="한능검 요약노트 목차" subtitle={`7개 시대 · ${getNotesIndex().length}개 단원`}/></div>
     <ul className="grid gap-2 sm:grid-cols-2">{getNotesIndex().map(note =>
-      <li key={note.id} className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
+      <li key={note.id} data-study-card className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-700">
         <span className="mr-2 text-xs text-slate-500">{note.eraLabel}</span>{note.title}
       </li>)}</ul>
+    <PdfPromo className="mt-5" />
   </section>;
 }
 
@@ -90,8 +91,8 @@ function NotesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionJsonLd) }}
       />
-      <PdfPromo className="mb-5" />
       <NotesHome notes={notes} grouped={grouped} />
+      <PdfPromo className="my-5" />
       <section className="mt-6 rounded-2xl border border-emerald-100 bg-white p-5 card-shadow text-[13px] leading-[1.75] text-slate-600 space-y-2.5">
         <p>
           <strong>한능검 요약노트</strong>는 <strong>기출노트</strong>가 만든 <strong>한국사능력검정시험 학습 자료</strong>입니다.

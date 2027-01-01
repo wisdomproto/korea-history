@@ -105,7 +105,7 @@ export default function RecallBoard({id,data,selected,focus,practice,map,summary
       {data.topics.map(({title,cards},i)=>{
         const entries=review?cards.filter(c=>marked.includes(c)):cards;
         if(!entries.length) return null;
-        return <section key={title} className={styles.realm} data-tone={i}>
+        return <section data-study-card key={title} className={styles.realm} data-tone={i}>
           <div className={styles.art}><Landscape variant={i}/><h3>{title}</h3></div>
           {entries.map(row)}
         </section>;
@@ -133,7 +133,7 @@ function Compare({topics,practice,count}:{topics:Lesson["topics"];practice:Props
     if(turn+1<cards.length) setTurn(turn+1);
     else {setIndex((index+1)%topics.length);setTurn(0);}
   }
-  return <section className={styles.compare}>
+  return <section data-study-card className={styles.compare}>
     <div className={styles.compareHead}><h2>헷갈리는 개념 비교</h2><div className={styles.filters}>
       {topics.map((topic,i)=><button key={topic.title} aria-pressed={i===index}
         onClick={()=>{setIndex(i);setTurn(0);setPick(undefined);}}>{topic.title}</button>)}

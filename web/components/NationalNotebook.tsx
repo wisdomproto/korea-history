@@ -40,7 +40,7 @@ function OlderPractice({id,num}:{id:string;num:number}){
     }).catch(()=>{if(!controller.signal.aborted)failed(true)});
     return ()=>controller.abort();
   },[id,num,attempt]);
-  if(error)return <div className={s.panel}>문제를 불러오지 못했어요. <button onClick={()=>{failed(false);retry(attempt+1)}}>다시 시도</button></div>;
+  if(error)return <div className={s.panel} data-study-card>문제를 불러오지 못했어요. <button onClick={()=>{failed(false);retry(attempt+1)}}>다시 시도</button></div>;
   if(!loaded)return <p role="status">기출문제를 불러오는 중…</p>;
   return <><small>과거 기출 · 출제 당시 기준입니다. {loaded.question.explanation?"기존 참고 해설이 제공됩니다.":"해설이 없어 정답만 제공됩니다."}</small>
     <Practice embedded {...loaded} hideRelatedNotes hideYouTubeInCard/></>;
@@ -165,7 +165,7 @@ function Challenge({unit,results,save,advance,last}:{
     setQueue(mix(retry?wrong:all));setDone(new Set());select(0);flip(Math.random()<.5);
   }
   const solved=attempt!==null;
-  return <div className={s.panel}>
+  return <div className={s.panel} data-study-card>
     <div className={s.row}>
       <div className={challengeStyles.modes}>{[true,false].map(value=>
         <button key={String(value)} aria-pressed={self===value} onClick={()=>{setSelf(value);show(false)}}>{value?"빈칸":"2지선다"}</button>)}</div>
@@ -186,15 +186,15 @@ function Challenge({unit,results,save,advance,last}:{
           data-state={results[c.key]} onClick={()=>select(i)}>{i+1}{results[c.key]===true?" ✓":results[c.key]===false?" ×":""}</button>;
       })}
     </nav>
-    {card ? <div className={`${s.challenge} ${challengeStyles.board}`} key={card.key}>
+    {card ? <div data-study-question className={`${s.challenge} ${challengeStyles.board}`} key={card.key}>
       <small>빈칸 {index+1} / {queue.length} · {card.count===null?"기본 이론 복습":`관련 기출 ${card.count}문항`}</small>
       <h3><BlankToken prompt={card.prompt} answer={card.answer} number={index+1} revealed={solved||revealed} onReveal={self?()=>show(true):undefined}/></h3>
       {!self ? <div className={`${s.duo} ${challengeStyles.choices}`}>{(swap?[card.other,card.answer]:[card.answer,card.other]).map((opt,i)=>
         <button key={opt} disabled={solved} data-verdict={solved?(opt===card.answer?"yes":!attempt?"no":""):undefined}
-          onClick={()=>mark(opt===card.answer)}>{solved&&opt===card.answer?"✓":i+1}　{opt}</button>)}</div>
+          onClick={()=>mark(opt===card.answer)}><span className={challengeStyles.choiceNumber}>{solved&&opt===card.answer?"✓":i+1}</span>{opt}</button>)}</div>
       : !solved && (revealed?<div className={challengeStyles.rating}><button onClick={()=>mark(false)}>★ 헷갈려요</button><button onClick={()=>mark(true)}>✓ 기억했어요</button></div>
       : <p className={challengeStyles.hint}>답을 떠올린 뒤 번호를 눌러 보세요.</p>)}
-      {solved && <div aria-live="polite" className={s.feedback}>
+      {solved && <div data-study-feedback aria-live="polite" className={s.feedback}>
         <strong>{attempt?"정답이에요!":"다시 짚어볼게요."}　{card.answer}</strong>
         <p>{card.prompt.includes("___")?card.prompt.replace("___",card.answer):card.prompt+" → "+card.answer}</p>
         {card.answer!==card.concept&&<p>{card.why}</p>}
@@ -294,7 +294,7 @@ export default function NationalNotebook({course,base,examLabel="9급 국가직 
     go(idx,view,Math.max(0,papers.findIndex(p=>p.year===value)),value);
   }}><option value="">전체 연도</option>{years.map(y=><option key={y} value={y}>{y}년 ({papers.filter(p=>p.year===y).length})</option>)}</select>;
   return <div className={s.course}>
-    <div className={s.intro}>
+    <div className={s.intro} data-study-intro>
       <div><Link href="/civil-notes">공무원 요약노트</Link>　/　<Link href={base}>{examLabel}</Link>
       <h1>{subject} 요약노트</h1>
       <div className={`${s.subjects} ${poolStyles.subjects}`}><select aria-label="과목 변경" value={base+"/"+slug+"/notes"} onChange={e=>location.assign(e.target.value)}>{(subjects??["국어","영어","행정법","행정학"].map((name,i)=>({label:["국어","영어","행정법총론","행정학개론"][i],href:base+"/"+name+"/notes"}))).map(item=>
@@ -302,7 +302,7 @@ export default function NationalNotebook({course,base,examLabel="9급 국가직 
       <div className={s.stats}><NotebookBuddy theme="civil"/><div>기출 개념 <b>{conceptCount}개</b> · 빈칸 <b>{allCards.filter(c=>results[c.key]===true).length} / {allCards.length}</b><br/>{course.firstYear}~2026 기출 <b>{total}문항</b></div></div>
     </div>
     <div className={s.layout} data-toc-open={tocOpen} ref={area}>
-      <aside className={s.toc} id="national-unit-toc" hidden={!tocOpen}>
+      <aside data-study-card className={s.toc} id="national-unit-toc" hidden={!tocOpen}>
         <strong>단원 목차 <small>{units.length}</small></strong>
         <input type="search" value={query} onChange={e=>filter(e.target.value)} aria-label="단원과 개념 검색" placeholder="단원·개념 검색"/>
         <nav aria-label="단원 목록">{visible.map(u=><button key={u.topicId} ref={u.i===idx?current:null} aria-current={u.i===idx?"step":undefined} onClick={()=>go(u.i)}>
@@ -311,8 +311,8 @@ export default function NationalNotebook({course,base,examLabel="9급 국가직 
         <small>{view==="blank"?"빈칸 정답 수 / 전체":"숫자는 단원 분류 문항 수"}</small>
       </aside>
       <div className={s.study}>
-        <header className={s.head}>
-          <div className={s.chapter}>
+        <header className={s.head} data-study-header>
+          <div className={s.chapter} data-study-chapter>
             <button className={s.tocToggle} aria-controls="national-unit-toc" aria-expanded={tocOpen} aria-label={tocOpen?"단원 목차 접기":"단원 목차 펼치기"} onClick={()=>setTocOpen(open=>!open)}><OutlineToggleIcon open={tocOpen}/><span>목차</span></button>
             <button aria-label="이전 단원" disabled={!idx} onClick={()=>go(idx-1)}>‹</button>
             <select value={idx} aria-label={subject+" 단원 선택"} onChange={e=>go(Number(e.target.value))}>{units.map((u,i)=>
@@ -320,11 +320,11 @@ export default function NationalNotebook({course,base,examLabel="9급 국가직 
             <small>{idx+1} / {units.length}</small>
             <button aria-label="다음 단원" disabled={idx===units.length-1} onClick={()=>go(idx+1)}>›</button>
           </div>
-          <nav aria-label="학습 모드">{views.map(([id,label,icon])=>
+          <nav data-study-tabs aria-label="학습 모드">{views.map(([id,label,icon])=>
             <button key={id} aria-pressed={view===id} onClick={()=>go(idx,id)}><HomeIcon name={icon}/>{label}</button>)}</nav>
         </header>
         {view==="core"&&<>
-          <section className={s.panel}>
+          <section className={s.panel} data-study-card>
             <div className={s.row}><h2>빈출 개념 먼저 보기</h2><small>빈칸 {cards(unit).length}개</small></div>
             <small>지문과 선지에 반복된 개념은 한 문항으로 셉니다. 횟수를 누르면 기출을 열 수 있어요.</small>
             <ConceptList key={unit.topicId} unit={unit} units={units} open={open} brief/>
@@ -390,7 +390,7 @@ export default function NationalNotebook({course,base,examLabel="9급 국가직 
           </details>}
           <div className={s.row}><Link prefetch={false} href={base+"/"+slug+"/exam/"+paper.id+"/"+paper.number}>회차에서 보기 ↗</Link>
           {available[pos+1] && <button className={s.primary} onClick={()=>go(idx,"quiz",available[pos+1].i)}>다음 기출 →</button>}</div>
-        </div> : view!=="blank" && <section className={s.panel}>
+        </div> : view!=="blank" && <section className={s.panel} data-study-card>
           <div className={s.row}><h2>단원 분류 기출 {available.length}문항</h2>{yearFilter}<Link href={base+"/"+slug+"/exam"}>전체 회차 →</Link></div>
           {!papers.length&&<p>이 단원에 직접 연결한 문제가 없어요.</p>}
           {available.slice(0,limit).map(p=><button className={s.question} key={p.i} onClick={()=>go(idx,"quiz",p.i)}>

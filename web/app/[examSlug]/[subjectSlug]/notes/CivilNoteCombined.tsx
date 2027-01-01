@@ -204,7 +204,7 @@ export default function CivilNoteCombined({
             <details
               key={t.topicId}
               id={`topic-${t.topicId}`}
-              data-civil-topic
+              data-civil-topic data-study-card
               className={`rounded-2xl border-l-4 ${accentColor} border border-[var(--gc-hairline)] bg-white scroll-mt-36 group overflow-hidden shadow-sm hover:shadow-md transition-shadow open:shadow-md`}
             >
               <summary

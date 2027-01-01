@@ -146,7 +146,7 @@ export default function PoolNotebook(props: Props) {
           <button onClick={() => location.reload()}>다시 시도</button>
         </p>
       ) : (
-        <div className={shell.intro} data-screen-only><div><h1>{props.title} 요약노트</h1><p role="status">기출 개념을 불러오는 중…</p></div></div>
+        <div className={shell.intro} data-study-intro data-screen-only><div><h1>{props.title} 요약노트</h1><p role="status">기출 개념을 불러오는 중…</p></div></div>
       )}
     </main>
   );
@@ -441,7 +441,7 @@ function Book({
     const duo = practiceMode!=="recall" && !!other;
     const options = (p + n + cursor) % 2 ? [answer, other] : [other, answer];
     return (
-      <article className={`${styles.card} ${styles.challenge} ${challengeStyles.board}`}>
+      <article data-study-card className={`${styles.card} ${styles.challenge} ${challengeStyles.board}`}>
         <div className={styles.row}>
           <strong>
             {cursor + 1} / {deck.length} · {duo ? "2지선다" : "빈칸"}
@@ -472,7 +472,7 @@ function Book({
         {!duo && !picked && <p className={challengeStyles.hint}>답을 떠올린 뒤 번호를 눌러 보세요.</p>}
         {duo && <div className={`${styles.options} ${challengeStyles.choices}`} data-comparison={comparison || undefined}>
           {(
-            options.map((o) => (
+            options.map((o, optionIndex) => (
               <button
                 key={o}
                 disabled={!!picked}
@@ -482,13 +482,13 @@ function Book({
                   record(o === answer);
                 }}
               >
-                {o}
+                <span className={challengeStyles.choiceNumber}>{picked ? o === answer ? "✓" : "×" : optionIndex+1}</span>{o}
               </button>
             ))
           )}
         </div>}
         {picked && (
-          <div aria-live="polite">
+          <div data-study-feedback aria-live="polite">
             <h3>
               {duo ? picked === answer ? "정답이에요" : "오답이에요. ★ 복습에 추가했어요." : "정답"}{" "}
               · {answer}
@@ -562,7 +562,7 @@ function Book({
   const quizIndex = chosenQuiz ? filteredQuiz.findIndex(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1]) : -1;
   return (
     <>
-      <div className={shell.intro} data-screen-only>
+      <div className={shell.intro} data-study-intro data-screen-only>
         <div><Link href={category==="civil"?"/civil-notes":"/certificates"}>{category==="civil"?"공무원 요약노트":"자격증 요약노트"}</Link>　/　<Link href={examHome}>{exam}</Link>
           <h1>{selectedCertTitle ?? title} {common?"통합 ":""}요약노트</h1>
           <div className={`${shell.subjects} ${styles.subjects}`}>
@@ -578,7 +578,7 @@ function Book({
         <div className={shell.stats}><NotebookBuddy theme={category}/><div>기출 개념 <b>{pool.concepts.length.toLocaleString()}개</b> · 빈칸 <b>{certSection ? pool.concepts.reduce((sum,[name,notes])=>sum+notes.filter(note=>note[7]!=="summary"&&progress[cardKey(name,note)]===true).length,0) : Object.values(progress).filter(Boolean).length} / {pool.meta.drills??pool.meta.cards}</b><br/>{accountingArchive ? `${Math.min(...pool.dates.map((_,p)=>Number(paperPeriod(p))))}~${Math.max(...pool.dates.map((_,p)=>Number(paperPeriod(p))))}회` : `${[...pool.dates].sort((a,b)=>a[1].localeCompare(b[1]))[0]?.[1].slice(0,4)}~${[...pool.dates].sort((a,b)=>b[1].localeCompare(a[1]))[0]?.[1].slice(0,4)}`} 기출 <b>{pool.meta.questions}문항</b></div></div>
       </div>
       <div className={shell.layout} data-toc-open={tocOpen}>
-        <aside className={shell.toc} data-screen-only id="pool-concept-toc" hidden={!tocOpen}>
+        <aside data-study-card className={shell.toc} data-screen-only id="pool-concept-toc" hidden={!tocOpen}>
           <strong>{unitCount} 목차 <small>{units.length}</small></strong>
           <input type="search" aria-label="단원과 개념 검색" placeholder="단원·개념 검색" value={query} onChange={e=>{setQuery(e.target.value);setConcept("");reset()}}/>
           <nav aria-label={`${unitCount} 목록`}>
@@ -593,15 +593,15 @@ function Book({
           <small>{mode==="blank"?"빈칸 정답 수 / 전체":"숫자는 관련 기출 문항 수"}</small>
         </aside>
         <div className={shell.study} data-pool-study>
-          <header className={shell.head} data-screen-only>
-            <div className={shell.chapter}>
+          <header className={shell.head} data-study-header data-screen-only>
+            <div className={shell.chapter} data-study-chapter>
               <button className={shell.tocToggle} aria-controls="pool-concept-toc" aria-expanded={tocOpen} aria-label={tocOpen?`${unitCount} 목차 접기`:`${unitCount} 목차 펼치기`} onClick={()=>setTocOpen(open=>!open)}><OutlineToggleIcon open={tocOpen}/><span>목차</span></button>
               <button aria-label={`이전 ${unitCount}`} disabled={selectedIndex<=1} onClick={()=>selectUnit(selectedIndex-1)}>‹</button>
               <select aria-label={`${unitCount} 선택`} value={selectedIndex} onChange={e=>selectUnit(Number(e.target.value))}><option value={0}>전체 {unitCount}</option>{units.map((unit,i)=><option key={unit.id} value={i+1}>{String(i+1).padStart(2,"0")}. {unit.title}</option>)}</select>
               <small>{selectedIndex||"전체"} / {units.length}</small>
               <button aria-label={`다음 ${unitCount}`} disabled={selectedIndex>=units.length} onClick={()=>selectUnit(selectedIndex+1)}>›</button>
             </div>
-            <nav aria-label="학습 모드">{views.map(([id,label,icon])=><button key={id} aria-pressed={mode===id} onClick={()=>change(id)}><HomeIcon name={icon}/>{label}</button>)}</nav>
+            <nav data-study-tabs aria-label="학습 모드">{views.map(([id,label,icon])=><button key={id} aria-pressed={mode===id} onClick={()=>change(id)}><HomeIcon name={icon}/>{label}</button>)}</nav>
           </header>
           {common&&<section className={styles.sourceFilter} data-screen-only aria-label="관련 기출 시험 필터">
             <strong>관련 기출 시험</strong>
@@ -642,8 +642,8 @@ function Book({
           {chosenQuiz ? <>
             <div className={shell.row}><select aria-label="연결 기출 선택" value={`${chosenQuiz[0]}:${chosenQuiz[1]}`} onChange={e=>{const [p,n]=e.target.value.split(":").map(Number);change("quiz",concept,[p,n])}}>{!filteredQuiz.some(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1])&&<option value={`${chosenQuiz[0]}:${chosenQuiz[1]}`}>{paperLabel(chosenQuiz[0])} · {questionLabel(chosenQuiz[1])}</option>}{filteredQuiz.map(([p,n])=><option key={`${p}:${n}`} value={`${p}:${n}`}>{paperLabel(p)} · {questionLabel(n)}</option>)}</select>
               <button disabled={quizIndex<=0} onClick={()=>change("quiz",concept,filteredQuiz[quizIndex-1])}>이전</button><button disabled={quizIndex<0||quizIndex>=filteredQuiz.length-1} onClick={()=>change("quiz",concept,filteredQuiz[quizIndex+1])}>다음</button></div>
-            {externalArchive ? <div className={shell.panel}><strong>{paperLabel(chosenQuiz[0])} · {questionLabel(chosenQuiz[1])}</strong><p>원본 출처에서 해당 문제와 선지를 확인하세요.</p><a href={questionHref(...chosenQuiz)} target="_blank" rel="noopener noreferrer">원본 기출문제 보기 ↗</a></div> : <PoolPractice key={`${chosenQuiz[0]}:${chosenQuiz[1]}`} stem={sourceFor(chosenQuiz[0])?.stem??pool.stem} paper={pool.dates[chosenQuiz[0]][0]} num={chosenQuiz[1]} href={questionHref(...chosenQuiz)}/>}
-            <div className={shell.panel}><strong>관련 개념</strong><div className={styles.refs}>{pool.concepts.filter(([, ,rows])=>rows.some(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1])).map(([name])=><button key={name} onClick={()=>change("summary",name)}>{name} →</button>)}</div><Link href={questionHref(...chosenQuiz)}>원본 문제 페이지 ↗</Link></div>
+            {externalArchive ? <div data-study-card className={shell.panel}><strong>{paperLabel(chosenQuiz[0])} · {questionLabel(chosenQuiz[1])}</strong><p>원본 출처에서 해당 문제와 선지를 확인하세요.</p><a href={questionHref(...chosenQuiz)} target="_blank" rel="noopener noreferrer">원본 기출문제 보기 ↗</a></div> : <PoolPractice key={`${chosenQuiz[0]}:${chosenQuiz[1]}`} stem={sourceFor(chosenQuiz[0])?.stem??pool.stem} paper={pool.dates[chosenQuiz[0]][0]} num={chosenQuiz[1]} href={questionHref(...chosenQuiz)}/>}
+            <div data-study-card className={shell.panel}><strong>관련 개념</strong><div className={styles.refs}>{pool.concepts.filter(([, ,rows])=>rows.some(([p,n])=>p===chosenQuiz[0]&&n===chosenQuiz[1])).map(([name])=><button key={name} onClick={()=>change("summary",name)}>{name} →</button>)}</div><Link href={questionHref(...chosenQuiz)}>원본 문제 페이지 ↗</Link></div>
           </>:<p>관련 기출이 없습니다.</p>}
           <details className={shell.panel}><summary>시험 회차 및 연결 보류 문항</summary>{pool.dates.map(([paper],i)=>sourceMatches(i)&&<div className={styles.row} key={paper}><Link href={externalCraft ? questionHref(i,1) : (sourceFor(i)?.base??base)+"/exam/"+paper+(history?"/1?fromPool=1":"")}>{paperLabel(i)} 기출 풀기 →</Link>{pool.unlinked.filter(([p])=>p===i).map(([p,n])=><Link key={n} href={questionHref(p,n)}>연결 보류 {n}번</Link>)}</div>)}</details>
         </div>
@@ -741,7 +741,7 @@ function Book({
                     </div>
                   );
                   return (
-                    <article className={styles.card} key={name}>
+                    <article data-study-card className={styles.card} key={name}>
                       <div className={styles.row}>
                         <h2>{name}</h2>
                         <strong>관련 기출 {rows.filter(([p])=>sourceMatches(p)).length}문항</strong>
@@ -775,5 +775,5 @@ function PoolPractice({stem,paper,num,href}:{stem:string;paper:string;num:number
   const [data,setData]=useState<{exam:Exam;question:Question}|null>(null);
   const [error,setError]=useState(false);
   useEffect(()=>{const ac=new AbortController();fetch("/api/pool-practice?"+new URLSearchParams({stem,paper,num:String(num)}),{signal:ac.signal}).then(async res=>{if(!res.ok)throw Error();const result=await res.json();if(!ac.signal.aborted)setData(result)}).catch(()=>{if(!ac.signal.aborted)setError(true)});return ()=>ac.abort()},[stem,paper,num]);
-  return <div className={shell.panel}>{data?<Practice embedded {...data} hideRelatedNotes hideYouTubeInCard/>:error?<p>문제를 불러오지 못했습니다. <Link href={href}>원본 문제 열기 →</Link></p>:<p role="status">기출문제를 불러오는 중…</p>}</div>;
+  return <div data-study-card className={shell.panel}>{data?<Practice embedded {...data} hideRelatedNotes hideYouTubeInCard/>:error?<p>문제를 불러오지 못했습니다. <Link href={href}>원본 문제 열기 →</Link></p>:<p role="status">기출문제를 불러오는 중…</p>}</div>;
 }

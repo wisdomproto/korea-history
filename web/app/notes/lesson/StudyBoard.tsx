@@ -395,7 +395,7 @@ export default function StudyBoard({continuous,focus,summary,id,cards=[],map,pra
     return ()=>{cancelAnimationFrame(frame);delete target.dataset.focus};
   },[continuous,pages,focus,chronicle,cards]);
   if(continuous)return <section ref={board} className={css.board+" "+css.reader} data-book={id} aria-label="도식 요약">
-    <div className={css.sheet} data-detail="true" data-plates="true">
+    <div className={css.sheet} data-study-card data-detail="true" data-plates="true">
       {pair&&<div className={css.pair}><strong>{pair[0]}</strong>{pair.slice(1).map(t=><div key={t}>{t}</div>)}</div>}
       {diagram}
       {withPlates&&<NotePlates id={id} pages={pages}/>}
@@ -404,7 +404,7 @@ export default function StudyBoard({continuous,focus,summary,id,cards=[],map,pra
   </section>;
   const pct=game.total?Math.floor(game.seen*100/game.total):0;
   const panel=<section ref={board} className={expanded?css.board+" "+css.expanded:css.board} data-choosing={quiz&&!!question} data-ready={pages.length>0} aria-label="빈칸 도전">
-    <div className={css.status}>
+    <div className={css.status} data-study-challenge-header>
       <div className={css.modes} role="group" aria-label="도전 방식">
         {[false,true].map(value=><button key={String(value)} aria-pressed={challenge&&game.choice===value}
           onClick={()=>{
@@ -461,7 +461,7 @@ export default function StudyBoard({continuous,focus,summary,id,cards=[],map,pra
         {steps.map(([label,title],i)=><button key={i} title={label+" · "+title} aria-current={i===index?"step":undefined} data-done={i<=index} onClick={()=>jump(i)}>{plan&&narrow?i+1:label}</button>)}
       </div>}
     </div>
-    <div ref={paper} className={css.sheet} data-detail={!!page||chronicle||!!plan} data-reading={narrow&&!page}
+    <div ref={paper} className={css.sheet} data-study-card data-study-connected data-detail={!!page||chronicle||!!plan} data-reading={narrow&&!page}
       data-pan={expanded&&small&&!narrow&&!page&&!chronicle} data-plates={full&&!page&&!chronicle}>
       {quiz?<div className={css.hint}>
         <span>{game.done===game.amount?"이 장의 빈칸을 모두 열었어요":game.choice?(question?question.index+1+"번 빈칸 · "+(question.selected===undefined?"아래에서 답을 고르세요":"채점 완료"):"번호를 누르면 보기가 열려요"):game.round?"★ 헷갈린 빈칸 복습":"답을 떠올린 뒤 번호를 눌러 보세요"}</span>
@@ -477,7 +477,7 @@ export default function StudyBoard({continuous,focus,summary,id,cards=[],map,pra
       {diagram}
       {withPlates&&<NotePlates id={id} pages={pages}/>}
     </div>
-    {quiz&&question&&createPortal(<div className={css.choices} role="group" aria-label="두 보기 중 선택" ref={options}>
+    {quiz&&question&&createPortal(<div className={css.choices} data-study-popover role="group" aria-label="두 보기 중 선택" ref={options}>
       <div aria-live="polite">
         <strong>{question.index+1}번</strong>
         {question.selected===undefined?"빈칸에 알맞은 말은?":question.selected===answers[question.index]?"정답이에요!":"오답이에요. ★ 복습에 추가했어요."}

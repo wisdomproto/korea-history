@@ -60,8 +60,8 @@ export default function LessonHeader({id, view, change, children}: Props) {
       title={label+" · "+item.title.replace(/\uFE0F/g,"").trim()}>{icon}</Link>;
   }
 
-  return <header ref={bar} className={styles.header} data-civil={!!noteHref}>
-    <div className={styles.chapter}>
+  return <header ref={bar} className={styles.header} data-civil={!!noteHref} data-study-header>
+    <div className={styles.chapter} data-study-chapter>
         <button type="button" className={styles.choose} onClick={toggle} aria-label="단원 목차"
           aria-expanded={open} aria-controls={open ? "notes-list" : undefined}>
           <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">

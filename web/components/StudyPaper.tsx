@@ -10,8 +10,8 @@ export function StudyPaper({exam,subject,chapter,heading,children}:{exam:string;
     await Promise.race([Promise.allSettled(images.map(image=>image.decode())),new Promise(resolve=>setTimeout(resolve,5000))]);
     window.print();
   }
-  return <article className={styles.paper} data-civil-paper>
-    <div className={styles.titleBar}>
+  return <article className={styles.paper} data-civil-paper data-study-card>
+    <div className={styles.titleBar} data-study-paper-heading>
       <div><div className={styles.brand}>기출노트 <span>{exam} · {subject}</span></div>
       <h2>{chapter&&<span className={styles.chapterNumber}>{chapter}</span>}{heading}</h2></div>
       <button type="button" className={styles.print} data-screen-only onClick={print}>

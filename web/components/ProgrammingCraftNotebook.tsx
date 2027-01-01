@@ -61,7 +61,7 @@ export default function ProgrammingCraftNotebook({study=programmingCraftStudy,un
   setScores(history=>({...history,[key]:answer===drill.answer}));
  };
  return <main className={styles.course}>
-  <header className={styles.hero}>
+  <header data-study-intro className={styles.hero}>
    <div><p>국가기술자격 · 현행 출제기준</p><h1>{study.title}</h1><p>{study.basis}</p>
    <Link href={backHref}>{backLabel} ↗</Link></div>
   </header>
@@ -69,23 +69,23 @@ export default function ProgrammingCraftNotebook({study=programmingCraftStudy,un
    {study.subjects.map((s,i)=><button key={s.id} type="button" aria-pressed={i===subjectIndex} onClick={()=>chooseSubject(i)}>{s.title}</button>)}
   </nav>
   <div className={styles.layout} data-outline={outline}>
-   {outline&&<aside className={styles.outline}>
+   {outline&&<aside data-study-card className={styles.outline}>
     <h2>단원 목차 <span>{subject.units.length}</span></h2>
     {subject.units.map((u,i)=><button type="button" key={u.id} aria-current={i===unitIndex?"page":undefined} onClick={()=>chooseUnit(i)}>{String(i+1).padStart(2,"0")} {u.title}</button>)}
    </aside>}
    <section className={styles.study}>
-    <header className={styles.toolbar}>
+    <div data-study-header><header data-study-chapter className={styles.toolbar}>
      <button type="button" aria-expanded={outline} onClick={()=>setOutline(s=>!s)}>{outline?"◀":"▶"} 목차</button>
      <button type="button" aria-label="이전 단원" disabled={unitIndex===0} onClick={()=>chooseUnit(unitIndex-1)}>‹</button>
      <h2>{unit.title}</h2>
      <span>{unitIndex+1}/{subject.units.length}</span>
      <button type="button" aria-label="다음 단원" disabled={unitIndex===subject.units.length-1} onClick={()=>chooseUnit(unitIndex+1)}>›</button>
     </header>
-    <nav className={styles.tabs} aria-label="학습 모드">
+    <nav data-study-tabs className={styles.tabs} aria-label="학습 모드">
      <button type="button" aria-pressed={view==="summary"} onClick={()=>setView("summary")}>전체 요약</button>
      <button type="button" aria-pressed={view==="blank"} onClick={()=>setView("blank")}>빈칸 도전</button>
-    </nav>
-    {view==="summary"?<article className={styles.paper}>
+    </nav></div>
+    {view==="summary"?<article data-study-card className={styles.paper}>
      <h2>{unit.title}</h2>
      {image && <img src={image.src} alt={image.alt} className="mx-auto mb-4 w-44 rounded-xl" />}
      {diagram && <figure className={styles.diagram}>
@@ -94,13 +94,13 @@ export default function ProgrammingCraftNotebook({study=programmingCraftStudy,un
       <p>{diagram.caption}</p>
      </figure>}
      {unit.summary.map((paragraph,i)=><p key={i}>{paragraph}</p>)}
-    </article>:<article className={styles.challenge}>
+    </article>:<article data-study-card className={styles.challenge}>
      <header><strong>2지선다 · 자체 학습 연습</strong><span>정답 {progress}/{unit.drills.length}</span></header>
      <progress max={unit.drills.length} value={progress} aria-label="단원 암기 진행률"/>
      <div className={styles.numbers}>{unit.drills.map((_,i)=><button key={i} type="button" data-correct={!!scores[unit.id+":"+i]} aria-current={questionIndex===i?"step":undefined} onClick={()=>chooseQuestion(i)}>{i+1}</button>)}</div>
      <h3>{drill.prompt}</h3>
-     <div className={styles.options}>{options.map((answer,i)=><button key={answer} type="button" disabled={picked!==null} data-result={picked===null?undefined:answer===drill.answer?"correct":answer===picked?"incorrect":undefined} onClick={()=>chooseAnswer(answer)}>{i+1}. {answer}</button>)}</div>
-     {picked!==null&&<div className={styles.explanation} role="status"><strong>{picked===drill.answer?"정답이에요!":"정답 · "+drill.answer}</strong><p>{drill.why}</p></div>}
+     <div data-study-choices className={styles.options}>{options.map((answer,i)=><button key={answer} type="button" disabled={picked!==null} data-result={picked===null?undefined:answer===drill.answer?"correct":answer===picked?"incorrect":undefined} onClick={()=>chooseAnswer(answer)}>{i+1}. {answer}</button>)}</div>
+     {picked!==null&&<div data-study-feedback className={styles.explanation} role="status"><strong>{picked===drill.answer?"정답이에요!":"정답 · "+drill.answer}</strong><p>{drill.why}</p></div>}
      <footer><button type="button" disabled={questionIndex===0} onClick={()=>chooseQuestion(questionIndex-1)}>‹ 이전</button><button type="button" disabled={questionIndex===unit.drills.length-1} onClick={()=>chooseQuestion(questionIndex+1)}>다음 빈칸 ›</button></footer>
     </article>}
    </section>

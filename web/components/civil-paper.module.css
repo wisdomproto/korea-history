@@ -53,3 +53,11 @@
   .sourceList,.picLink:empty{display:none!important}.printFooter{display:block;margin-top:4mm;border-top:1pt solid #c6d0c3;padding-top:2mm;color:#597264;font-size:8pt;text-align:right}
   .printSource{display:inline!important}.paper :global(details){overflow:visible!important}
 }
+@media screen {
+.paper{--study-ink:var(--gc-ink);--study-green:var(--exam-dark,#285d4d);--study-light:var(--gc-amber-soft);--study-rule:var(--gc-hairline);color:var(--gc-ink)}
+.paper .titleBar h2,.paper .table td:first-child,.paper .term{color:var(--study-green)}
+.paper .brand span,.paper .count,.paper .fact a{color:var(--gc-subtle)}
+.paper .chapterNumber{color:var(--gc-amber)}
+.paper .print,.paper .sourceList a{background:var(--study-light);border-color:var(--study-rule);color:var(--study-green)}
+.paper .table tr:nth-child(even) td:last-child{background:var(--gc-bg)}
+}

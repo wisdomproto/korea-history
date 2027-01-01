@@ -192,3 +192,30 @@
   .printExamples h3{font-size:12pt;break-after:avoid}
   .printExample{border-top:1pt solid #d7ded0;padding:2mm 0;break-inside:auto}.printExample b{break-after:avoid}.printExample p{white-space:pre-wrap;margin:1mm 0}.printExample ol{padding-left:6mm;list-style:decimal}.printExample img{max-width:100%;max-height:65mm;object-fit:contain;margin:2mm auto;break-inside:avoid}
 }
+/* The civil and certificate notebook share the same themed navigation and controls. */
+@media screen {
+.course{--accent:var(--gc-amber);--soft:var(--gc-amber-soft);--line:var(--gc-hairline);--ink:var(--gc-ink);--shadow:0 3px 9px #233e7a0e}
+.course .stats{background:white;border:1px solid var(--line);border-radius:15px;padding:10px 16px;color:var(--gc-subtle)}
+.course .stats b{color:var(--accent)}
+.course .toc button[aria-current],.course .head nav button[aria-pressed=true]{color:var(--exam-dark,var(--ink));background:var(--soft)}
+.course .numbers button{background:var(--gc-bg-deep)}
+.course .numbers button[data-state=true]{background:#dcf9ef;color:#006744}
+.course .numbers button[data-state=false]{background:#ffede9;color:#9e3721}
+.course .numbers button[aria-current=step]{background:var(--accent);color:white}
+.course .concepts section{border-color:var(--line);box-shadow:var(--shadow)}
+.course .body{color:var(--gc-ink2)}
+.course .body :is(h3,h4),.course .body strong{color:var(--exam-dark,var(--ink))}
+.course .body th{background:var(--soft);border-color:var(--line)}
+.course .body td{border-color:var(--line)}
+.course .primary{box-shadow:0 3px 0 var(--exam-shadow,#0001)}
+@media(max-width:680px){.course .stats{padding:9px 11px;width:100%;font-size:13px;line-height:1.5}.course .stats svg{display:block;width:48px;flex:none}.course .stats br{display:block}.course .stats b{margin:0}.course .subjects select{min-width:0;max-width:100%}}
+}
+
+@media screen {
+.course [data-civil-paper] .body{color:var(--gc-ink2)}
+.course [data-civil-paper] .body :is(h3,h4,strong){color:var(--exam-dark,var(--ink))}
+.course [data-civil-paper] .body th{background:var(--exam-dark,var(--ink));border-color:var(--line);color:white}
+.course [data-civil-paper] .body td{border-color:var(--line)}
+.course [data-civil-paper] .body tr:nth-child(even) td{background:var(--gc-bg)}
+.course [data-civil-paper] .body :global(.tldr-box),.course [data-civil-paper] .body :global(.law-box){background:var(--soft);border-color:var(--accent)}
+}

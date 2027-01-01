@@ -117,7 +117,7 @@ export default function NotesShell({
               </div>
 
               {/* 트리 */}
-              <nav className="rounded-2xl border border-[var(--gc-hairline)] bg-white max-h-[calc(100vh-220px)] overflow-y-auto">
+              <nav data-study-card className="rounded-2xl border border-[var(--gc-hairline)] bg-white max-h-[calc(100vh-220px)] overflow-y-auto">
                 {filtered ? (
                   <ul className="p-2 space-y-0.5">
                     {filtered.map((t) => (
@@ -252,6 +252,7 @@ function NoteCard({
   return (
     <Link
       href={item.href}
+      data-study-card
       className={`block rounded-2xl border border-[var(--gc-hairline)] border-l-4 ${colorClass} bg-white p-5 hover:shadow-md hover:border-[var(--gc-amber)] transition-all group`}
     >
       <div className="flex items-start gap-3">

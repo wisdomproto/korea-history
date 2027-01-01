@@ -9,3 +9,12 @@
 .challenge header,.challenge footer{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}.challenge header strong{color:#5635b7}.challenge progress{width:100%;height:9px;accent-color:#6141bd;margin:14px 0}.numbers{display:flex;gap:7px;flex-wrap:wrap}.numbers button{min-width:42px;padding:8px}.numbers button[data-correct=true]{background:#d4f6df;color:#145a35}.numbers button[aria-current]{outline:2px solid #7f5ad2}.challenge h3{text-align:center;line-height:1.65;font-size:clamp(19px,3vw,24px);font-weight:800;margin:27px 0}.options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:15px 0}.options button{background:#f7f5fd;min-height:61px;font-size:17px;overflow-wrap:anywhere}.options button[data-result=correct]{background:#d8f6e2;color:#155c3b;border-color:#3b9c65;opacity:1}.options button[data-result=incorrect]{background:#ffe2dc;color:#8e3124;border-color:#cd6b5b;opacity:1}.explanation{background:#f6f3ff;border-radius:12px;padding:15px;margin:20px 0;line-height:1.65}.explanation strong{color:#4d2c9e}.sources{display:flex;flex-wrap:wrap;gap:14px;margin-top:20px;color:#57458a;font-size:14px}.sources a{text-decoration:underline;text-underline-offset:3px}
 @media(max-width:850px){.layout{grid-template-columns:minmax(0,1fr)}.outline{position:static}.outline button{display:inline-block;width:auto;margin:3px}.paper,.challenge{padding:17px}.hero{padding:19px}.diagram ol{display:grid;grid-template-columns:1fr;gap:23px}.diagram li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-27px;transform:translateX(50%)}}
 @media print{.hero{background:white;color:black;box-shadow:none;padding:0}.hero p{color:black}.hero a,.subjects,.outline,.toolbar,.tabs,.sources{display:none}.layout{display:block}.paper{border:0;box-shadow:none;padding:0}.diagram,.diagram li{print-color-adjust:exact;break-inside:avoid}.course{padding:0}}
+@media screen {
+.course{color:var(--gc-ink)}
+.course .subjects button,.course .outline button{color:var(--exam-dark);border-color:var(--gc-hairline)}
+.course .subjects button[aria-pressed=true],.course .outline button[aria-current]{background:var(--gc-amber-soft);color:var(--exam-dark)}
+.course .challenge progress{accent-color:var(--gc-amber)}
+.course .diagram,.course .explanation{background:var(--gc-amber-soft);border-color:var(--gc-hairline)}
+.course .diagram :is(figcaption,li),.course .explanation strong{color:var(--exam-dark);border-color:var(--gc-hairline)}
+.course .numbers button[aria-current]{outline-color:var(--gc-amber)}
+}

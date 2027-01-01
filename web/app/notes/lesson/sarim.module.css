@@ -271,3 +271,14 @@
  .deck {flex-basis:100%;margin-right:0}
  .detail {padding:16px 12px 24px}
 }
+@media screen {
+.status .modes{background:var(--gc-paper,white);border:1px solid var(--gc-hairline)}
+.status .modes button[aria-pressed=true]{background:var(--gc-amber);color:white}
+.status .score{color:var(--exam-dark,#174d44)}
+.status .score progress{background:var(--gc-paper,white)}
+.status .score progress::-webkit-progress-value{background:var(--gc-amber)}
+.status .score progress::-moz-progress-bar{background:var(--gc-amber)}
+.controls.bar,.controls+.sheet{border-color:var(--gc-hairline)}
+.controls.bar select,.controls.bar button{border-color:var(--gc-hairline)}
+.reader .sheet[data-study-card]{background:white}
+}

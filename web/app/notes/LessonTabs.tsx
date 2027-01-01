@@ -20,7 +20,7 @@ export function lessonView(params: Pick<URLSearchParams,"get">, fallback:View) {
 }
 
 export default function LessonTabs({view,change}:{view:View;change:(v:View)=>void}) {
-  return <nav className={styles.tabs} aria-label="노트 학습 보기">
+  return <nav data-study-tabs className={styles.tabs} aria-label="노트 학습 보기">
     {(Object.keys(views) as View[]).map(id=><button type="button" key={id} aria-pressed={view===id} onClick={()=>change(id)}>
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d={views[id][1]}/></svg>
       {views[id][0]}

@@ -86,7 +86,7 @@ export default function NoteContent({ diagram, html, title, context }: NoteConte
       <div
         hidden={illustrated}
         ref={contentRef}
-        data-note-body=""
+        data-note-body="" data-study-card
         style={{fontSize}}
         className={styles.reading+" note-content prose max-w-none"}
         onClick={e=>{if(e.target instanceof HTMLImageElement){e.preventDefault();setSelectedImage({src:e.target.currentSrc||e.target.src,label:e.target.alt||"요약노트 사료 이미지"});}}}

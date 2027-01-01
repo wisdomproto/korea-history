@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
+import { RecordHeader } from "@/components/StudyRecordUI";
 import { atlasHref } from "@/lib/atlas-navigation";
 import StudyLink from "@/components/StudyLink";
 import SourceGallery from "./sources/SourceGallery";
@@ -102,7 +103,7 @@ export default function NotesHome({ notes, grouped }: Props) {
 
   return (
     <div>
-      <h1 className="sr-only">한능검 요약노트 · 시대별 핵심 정리 {notes.length}편</h1>
+      <div className="mb-5"><RecordHeader title="한능검 요약노트" eyebrow="한국사능력검정시험" subtitle={`7개 시대 · ${notes.length}개 단원`} action={{label:"전체 기출문제",href:"/exam"}}/></div>
 
       {/* Search */}
       <div className="flex items-center gap-2.5 rounded-2xl border border-gray-200/80 bg-white px-4 py-3 mb-5">
@@ -164,7 +165,7 @@ export default function NotesHome({ notes, grouped }: Props) {
 
             <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
               {sectionNotes.map((note) => note.id === IMJIN_NOTE ? (
-                <div key={note.id} className="flex items-center gap-3 rounded-2xl border border-teal-200 bg-[#f9fcf6] px-4 py-3">
+                <div data-study-card key={note.id} className="flex items-center gap-3 rounded-2xl border border-teal-200 bg-[#f9fcf6] px-4 py-3">
                   <Link href={selectedMaterial ? eventLink + "&material=" + selectedMaterial : eventLink} className="flex min-w-0 flex-1 items-center gap-2 hover:underline">
                     {selectedMaterial && <img src={"/imjin/" + selectedMaterial + "-thumb.webp"} alt="" className="h-14 w-12 rounded-md object-cover" />}
                     <span>
@@ -177,6 +178,7 @@ export default function NotesHome({ notes, grouped }: Props) {
               ) : (
                 <Link
                   key={note.id}
+                  data-study-card
                   href={`/notes/${note.id}`}
                   className={`flex items-center justify-between rounded-2xl border-l-4 bg-white border border-gray-200/80 px-4 py-4 sm:py-3 hover:shadow-md hover:-translate-y-0.5 transition-all min-h-[52px] ${meta.color}`}
                 >
