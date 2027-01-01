@@ -80,7 +80,7 @@ export default function StudySession() {
   const handleAnswer = (selectedAnswer: number, isCorrect: boolean) => {
     const q = questions[current];
     handleAnswerResult(q.id, q.examId, q.examNumber, q.questionNumber, selectedAnswer,
-      q.correctAnswer, isCorrect, q.content, q.era, q.category, q.points, examSlug, subjectSlug);
+      q.correctAnswer, isCorrect, q.content, q.era, q.category, q.points, examSlug, subjectSlug, undefined, q.acceptedAnswers);
     setAnswers(prev => ({...prev, [q.id]:selectedAnswer}));
   };
 

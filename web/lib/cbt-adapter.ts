@@ -93,6 +93,7 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     choiceImages,
     choiceImageUrls,
     correctAnswer: q.correct_answer,
+    acceptedAnswers: q.acceptedAnswers,
     passage: correctedPassage ?? q.originalText,
     fullQuestionImage: !correctedPassage && !!q.originalText,
     choiceReasons: corrected??(languageReview?undefined:q.choiceReasons),

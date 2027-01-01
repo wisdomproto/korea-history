@@ -617,7 +617,7 @@ function Book({
         기출 {pool.meta.questions.toLocaleString()}문항 중{" "}
         {pool.meta.linked.toLocaleString()}문항 연결 · 발문·지문·선지에 같은
         개념이 여러 번 나와도 한 문항으로 셉니다.{" "}
-        {(securityEngineer || individuallyReviewedCertificate) && !!pool.invalidQuestions?.length ? "정답 오류·표기 불일치 또는 출제 기준이 모호한 문항은 요약 자료에 연결하고 기출 훈련에서 제외했습니다. " : (industrialSafety || realEstate || electrician || electricalEngineer || fireEngineer || hazmat || constructionSafety || informationEngineer) && !!pool.invalidQuestions?.length ? "원문에 정답 오류가 표시된 문항은 요약 자료로 연결하고 기출 훈련에서 제외했습니다. " : pool.invalidQuestions?.some(([p,n])=>pool.unlinked.some(([up,un])=>p===up&&n===un)) && "원문 오류로 전원 정답 처리된 문항은 빈칸 및 기출 훈련에서 제외했습니다. "}
+        {(securityEngineer || individuallyReviewedCertificate) && !!pool.invalidQuestions?.length ? "검수로 정답을 확정하기 어려운 문항은 요약 자료에 연결하고 기출 훈련에서 제외했습니다. " : (industrialSafety || realEstate || electrician || electricalEngineer || fireEngineer || hazmat || constructionSafety || informationEngineer) && !!pool.invalidQuestions?.length ? "원문에 정답 오류가 표시된 문항은 요약 자료로 연결하고 기출 훈련에서 제외했습니다. " : pool.invalidQuestions?.some(([p,n])=>pool.unlinked.some(([up,un])=>p===up&&n===un)) && "원문 오류로 전원 정답 처리된 문항은 빈칸 및 기출 훈련에서 제외했습니다. "}
         {realEstate ? `해당 차수의 전체 원본 기출 이미지 ${pool.meta.images.toLocaleString()}건을 연결했습니다. ` : individuallyReviewedCertificate ? `원본 이미지 ${pool.meta.images.toLocaleString()}건과 자료의 누락·표기 문제를 함께 검수했습니다. ` : beauty || industrialSafety || electrician || electricalEngineer || fireEngineer || hazmat || constructionSafety || informationEngineer ? `원본 기출 이미지 ${pool.meta.images.toLocaleString()}건을 검토했습니다. ` : pool.meta.unread > 0
           ? (certSection ? "전체 시험 기준 이미지 " : "이미지 ") +
             pool.meta.unread.toLocaleString() +

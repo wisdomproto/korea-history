@@ -49,7 +49,8 @@ export function useAnswerTracking(question: Question, exam: Exam, onAnswered?: (
       question.points,
       examSlug,
       subjectSlug,
-      question.statsKey?.startsWith("cbt:") ? question.statsKey.split(":").at(-2) : undefined
+      question.statsKey?.startsWith("cbt:") ? question.statsKey.split(":").at(-2) : undefined,
+      question.acceptedAnswers
     );
 
     // Mark answered for nav dot

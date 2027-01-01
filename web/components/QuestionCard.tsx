@@ -152,7 +152,7 @@ export default function QuestionCard({
     if (statsId) void recordInviteAnswer(statsId,selected);
     if (embedded) writeAttempt(question.id, {choice: selected, submitted: true});
     setRevealed(true);
-    const isCorrect = selected === question.correctAnswer;
+    const isCorrect = selected !== null && (question.acceptedAnswers ?? [question.correctAnswer]).includes(selected);
     setGraded(true);
     const count=recordResult(String(question.statsKey??question.id),isCorrect);
     setRun(count);
@@ -169,7 +169,7 @@ export default function QuestionCard({
     }
   }, [revealed,graded]);
 
-  const isCorrect = selected === question.correctAnswer;
+  const isCorrect = selected !== null && (question.acceptedAnswers ?? [question.correctAnswer]).includes(selected);
 
   return (
     <div className={game.round} data-question-practice="">
@@ -197,6 +197,7 @@ export default function QuestionCard({
       </div>}
       {question.reviewNotice && <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-slate-800">
         <p>{question.reviewNotice.message}</p>
+        {revealed && question.reviewNotice.detail && <p className="mt-1">{question.reviewNotice.detail}</p>}
         {question.reviewNotice.sourceUrl && <a href={question.reviewNotice.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold text-teal-800 underline">검수 근거 확인 ↗</a>}
       </div>}
       <p className="mb-4 text-[17px] font-bold leading-[28px] text-slate-800">
@@ -219,7 +220,7 @@ export default function QuestionCard({
       <div className={question.fullQuestionImage && !question.choices.some(Boolean) && !question.choiceImages?.some(Boolean) ? `grid ${question.choiceCount === 5 ? "grid-cols-5" : "grid-cols-4"} gap-2 mb-4` : "space-y-2 mb-4"}>
         {question.choices.slice(0,question.choiceCount).map((choice, i) => {
           const choiceNum = i + 1;
-          const isChoiceCorrect = choiceNum === question.correctAnswer;
+          const isChoiceCorrect = (question.acceptedAnswers ?? [question.correctAnswer]).includes(choiceNum);
           const isSelected = selected === choiceNum;
           const choiceImages = question.choiceImageUrls?.[i] ?? (question.choiceImages?.[i] ? [question.choiceImages[i]!] : []);
 
@@ -303,8 +304,8 @@ export default function QuestionCard({
       {/* Feedback + Explanation */}
       {revealed && (
         <div ref={feedbackRef} className="mt-4 space-y-4">
-          <Verdict right={isCorrect} choice={selected??0} answer={question.correctAnswer} animate={graded} run={graded?run:null} points={question.points}/>
-          {statsId && <AnswerStats key={statsId} id={statsId} selected={selected} correct={question.correctAnswer}/>}
+          <Verdict right={isCorrect} choice={selected??0} answer={question.correctAnswer} acceptedAnswers={question.acceptedAnswers} animate={graded} run={graded?run:null} points={question.points}/>
+          {statsId && <AnswerStats key={statsId} id={statsId} selected={selected} correct={question.correctAnswer} acceptedAnswers={question.acceptedAnswers}/>}
           {question.explanation && (
             <div className="explanation-box">
               <div className="flex items-center gap-2 mb-3">
@@ -314,7 +315,7 @@ export default function QuestionCard({
               </div>
               {question.choiceReasons ? <ol className="space-y-2">
                 {question.choiceReasons.map((reason,i) => {
-                  const answer = i+1 === question.correctAnswer;
+                  const answer = (question.acceptedAnswers ?? [question.correctAnswer]).includes(i+1);
                   const mine = i+1 === selected;
                   return <li key={i} className={`rounded-xl px-4 py-3 text-[15px] leading-7 ${answer ? "bg-emerald-50 text-emerald-950" : mine ? "bg-rose-50 text-rose-950" : "bg-white text-slate-700"}`}>
                     <strong className="mr-2">{i+1}번{answer ? " · 정답" : mine ? " · 내 선택" : ""}</strong>{reason}

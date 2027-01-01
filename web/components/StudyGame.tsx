@@ -32,11 +32,11 @@ export function Combo(){
   </span>;
 }
 
-export function Verdict({right,choice,answer,points,animate,run}:{run:number|null;right:boolean;choice:number;answer:number;points?:number;animate:boolean}){
+export function Verdict({right,choice,answer,acceptedAnswers,points,animate,run}:{run:number|null;right:boolean;choice:number;answer:number;acceptedAnswers?:number[];points?:number;animate:boolean}){
   return <div role="status" className={styles.result} data-win={right} data-play={animate}>
     <span className={styles.medal}><NotebookBuddy mood={right?"win":"retry"}/></span>
     <div><strong>{right?(run&&run>1?run+"연속 정답!":"정답!"):"오답"}</strong>
-      <p>{right?answer+"번을 정확히 골랐어요.":"내 선택 "+choice+"번　·　정답 "+answer+"번"}</p>
+      <p>{right?choice+"번을 정확히 골랐어요.":"내 선택 "+choice+"번　·　정답 "+(acceptedAnswers??[answer]).join("·")+"번"}</p>
     </div>
     {right&&!!points&&<b><GameIcon name={run&&run%3===0?"crown":"star"} size={34}/>{run?"+":""}{points}점</b>}
   </div>;

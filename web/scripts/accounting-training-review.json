@@ -1,0 +1,1486 @@
+{
+  "h111012200:14": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 시험일 당시 시행된 부가가치세법 제5조·제63조·제70조 및 시행령 제116조. 원문 복수정답 공지 2·3의 법적 근거 대조.",
+    "answers": [
+      2,
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20250701&lsiSeq=269797"
+  },
+  "h111012200:15": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2025년 7월 1일 시행 부가가치세법 제26조 및 조세특례제한법 제106조 제1항 제11호. 원문 복수정답 공지 1·2의 문언 차이와 실제 세법 적용을 함께 확인.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.law.go.kr/LSW/lsInfoR.do?efYd=20250701&lsiSeq=269797"
+  },
+  "h111011900:15": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원문 오류 표기 및 법 제39조제1항제5호의 업종별 직접영업용 예외를 고려하면 ②는 명확하고 ③은 해당 요건에서 가능하다. ③은 조건 없는 일반 사업자의 승용차라고 보면 공제되지 않는다.",
+    "answers": [
+      2,
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20250405&joNo=003800&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h111008800:9": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원재료 구입비 자체와 유형자산 처분손실을 제조원가에서 제외한다는 복수정답 처리와 일치한다. 원재료는 실제 투입 시 제조원가에 포함한다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111007600:13": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2018년 당시 제2조제3호·제4호와 제61조에 따르면 ③과 ④가 모두 틀리다. 기록 정답은 ④이다.",
+    "answers": [
+      3,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20180203&joNo=000200&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h111007000:10": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 그림의 총원가 수평선은 명확하나 단위당 원가 그래프가 누락되어 있다. 보이는 그래프만 적용하면 ②, 원문 오류 주석도 ②로 정정되었다고 명시한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://contents.kocw.net/KOCW/document/2014/shinhan/hongsuhee/12.pdf#page=14"
+  },
+  "h111006100:13": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 신고서 과세 매출 38,000,000원, 매입 23,000,000원, 불공제세액 250,000원. 산술 결과 ③이며 원문에는 시험 전항 정답 처리 주석이 있다. 원본 정답 ①은 보존.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20141130&joNo=003700&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h111005400:5": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 기록 답 ①과 공식 추가 정답 ②에 대한 회계·상법 근거이다. 선택지 ④도 재무상태표 계정 자체가 아니라 손익계산서 항목이므로 제목의 단정적 표현에는 주의한다.",
+    "answers": [
+      1,
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.kcmi.re.kr/kcmifile/oldreportdata/0000269_2.pdf"
+  },
+  "h111005000:6": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2011년 일반기업회계기준 도입 직후 교육자료와 기준 비교자료 모두 직접 거래원가의 자산 가산·부채 차감 규정을 제시한다. ①과 ④가 틀린 설명이며 기록 답은 ④이다.",
+    "answers": [
+      1,
+      4
+    ],
+    "sourceUrl": "https://www.taxnet.co.kr/contents/practicecommentary/practicecommentary-detail?id=7204&practiceCode=PG0030"
+  },
+  "h111004600:3": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ②는 명확한 오류이고 ①도 최초인식 시점 대신 취득 후라고 한 문구 때문에 오해를 유발한다. 원문 복수정답 ①②를 유지하되 시점 차이를 명확히 한다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.taxnet.co.kr/contents/practicecommentary/practicecommentary-detail?id=7204&practiceCode=PG0030"
+  },
+  "h111004200:5": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 네 그래프를 직접 비교. ②의 정률 상각비 곡선 기울기가 반대이다. ③은 잔존가액 0이라는 가정에서 적절하다. 원문 전항 정답 주석과 아카이브 정답 ①은 그대로 보존.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://contents.kocw.net/KOCW/document/2013/hanyang/YiSungWook/08.pdf#page=5"
+  },
+  "h111003600:3": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ②는 일상 수선비 처리가 잘못되었으며 ③도 용역원가 등 다른 사용 목적을 배제하는 포괄적 문장이다. 원문의 ②③ 복수정답 설명을 보전한다.",
+    "answers": [
+      2,
+      3
+    ],
+    "sourceUrl": "https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=010000000000143451"
+  },
+  "h111002700:10": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 전력량은 원가 발생 원인이자 사용 서비스의 혜택을 나타낸다. 원문 ①② 복수 정답은 타당하다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211009200:14": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ①의 기부 성격 적십자회비와 ④의 건물 취득세는 모두 세금과공과로 처리할 수 없는 항목이다. 원문 복수정답 표시 유지.",
+    "answers": [
+      1,
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211009000:5": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 이미지 차변 5,000,000원 대변 4,500,000원, 기말재고액 750,000원. 독립 산술 ②이며 원문은 전항 정답 처리 주석, 아카이브 ①.",
+    "answers": [
+      2
+    ],
+    "sourceUrl": "https://contents.kocw.net/document/chapter06_.pdf#page=33"
+  },
+  "h211007300:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 사업자금으로 직접 지급한다는 전형적인 회계시험 조건에서 ④가 정답이다. 원문 오류 표기 및 기록된 ①은 정답 근거와 맞지 않는다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211006900:1": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 그림의 자산 합계 1,900,000원, 부채 합계 750,000원. 다른 자본항목이 없다는 기본시험 조건에서 순자산 1,150,000원(①)이 확정된다. 오류 신고 표시 있으나 독립 계산과 기록 답이 일치한다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211006500:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 복원 자료에는 공식 시험에서 모두 정답으로 채점했다고 기록되어 있다. 선택지 자체의 회계적 분류는 ②만 유동부채 조합으로 성립한다. 나머지는 각 자산·장기부채가 포함된다.",
+    "answers": [
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211006300:7": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ③과 ④ 모두 부정확하며 원문 오류 복수정답 처리와 부합한다.",
+    "answers": [
+      3,
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211006300:8": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 복원 자료에 실제 시험에서 ①② 모두 정답 처리됨이 명시되었다. ①의 상품매매에만 한정한다는 문구와 ②의 전기이월액 차변기입은 모두 틀리다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211006100:11": {
+    "decision": "restore",
+    "reason": "현금과 현금성자산 용어를 구별해 원문의 복수정답을 학습용으로 확정했다. ②는 120일 만기 기준 위반이며 ④는 현금과 현금성자산을 구별하는 한 용어상 틀렸다. 기록 답은 ②이다.",
+    "answers": [
+      2,
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211005900:8": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 비용의 계상이라는 넓은 문구라면 비용 조정인 ②와 비용 발생인 ④가 해당한다. 비용을 새로 증가시키는 조정만을 뜻한다면 ④이다.",
+    "answers": [
+      2,
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211005800:8": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ①의 판매용 주식은 금융상품 기준이 적용되고 ②의 사용목적 자동차는 유형자산으로 재고자산이 아니므로 두 항목이 모두 성립한다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211004600:4": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 도식은 손익의 예상 → 수익의 예상 (가), 비용의 예상 (나). 보기 ㄷ 미수수익, ㄹ 미지급비용. 독립 답 ④. 원문 전항 정답 주석, 아카이브 ①.",
+    "answers": [
+      4
+    ],
+    "sourceUrl": "https://contents.kocw.net/KOCW/document/2015/pusan/hongkelldong/8.pdf#page=3"
+  },
+  "h211003800:3": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2010년 대한상공회의소 IFRS 도입 자료는 종전 기업회계기준서 제8호 문단17의 거래비용 취득원가 포함과 일반기업회계기준의 단기매매증권 당기비용 처리를 구분한다. 2009년 실제 시험일 기준 ③, 기록된 ②는 이후 기준으로 개작된 답이다.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://www.korcham.net/new_pdf/target/20100406101345_1.pdf"
+  },
+  "h211003300:12": {
+    "decision": "restore",
+    "reason": "계정과목 명칭 퇴직금을 퇴직급여로 명확히 했다. 공식 오류 표시가 있는 문항. 비용 분류 기준으로 기부금이 영업외비용이다. 퇴직금은 엄밀한 계정 명칭이 퇴직급여이며 지급 시 분개와 비용 인식이 다르다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.kbiz.or.kr/download.do?fleDwnDs=bbsAttachFile&orgalFle=32303232eb8584eab8b0eca48020eca491ec868ceab8b0ec9785eab2bdec9881eca780ed919c28eca09ceca1b0ec9785292e706466&saveFle=170381144858853821.pdf&seq=78627"
+  },
+  "h411012100:13": {
+    "decision": "restore",
+    "reason": "추가공제의 범위와 별거 직계존속의 부양 조건을 명확히 했다. 원자료 공식 오류 표시. 직계존속 재혼 배우자도 요건 충족 시 기본공제되므로 1은 명백히 거짓. 2는 장애인 공제의 나이 제한이 없다는 취지로 인정되나 경로우대 등 모든 추가공제로 읽으면 안 된다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20250802&joNo=005000&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411010800:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 GIF 직접 확인. 2023 법인세법21조·27조 및 한국세무사회 NCS 교재 p93의 폐수배출부담금 명시 대조.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20230603&joNo=002100&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411010500:10": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 재료능률차이＝표준가격×(실제사용량－실제생산량에 대한 표준허용량). 중요한 원가차이를 조정하면 재무제표상 재고액은 당초 표준원가와 달라질 수 있다.",
+    "answers": [
+      1
+    ],
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h411010000:13": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 소득세법 제14조 및 제64조의2에 따라 연간 총수입금액 2천만원 이하인 주택임대소득에는 분리과세 선택이 가능하다. 종합소득과세표준의 정의까지 고려하면 ②와 ④가 모두 틀리다.",
+    "answers": [
+      2,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20220213&joNo=001400&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411009900:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 법인세법 시행령 제74조는 최초 신고, 변경신고 및 임의변경 시 평가방법을 구별한다. 최초 신고는 해당 사업연도의 법인세 과세표준 신고기한까지 가능하다.",
+    "answers": [
+      2
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20211204&joNo=007400&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h411009600:6": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 정상배부액＝예정배부율×실제활동량, 표준배부액＝표준배부율×표준허용활동량이다. ④가 틀리고 ③도 공손 전반을 통제 가능하다고 단정하여 복수의 오류가 존재한다.",
+    "answers": [
+      3,
+      4
+    ],
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h411009400:13": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2021-02-17 시행 대통령령 제31444호의 별표6 및 시험 당시 조특법 시행규칙 제7조를 각각 확인. ②와 ④ 모두 당시 공제대상에 포함되지 않는다고 판정되며 아카이브 ②는 유지한다.",
+    "answers": [
+      2,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=229393&efYd=20210217"
+  },
+  "h411009400:15": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2021년 적용 기준으로 등록임대주택 분리과세 소득금액은 필요경비율 60%를 적용하고 다른 종합소득금액 요건을 충족할 때 400만원을 추가 차감한다.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20210221&joNo=001200&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411008500:14": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2019-08-03 시행 법인세법 시행령 제44조 제5항은 정관에서 위임된 퇴직급여 지급규정을 인정하므로 ②가 타당하다. 제43조 제1·3항은 정관 기준 이내라도 이익처분 등 손금불산입 사유를 정한다. 원자료 정답 ①은 보존하며 독립 검수 정답 ②를 별도 기록한다.",
+    "answers": [
+      2
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20190803&joNo=004300&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h411008000:11": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 2018-10-06 시행령 제72조 취득세 자본화, 제26조 제9항 사용월수 상각, 제50조의2 제3·10항 강제상각 및 보유월수 비례 한도, 대통령령 제28640호 부칙 제9조의 2018.2.13 시행 이후 과세표준 신고분 적용 확인. 네 보기 중 ①이 개별 세무조정으로 맞으며 통합 순조정액 1,100만원은 제시되어 있지 않다. 원자료 ② 보존.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20181006&joNo=007200&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h411007900:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 당시 업무사용비율 산정기준과 연간 감가상각비 800만원 한도는 별개이다. 예컨대 감가상각비만 900만원이라면 총비용이 1천만원 이하여도 한도초과액이 발생할 수 있다. ①과 ③이 모두 틀리다.",
+    "answers": [
+      1,
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20180804&joNo=002702&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411006900:13": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 부가가치세법 제14조·제26조·제28조 및 시행령 제47조에 따라 부수공급은 주된 공급의 과세 여부를 따르고 면세포기 후 재적용에는 별도 신고가 필요하다.",
+    "answers": [
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20161204&joNo=001400&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411006700:14": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2016-06-12 시행 부가가치세법 제2조·제21조·제26조·제39조·제59조를 문언 대조. 원자료 정답은 3이지만 4도 법률상 사업자 정의에 반한다.",
+    "answers": [
+      3,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20160612&joNo=002100&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411006600:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 법인세법 시행령 제73조제1호가목은 제품과 상품을 하나의 자산 구분으로 묶는다. 제74조의 최초 신고기한까지 적용하면 ①과 ③이 모두 틀리다.",
+    "answers": [
+      1,
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20160410&joNo=007300&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h411006500:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 중앙대학교 2016 원가회계 강의 7차시의 과소배부 조정 및 총원가기준 비례배분 원리를 적용. 선택지 4가 틀리다는 원문 해설도 이를 뒷받침하지만 정답번호는 3으로 저장되어 있다. 실제 배분분개는 재공품 U/3, 제품 U/3, 매출원가 U/3 차변 및 제조간접원가 U 대변으로, 자본은 매출원가 증가분만큼 감소한다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://contents.kocw.net/KOCW/document/2016/chungang/parkchanghun/7.pdf#page=25"
+  },
+  "h411005700:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2013년 소득세법 제25조상 보증금 3억원은 초과 요건이다. 3억원과 정확히 같으면 과세대상 초과액이 없다. 고가주택 1채의 보증금에 관한 ②와 금액 경계를 잘못 기재한 ④가 모두 틀리다.",
+    "answers": [
+      2,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20131201&joNo=001200&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411004900:7": {
+    "decision": "restore",
+    "reason": "분리점 판매가치와 추정 순실현가치가 혼동되지 않도록 ③의 기준을 명시했다. 분리점 물량 기준은 그때까지의 공통원가만 배분한다. 1은 최종원가 동일을 보장하지 않고 4는 순실현가치법과 분리점 판매가치법 혼동. 3은 추정 분리점 판매가치를 전제로만 성립한다.",
+    "answers": [
+      1,
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h411004200:7": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 이미지 직접 확인: 완성1,500개, 기말100개(재료100%, 가공20%), 당기재료비210,000·가공비900,000, 기초 없음. 1과 2 모두 틀리다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h411003900:10": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ③과 ④가 모두 잘못된 일반적 진술이다. 원문의 가장 틀린 것이라는 표현으로도 정답 하나를 법정 기준상 확정하기 어렵다.",
+    "answers": [
+      3,
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311012100:15": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2025년 시험일 당시 법164조 및 근로소득 간이지급명세서 월별 개정 유예에 대한 국세청 공식 안내를 함께 대조. 원문 오류 표시는 유지.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20250802&joNo=016400&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311011400:7": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 표 직접 확인. 원자료 1은 결합원가 배분액만 답한 수치. 질문은 제품 B 제조원가이므로 4이다.",
+    "answers": [
+      4
+    ],
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h311011000:9": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 정상공손량＝정상공손 산정기준량×정상공손률, 비정상공손량＝실제공손량－정상공손량이다. 원가흐름의 가정은 환산량과 원가배분에 영향을 준다.",
+    "answers": [
+      4
+    ],
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h311010800:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2023년 6월 3일 시행 부가가치세법 제14조제2항제2호에 따르면 ③은 틀리므로 기록된 정답은 타당하다. 같은 날 시행령 제31조제1항제5호는 원료 무상 반출 후 가공재화를 양도하는 경우 그 원료 반출을 수출로 정한다. 따라서 ②도 예외를 명시하지 않은 포괄 진술로는 틀린 경우가 있다. 단순 위탁가공 후 재반입한다는 가정을 추가하면 ③만 틀리며, 두 거래조건을 명확히 구분한다.",
+    "answers": [
+      2,
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20230603&joNo=000900&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311009500:12": {
+    "decision": "restore",
+    "reason": "분리과세가 의무라는 오해를 방지하도록 선택 가능성을 반영했다. 원자료 3은 부부합산 원칙의 명시적 위반. 2의 선택과세 가능성을 명확히 설명한다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20210411&joNo=001200&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311009400:6": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 단위당 고정원가＝총고정원가÷생산량이다. ③은 고정원가와 변동원가의 행태를 혼동했고 ② 역시 기회원가의 선택 조건을 잘못 서술하여 두 보기가 문제된다.",
+    "answers": [
+      2,
+      3
+    ],
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h311009100:2": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 전산세무 일반기업회계기준 맥락상 국공채 전액을 자산가액에 산입한다는 2가 잘못이다. 동종자산 교환은 일반기업회계기준 범위에 한정한다.",
+    "answers": [
+      2
+    ],
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h311009000:15": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 소득세법 제4조·제14조는 종합소득과 별도 과세소득을 구분한다. 제19조제1항의 유사 사업소득 규정에 따라 사업소득에도 유형별 포괄 규정이 있어 ①과 ③이 모두 문제된다.",
+    "answers": [
+      1,
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20200621&joNo=000400&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311008700:15": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 의료비 공제대상액은 원칙적으로 적격 의료비 지출액에서 총급여액의 3%를 차감한 양수의 금액을 기초로 계산한다. 최저금액 이하이면 공제액이 없다.",
+    "answers": [
+      1
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20191130&joNo=005904&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311008500:3": {
+    "decision": "restore",
+    "reason": "현금성자산의 만기 이외 요건을 명시해 정답을 확정했다. 질권 설정으로 이용 제약이 실질적인 경우 2는 현금성자산 제외. 3은 취득일 기준 단기 만기 외에 확정금액 환금성 및 경미한 가치변동 위험의 요건도 충족해야 한다. 원문 오류 표시 유지.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.kbiz.or.kr/download.do?fleDwnDs=bbsAttachFile&orgalFle=32303232eb8584eab8b0eca48020eca491ec868ceab8b0ec9785eab2bdec9881eca780ed919c28eca09ceca1b0ec9785292e706466&saveFle=170381144858853821.pdf&seq=78627"
+  },
+  "h311008500:14": {
+    "decision": "restore",
+    "reason": "출제 당시 법령에 따라 과세대상 운송 유형을 명시했다. 2019년 시행령 제37조는 운행 형태가 고속인 시외버스 중 2020년 말까지 시외우등고속버스의 운송용역을 과세 대상으로 규정한다. 일반 시외버스와 고속 시외버스를 구분하지 않은 ②는 단정할 수 없다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1,
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20190803&joNo=002600&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311008400:15": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 시행령 제46조의 배당은 잉여금처분결의일. 제48조 제4호 인도일 원칙과 회수기일 특례가 함께 있으므로 ③은 원칙으로 타당하나 단정하면 예외가 누락된다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20190601&joNo=004500&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h311007900:9": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 직접노무비는 직접원가로 제조간접비에 포함되지 않는다. ①은 인과관계 추적이 곤란하다는 통상적 설명으로 원문 복수정답과 독립 판단이 다르다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311007500:13": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 두 독립 선지 검토 및 2017-12-02 부가가치세법 제2조와 제39조 문언상 ①과 ②가 모두 틀림. 제57조의 당시 절차상 ④는 타당. 아카이브 정답 ① 보존.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20171202&joNo=000200&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311007300:1": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 현금성자산은 취득 당시 만기 3개월 이내이고 금액이 확정적이며 가치변동위험이 중요하지 않아야 한다. 일반적인 단기매매증권도 별도 분류된다. 기록의 복수정답 표기가 불완전하다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      3,
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311007200:4": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 이익소각은 이익잉여금을 감소시킨다. ④는 일반적 정의로 타당하나 자본 내부대체 거래도 있으므로 자본 총액 증감으로 일률 설명할 수 없다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311007200:5": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 충당부채의 세 요건은 현재 의무, 경제적 자원 유출 가능성 높음, 신뢰성 있는 금액 추정이다. 지출 시기와 금액의 확정은 필요하지 않다. 원문 복수정답 중 ②는 인식요건이다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311007100:13": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 법 제59조와 시행령 제107조 모두 신고일 자체가 아닌 법정 신고기한 경과일을 기준으로 규정한다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20170409&joNo=005900&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311006800:7": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 GIF에서 총제조원가6,500,000원, 제조간접비는 직접노무비의75%이고 총제조원가의30%임을 확인했다. 원가 구성요소 계산으로 ④가 명확하며 기록된 ①은 제조간접비에 해당한다.",
+    "answers": [
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311006200:14": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 원본 일반 오류 신고 문구가 있으나 2015년 4월 12일 당시 소득세법 제5조, 제14조, 제55조 및 독립 검토에 따라 정답 ④ 확인. 아카이브 정답과 일치.",
+    "answers": [
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20150412&joNo=000500&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311006100:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2014 시행령 제28조 제4항 간주공급 유형별 공급시기와 제5항 무인판매기, 제6항 수출 공급시기를 구별한다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20141130&joNo=002800&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h311006100:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 이미지에서 가 7/12 공급·8/11 발급, 나 7/12·12/31, 다 12/31·1/10, 라 11/30·1/10. 2014-08-10은 일요일, 2015-01-10은 토요일. 법 제34조 제3항의 월합계·거래사실 확인 발급 예외 적용 시 가·다는 정상, 나·라는 지연. 세금계산서 합계표 등 다른 요건은 명시되지 않았다. 원문 복수정답과 법상 판단 불일치. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1,
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20141130&joNo=003400&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311005400:1": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ③ 받을어음과 ④ 단기대여금은 문제에 별도 현금성자산 조건이 없어 모두 제외될 수 있다. 기록 답은 ④이다.",
+    "answers": [
+      3,
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311005400:14": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2013-02-15 개정 시행령 제49조 제1항 제2호 및 제4호. 잉여금처분 상여는 결의일, 제4호는 임원 퇴직소득 한도초과액으로 변경되었다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20130406&joNo=004900&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h311005400:15": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2013-04-06 적용 소득세법 제129조 제1항 제1호·제3호·제4호·제6호를 대조. 문언상 2와 4 모두 성립한다.",
+    "answers": [
+      2,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20130406&joNo=012900&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311004600:2": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 일반기업회계기준 일반 금융상품 분류에서 채권도 단기매매 가능하다. ①은 기준 적용 범위 내에서 타당하나 지분법 및 관계기업투자 등 별도 적용 대상의 예외를 생략했다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311004600:6": {
+    "decision": "restore",
+    "reason": "원문의 단순 오탈자를 바로잡고 개념상 ②를 정답으로 설정했다. ②의 적접은 직접의 오자로 읽는다. 예정배부는 신속성과 원가 변동 평준화, 실제배부는 실제 자료 확정 필요. 원문 전원 정답 공지와 개념상 판단은 구분한다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311004600:10": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ①은 명확하며 ②도 공손 등 별도 배부대상이 없는 정상 계산에서 결과 일치가 성립한다. 두 조건의 범위를 구분한다.",
+    "answers": [
+      1,
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311004300:12": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2010년 법 제27조 간이과세자의 확정신고 규정, 법 제18조 20만원 이하 예정고지 징수 제외. 음식업 간이과세 카드 공제 2.6% 한시 기준은 공제율 자체의 오류가 아니며 예정신고 맥락에 문제가 있다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20100606&joNo=002700&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311003600:11": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 2008년 법령 기준 부가세와 소득세의 일반 고정자산 처분 과세 차이. 임대료는 일반 과세임대의 통상 대가이면 일치하나 주택 면세·간주임대료는 차이가 날 수 있어 원문 조건이 불충분하다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20081011&joNo=001300&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311003300:4": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2007년 기준서 설명 자료에서 ①의 공정가액 일률 적용이 부정확하고 ②의 신축건물 원가 가산도 틀린 진술이다. 기록답 ②는 가장 명백하다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://www.taxnet.co.kr/contents/practicecommentary/practicecommentary-detail?id=7066&practiceCode=PG0030"
+  },
+  "h311003300:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 구 부가가치세법 제11조·제12조의 영세율과 면세, 외국산 비식용 농산물 및 면세포기 뒤 3년 적용 제한. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      2,
+      4
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20071202&joNo=001100&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311003100:3": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 당시 기업회계기준서의 일반 유가증권 분류는 만기보유, 단기매매, 매도가능. 채무증권은 단기매매·매도가능 분류도 가능하다. 별도 기준 적용 예외에 유의한다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311003100:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 고정제조간접원가는 통상 이분법에서 예산차이·조업도차이로 구분한다. 세분화 방식에 따라 조업도차이 안에 능률 관련 분석을 포함하는 경우가 있어 전원정답 원문과 구분한다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311003000:9": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ①과 ④가 단위당 변동원가의 수치가 생산량 수준과 무관하다는 같은 뜻으로 읽힌다. 총변동원가의 행태와 혼동하지 않는다.",
+    "answers": [
+      1,
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311002600:9": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 이미지 직접 검산: 수선 50,000원 중 관리 30%=15,000원, A 60%=30,000원, B 10%=5,000원. 관리 40,000+15,000=55,000원 중 A 20%=11,000원. A 합계 41,000원으로 ②. 원문 전원정답 처리. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311002600:11": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2006년 구 부가세법 제5조·제30조와 시행령 제11조·제72조 실제 문구 대조. 등록 20일, 정정 지체없이, 환급 30일/15일, 간이과세포기 전월 말일. 전원정답 원문이다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20060402&joNo=000500&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311002300:2": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2005년의 손익계산서 체계와 현재의 영업외손익 체계를 구별한다. 재고자산평가손실은 매출원가, 당시 비경상적인 중대한 전쟁재해는 특별손실 분류 가능. 기부금·외환차손은 통상 영업외비용. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      1,
+      2
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311002100:1": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 전통적인 회계이론 기본가정으로 기업실체, 화폐측정, 계속기업을 들 수 있다. 비교가능성은 질적 특성. 현행 개념체계와 용어 차이를 구분한다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      3
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311002100:14": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. 2004년 소득세법 제1조·4조·5조·10조 직접 대조. 당시 산림소득 별도 구분, 사망/출국 과세기간 예외, 국내원천소득 있는 비거주자, 납세지 변경 15일. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      2,
+      3
+    ],
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20041128&joNo=000100&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311001800:9": {
+    "decision": "restore",
+    "reason": "기출 원문과 당시 기준을 재검토해 학습 정답을 확정했습니다. ③과 ④가 원가집계방식의 설명에서 모두 잘못되었다. ④가 제조원가 전체의 직접·간접부과를 의미했다면 ③이 의도된 오답이다.",
+    "answers": [
+      3,
+      4
+    ],
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111008000:8": {
+    "decision": "restore",
+    "reason": "회계상 자본항목 분류를 확인했다. 원문 오류 신고 표시는 있으나 ②가 명확하다.",
+    "answers": [
+      2
+    ]
+  },
+  "h111007700:11": {
+    "decision": "restore",
+    "reason": "제조원가명세서와 제품매출원가 계산의 구분으로 ③을 확인했다.",
+    "answers": [
+      3
+    ]
+  },
+  "h111007000:3": {
+    "decision": "restore",
+    "reason": "발생·이연 결산정리의 전형적 계정인 선수수익이 정답이다.",
+    "answers": [
+      1
+    ]
+  },
+  "h111005300:9": {
+    "decision": "restore",
+    "reason": "액면주식의 자본금 산식으로 직접 검산했다.",
+    "answers": [
+      3
+    ]
+  },
+  "h111003200:5": {
+    "decision": "restore",
+    "reason": "제시된 비유동자산 분류에서 ①이 틀리다.",
+    "answers": [
+      1
+    ]
+  },
+  "h211007800:12": {
+    "decision": "restore",
+    "reason": "원본 차량 취득가 10,000,000원과 정률 40%를 직접 확인하고 검산했다.",
+    "answers": [
+      2
+    ]
+  },
+  "h211007100:13": {
+    "decision": "restore",
+    "reason": "원본 T계정의 외상매출금 대변 현금 500,000원을 확인했다.",
+    "answers": [
+      3
+    ]
+  },
+  "h211006700:9": {
+    "decision": "restore",
+    "reason": "원본 자산·부채와 수익·비용을 검산하고 누락된 자본거래 조건을 보완했다.",
+    "answers": [
+      2
+    ],
+    "edited": true
+  },
+  "h211006400:6": {
+    "decision": "restore",
+    "reason": "원본 도식의 차변 자산 증가·대변 자산 감소를 확인했다.",
+    "answers": [
+      1
+    ]
+  },
+  "h211005600:7": {
+    "decision": "restore",
+    "reason": "자산과 비용 분류로 ①을 확인했다.",
+    "answers": [
+      1
+    ]
+  },
+  "h411008300:8": {
+    "decision": "restore",
+    "reason": "원본 제조간접비＝노무비의 150%, 가공비＝재료비 200%를 직접 확인해 검산했다.",
+    "answers": [
+      1
+    ]
+  },
+  "h311007700:4": {
+    "decision": "restore",
+    "reason": "취득원가·기존 사용 건물 제거의 회계처리를 기준으로 ② 확인.",
+    "answers": [
+      2
+    ]
+  },
+  "h111011700:4": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 창고 현물 실사액 300,000원에 보관 수탁품이 포함되었다면 290,000원(①), 추가 발견 수탁품이 별도라면 320,000원(③)이다. 최초 실사 집계 범위를 명시하지 않은 문항이다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111011600:14": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 표의 일반적 사업장 범위만 물으면 ③이 의도된 오답이다. 그러나 문장이 포함될 수 있다고 표현하여 시행령 제8조제4항의 추가 등록 예외를 포함하면 네 진술 모두 성립한다. 원문은 채점에서 제외한다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20241006&joNo=000800&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h111010500:10": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 일반 그래프 해석상 고정원가 총액을 조업도로 나누면 ④의 단위당 임차료가 곡선처럼 감소한다. 전화요금이 기본료와 사용량 비례료의 혼합원가라면 단위당 원가도 감소하면서 양의 변동단가에 수렴하므로 그림만으로 완전히 배제하기 어렵다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111010400:2": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 기본 현금과 요구불예금 합계 1,950,000원은 확정되나 정기예금의 취득 당시 만기 요건이 누락되었다. 만기 3개월 이내 등의 조건을 충족하면 정기예금 포함 4,950,000원이 가능하다. 기록 답 ②는 해당 요건이 없다는 가정에서만 성립한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111009800:15": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 법 제10조제1항·제4항과 제29조에 따라 개인적 공급이 매입세액 공제된 자기생산·취득재화인 경우 2,220,000원(③)이다. 요건을 충족하지 않으면 2,100,000원이며 선지에 없다. 승용차 매각은 과세대상, 화재소실은 공급이 아니다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20211003&joNo=001000&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h111008800:3": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ③이 명백하나 투자부동산이 건물인 경우 ④도 감가상각 대상이다. 질문이 유형자산 항목을 묻는 한 ③이 의도된 답이지만 ④의 자산 성격을 불명확하게 제시했다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.hyundailivart.co.kr/UserFiles/home/ko/pdf/201905161346535.pdf"
+  },
+  "h111008200:15": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 폐업 당시 재고가 과거 매입세액 공제 등 자기생산·취득재화 요건 충족이라면 시가 8,000,000원(④), 미충족이면 0원(①)이다. 자료에 공제사실이 생략되었다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20180305&joNo=001000&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h111008100:4": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 확정 기본 합계 500,000원(①). 정기예금 400,000원의 취득 당시 만기가 누락되어 현금성자산 요건 충족 시 900,000원(③)이 가능하다. 100일 만기는 3개월을 초과한다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111008000:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 2018-08-20 폐업, 부가가치세법 제49조의 원칙적 기한 9월 25일. 한국천문연구원 2018 월력요항에 따르면 추석은 9월 24일 월요일이며 관공서 공휴일 규정 제2조 및 제3조에 의해 23~25일과 26일 대체공휴일이다. 국세기본법 제5조를 적용하면 실제 신고기한은 9월 27일이므로 일치하는 보기가 없다. 원본 정답번호 3은 원칙적 기한만 계산한 것으로 보인다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/LSW/lsInfoP.do?efYd=20180101&lsiSeq=199740"
+  },
+  "h111006400:2": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 사용제한 기간이 명시되지 않아 ③의 분류를 확정할 수 없다. 일반기업회계기준원 질의회신 GKQA08-015에 따른 기간 조건을 적용한다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://accountingwiki.co.kr/kgaap/qnas/GKQA08-015"
+  },
+  "h111006400:6": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 GIF에서 A 임의적립금이입액, B 이익준비금이입액, C 자본잉여금이입액, D 기타법정적립금이입액을 확인했다. 회계표시 관례를 묻는 경우 ①이지만 실제 결손 보전 법률상 순서는 2012년 개정 이후 차이가 있어 질문에서 기준을 명확히 해야 한다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Movie/ZIP/%5B2022%5D%5B%EA%B5%90%EC%9E%AC%5D%ED%9A%8C%EA%B3%84%ED%8E%B8.pdf"
+  },
+  "h111006000:1": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 매도가능증권과 만기보유증권의 실현시점이 주어지지 않으므로 서로 다른 한 항목을 확정할 수 없다. 원문 전원정답 처리와 일치하며 통상 장기 보유 가정이면 ③이 별도 유동분류이다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111005700:3": {
+    "decision": "restore",
+    "reason": "원문의 현금성자산만을 뜻하는 표현을 현금 및 현금성자산으로 명확히 수정했다. ① 지급기일 도래 이자표는 현금으로 분류된다. 문제는 현금성자산 자체를 물었으므로 ①을 현금및현금성자산 통칭으로 해석하는 경우에만 기록 답이 성립한다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111005700:8": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 순매출 170,000원, 순매입 165,000원. 매출원가=기초재고+128,000원이다. 기초재고 0원 가정 시 42,000원(①)이지만 자료에 기초금액 또는 무재고 조건이 없다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111005400:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ①은 의도된 답이나 ④의 가수수도료가 가스·수도료의 오기이고 기본료와 사용료 구조라면 준변동원가도 성립한다. 원문 전원정답 처리, 근거 불명확한 문항은 채점 제외.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111005400:14": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ②가 의무발급 기준 금액을 뜻한다면 잘못된 설명이다. 다만 20억원 이상이라는 부분집합의 개인사업자도 실제 발급 의무 대상이므로 진술 자체는 성립할 수 있다. ③은 기한 내 전송과 해당 거래에 대한 제출·보존 면제를 전제로 한다. 원문 오류 전원정답 처리와 부합한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20130406&joNo=001600&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h111005200:12": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 보조부문 간 용역수수를 기준으로 한 대표 세 방법을 의도했을 때 ①이 답이다. 다만 단일배분율법도 보조부문 원가를 제조부문에 배분하기 위한 실제 방법이므로 질문에 분류 기준이 누락되었다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://contents.kocw.or.kr/KOCW/document/2016/chungang/parkchanghun/4.pdf"
+  },
+  "h111004600:15": {
+    "decision": "restore",
+    "reason": "당시 법령의 날짜를 확인하고 원문 편집 과정에서 누락된 15일을 복원했다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20110409&joNo=005302&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h111004100:6": {
+    "decision": "restore",
+    "reason": "존재하지 않는 6월 31일을 6월 30일로 수정하고 7월 사용개시를 명시했다. 2009년 6월 31일은 존재하지 않는다. 6월 30일 교환 후 7~12월 6개월 사용으로 보정하면 ①이다. 교환일과 감가상각 개시시점을 원문에서 확정할 수 없으므로 채점 제외.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h111003800:5": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ①이 의도된 답이나 투자부동산의 건물도 상각 가능하다. 2009년 시행 기준에서 무형자산 상각 및 건물 감가상각은 자산 성격에 따라 적용되며 ②가 단순 토지인지 명시되지 않았다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.hyundailivart.co.kr/UserFiles/home/ko/pdf/201905161346535.pdf"
+  },
+  "h111003500:8": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 순매출 150,000원, 순매입 135,000원, 매출원가=기초재고+110,000원. 기초재고 0원 가정 시 40,000원(③), 기초재고 5,000원 또는 10,000원 가정 시 ④ 또는 ①도 가능하다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111003000:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 통상 가정에서는 ②이다. 원문 ①②③ 복수정답 처리는 고정급·고정전력요금 같은 계약조건에 따라 가능한 결과이지만 조건이 생략되어 채점에서는 제외한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h111002600:14": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ③이 일반과세 도매업이라는 조건에서 확실한 답이다. 완구도매업이 일반과세인지 명시하지 않고 ①도 공급받는 사업자의 발급 요구 조건을 생략하여 원문 전원정답 처리로 보인다. 기록 정답 ①을 무조건 올바른 진술로 가르치지 않는다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20060402&joNo=001600&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h211011700:7": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 기말자본금이 개인기업의 결산마감 자본금이면 150,000+130,000−100,000=180,000원(③)이다. 법인의 자본금 자체는 당기순이익으로 직접 증가하지 않아 150,000원(②)이 성립한다. 기업형태가 누락되었다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211009500:2": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 기초·기말 자산과 부채로 자본 차액은 계산되지만 출자·인출 자료가 없다. ④는 명백히 틀리고 ②는 자본거래가 없는 경우에만 타당하다. 원본 그림을 각각 읽은 독립 검토 두 건의 자료 및 풀이 일치. 보충 조건 없는 원문은 채점 훈련에서 제외한다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h211007400:12": {
+    "decision": "restore",
+    "reason": "원문에 누락된 장부 대비 부족과 임시계정 처리 여부를 명시했다. 원본 GIF를 세 배 확대해 확인한 문구는 「결산일까지 현금시재액 5,000원의 원인이 밝혀지지 않았다.」이다. 시재액은 부족액을 직접 뜻하지 않는다. 실제 현금이 5,000원 부족하다고 전제하면 ①, 초과하면 ④이며 원문은 그 차이를 확정하지 못한다. 보충 조건 없는 원문은 채점 훈련에서 제외한다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h211006200:12": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 세 가지 개별 분개가 모두 순이익 및 자본에 영향을 주지만 전체 순효과는 0원이다. 개별 효과를 묻는 경우 ③, 전체 순효과를 묻는 경우 ②가 틀려 질문이 단일 기준을 명확히 정하지 않았다. 원본 그림을 각각 읽은 독립 검토 두 건의 자료 및 풀이 일치. 보충 조건 없는 원문은 채점 훈련에서 제외한다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h211004000:8": {
+    "decision": "restore",
+    "reason": "거래 상대자 명칭의 모순을 학습용 조건으로 보정했다. 실제 이미지에는 「매출처에서 계속적인 거래를 위하여 500,000원 할인해 줌」이라고 기재되었다. 상품 공급자가 당사에 할인해 준 것으로 해석하면 ④이고 매출처의 별도 할인으로 해석하면 ③이다. 거래 상대자의 역할이 잘못 기재되어 원문 채점 제외.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211003800:14": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 월 보험료 10,000원이며 12월 결산을 가정하면 9~12월 4개월 경과 및 다음 8개월 선급으로 80,000원(③)이다. 결산월이 명시되지 않아 다른 값도 가능하다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211003000:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ④가 의도된 답이나 정기예금의 만기 조건을 누락했다. 3개월 이내 적격 정기예금이라면 제외할 수 없다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211002900:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 이미지 직접 확인: 차변 외상매입금 50,000원/대변 (가) 50,000원. 원자료 정답 1은 성립하지 않는다. 일반 결제라면 3이 가장 부적절하나 거래가 명시되지 않아 조건부 해석.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.kbiz.or.kr/download.do?fleDwnDs=bbsAttachFile&orgalFle=32303232eb8584eab8b0eca48020eca491ec868ceab8b0ec9785eab2bdec9881eca780ed919c28eca09ceca1b0ec9785292e706466&saveFle=170381144858853821.pdf&seq=78627"
+  },
+  "h411010200:3": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 2022년 10월 취득원가를 C라 하면 C×(1−3/12/5)=2,375,000원, C=2,500,000원, 상각비125,000원이다. 표의 기초가액이 실제 취득원가라는 보정에서는 ②이다. 취득일 당기이고 당기증감 0이라는 원문은 서로 모순되므로 채점 제외한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h411010200:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 구입량 기준 가격차이 22,000×(30−27.5)=55,000원 불리, 허용표준 사용량20,000kg. 실제사용량이 실제구입량과 같으면 수량차이55,000원 불리(①)이다. 사용량 자료가 누락되어 수량차이를 확정할 수 없다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h411010000:3": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 당기 대손 확정액은 250,000원이며 순회수액 차감 후 170,000원과 구별하므로 ③은 분명히 틀렸다. 다만 전기 말 충당금 설정률은 자료에 없으므로 전기도 1%라는 가정이 있어야 ②가 옳다. 기록 답 ③은 동일 추정률 가정에서 유일하다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h411009200:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 GIF 직접 확인. 900cc 표기는 출제 의도상 경차이나 개별소비세법상 차량 규격 등 조건까지 제시되지 않음. 2020 법39조 등 기준으로 조건부 2.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20201011&joNo=003900&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411008300:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 GIF 직접 확인. 2019 시행령42조2항의 지배주주 지분 요건 미제시, 간주임대료 비주택 여부 미제시. 해당 조건을 전제로 원자료 4(4개)가 성립하므로 조건부 처리.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20190406&joNo=002500&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411006700:8": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 전체 기말재공품 11,000원, A 직접노무비 3,000원, 제조간접비 2,400원. 다른 작업의 기말재공품 원가가 없다는 조건에서는 A 재료비 5,600원(①)이지만 A 이외의 기말재공품 여부가 명시되지 않았다. 원본 그림을 각각 읽은 독립 검토 두 건의 자료 및 풀이 일치. 보충 조건 없는 원문은 채점 훈련에서 제외한다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h411006400:4": {
+    "decision": "restore",
+    "reason": "원문 회사명이 서로 달라 동일 회사로 정정했다. ㈜태양의 채권 내역과 강남상사의 추정률 2%가 동시에 제시되어 회사명이 불일치한다. 두 회사가 동일하다는 가정이면 374,000원(④)이지만 태양 적용률을 원문 자체에서 확정할 수 없다. 원본 그림을 각각 읽은 독립 검토 두 건의 자료 및 풀이 일치. 보충 조건 없는 원문은 채점 훈련에서 제외한다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h411006300:5": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 상법 제343조는 감자 규정에 따른 주식 소각을 원칙으로 하되 이익소각 또는 이사회 결의 자기주식 소각의 예외를 둔다. 문제는 소각 유형을 명시하지 않아 ③이 감자 목적 가정에서만 성립한다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20150607&joNo=034300&lsClsCd=L&lsNm=%EC%83%81%EB%B2%95&mode=11"
+  },
+  "h411005500:7": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 계정 총 기말재공품은 18,000원, A의 직접노무비는 3,925원, 간접비는 3,140원이다. A가 기말의 유일 작업이면 재료비 10,935원(②)이지만 A 15,740원과 기타 작업 2,260원이면 8,675원(①)도 가능하다. 달력상 존재하지 않는 6월31일은 월말로 보정했다. 원문은 채점 제외한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h411004200:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 작업지시서의 완성원가는 직접재료비 30,000+직접노무비 20,000+500시간×20원=60,000원이다. 기말제품원가는 판매되지 않은 완성품에 대한 원가이다. 완성한 제품이 전량 미판매라는 추가조건이면 ①이 성립하나 판매 여부가 누락되었다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h411004100:3": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 상법 제343조는 감자 규정에 따른 주식 소각을 원칙으로 하되 이익소각 또는 이사회 결의 자기주식 소각의 예외를 둔다. 문제는 소각 유형을 명시하지 않아 ③이 감자 목적 가정에서만 성립한다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20091206&joNo=034300&lsClsCd=L&lsNm=%EC%83%81%EB%B2%95&mode=11"
+  },
+  "h411004100:5": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 2009년 당시 기업회계기준서 제6호에 따르면 결산일 현재 존재한 사실을 재무제표 확정 전에 확인한 사건은 수정 반영한다. 불량이 결산일 전에 발생하여 2010년 1월 5일 반품으로 확인되었다면 순매출 88,200,000원(①), 결산일 이후 발생 사실인 경우 98,000,000원(③)이다. 불량 발생시점과 재무제표 확정시점이 명시되지 않았다. 실제 조건을 보충할 때만 채점한다.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.klca.or.kr/KLCADownload/eBook/P4455.pdf?Mode=PC"
+  },
+  "h411004100:11": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 GIF 직접 확인. 원문 발행일 의미가 실제 교부인지 작성연월일인지 불분명하다. 작성연월일의 의미일 때만 원자료 ④ 불가, 실제 교부일이면 모두 가능.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20091206&joNo=000900&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311012100:11": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 당초 2025-05-31 작성분의 세율 오류. 부가가치세법 시행령 제70조 제1항 제9호의 두 장 수정발급 방식에 따라 선택지 1의 금액과 방식이 출제 의도에 부합하나, 원본 h311012100m11b1.gif의 정상분 작성일은 명백하게 존재하지 않는 2025-06-31로 기재되어 있으므로 문언대로는 모두 부적합하다. 원문 정답 1번과 원본 이미지 보존.",
+    "answers": [
+      1
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20250802&joNo=007000&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h311011500:2": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원가 20,300,000원, 개량비 4,000,000원, 단순 수선비 600,000원은 비용이다. 개량이 2022년 1월에 완료되어 3년 전체를 상각하면 미상각잔액 12,150,000원(④)이다. 월할계산 조건에서 개량 완료월이 누락되어 다른 금액도 성립하므로 채점 제외한다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311009300:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 2020 시행령75조7호의 예외가 이미 시행 중이었다. 원자료 4가 일반 원칙으로 의도됐지만 예외 적용 여부를 명시하지 않는다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20201128&joNo=003900&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311009000:4": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 공정한 현재가치는 8,000/1.1+8,000/1.1²+108,000/1.1³≈95,026원이나 인쇄 발행가액은92,669원이다. 제시금액을 유효이자율로 상각하면 만기의 할인발행차금이 0이 되지 않아 ③도 문제지만 정상 발행가액으로 보정하면 만기 0이 되고 상각액이 매년 증가하므로 ④가 틀리다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311008800:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 기초원재료매입이라고 인쇄된 100,000원을 기초 원재료재고로 정정하면 재료비250,000원, 당기제조원가600,000원, 제품제조원가700,000원(③). 실제 기초 재고 잔액은 문면에 없고 기말제품재고액도 제시되지 않아 역산할 수 없다.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311008700:10": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 2012년 원가회계 교재 Chapter 17의 표준 5단계는 환산량 계산 뒤 원가집계이다. 다만 둘은 서로의 결과를 입력값으로 쓰지 않고 다음 단위원가 계산에 각각 쓰이므로 제목에 표준 교재 순서라는 조건이 필요하다. 독립 1차 자료와 직접 본 원문이 일치한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://nscpolteksby.ac.id/ebook/files/Ebook/Accounting/Cost%20Accounting%20%282012%29/Chapter17-%20Process%20Costing.pdf#page=5"
+  },
+  "h311007000:13": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원자료 2만 금액상 가능하지만 특정 부동산임대업과 지역 제외 요건 미상이라 절대적 정답이 아니다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20170218&joNo=006100&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311006400:8": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. OpenStax 원가회계 교재는 개별 원가계산 및 종합원가계산 모두 예정배부율을 사용할 수 있다고 설명한다. 과소배부 차이는 매출원가 조정 또는 세 계정으로 배분 가능하다. 원문 920만원 실제배부액의 뜻을 실제발생액으로 제한할 때 ④가 가장 잘못된 방향을 명시한다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://openstax.org/books/principles-managerial-accounting/pages/5-5-prepare-journal-entries-for-a-process-costing-system"
+  },
+  "h311005800:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ②가 의도된 답이다. 다만 ①의 총이익 불변은 전체 제품 전량 판매 등 원가의 기간귀속이 같다는 전제가 필요하다. 조건 없는 원문은 채점 제외.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311005600:7": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. OpenStax 원가회계 교재의 예정배부 적용 및 과소배부 조정 기준과 2011년 원가 교재의 재공품·제품·매출원가 배분 설명을 검토했다. 원문 실제배부액을 실제발생액으로 해석하고 개별원가계산을 가정하면 원자료의 ④가 의도된 오답이며, ①에도 필수 조건이 누락되었다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://openstax.org/books/principles-managerial-accounting/pages/5-5-prepare-journal-entries-for-a-process-costing-system"
+  },
+  "h311005200:1": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ④가 기록된 답이지만 정기예금의 만기를 제시하지 않아 유일하게 제외되는 항목을 확정할 수 없다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311003800:12": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 GIF 직접 확인. 판매목적 타사업장 반출인 경우 출제 의도 3에 부합. 원문은 반출 목적 및 사업자단위과세 여부를 명확히 제시하지 않아 조건부 답변.",
+    "answers": [
+      3
+    ],
+    "edited": true,
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20090411&joNo=000600&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311002300:9": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 개별원가계산은 주문생산과 작업별 집계, 다품종 소량생산에 적합한다. 제시된 네 선지에는 적절한 정의가 없다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311001700:1": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. 원본 GIF에 당사발행 당좌수표150,000원만 있고 수표를 발행하여 대금 지급 후 다시 받은 것인지 명시하지 않는다. 당좌예금을 복원할 거래라고 가정하면 ④가 가능하며 단순 자체 수표 자체만 평가하면 ②가 가능하다. 독립 풀이 모두 ②였으나 기록 답 ④의 회계적 조건을 명시하고 채점 제외한다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311001500:3": {
+    "decision": "restore",
+    "reason": "원문에 누락되거나 불분명했던 조건을 학습용 문항에 명시했습니다. ②는 이미 판매된 위탁품으로 명확하고 ④는 인도조건 및 소유권 이전 조건에 따라 제외할 수 있다. 문제에 시점이 불명확하므로 ②를 조건부로 표시한다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311001300:2": {
+    "decision": "restore",
+    "reason": "원문이 묻고자 한 원가 배분방법을 명확히 했다. 재고의 원가 배분방법과 원가/순실현가능가치 비교 평가를 구별한다. 질문이 평가방법이라고만 하여 저가법을 포함한 네 선지가 모두 성립할 수 있다. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "answers": [
+      2
+    ],
+    "edited": true,
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311001800:2": {
+    "decision": "restore",
+    "reason": "이미지의 비정상 감모량 50개를 직접 검산했다. 과거 회계기준의 영업외비용 분류에 맞춰 보기의 특별손실을 정정했다. 국세청 판례 2006구합1174는 1998년 회계처리에서 재고자산평가 및 감모손실을 영업외비용, 전기오류수정손실을 특별손실로 별도 표시한 사례를 명시한다. 2003년 실제 DART 재무제표에서도 재고자산감모손실과 특별손실이 구분된다. 2003년 공표 기업회계기준서 제10호(2004년 최초 개시 회계연도 적용)는 비정상감모 영업외비용 분류를 명시한다. 출제 시점 전후 자료 모두 원자료 정답을 지지하지 않는다.",
+    "answers": [
+      4
+    ],
+    "edited": true,
+    "sourceUrl": "https://taxlaw.nts.go.kr/qt/USEQTA002P.do?ntstDcmId=000000000000101211"
+  },
+  "h111010800:12": {
+    "decision": "exclude",
+    "reason": "기록된 ③은 일반적인 정상 종합원가계산의 경우 옳은 진술이다. 기말재공품이 0이면 전체 배부원가가 완성품으로 귀속된다. ①의 책임소재는 공정별로는 타당하지만 제품별 추적 의도라면 부정확하다. 유일한 오답을 확정하지 못한다.",
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h211004300:4": {
+    "decision": "exclude",
+    "reason": "원본 GIF를 네 배 확대한 결과 추가출자금 첫 자리는 숫자 8에 좌측 세로획이 중첩된 B 모양으로 나타난다. 800,000원으로 보정하면 기말자본 2,500,000원(①), 300,000원이면 2,000,000원(②)이다. 숫자 원본에서 불명확하므로 채점에서 제외한다.",
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h211004200:14": {
+    "decision": "exclude",
+    "reason": "복원자료 두 곳에서 그림파일이 없으며 1번을 누르면 정답으로 처리된다고 명시했다. 원래 (가)~(다) 설명은 확인 불가하므로 기록 답 ①을 검증된 학습 정답으로 사용하지 않는다. 네 선지의 개념은 독립적으로 검토했으나 순서를 확정할 자료는 없으므로 원문 채점 제외.",
+    "sourceUrl": "https://cbtkorea.kr/CBT/%EC%A0%84%EC%82%B0%ED%9A%8C%EA%B3%84-2%EA%B8%89/h211004200.html"
+  },
+  "h411011600:5": {
+    "decision": "exclude",
+    "reason": "기준서 문단 5.14–5.19 및 2016년 실무해설의 명시적 처리 순서와 국립국어원 이후 정의에 따라 네 보기 모두 타당하게 해석 가능. 출제 의도가 당기 제외라는 해석이면 원자료 정답 ②가 성립하나 원문 이후는 당기를 포함할 수 있으므로 단일 오답으로 확정하기 어렵다. 독립 모델의 ③ 판정은 기준서 확인 결과 수정.",
+    "sourceUrl": "https://accountingwiki.co.kr/kgaap/standards/5"
+  },
+  "h411010100:15": {
+    "decision": "exclude",
+    "reason": "2022-04-10 부가가치세법 제63·69·70조 문언과 두 독립 검토. ③은 장래 적용을 위한 임의 시점 신고라는 문언으로는 타당하므로 명확한 단일 오답이 없다. 아카이브 정답 ③은 신고기한 제한을 강조하는 해석으로 별도 보존.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20220410&joNo=006300&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411008800:13": {
+    "decision": "exclude",
+    "reason": "2020년 시행령 제88조 제1항 제9호가 개별 유형에 준하는 행위와 기타 이익분여를 포함하므로 개별 열거 유형에 한정한다는 ④는 부적절하다. 그러나 제88조 제1항의 포괄호까지 포함한 법정 유형이라는 의미라면 ④도 맞고 ③의 조세회피 의사는 필요하지 않다는 진술 자체는 요건이 아니라 비요건에 관한 진술이다. 문항이 요건이 아닌 것을 묻는 표현의 의미가 중첩된다.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20200201&joNo=005200&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411007600:1": {
+    "decision": "exclude",
+    "reason": "원본 그림 직접 확인 및 독립 모델 두 차례 모두 동일 결론. 2018-02-03 상법 제462조 및 시행령 제19조에 따른 엄밀한 법정 배당 한도 기준으로 모든 선지가 타당하다. ①은 이익잉여금을 배당가능이익으로 단순 치환할 때만 틀렸다고 할 수 있어 아카이브 답 ①을 원자료로 유지한다.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20180203&joNo=046200&lsClsCd=L&lsNm=%EC%83%81%EB%B2%95&mode=11"
+  },
+  "h411007600:12": {
+    "decision": "exclude",
+    "reason": "원자료 오류 표시. 1은 법34조3항에 그대로 부합한다. 2는 휴일 다음 영업일, 3은 거래일 작성연월일, 4는 작성연월일 오류의 예외를 고려해야 하므로 선택지 표현이 혼재되어 단일 오류 특정 불가.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20180203&joNo=003400&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h411007300:9": {
+    "decision": "exclude",
+    "reason": "원본 표의 ②는 원가계산 방식을 서로 뒤바꿨다. ① 종합원가계산 단점 칸도 문장이 불완전해 명확하게 옳은 설명으로 인정할 수 없다. 의도한 ②를 원자료로 보존한다. 원본 그림을 각각 읽은 독립 검토 두 건의 자료 및 풀이 일치. 보충 조건 없는 원문은 채점 훈련에서 제외한다.",
+    "sourceUrl": "https://license.kacta.or.kr/web/info/info_ratio.aspx"
+  },
+  "h411005800:12": {
+    "decision": "exclude",
+    "reason": "법 시행령49조 수입시기 명문 일반 급여는 근로제공일, 잉여금처분 상여는 결의일. 퇴직위로금 및 사이닝보너스는 구체적 근로계약 조건에 따라 달라질 수 있으므로 원자료 공식 오류 표시와 함께 단일 정답 유보.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20140405&joNo=004900&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h411005500:13": {
+    "decision": "exclude",
+    "reason": "2013 시행령106조1항3호 다목은 법25조에 따라 익금산입한 실제 접대비를 명시한다. 원자료 2의 증빙누락이 가공인지 실제 비용인지 명시하지 않아 정답을 단정하기 어렵다.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20130609&joNo=010600&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h411005100:15": {
+    "decision": "exclude",
+    "reason": "2012 시행령31조6항의 명시적 4항 예외 때문에 원자료 1은 개인용 컴퓨터로 읽으면 역시 손금특례 대상이다. 전용 서버 등 다른 자산일 때만 달라질 수 있다.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20120602&joNo=003100&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95+%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h411004700:15": {
+    "decision": "exclude",
+    "reason": "2011-06-11 법인세법 시행령 제106조 제1항 제3호 나·다·라·아목의 당시 문언에 따라 실제 지출이 입증된 경우 네 선지가 모두 기타사외유출. 아카이브 정답 ③을 변경하지 않고 귀속불명 조건이 생략된 출제문으로 기록.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20110611&joNo=010600&lsClsCd=L&lsNm=%EB%B2%95%EC%9D%B8%EC%84%B8%EB%B2%95%20%EC%8B%9C%ED%96%89%EB%A0%B9&mode=11"
+  },
+  "h311009400:10": {
+    "decision": "exclude",
+    "reason": "원본 재공품 표 직접 확인: 기초2,000개(40%), 당기투입8,000개, 완성6,000개, 공손1,500개, 기말2,500개(25%). 3은 오류이며 2는 당기 검사 통과량 기준인지 총 통과 정상품 기준인지 불명확. 단일 정답 유보.",
+    "sourceUrl": "https://www.ezbungae.com/expert_qna/upload/expert_135068.pdf"
+  },
+  "h311006400:12": {
+    "decision": "exclude",
+    "reason": "2015-10-11 시행 부가가치세법 제2조·제21조·제26조 문언과 선택지 대조. 저장된 정답 3은 법적 사업자 정의에 부합하므로 틀렸다고 볼 수 없고 다른 세 선택지도 성립한다.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20151011&joNo=000200&lsClsCd=L&lsNm=%EB%B6%80%EA%B0%80%EA%B0%80%EC%B9%98%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311003800:15": {
+    "decision": "exclude",
+    "reason": "2009-04-11 소득세법 제21조 제1항 1·8·9·15호 문언으로 네 선지가 모두 기타소득 가능. 저장 키3의 일반적 설명은 성립하지 않는다.",
+    "sourceUrl": "https://www.law.go.kr/lsLinkProc.do?efYd=20090411&joNo=001900&lsClsCd=L&lsNm=%EC%86%8C%EB%93%9D%EC%84%B8%EB%B2%95&mode=11"
+  },
+  "h311002900:5": {
+    "decision": "exclude",
+    "reason": "당시 기업회계기준서의 중대한 전기오류 소급수정 및 중대하지 않은 오류의 당기손익 원칙으로 보면 네 선지가 모두 성립할 수 있다. 원문 전원정답 처리. 원문 보관본의 정답 처리 공지를 별도 기록했다.",
+    "sourceUrl": "https://down.kacpta.or.kr/Exam/NCS_PDF/2023/2023_%ED%9A%8C%EA%B3%84.pdf"
+  },
+  "h311001700:3": {
+    "decision": "exclude",
+    "reason": "2003년 11월 시험은 신구 기준 적용 전환기에 해당한다. 종전 기준으로 분류하면 기록 정답 ④의 의도에 부합하나 신 기준 창업비도 무형자산이 아니다. 명확한 적용 기준 및 가입권 성격이 누락되었다.",
+    "sourceUrl": "https://www.klca.or.kr/KLCADownload/eBook/%EC%83%81%EC%9E%A5%292003-03.pdf"
+  },
+  "h311001700:4": {
+    "decision": "exclude",
+    "reason": "2003년 3월 31일 기준적용의견서 03-4에 따르면 재무상태표 표시액은 처분 전 이익잉여금이다. ②는 전기 공시액을 처분 전이라고 가정할 때 맞고, 전기이월금액의 정확한 정의가 없어 원문 조건을 명시한다.",
+    "sourceUrl": "https://classic.taxnet.co.kr/sub/silmu/haesul/haesul_View.asp?nN=3&num=1874&pN=1&sN=1"
+  }
+}

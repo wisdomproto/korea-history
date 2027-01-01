@@ -28,7 +28,7 @@ interface Props {
 export default function QuestionSEOContent({ exam, question, related }: Props) {
   const era = getEraContext(question.era);
   const category = getCategoryContext(question.category);
-  const correctText = question.choices[question.correctAnswer - 1];
+  const correctText = (question.acceptedAnswers ?? [question.correctAnswer]).map(answer=>question.choices[answer-1]).join(" / ");
   const difficultyLabel =
     question.difficulty === 1 ? "쉬움" : question.difficulty === 2 ? "보통" : "어려움";
 
@@ -72,7 +72,7 @@ export default function QuestionSEOContent({ exam, question, related }: Props) {
           <div>
             <h2 className="text-sm font-black text-slate-900 mb-2">정답과 해설</h2>
             <p className="mb-2">
-              정답은 <strong className="text-emerald-700">{question.correctAnswer}번</strong>
+              정답은 <strong className="text-emerald-700">{(question.acceptedAnswers ?? [question.correctAnswer]).join("·")}번</strong>
               {correctText ? <> — &ldquo;{correctText}&rdquo;이다.</> : <> 이다.</>}
             </p>
             {question.explanation ? (

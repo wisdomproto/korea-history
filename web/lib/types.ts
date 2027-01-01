@@ -43,6 +43,7 @@ export interface Question {
   choiceImages?: (string | null)[];
   choiceImageUrls?: string[][];
   correctAnswer: number; // 1-5
+  acceptedAnswers?: number[];
   points: number;
   era: Era;
   category: Category;
@@ -51,7 +52,7 @@ export interface Question {
   choiceReasons?: string[];
   answerSource?: string;
   sourceUrl?: string;
-  reviewNotice?: { message: string; sourceUrl?: string };
+  reviewNotice?: { message: string; sourceUrl?: string; detail?: string };
   missingSharedPassage?: { url: string; originalNumber: number };
   keywords?: string[];
 }

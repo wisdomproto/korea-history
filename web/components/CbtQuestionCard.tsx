@@ -28,7 +28,8 @@ export default function CbtQuestionCard({ question }: Props) {
     setRevealed(true);
   };
 
-  const isCorrect = selected === question.correct_answer;
+  const acceptedAnswers = question.acceptedAnswers ?? [question.correct_answer];
+  const isCorrect = selected !== null && acceptedAnswers.includes(selected);
 
   return (
     <article className="rounded-2xl border border-[var(--gc-hairline)] bg-white p-5 md:p-7">
@@ -45,6 +46,7 @@ export default function CbtQuestionCard({ question }: Props) {
 
       {question.reviewNotice && <div className="mb-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-slate-800">
         <p>{question.reviewNotice.message}</p>
+        {revealed && question.reviewNotice.detail && <p className="mt-1">{question.reviewNotice.detail}</p>}
         {question.reviewNotice.sourceUrl && <a href={question.reviewNotice.sourceUrl} target="_blank" rel="noopener noreferrer" className="mt-1 inline-block font-bold text-teal-800 underline">검수 근거 확인 ↗</a>}
       </div>}
       {question.text && (
@@ -71,8 +73,8 @@ export default function CbtQuestionCard({ question }: Props) {
       <ul className="mt-5 space-y-2.5">
         {question.choices.map((c) => {
           const isSelected = selected === c.number;
-          const showCorrect = revealed && c.is_correct;
-          const showWrong = revealed && isSelected && !c.is_correct;
+          const showCorrect = revealed && acceptedAnswers.includes(c.number);
+          const showWrong = revealed && isSelected && !acceptedAnswers.includes(c.number);
           return (
             <li key={c.number}>
               <button
@@ -133,7 +135,7 @@ export default function CbtQuestionCard({ question }: Props) {
           }`}
         >
           <div className="font-bold">
-            {isCorrect ? "정답입니다 ✓" : `오답 — 정답은 ${question.correct_answer}번`}
+            {isCorrect ? "정답입니다 ✓" : `오답 — 정답은 ${acceptedAnswers.join("·")}번`}
           </div>
           {question.explanation && (
             <p className="mt-2 text-sm whitespace-pre-wrap text-[var(--gc-ink)]">

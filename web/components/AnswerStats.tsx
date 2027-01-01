@@ -68,7 +68,7 @@ export function shareAnswer(id:StatsId,choice:number){
   pending.set(id,task.catch(()=>null).finally(()=>pending.delete(id)));
 }
 
-export default function AnswerStats({id,correct,selected}:{id:StatsId;correct:number;selected:number|null}){
+export default function AnswerStats({id,correct,selected,acceptedAnswers}:{id:StatsId;correct:number;selected:number|null;acceptedAnswers?:number[]}){
   const [values,setValues]=useState<number[]|null>();
   const [retry,setRetry]=useState(0);
   useEffect(()=>{
@@ -77,15 +77,16 @@ export default function AnswerStats({id,correct,selected}:{id:StatsId;correct:nu
     (pending.get(id)??load(id)).then(v=>{if(active)setValues(v)}).catch(()=>{if(active)setValues(null)});
     return ()=>{active=false};
   },[id,retry]);
+  const accepted=acceptedAnswers??[correct];
   const total=values?.reduce((a,b)=>a+b,0)??0;
   const pct=(count:number)=>Math.round(1000*count/total)/10;
   return <section aria-label="문항별 풀이 통계" aria-live="polite" className={styles.panel}>
     {values===undefined?"풀이 통계 불러오는 중…":values===null?
       <>통계를 불러오지 못했어요. <button type="button" onClick={()=>setRetry(n=>n+1)}>다시 조회</button></>:
       !total?"아직 이 문항에 참여한 풀이가 없어요.":<>
-      <div className={styles.heading}><strong>정답률 <b>{pct(values[correct-1])}%</b></strong><small>참여 답안 {total.toLocaleString()}건</small></div>
-      {values.map((count,i)=><div key={i} className={styles.row} data-right={correct===i+1}>
-        <span>{i+1}번 {correct===i+1&&"정답"} {selected===i+1&&"내 답"}</span>
+      <div className={styles.heading}><strong>정답률 <b>{pct(accepted.reduce((sum,answer)=>sum+(values[answer-1]??0),0))}%</b></strong><small>참여 답안 {total.toLocaleString()}건</small></div>
+      {values.map((count,i)=><div key={i} className={styles.row} data-right={accepted.includes(i+1)}>
+        <span>{i+1}번 {accepted.includes(i+1)&&"정답"} {selected===i+1&&"내 답"}</span>
         <span className={styles.track}><span style={{width:pct(count)+"%"}}/></span>
         <span>{pct(count)}%</span>
       </div>)}

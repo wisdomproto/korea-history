@@ -1,3 +1,4 @@
+const trainingRestorations = JSON.parse(fs.readFileSync(new URL("../lib/certificate-training-restorations.json", import.meta.url), "utf8").replace(/^\uFEFF/, ""));
 import { reviewBaking, bakingInvalidQuestions } from "./cert-baking-review.mjs";
 import { reviewAccounting } from "./cert-accounting-review.mjs";
 import { reviewDiat, diatInvalidQuestions } from "./cert-diat-review.mjs";
@@ -361,7 +362,7 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
     const invalid = new Set(review.invalidQuestions);
     const invalidQuestions = papers.flatMap((paper,p)=>paper.questions.filter(q=>invalid.has(`${paper.exam_id}:${q.number}`)).map(q=>[p,q.number]));
     const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
-    result.pool.invalidQuestions=invalidQuestions;
+    result.pool.invalidQuestions=invalidQuestions.filter(([p,n])=>!trainingRestorations[pool.stem+":"+papers[p].exam_id+":"+n]);
     return result;
   }
   if(addConcepts && /^제[과빵]기능사$/.test(pool.stem)) {
@@ -372,7 +373,7 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
       review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
     }
     const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
-    result.pool.invalidQuestions=invalidQuestions;
+    result.pool.invalidQuestions=invalidQuestions.filter(([p,n])=>!trainingRestorations[pool.stem+":"+papers[p].exam_id+":"+n]);
     return result;
   }
   if(addConcepts && /^diat-정보통신상식(?:구)?$/.test(pool.stem)) {
@@ -383,7 +384,7 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
       review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
     }
     const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true});
-    result.pool.invalidQuestions=invalidQuestions;
+    result.pool.invalidQuestions=invalidQuestions.filter(([p,n])=>!trainingRestorations[pool.stem+":"+papers[p].exam_id+":"+n]);
     return result;
   }
   if(addConcepts && pool.stem === '한식조리기능사') {
@@ -395,7 +396,7 @@ export function reviewPoolStudy(pool,papers,{addConcepts=true}={}){
       review.rows[id]=review.rows[id].map(row=>row[0]===n?[...row.slice(0,4),'','','summary']:row);
     }
     const result=reviewCompleteSubjectPool(pool,papers,review.rows,name=>name,{allowMissing:true,sectionFor:certificateSectionFor});
-    result.pool.invalidQuestions=invalidQuestions;
+    result.pool.invalidQuestions=invalidQuestions.filter(([p,n])=>!trainingRestorations[pool.stem+":"+papers[p].exam_id+":"+n]);
     return result;
   }
   if(addConcepts&&['전기기능사','전기기사','전기산업기사','전기공사기사','전기공사산업기사','소방설비기사전기분야','소방설비기사기계분야','소방설비산업기사전기','소방설비산업기사기계','위험물산업기사','위험물기능사','건설안전기사','건설안전산업기사','산업안전산업기사','정보처리기사','정보처리기사구','정보처리산업기사','정보처리기능사','정보처리기능사-실기베타','정보보안기사','정보보안산업기사'].includes(pool.stem)){

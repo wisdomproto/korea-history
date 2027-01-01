@@ -345,7 +345,7 @@ export default function NationalNotebook({course,base,examLabel="9급 국가직 
                 <b>{ref.year}년 {ref.printed}번 · {ref.label}</b>
                 {item&&<><p>{item.question.content}</p>{item.question.passage&&<p>{item.question.passage}</p>}{(item.question.imageUrls??(item.question.imageUrl?[item.question.imageUrl]:[])).map((src,index)=><img key={src} src={src} loading="lazy" alt={`기출 지문 자료 ${index+1}`}/>)}
                   <ol>{item.question.choices.slice(0,item.question.choiceCount??item.question.choices.length).map((choice,i)=><li key={i}>{choice}{(item.question.choiceImageUrls?.[i]??(item.question.choiceImages?.[i]?[item.question.choiceImages[i]!]:[])).map((src,index)=><img key={src} src={src} loading="lazy" alt={`${i+1}번 선택지 자료 ${index+1}`}/>)}</li>)}</ol>
-                  <p><b>정답 {item.question.correctAnswer}번</b> {item.question.explanation}</p>
+                  <p><b>정답 {(item.question.acceptedAnswers ?? [item.question.correctAnswer]).join("·")}번</b> {item.question.explanation}</p>
                 </>}
               </div>;
             })}

@@ -367,7 +367,7 @@ export default function WrongAnswers({ papers = {} }: { papers?: Record<number,s
                       <div className="mt-1.5 flex items-center gap-3 text-[11px]">
                         <span className="text-slate-400">
                           내 답: {answer.selectedAnswer}번 → 정답:{" "}
-                          {answer.correctAnswer}번
+                          {(answer.acceptedAnswers ?? [answer.correctAnswer]).join("·")}번
                         </span>
                         <span className="text-slate-300">
                           {(() => {

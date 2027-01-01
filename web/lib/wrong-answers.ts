@@ -18,6 +18,7 @@ export interface WrongAnswer {
   questionNumber: number;
   selectedAnswer: number;
   correctAnswer: number;
+  acceptedAnswers?: number[];
   questionContent: string;
   era: string;
   category: string;
@@ -189,6 +190,7 @@ export function handleAnswerResult(
   examSlug: string = DEFAULT_EXAM_SLUG,
   subjectSlug: string = DEFAULT_SUBJECT_SLUG,
   paperId?: string,
+  acceptedAnswers?: number[],
 ): void {
   // Per-device exam scores must not include mistakes from other devices.
   if (account && examSlug === DEFAULT_EXAM_SLUG) {
@@ -211,6 +213,7 @@ export function handleAnswerResult(
         questionNumber,
         selectedAnswer,
         correctAnswer,
+        acceptedAnswers,
         questionContent,
         era,
         category,

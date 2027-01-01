@@ -18,6 +18,7 @@ import diatAnswerCorrections from "./diat-answer-corrections.json";
 import diatAdjudications from "../scripts/diat-adjudicated-review.json";
 import cookingReviewNotices from "./cooking-review-notices.json";
 import bakingReviewNotices from "../scripts/cert-baking-source-notices.json";
+import { restoreCertificateQuestion } from "./certificate-training-restoration";
 import { createHash } from "node:crypto";
 
 const R2_PUBLIC_URL =
@@ -64,13 +65,14 @@ export interface CbtQuestion {
   images: CbtImage[] | null;
   choices: CbtChoice[];
   correct_answer: number;
+  acceptedAnswers?: number[];
   answer_rate: number | null;
   explanation: string | null;
   choiceReasons?: string[];
   originalText?: string;
   answerSource?: string;
   sourceUrl?: string;
-  reviewNotice?: { message: string; sourceUrl?: string };
+  reviewNotice?: { message: string; sourceUrl?: string; detail?: string };
 }
 
 export interface CbtExamData {
@@ -172,6 +174,8 @@ export async function getCbtExam(stem: string, examId: string, { archiveDiatSour
     }
     const data = correctExamDate((await res.json()) as CbtExamData);
     data.questions = data.questions.map(question => {
+      const restored = !archiveSource && restoreCertificateQuestion(stem, examId, question);
+      if (restored) return restored;
       const diatCorrection = (diatAnswerCorrections as Record<string, {
         runtimeFingerprint: string; archivedAnswer: number; answer: number;
         choiceReasons: string[]; sourceUrl: string;
