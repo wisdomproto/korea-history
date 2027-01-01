@@ -4,7 +4,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { accountProvider, membershipDate, type MembershipTransaction } from "../../../lib/membership";
 import s from "./directory.module.css";
 
-const filters = { all: "전체 회원", active: "이용 중", soon: "3일 내 만료", expired: "만료", none: "이용권 없음" };
+const filters = { all: "전체 회원", active: "이용 중", soon: "3일 내 만료", expired: "만료", pending: "이메일 인증 대기", none: "이용권 없음" };
 type Filter = keyof typeof filters;
 const sorts = {
   study_desc: "최근 학습일 최신순", study_asc: "최근 학습일 오래된순",
@@ -102,6 +102,11 @@ function History({ member, close, tools: Actions }: {member: Member; close: (cha
     <strong>{member.email || "이메일 미제공"}</strong><small>{member.id}</small>
     <dl>
       <dt>로그인 방식</dt><dd>{accountProvider(member.provider ?? undefined)}</dd>
+      {member.status === "pending" && !until && <>
+        <dt>가입 상태</dt><dd><span className={s.status} data-status="pending">{filters.pending}</span>
+          <small className={s.explanation}>메일의 로그인 링크로 인증을 마치면 7일 무료체험이 시작돼요.</small>
+        </dd>
+      </>}
       <dt>가입일</dt><dd>{time(member.created_at)}</dd>
       <dt>최근 로그인</dt><dd>{time(member.last_sign_in_at)}</dd>
       <dt>이용권 만료</dt><dd>{time(until)}</dd>
@@ -153,8 +158,8 @@ function DirectoryList({ tools }: { tools?: Tools }) {
   return <>
     <div className={s.line}><h1>회원 관리</h1><button onClick={retry}>새로고침 ↻</button></div>
     <div className={s.filters}>
-      {(Object.keys(filters) as Filter[]).map(k => <button key={k} aria-pressed={filter === k} onClick={() => {select(k); move(1);}}>
-        {filters[k]}<strong>{data?.counts[k].toLocaleString("ko-KR") ?? "–"}</strong>
+      {(Object.keys(filters) as Filter[]).map(k => <button key={k} data-status={k} aria-pressed={filter === k} onClick={() => {select(k); move(1);}}>
+        {filters[k]}<strong>{data.counts[k]?.toLocaleString("ko-KR") ?? "–"}</strong>
       </button>)}
     </div>
     <small>이용 중에는 무료체험과 3일 내 만료 회원이 포함됩니다. 모든 날짜는 한국 시간 기준입니다.</small>

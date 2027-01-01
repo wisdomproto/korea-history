@@ -26,6 +26,8 @@ begin
       update public.profiles set premium_until=now()+(5+n)*interval '1 day' where id=member_id;
     end if;
   end loop;
+  update auth.users set raw_app_meta_data='{"provider":"email"}'::jsonb
+    where email in (tag||'-1@example.invalid',tag||'-23@example.invalid');
   select id into strict inviter_id from auth.users where email=tag||'-22@example.invalid';
   insert into gcnote_private.invitations(ticket,inviter,invitee,rewarded_at)
     select ticket_id,inviter_id,id,now() from auth.users where email=tag||'-1@example.invalid';
@@ -60,6 +62,12 @@ begin
   result:=public.author_directory(tag,'active',1,null,proof,'study_desc');
   if result->>'total' is distinct from '2' or result#>>'{rows,0,grades_30d}' is distinct from '3'
     then raise exception 'Filtered study desc'; end if;
+  result:=public.author_directory(tag,'pending',1,null,proof,'joined_desc');
+  if result->>'total' is distinct from '1' or result#>>'{rows,0,status}' is distinct from 'pending'
+    or result#>>'{rows,0,id}' is distinct from member_id::text
+    then raise exception 'Pending email only'; end if;
+  if public.author_directory(tag,'none',1,null,proof,'joined_desc')->>'total' is distinct from '20'
+    then raise exception 'Pending must not count as no pass'; end if;
   reset role;
   set local role authenticated;
   perform set_config('request.jwt.claim.sub',member_id::text,true);

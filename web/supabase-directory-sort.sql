@@ -20,7 +20,7 @@ begin
     return gcnote_private.directory_rows(query_text,filter_key,page_no,detail_id);
   end if;
   if length(q)>254 or page_no is null or page_no not between 1 and 1000000
-    or filter_key is null or filter_key not in ('all','active','soon','expired','none')
+    or filter_key is null or filter_key not in ('all','active','soon','expired','none','pending')
     or sort_key is null or sort_key not in ('study_desc','study_asc','grades_desc','grades_asc',
       'invites_desc','invites_asc','joined_desc','joined_asc','expiry_desc','expiry_asc')
     then raise invalid_parameter_value; end if;
@@ -28,7 +28,9 @@ begin
   with members as (
     select u.id,coalesce(u.email,p.email) email,u.created_at,u.last_sign_in_at,
       u.raw_app_meta_data->>'provider' provider,p.premium_until,
-      case when p.premium_until is null then 'none'
+      case when p.premium_until is null and u.raw_app_meta_data->>'provider'='email'
+        and u.email_confirmed_at is null and u.last_sign_in_at is null then 'pending'
+        when p.premium_until is null then 'none'
         when p.premium_until<=at_time then 'expired'
         when p.premium_until<=at_time + interval '72 hours' then 'soon'
         else 'active' end as status
@@ -78,7 +80,7 @@ begin
   select jsonb_build_object(
     'counts',jsonb_build_object('all',count(*),'active',count(*) filter(where status in ('active','soon')),
       'soon',count(*) filter(where status='soon'),'expired',count(*) filter(where status='expired'),
-      'none',count(*) filter(where status='none')),
+      'pending',count(*) filter(where status='pending'),'none',count(*) filter(where status='none')),
     'total',(select count(*) from matches),
     'rows',coalesce((select jsonb_agg(to_jsonb(paged)-'position_no' order by position_no) from paged),'[]'::jsonb)
   ) into result from members;

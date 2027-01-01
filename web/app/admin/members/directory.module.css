@@ -9,7 +9,7 @@
 .panel button:disabled{opacity:.45;cursor:default}
 .panel input{min-width:0;flex:1;cursor:text;font-weight:500}
 .panel form{margin:24px 0}
-.filters{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px}
+.filters{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:10px}
 .filters button{text-align:left;padding:16px;border-radius:16px}
 .filters strong{display:block;font-size:28px;line-height:1.25;margin-top:5px;font-variant-numeric:tabular-nums}
 .filters button[aria-pressed=true],.panel button[type=submit]{background:#194de0;color:white;border-color:#194de0}
@@ -17,7 +17,7 @@
 .summary{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
 .order{font:inherit;color:#1948ad;font-weight:650;padding:8px 10px;border:1px solid #d4deec;border-radius:10px;background:white;cursor:pointer}
 .caption{margin:5px 0 14px;line-height:1.6}
-.table .row,.head{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 106px 82px 148px 90px 95px 95px 40px;align-items:center;gap:10px;text-align:left;padding:16px 18px;border:none;border-radius:0;font-weight:500;font-variant-numeric:tabular-nums}
+.table .row,.head{display:grid;width:100%;grid-template-columns:minmax(0,1fr) 106px 82px 120px 124px 95px 95px 40px;align-items:center;gap:10px;text-align:left;padding:16px 18px;border:none;border-radius:0;font-weight:500;font-variant-numeric:tabular-nums}
 .table .row{border-top:1px solid #e8edf5}
 .table .row:hover,.table .row:focus-visible{background:#eef4ff;outline-offset:-3px}
 .head{background:#f1f5fc;color:#526887;font-weight:700;padding-block:12px}
@@ -34,6 +34,9 @@
 .status{width:fit-content;background:#eef2f7;color:#4b5969;padding:4px 10px;border-radius:16px;font-weight:750;font-size:13px}
 .status[data-status=active]{background:#e0f7ee;color:#056746}
 .status[data-status=soon]{background:#fff0d8;color:#a04806}
+.status[data-status=pending]{background:#fff1a8;color:#704700;white-space:nowrap}
+.filters button[data-status=pending][aria-pressed=false] strong{color:#895600}
+.dialog .explanation{margin-top:8px;line-height:1.55}
 .empty{padding:36px 8px;display:block;text-align:center}
 .pager{justify-content:center;margin-top:16px}
 .dialog{color:inherit;position:fixed;margin:auto;width:min(530px,94vw);max-height:85dvh;overflow:auto;padding:24px;box-shadow:0 22px 90px #12275022}
@@ -55,3 +58,4 @@
 .panel form{gap:6px}.panel form button{padding:10px}.panel input{flex-basis:100%}.panel form button{flex:1}
 .dialog{padding:16px}.dialog dl{grid-template-columns:76px 1fr;padding:10px}
 }
+@media(max-width:500px){.filters{grid-template-columns:repeat(2,1fr)}}

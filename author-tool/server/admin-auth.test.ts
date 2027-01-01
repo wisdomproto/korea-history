@@ -81,6 +81,8 @@ test('only an active administrator session can read protected resources', async 
       assert.equal((await directory(cookie, sorted)).status, 200);
       assert.deepEqual(calls.at(-1), [url + '/rest/v1/rpc/author_directory', { ...sorted, proof }]);
     }
+    assert.equal((await directory(cookie, { filter_key: 'pending' })).status, 200);
+    assert.equal((calls.at(-1) as [string, {filter_key: string}])[1].filter_key, 'pending');
     const params = { target: id, request_id: id, action: 'message', content: 'hello', expected_until: null };
     assert.equal((await action(cookie, params, 'https://other.invalid')).status, 403);
     for (const invalid of [
