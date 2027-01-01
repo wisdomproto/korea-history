@@ -82,6 +82,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
     window.scrollTo(0, 0);
   }
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [homeSection, setHomeSection] = useState("");
   const programmingCraft = pathname === "/programming-craft/notes";
   const examSlug = programmingCraft ? "정보처리기능사" : getExamSlugFromPath(pathname);
   // Selector always visible. Default = 한능검 if no exam context (hub or site-wide pages).
@@ -128,9 +129,22 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
     : isHistory ? "history" : !currentExam ? undefined : currentExam.category === "civil" ? "civil" : "cert";
   const hub = accountRoute || pathname === "/certificates" || pathname === "/" || pathname.startsWith("/civil-notes") ||
     Boolean(theme && pathname.split("/").filter(Boolean).length === 1 && currentExam && !isHistory);
+  const onHome = pathname === "/";
+  useEffect(() => {
+    if (!onHome) return;
+    const syncHash = () => setHomeSection(window.location.hash);
+    syncHash();
+    window.addEventListener("hashchange", syncHash);
+    return () => window.removeEventListener("hashchange", syncHash);
+  }, [onHome]);
+  const hubActive = (item: {href: string; match: string[]; label: string}) =>
+    onHome ? item.href === "/"+homeSection : isActive(item.match) ||
+      (item.label === "9급 공무원" && theme === "civil") ||
+      (item.label === "자격증" && theme === "cert");
   const navItems = hub ? [
-    { href: "/한능검", label: "한능검", match: ["/한능검"] },
-    { href: "/9급-국가직", label: "9급 공무원", match: ["/9급-국가직","/civil-notes"] },
+    { href: onHome ? "/#history" : "/한능검", label: "한능검", match: ["/한능검"] },
+    { href: onHome ? "/#civil" : "/9급-국가직", label: "9급 공무원", match: ["/9급-국가직","/9급-지방직","/civil-notes"] },
+    { href: onHome ? "/#cert" : "/certificates", label: "자격증", match: ["/certificates"] },
     { href: "/blog", label: "블로그", match: ["/blog"] },
   ] : buildNavItems(effectiveSlug, subjectSlugInUrl, isMultiSubjectExamPage)?.map(item =>
     programmingCraft && item.label === "요약노트"
@@ -159,18 +173,19 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
           </Link>
 
           {/* Exam selector — always visible, default = 한능검 */}
-          {hub && <nav aria-label="시험" className="hidden lg:flex gap-7 ml-5 font-bold text-[16px]">
-            {navItems?.slice(0,2).map(item => <Link key={item.href} href={item.href}
-              className="hover:text-blue-600" style={{color:isActive(item.match) ? amber : undefined}}>{item.label}</Link>)}
+          {hub && <nav aria-label="시험" className="hidden lg:flex items-center gap-1 ml-3 font-bold text-[16px]">
+            {navItems?.slice(0,3).map(item => <Link key={item.href} href={item.href}
+              onClick={()=>{if(onHome)setHomeSection(item.href.slice(1))}} aria-current={hubActive(item) ? "location" : undefined}
+              className="rounded-xl px-4 py-2 whitespace-nowrap hover:bg-blue-50 hover:text-blue-600" style={{color:hubActive(item) ? amber : undefined,background:hubActive(item) ? "var(--gc-amber-soft)" : undefined}}>{item.label}</Link>)}
           </nav>}
           {!hub && theme && <Link className="hidden sm:block font-bold whitespace-nowrap text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{programmingCraft ? "프로그래밍기능사" : currentExam?.shortLabel ?? "한능검"}</Link>}
-          <ExamSelector
+          {!onHome && <ExamSelector
             simple={hub || !!theme}
             current={hub ? null : currentExam}
             currentSubjectSlug={subjectSlugInUrl}
             examTypes={examTypes}
             subjects={subjects}
-          />
+          />}
 
           {/* On smaller screens this link is in the menu. */}
           {!hub && !theme && <Link
@@ -271,6 +286,11 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
             )}
           </button>
         </div>
+        {hub && <nav aria-label="시험 분야" className="lg:hidden grid grid-cols-3 gap-1 px-3 pb-2">
+          {navItems?.slice(0,3).map(item => <Link key={item.href} href={item.href} onClick={()=>{setMobileOpen(false);if(onHome)setHomeSection(item.href.slice(1));}} aria-current={hubActive(item) ? "location" : undefined}
+            className="rounded-lg py-2.5 text-center font-bold text-sm border border-[var(--gc-hairline)] hover:text-blue-600"
+            style={{background:hubActive(item) ? "var(--gc-amber-soft)" : "var(--gc-paper)",color:hubActive(item) ? amber : ink}}>{item.label}</Link>)}
+        </nav>}
       </header>
 
       {/* Mobile Menu Overlay */}
@@ -284,7 +304,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
           <nav
             className="absolute left-0 right-0 animate-fade-in"
             style={{
-              top: 68,
+              top: hub ? 116 : 68,
               background: paper,
               borderBottom: `1px solid ${hair}`,
               boxShadow: "0 20px 40px rgba(20,15,10,0.12)",
@@ -292,7 +312,7 @@ export default function Header({ examTypes, subjects, children }: HeaderProps) {
           >
             <div className="mx-auto max-w-[1280px] px-6 py-3">
               {!hub && theme && <Link className="block font-bold py-3 text-[var(--gc-amber)]" href={currentExam?.routes.main ?? "/한능검"}>{currentExam?.shortLabel ?? "한능검"} 홈</Link>}
-              {(navItems ?? []).map(({ href, label, match }) => {
+              {(hub ? navItems?.slice(3) ?? [] : navItems ?? []).map(({ href, label, match }) => {
                 const active = isActive(match);
                 return (
                   <StudyLink
