@@ -264,6 +264,23 @@ def police_papers(m, source, work):
                 last = siblings.index(headings[next_index]) if next_index < len(headings) else len(siblings)
                 for child in siblings[:first]+siblings[last:]:
                     child.decompose()
+                # Keep each HWP question and its following choices together on
+                # print pages. Long questions may still flow to another page.
+                children=list(start.parent.find_all(recursive=False))
+                starts=[]
+                for i,child in enumerate(children):
+                    match=re.match(r'^\s*(\d{1,2})\.',child.get_text(' ',strip=True))
+                    if match and int(match[1])==len(starts)+1:
+                        starts.append(i)
+                        if len(starts)==POLICE_SUBJECTS[subject]:
+                            break
+                if len(starts)!=POLICE_SUBJECTS[subject]:
+                    raise ValueError('Unable to identify all HWP question starts')
+                for first_question,last_question in zip(starts,[*starts[1:],len(children)]):
+                    block=document.new_tag('div',style='break-inside:avoid;page-break-inside:avoid;')
+                    children[first_question].insert_before(block)
+                    for child in children[first_question:last_question]:
+                        block.append(child.extract())
                 target = html.parent / (subject+'.html')
                 target.write_text(str(document), encoding='utf-8')
                 page = browser.new_page()

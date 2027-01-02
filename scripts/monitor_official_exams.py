@@ -209,9 +209,11 @@ def transcribe(pdf,work,expected,choice_count,label):
                 if page not in context or not (0<=x0<x1<=1000 and 0<=y0<y1<=1000):raise ValueError('Invalid source crop')
                 with Image.open(images[page-1]) as image:
                     w,h=image.size;piece=image.crop((round(w*x0/1000),round(h*y0/1000),round(w*x1/1000),round(h*y1/1000))).convert('RGB')
-                    if min(piece.size)<70:raise ValueError('Unusable source crop')
+                    # A question spanning pages can have a single remaining line
+                    # of text on the next page. Retain that strip in its full crop.
+                    if piece.width<70 or piece.height<12:raise ValueError('Unusable source crop')
                     pieces.append(piece)
-            if not pieces:raise ValueError('Missing question source image')
+            if not pieces or sum(piece.height for piece in pieces)<70:raise ValueError('Missing or unusable question source image')
             crop=Image.new('RGB',(max(p.width for p in pieces),sum(p.height for p in pieces)+8*(len(pieces)-1)),'white');y=0
             for piece in pieces:crop.paste(piece,(0,y));y+=piece.height+8
             output=work/f'{label}-q{number}.webp';crop.save(output,quality=92);found[number]={**q,'image':output}
