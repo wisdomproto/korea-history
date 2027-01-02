@@ -183,12 +183,28 @@ def pool_review(pool,paper,stem,work,image_for):
 
 
 def publish(base,work,files,message):
-    env={'GIT_INDEX_FILE':str(work/'release.index')};git('read-tree',base,env=env)
-    for name,data in files.items():
-        oid=git('hash-object','-w','--stdin',data=data,env=env).decode().strip();git('update-index','--add','--cacheinfo',f'100644,{oid},{name}',env=env)
-    tree=git('write-tree',env=env).decode().strip();changed=set(git('diff','--name-only',base,tree).decode().splitlines())
-    if not changed or not changed.issubset(files):raise ValueError('Unexpected release changes')
-    commit=git('-c','user.name=wisdomproto','-c','user.email=wisdomproto@users.noreply.github.com','commit-tree',tree,'-p',base,'-m',message).decode().strip();git('push',REMOTE,f'{commit}:refs/heads/main');return commit
+    env={'GIT_INDEX_FILE':str(work/'release.index')}
+    for attempt in range(2):
+        git('read-tree',base,env=env)
+        for name,data in files.items():
+            oid=git('hash-object','-w','--stdin',data=data,env=env).decode().strip()
+            git('update-index','--add','--cacheinfo',f'100644,{oid},{name}',env=env)
+        tree=git('write-tree',env=env).decode().strip()
+        changed=set(git('diff','--name-only',base,tree).decode().splitlines())
+        if not changed or not changed.issubset(files):raise ValueError('Unexpected release changes')
+        commit=git('-c','user.name=wisdomproto','-c','user.email=wisdomproto@users.noreply.github.com','commit-tree',tree,'-p',base,'-m',message).decode().strip()
+        try:
+            git('push',REMOTE,f'{commit}:refs/heads/main')
+            return commit
+        except subprocess.CalledProcessError:
+            if attempt:raise
+            git('fetch','-q','origin','main')
+            latest=git('rev-parse','origin/main').decode().strip()
+            remote_changes=set(git('diff','--name-only',base,latest).decode().splitlines())
+            if latest==base or remote_changes.intersection(files):raise
+            git('merge-base','--is-ancestor',base,latest)
+            base=latest
+            log('Retrying reviewed release on latest main after unrelated changes')
 
 
 def check_pending():
