@@ -1484,17 +1484,17 @@
   "id": "b972c5ab96340c44"
  },
  "소방공무원경력-컴퓨터일반": {
-  "questions": 120,
-  "choices": 480,
-  "images": 69,
+  "questions": 160,
+  "choices": 640,
+  "images": 109,
   "ocr": 67,
   "unread": 2,
-  "linked": 120,
-  "concepts": 119,
-  "cards": 580,
-  "rounds": 3,
-  "drills": 100,
-  "sourceText": 0,
+  "linked": 160,
+  "concepts": 139,
+  "cards": 729,
+  "rounds": 4,
+  "drills": 216,
+  "sourceText": 40,
   "id": "e016d5eef8978b13"
  },
  "소방공무원경력-화학개론": {

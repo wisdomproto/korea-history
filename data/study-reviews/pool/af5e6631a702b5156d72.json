@@ -1,0 +1,4501 @@
+{
+  "stem": "소방공무원경력-컴퓨터일반",
+  "exam": "oe016d5eef820260307",
+  "paper": {
+    "exam_id": "oe016d5eef820260307",
+    "label": "소방공무원경력 컴퓨터일반 (2026-03-07)",
+    "date": "2026-03-07",
+    "url": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+    "question_count": 40,
+    "questions": [
+      {
+        "question_id": "oe016d5eef820260307-1",
+        "number": 1,
+        "text": "캐시메모리에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "캐시메모리에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/1.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "CPU와 주기억장치 사이에 위치한 장치로 데이터 접근 속도를 향상시킨다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "CPU와 주기억장치 간 처리속도의 차이로 인하여 발생하는 병목현상을 해결하기 위해 사용된다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "수준-2(level-2) 캐시메모리가 수준-1(level-1) 캐시메모리보다 CPU에 더 가깝게 있어 접근 속도가 더 빠르다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "CPU가 데이터를 읽을 때, 주기억장치보다 캐시메모리를 먼저 조사하여 원하는 데이터가 있으면 바로 CPU로 전달한다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 옳음. 캐시는 CPU와 주기억장치 사이에서 평균 데이터 접근 시간을 줄인다.\n2. 옳음. CPU와 주기억장치의 속도 차이에 따른 병목현상을 완화한다.\n3. 틀림. L1 캐시가 L2 캐시보다 CPU에 가깝고 일반적으로 접근 속도가 빠르다.\n4. 옳음. 캐시 적중 시 주기억장치에 접근하지 않고 데이터를 제공한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "옳음. 캐시는 CPU와 주기억장치 사이에서 평균 데이터 접근 시간을 줄인다.",
+          "옳음. CPU와 주기억장치의 속도 차이에 따른 병목현상을 완화한다.",
+          "틀림. L1 캐시가 L2 캐시보다 CPU에 가깝고 일반적으로 접근 속도가 빠르다.",
+          "옳음. 캐시 적중 시 주기억장치에 접근하지 않고 데이터를 제공한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-2",
+        "number": 2,
+        "text": "인공지능에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "인공지능에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/2.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "인공신경망은 인간 두뇌의 생물학적 뉴런 작용을 모방하였다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "머신러닝의 학습 방법에는 지도학습, 비지도학습, 강화학습 등이 있다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "지도학습은 보상을 얻기 위한 정책을 다음 행동에 반영시키는 학습 방법이다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "심층신경망은 입력층과 출력층 사이에 여러 개의 은닉층으로 구성된 인공신경망이다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 옳음. 인공신경망은 생물학적 뉴런의 정보 처리 방식에서 착안하였다.\n2. 옳음. 지도학습·비지도학습·강화학습은 대표적인 머신러닝 학습 방식이다.\n3. 틀림. 보상을 바탕으로 행동 정책을 개선하는 방식은 강화학습이다.\n4. 옳음. 심층신경망은 입력층과 출력층 사이에 여러 은닉층을 갖는다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "옳음. 인공신경망은 생물학적 뉴런의 정보 처리 방식에서 착안하였다.",
+          "옳음. 지도학습·비지도학습·강화학습은 대표적인 머신러닝 학습 방식이다.",
+          "틀림. 보상을 바탕으로 행동 정책을 개선하는 방식은 강화학습이다.",
+          "옳음. 심층신경망은 입력층과 출력층 사이에 여러 은닉층을 갖는다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-3",
+        "number": 3,
+        "text": "딥러닝에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "딥러닝에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/3.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "심층신경망을 기반으로 한다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "Tensorflow는 딥러닝을 지원한다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "랜덤 포레스트(random forest)는 인공신경망에 기반한 딥러닝의 한 모델이다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "CNN(Convolutional Neural Network)은 이미지 처리 분야 등에 활용되는 딥러닝 모델이다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 옳음. 딥러닝은 여러 층을 갖는 심층신경망을 기반으로 한다.\n2. 옳음. TensorFlow는 딥러닝 모델의 구축과 학습을 지원한다.\n3. 틀림. 랜덤 포레스트는 여러 결정 트리를 결합하는 앙상블 모델이다.\n4. 옳음. CNN은 합성곱 연산을 이용해 이미지의 특징을 추출하는 데 활용된다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "옳음. 딥러닝은 여러 층을 갖는 심층신경망을 기반으로 한다.",
+          "옳음. TensorFlow는 딥러닝 모델의 구축과 학습을 지원한다.",
+          "틀림. 랜덤 포레스트는 여러 결정 트리를 결합하는 앙상블 모델이다.",
+          "옳음. CNN은 합성곱 연산을 이용해 이미지의 특징을 추출하는 데 활용된다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-4",
+        "number": 4,
+        "text": "다음은 입력 조합에 대응하는 최소항(minterm)을 보여주는 표이다. ㉠∼㉣에 들어갈 부울식으로 옳은 것은?\n\n입력 | 최소항\nA | B | 최소항\n0 | 0 | (㉠)\n0 | 1 | (㉡)\n1 | 0 | (㉢)\n1 | 1 | (㉣)",
+        "originalText": "다음은 입력 조합에 대응하는 최소항(minterm)을 보여주는 표이다. ㉠∼㉣에 들어갈 부울식으로 옳은 것은?\n\n입력 | 최소항\nA | B | 최소항\n0 | 0 | (㉠)\n0 | 1 | (㉡)\n1 | 0 | (㉢)\n1 | 1 | (㉣)",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/4.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "㉠ AB, ㉡ A′B′, ㉢ A′B, ㉣ AB′",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "㉠ AB′, ㉡ AB, ㉢ A′B′, ㉣ A′B",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "㉠ A′B, ㉡ AB′, ㉢ AB, ㉣ A′B′",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "㉠ A′B′, ㉡ A′B, ㉢ AB′, ㉣ AB",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. 틀림. ㉠의 AB는 11에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.\n2. 틀림. ㉠의 AB′는 10에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.\n3. 틀림. ㉠의 A′B는 01에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.\n4. 옳음. ㉠ A′B′, ㉡ A′B, ㉢ AB′, ㉣ AB가 각 입력에서만 1이 된다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "틀림. ㉠의 AB는 11에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.",
+          "틀림. ㉠의 AB′는 10에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.",
+          "틀림. ㉠의 A′B는 01에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.",
+          "옳음. ㉠ A′B′, ㉡ A′B, ㉢ AB′, ㉣ AB가 각 입력에서만 1이 된다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-5",
+        "number": 5,
+        "text": "부호 있는(signed) 2진 정수의 2의 보수 표현법에 대한 설명으로 옳은 것은?",
+        "originalText": "부호 있는(signed) 2진 정수의 2의 보수 표현법에 대한 설명으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/5.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "비트 수가 고정되었을 때 0에 대한 표현이 2가지이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "n비트로 표현할 수 있는 정수의 범위는 −2⁽ⁿ⁻¹⁾ ∼ +2⁽ⁿ⁻¹⁾이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "최상위 비트가 1이면서 양의 값을 가지는 정수가 존재한다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "2진 정수 X에 대한 2의 보수는 X에 대한 1의 보수에 1을 더하여 구할 수 있다.",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. 틀림. 2의 보수에서 0의 표현은 모든 비트가 0인 한 가지뿐이다.\n2. 틀림. n비트의 최댓값은 2^(n−1)−1이므로 제시된 상한보다 1 작다.\n3. 틀림. 2의 보수에서 최상위 비트가 1이면 음수이다.\n4. 옳음. 모든 비트를 반전한 뒤 1을 더하고 고정 비트 폭을 넘는 자리올림을 버린다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "틀림. 2의 보수에서 0의 표현은 모든 비트가 0인 한 가지뿐이다.",
+          "틀림. n비트의 최댓값은 2^(n−1)−1이므로 제시된 상한보다 1 작다.",
+          "틀림. 2의 보수에서 최상위 비트가 1이면 음수이다.",
+          "옳음. 모든 비트를 반전한 뒤 1을 더하고 고정 비트 폭을 넘는 자리올림을 버린다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-6",
+        "number": 6,
+        "text": "여러 개의 입력 신호 중 한 개를 선택하여 출력으로 내보내는 조합논리회로는?",
+        "originalText": "여러 개의 입력 신호 중 한 개를 선택하여 출력으로 내보내는 조합논리회로는?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/6.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "디코더",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "전가산기",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "멀티플렉서",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "디멀티플렉서",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 틀림. 디코더는 입력 코드를 해독하여 대응하는 출력선을 활성화한다.\n2. 틀림. 전가산기는 두 입력 비트와 입력 자리올림을 더하여 합과 출력 자리올림을 구한다.\n3. 옳음. 멀티플렉서는 선택 신호에 따라 여러 입력 중 하나를 출력한다.\n4. 틀림. 디멀티플렉서는 하나의 데이터 입력을 여러 출력 중 선택한 곳으로 전달한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "틀림. 디코더는 입력 코드를 해독하여 대응하는 출력선을 활성화한다.",
+          "틀림. 전가산기는 두 입력 비트와 입력 자리올림을 더하여 합과 출력 자리올림을 구한다.",
+          "옳음. 멀티플렉서는 선택 신호에 따라 여러 입력 중 하나를 출력한다.",
+          "틀림. 디멀티플렉서는 하나의 데이터 입력을 여러 출력 중 선택한 곳으로 전달한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-7",
+        "number": 7,
+        "text": "10진수 132.8125₍₁₀₎를 8진수로 변환한 결과로 옳은 것은?",
+        "originalText": "10진수 132.8125₍₁₀₎를 8진수로 변환한 결과로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/7.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "204.64₍₈₎",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "204.70₍₈₎",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "212.64₍₈₎",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "212.70₍₈₎",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 옳음. 132=2×8²+4이고 0.8125=6/8+4/64이므로 204.64₍₈₎이다.\n2. 틀림. 0.70₍₈₎은 7/8=0.875이다.\n3. 틀림. 212₍₈₎은 128+8+2=138이다.\n4. 틀림. 정수부는 138이고 소수부는 0.875이므로 두 부분 모두 다르다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "옳음. 132=2×8²+4이고 0.8125=6/8+4/64이므로 204.64₍₈₎이다.",
+          "틀림. 0.70₍₈₎은 7/8=0.875이다.",
+          "틀림. 212₍₈₎은 128+8+2=138이다.",
+          "틀림. 정수부는 138이고 소수부는 0.875이므로 두 부분 모두 다르다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-8",
+        "number": 8,
+        "text": "+31.625₍₁₀₎에 대한 IEEE 754 표준의 단일 정밀도(single precision) 표현을 16진수로 나타낸 것은?",
+        "originalText": "+31.625₍₁₀₎에 대한 IEEE 754 표준의 단일 정밀도(single precision) 표현을 16진수로 나타낸 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/8.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "01FB0000₍₁₆₎",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "027D0000₍₁₆₎",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "41FD0000₍₁₆₎",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "427B0000₍₁₆₎",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 틀림. 01FB0000의 저장 지수는 3으로 필요한 131과 다르다.\n2. 틀림. 027D0000의 저장 지수는 4로 지수 편향이 반영되지 않았다.\n3. 옳음. 0 | 10000011 | 11111010000000000000000을 16진수로 묶으면 41FD0000이다.\n4. 틀림. 427B0000의 저장 지수는 132이고 실제 값은 62.75이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "틀림. 01FB0000의 저장 지수는 3으로 필요한 131과 다르다.",
+          "틀림. 027D0000의 저장 지수는 4로 지수 편향이 반영되지 않았다.",
+          "옳음. 0 | 10000011 | 11111010000000000000000을 16진수로 묶으면 41FD0000이다.",
+          "틀림. 427B0000의 저장 지수는 132이고 실제 값은 62.75이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-9",
+        "number": 9,
+        "text": "32비트 메모리 주소를 사용하는 컴퓨터 시스템에 용량이 128 KB이고 블록 크기가 32바이트인 2-way 집합-연관(set-associative) 캐시메모리가 있다. 캐시메모리와 관련하여 메모리 주소는 다음 그림과 같이 세 부분으로 나누어진다. 태그(tag)의 비트 수로 옳은 것은? (단, 1 KB는 1,024바이트이다.)\n\n태그(tag) | 인덱스(index) | 오프셋(offset)",
+        "originalText": "32비트 메모리 주소를 사용하는 컴퓨터 시스템에 용량이 128 KB이고 블록 크기가 32바이트인 2-way 집합-연관(set-associative) 캐시메모리가 있다. 캐시메모리와 관련하여 메모리 주소는 다음 그림과 같이 세 부분으로 나누어진다. 태그(tag)의 비트 수로 옳은 것은? (단, 1 KB는 1,024바이트이다.)\n\n태그(tag) | 인덱스(index) | 오프셋(offset)",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/9.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "14",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "15",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "16",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "17",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 틀림. 태그가 14비트라면 인덱스와 오프셋의 합이 18비트여야 한다.\n2. 틀림. 15비트는 2-way 조건을 반영하지 않고 전체 캐시 라인 수를 집합 수로 사용한 결과이다.\n3. 옳음. 오프셋 5비트, 인덱스 11비트이므로 태그는 32−5−11=16비트이다.\n4. 틀림. 태그가 17비트라면 오프셋 5비트를 제외한 인덱스가 10비트여서 집합 수가 1024개로 줄어든다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "틀림. 태그가 14비트라면 인덱스와 오프셋의 합이 18비트여야 한다.",
+          "틀림. 15비트는 2-way 조건을 반영하지 않고 전체 캐시 라인 수를 집합 수로 사용한 결과이다.",
+          "옳음. 오프셋 5비트, 인덱스 11비트이므로 태그는 32−5−11=16비트이다.",
+          "틀림. 태그가 17비트라면 오프셋 5비트를 제외한 인덱스가 10비트여서 집합 수가 1024개로 줄어든다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-10",
+        "number": 10,
+        "text": "기억장치 계층구조(memory hierarchy)에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "기억장치 계층구조(memory hierarchy)에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/10.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "CPU에 가까울수록 기억장치의 용량이 증가한다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "CPU에 가까울수록 기억장치로의 접근 시간이 빨라진다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "CPU에 가까울수록 기억장치의 비트당 비용이 증가한다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "지역성의 원리(principle of locality)를 이용하여 구축된다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 틀림. 일반적으로 CPU에 가까운 기억장치일수록 용량이 작다.\n2. 옳음. CPU에 가까울수록 일반적으로 접근 시간이 짧아진다.\n3. 옳음. CPU에 가까운 고속 기억장치일수록 일반적으로 비트당 비용이 높다.\n4. 옳음. 기억장치 계층은 시간적 지역성과 공간적 지역성을 이용한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "틀림. 일반적으로 CPU에 가까운 기억장치일수록 용량이 작다.",
+          "옳음. CPU에 가까울수록 일반적으로 접근 시간이 짧아진다.",
+          "옳음. CPU에 가까운 고속 기억장치일수록 일반적으로 비트당 비용이 높다.",
+          "옳음. 기억장치 계층은 시간적 지역성과 공간적 지역성을 이용한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-11",
+        "number": 11,
+        "text": "함수의 매개 변수, 자동 지역 변수 등의 데이터 저장에 사용되며 함수를 호출할수록 커지고 반환할수록 작아지는 프로세스의 메모리 영역으로 옳은 것은?",
+        "originalText": "함수의 매개 변수, 자동 지역 변수 등의 데이터 저장에 사용되며 함수를 호출할수록 커지고 반환할수록 작아지는 프로세스의 메모리 영역으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/11.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "힙(heap) 영역",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "코드(code) 영역",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "스택(stack) 영역",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "데이터(data) 영역",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 힙은 동적으로 할당한 메모리를 관리하며 함수 반환 시 자동으로 회수되는 영역이 아니다.\n2. 코드 영역은 실행할 기계어 명령을 저장한다.\n3. 스택은 함수 호출 시 매개변수와 자동 지역 변수 등을 위한 프레임을 생성하고 반환 시 제거한다. 제공 정답과 일치한다.\n4. 데이터 영역은 주로 전역 변수와 정적 변수를 저장한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "힙은 동적으로 할당한 메모리를 관리하며 함수 반환 시 자동으로 회수되는 영역이 아니다.",
+          "코드 영역은 실행할 기계어 명령을 저장한다.",
+          "스택은 함수 호출 시 매개변수와 자동 지역 변수 등을 위한 프레임을 생성하고 반환 시 제거한다. 제공 정답과 일치한다.",
+          "데이터 영역은 주로 전역 변수와 정적 변수를 저장한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-12",
+        "number": 12,
+        "text": "파이프라인 위험(pipeline hazard)에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "파이프라인 위험(pipeline hazard)에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/12.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "파이프라인 위험으로 인해 파이프라인 지연(stall)이 발생할 수 있다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "분기(branch) 명령어는 제어 위험(control hazard)의 요인이 될 수 있다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "데이터 전방전달(forwarding)을 사용하여 데이터 위험(data hazard)으로 인한 성능 저하를 모두 제거할 수 있다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "서로 다른 명령어가 같은 클록(clock) 사이클에 동일한 하드웨어 자원을 사용하려고 할 때 구조적 위험(structural hazard)이 발생한다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 옳다. 위험이 해소될 때까지 일부 파이프라인 단계가 정지할 수 있다.\n2. 옳다. 분기 결과가 확정되지 않으면 다음에 인출할 명령어를 결정하기 어렵다.\n3. 틀리다. 전방전달을 적용해도 적재 직후의 데이터 의존성 등으로 지연이 남을 수 있다. 제공 정답과 일치한다.\n4. 옳다. 같은 사이클에 여러 명령어가 동시 사용이 불가능한 자원을 요구하면 구조적 위험이 발생한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "옳다. 위험이 해소될 때까지 일부 파이프라인 단계가 정지할 수 있다.",
+          "옳다. 분기 결과가 확정되지 않으면 다음에 인출할 명령어를 결정하기 어렵다.",
+          "틀리다. 전방전달을 적용해도 적재 직후의 데이터 의존성 등으로 지연이 남을 수 있다. 제공 정답과 일치한다.",
+          "옳다. 같은 사이클에 여러 명령어가 동시 사용이 불가능한 자원을 요구하면 구조적 위험이 발생한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-13",
+        "number": 13,
+        "text": "프로그래밍 언어에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "프로그래밍 언어에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/13.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "Python은 인터프리터 방식의 대화형 언어이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "Java의 시초는 가전제품을 제어하기 위한 언어로 개발된 것이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "C는 유닉스 운영체제의 작성을 위한 시스템 프로그래밍 언어로 설계된 것이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "COBOL은 초보자도 쉽게 배울 수 있도록 만들어진 대화형 언어이며, 게임이나 자연어 처리 등 인공지능 분야에 사용된다.",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. 옳다. Python은 인터프리터를 통한 대화형 실행을 지원한다.\n2. 옳다. Java의 전신인 Oak는 가전제품 등 내장형 기기를 대상으로 개발되었다.\n3. 옳다. C는 유닉스 운영체제 구현과 밀접하게 관련된 시스템 프로그래밍 언어이다.\n4. 틀리다. COBOL은 사무·경영 데이터 처리용 언어이다. 초보자 교육용 BASIC과 인공지능 분야의 Lisp 등에 해당하는 특징이 혼재한다. 제공 정답과 일치한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "옳다. Python은 인터프리터를 통한 대화형 실행을 지원한다.",
+          "옳다. Java의 전신인 Oak는 가전제품 등 내장형 기기를 대상으로 개발되었다.",
+          "옳다. C는 유닉스 운영체제 구현과 밀접하게 관련된 시스템 프로그래밍 언어이다.",
+          "틀리다. COBOL은 사무·경영 데이터 처리용 언어이다. 초보자 교육용 BASIC과 인공지능 분야의 Lisp 등에 해당하는 특징이 혼재한다. 제공 정답과 일치한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-14",
+        "number": 14,
+        "text": "다음 C 프로그램의 출력 결과로 옳은 것은?\n\n#include <stdio.h>\nint a = 100;\nvoid function()\n{\n    int a = 200;\n    printf(\"a의 값==>%d\\n\", a);\n}\n\nvoid main()\n{\n    function();\n    printf(\"a의 값==>%d\\n\", a);\n}",
+        "originalText": "다음 C 프로그램의 출력 결과로 옳은 것은?\n\n#include <stdio.h>\nint a = 100;\nvoid function()\n{\n    int a = 200;\n    printf(\"a의 값==>%d\\n\", a);\n}\n\nvoid main()\n{\n    function();\n    printf(\"a의 값==>%d\\n\", a);\n}",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/14.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "a의 값 ==> 100\na의 값 ==> 100",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "a의 값 ==> 100\na의 값 ==> 200",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "a의 값 ==> 200\na의 값 ==> 100",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "a의 값 ==> 200\na의 값 ==> 200",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 첫 출력은 지역 변수의 값인 200이므로 두 번 모두 100이 될 수 없다.\n2. 함수 내부와 main에서 참조하는 변수를 반대로 적용한 결과이다.\n3. function에서 지역 변수 200을 먼저 출력하고 main에서 전역 변수 100을 출력한다. 제공 정답과 일치한다.\n4. 지역 변수의 초기화는 전역 변수의 값을 변경하지 않으므로 두 번째 출력은 100이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "첫 출력은 지역 변수의 값인 200이므로 두 번 모두 100이 될 수 없다.",
+          "함수 내부와 main에서 참조하는 변수를 반대로 적용한 결과이다.",
+          "function에서 지역 변수 200을 먼저 출력하고 main에서 전역 변수 100을 출력한다. 제공 정답과 일치한다.",
+          "지역 변수의 초기화는 전역 변수의 값을 변경하지 않으므로 두 번째 출력은 100이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-15",
+        "number": 15,
+        "text": "다음 C 프로그램의 출력 결과로 옳은 것은?\n\n#include <stdio.h>\nvoid main()\n{\n    int aa[]={3, 4, 5, 6, 7};\n    int count;\n    count = sizeof(aa) / sizeof(int);\n    printf(\"%d\", count);\n}",
+        "originalText": "다음 C 프로그램의 출력 결과로 옳은 것은?\n\n#include <stdio.h>\nvoid main()\n{\n    int aa[]={3, 4, 5, 6, 7};\n    int count;\n    count = sizeof(aa) / sizeof(int);\n    printf(\"%d\", count);\n}",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/15.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "4",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "5",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "6",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "7",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. 4는 마지막 원소의 인덱스이며 배열의 원소 개수가 아니다.\n2. sizeof(aa)는 5×sizeof(int)이므로 나눗셈 결과는 5이다. 제공 정답과 일치한다.\n3. 초기화 목록에는 정수 다섯 개만 있으며 여섯 번째 원소가 추가되지 않는다.\n4. 7은 마지막 원소의 값이며 원소 개수가 아니다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "4는 마지막 원소의 인덱스이며 배열의 원소 개수가 아니다.",
+          "sizeof(aa)는 5×sizeof(int)이므로 나눗셈 결과는 5이다. 제공 정답과 일치한다.",
+          "초기화 목록에는 정수 다섯 개만 있으며 여섯 번째 원소가 추가되지 않는다.",
+          "7은 마지막 원소의 값이며 원소 개수가 아니다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-16",
+        "number": 16,
+        "text": "CPU 스케줄링에서 디스패치(dispatch)에 대한 설명으로 옳은 것은?",
+        "originalText": "CPU 스케줄링에서 디스패치(dispatch)에 대한 설명으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/16.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "메모리에 적재되어 프로세스 제어 블록(PCB)을 할당받은 상태이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "준비 상태의 프로세스가 스케줄링되어 CPU를 점유하는 실행 상태로 전환되는 것이다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "CPU가 프로그램을 수행하는 동안 컴퓨터 시스템의 내부나 외부에서 발생하는 예기치 못한 사건이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "CPU의 지정된 할당 시간을 모두 사용한 프로세스가 다른 프로세스를 위해 다시 준비 완료 상태로 되돌아가는 것이다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. PCB 할당과 메모리 적재는 프로세스 생성·수용 과정에 관련되며 CPU 할당 자체를 뜻하지 않는다.\n2. 준비 상태에서 선택된 프로세스가 CPU를 받아 실행 상태로 전환된다. 제공 정답과 일치한다.\n3. 실행 도중 발생하여 별도의 처리를 요구하는 사건은 인터럽트에 해당한다.\n4. 할당 시간 만료로 실행 상태에서 준비 상태로 돌아가는 것은 선점에 해당한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "PCB 할당과 메모리 적재는 프로세스 생성·수용 과정에 관련되며 CPU 할당 자체를 뜻하지 않는다.",
+          "준비 상태에서 선택된 프로세스가 CPU를 받아 실행 상태로 전환된다. 제공 정답과 일치한다.",
+          "실행 도중 발생하여 별도의 처리를 요구하는 사건은 인터럽트에 해당한다.",
+          "할당 시간 만료로 실행 상태에서 준비 상태로 돌아가는 것은 선점에 해당한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-17",
+        "number": 17,
+        "text": "다음 표는 단일 CPU에 진입한 프로세스의 도착 시간과 처리하는 데 필요한 실행 시간을 나타낸 것이다. 규정 시간량이 10인 라운드 로빈 알고리즘으로 스케줄링할 때, 평균 대기 시간으로 옳은 것은? (단, 프로세스간 문맥교환에 따른 오버헤드는 무시하며, 주어진 5개의 프로세스 외에 처리할 다른 프로세스는 없다고 가정한다.)\n\n프로세스 | 도착 시간 | 실행 시간\nP₁ | 0 | 10\nP₂ | 1 | 20\nP₃ | 2 | 6\nP₄ | 3 | 4\nP₅ | 4 | 14",
+        "originalText": "다음 표는 단일 CPU에 진입한 프로세스의 도착 시간과 처리하는 데 필요한 실행 시간을 나타낸 것이다. 규정 시간량이 10인 라운드 로빈 알고리즘으로 스케줄링할 때, 평균 대기 시간으로 옳은 것은? (단, 프로세스간 문맥교환에 따른 오버헤드는 무시하며, 주어진 5개의 프로세스 외에 처리할 다른 프로세스는 없다고 가정한다.)\n\n프로세스 | 도착 시간 | 실행 시간\nP₁ | 0 | 10\nP₂ | 1 | 20\nP₃ | 2 | 6\nP₄ | 3 | 4\nP₅ | 4 | 14",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/17.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "17.6",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "21.2",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "26.5",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "35.3",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. 17.6은 총 대기 시간 88에 해당하므로 실제 합계 106과 다르다.\n2. 각 대기 시간은 0, 29, 18, 23, 36이고 평균은 106÷5=21.2이다. 제공 정답과 일치한다.\n3. 26.5는 총 대기 시간 106을 4로 나눈 값이다. 대기 시간이 0인 프로세스도 평균에 포함한다.\n4. 35.3은 전체 다섯 프로세스의 대기 시간 합계를 5로 나눈 결과와 다르다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "17.6은 총 대기 시간 88에 해당하므로 실제 합계 106과 다르다.",
+          "각 대기 시간은 0, 29, 18, 23, 36이고 평균은 106÷5=21.2이다. 제공 정답과 일치한다.",
+          "26.5는 총 대기 시간 106을 4로 나눈 값이다. 대기 시간이 0인 프로세스도 평균에 포함한다.",
+          "35.3은 전체 다섯 프로세스의 대기 시간 합계를 5로 나눈 결과와 다르다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-18",
+        "number": 18,
+        "text": "다음과 같은 특징을 갖는 메모리 할당 방법으로 옳은 것은?\n\n• 외부 단편화 발생\n• 비연속 메모리 할당 방법\n• 메모리를 크기를 동적으로 분할\n• 메모리를 프로세스 관점에서 지원하는 관리 방법",
+        "originalText": "다음과 같은 특징을 갖는 메모리 할당 방법으로 옳은 것은?\n\n• 외부 단편화 발생\n• 비연속 메모리 할당 방법\n• 메모리를 크기를 동적으로 분할\n• 메모리를 프로세스 관점에서 지원하는 관리 방법",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/18.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "페이징",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "스와핑",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "요구 페이징",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "세그멘테이션",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. 페이징은 고정 크기의 페이지와 프레임을 사용하며 내부 단편화가 발생할 수 있다.\n2. 스와핑은 프로세스 등을 주기억장치와 보조기억장치 사이에서 이동시키는 기법이다.\n3. 요구 페이징은 필요한 시점에 페이지를 적재하는 방식이며 고정 크기 페이지를 사용한다.\n4. 세그멘테이션은 프로세스를 가변 크기의 논리적 단위로 나누어 비연속 배치하며 외부 단편화가 발생할 수 있다. 제공 정답과 일치한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "페이징은 고정 크기의 페이지와 프레임을 사용하며 내부 단편화가 발생할 수 있다.",
+          "스와핑은 프로세스 등을 주기억장치와 보조기억장치 사이에서 이동시키는 기법이다.",
+          "요구 페이징은 필요한 시점에 페이지를 적재하는 방식이며 고정 크기 페이지를 사용한다.",
+          "세그멘테이션은 프로세스를 가변 크기의 논리적 단위로 나누어 비연속 배치하며 외부 단편화가 발생할 수 있다. 제공 정답과 일치한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-19",
+        "number": 19,
+        "text": "CPU를 거치지 않고 입출력 장치와 메모리 간에 데이터를 전송하는 입출력 방법으로 옳은 것은?",
+        "originalText": "CPU를 거치지 않고 입출력 장치와 메모리 간에 데이터를 전송하는 입출력 방법으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/19.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "폴링(polling)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "DMA(Direct Memory Access)",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "프로그램 입출력(programmed I/O)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "인터럽트 기반 입출력(interrupt driven I/O)",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. 폴링은 CPU가 장치의 상태를 반복적으로 확인하는 방식으로 데이터 직접 전송을 뜻하지 않는다.\n2. DMA는 CPU가 전송 조건을 설정한 뒤 DMA 제어기가 장치와 메모리 사이의 데이터 전송을 담당한다. 제공 정답과 일치한다.\n3. 프로그램 입출력에서는 CPU가 명령을 실행하여 데이터를 직접 이동한다.\n4. 인터럽트 기반 입출력은 장치가 처리 필요성을 CPU에 알리는 방식이다. 인터럽트만으로 CPU의 데이터 이동 관여가 없어지는 것은 아니다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "폴링은 CPU가 장치의 상태를 반복적으로 확인하는 방식으로 데이터 직접 전송을 뜻하지 않는다.",
+          "DMA는 CPU가 전송 조건을 설정한 뒤 DMA 제어기가 장치와 메모리 사이의 데이터 전송을 담당한다. 제공 정답과 일치한다.",
+          "프로그램 입출력에서는 CPU가 명령을 실행하여 데이터를 직접 이동한다.",
+          "인터럽트 기반 입출력은 장치가 처리 필요성을 CPU에 알리는 방식이다. 인터럽트만으로 CPU의 데이터 이동 관여가 없어지는 것은 아니다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-20",
+        "number": 20,
+        "text": "다음 알고리즘의 시간복잡도를 빅오(O) 표기법으로 표현한 것은? (단, n > 0)\n\nvoid complexity(int n) {\n    int i, j, count = 0;\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++)\n            printf(\" %d\", ++count);\n        printf (\"\\n\");\n    }\n}",
+        "originalText": "다음 알고리즘의 시간복잡도를 빅오(O) 표기법으로 표현한 것은? (단, n > 0)\n\nvoid complexity(int n) {\n    int i, j, count = 0;\n    for (i = 1; i <= n; i++) {\n        for (j = 1; j <= i; j++)\n            printf(\" %d\", ++count);\n        printf (\"\\n\");\n    }\n}",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/20.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "O(n)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "O(n²)",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "O(log₂n)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "O(nlog₂n)",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. O(n)은 바깥 반복이나 줄바꿈 횟수만 반영하며 누적된 안쪽 반복을 설명하지 못한다.\n2. 안쪽 출력 횟수는 1+2+⋯+n=n(n+1)/2이므로 시간복잡도는 O(n²)이다. 제공 정답과 일치한다.\n3. 반복 변수가 1씩 증가하며 탐색 범위를 일정 비율로 줄이는 구조가 아니므로 로그 시간이 아니다.\n4. 안쪽 반복의 평균 횟수는 (n+1)/2로 선형 증가하므로 전체 수행량은 nlog₂n보다 빠르게 증가한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "O(n)은 바깥 반복이나 줄바꿈 횟수만 반영하며 누적된 안쪽 반복을 설명하지 못한다.",
+          "안쪽 출력 횟수는 1+2+⋯+n=n(n+1)/2이므로 시간복잡도는 O(n²)이다. 제공 정답과 일치한다.",
+          "반복 변수가 1씩 증가하며 탐색 범위를 일정 비율로 줄이는 구조가 아니므로 로그 시간이 아니다.",
+          "안쪽 반복의 평균 횟수는 (n+1)/2로 선형 증가하므로 전체 수행량은 nlog₂n보다 빠르게 증가한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-21",
+        "number": 21,
+        "text": "다음 이진 트리를 중위 순회(inorder traversal)할 때 마지막 방문 노드로 옳은 것은?\n\n[이진 트리 그림] 루트 노드는 A이다. A의 왼쪽 자식은 B, 오른쪽 자식은 C이다. B의 왼쪽 자식은 D, 오른쪽 자식은 E이다. C의 왼쪽 자식은 F이고 오른쪽 자식은 없다. D의 왼쪽 자식은 G이고 오른쪽 자식은 없다. F의 왼쪽 자식은 H, 오른쪽 자식은 I이다. E, G, H, I는 단말 노드이다.",
+        "originalText": "다음 이진 트리를 중위 순회(inorder traversal)할 때 마지막 방문 노드로 옳은 것은?\n\n[이진 트리 그림] 루트 노드는 A이다. A의 왼쪽 자식은 B, 오른쪽 자식은 C이다. B의 왼쪽 자식은 D, 오른쪽 자식은 E이다. C의 왼쪽 자식은 F이고 오른쪽 자식은 없다. D의 왼쪽 자식은 G이고 오른쪽 자식은 없다. F의 왼쪽 자식은 H, 오른쪽 자식은 I이다. E, G, H, I는 단말 노드이다.",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/21.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "C",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "E",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "G",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "I",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. C는 오른쪽 자식이 없어 왼쪽 서브트리 방문 후 마지막으로 방문한다.\n2. E는 A의 왼쪽 서브트리에서 마지막으로 방문하며 A보다 앞선다.\n3. G는 가장 왼쪽에 있어 처음 방문한다.\n4. I는 F의 오른쪽 자식으로 C보다 먼저 방문한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "C는 오른쪽 자식이 없어 왼쪽 서브트리 방문 후 마지막으로 방문한다.",
+          "E는 A의 왼쪽 서브트리에서 마지막으로 방문하며 A보다 앞선다.",
+          "G는 가장 왼쪽에 있어 처음 방문한다.",
+          "I는 F의 오른쪽 자식으로 C보다 먼저 방문한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-22",
+        "number": 22,
+        "text": "최소 힙(min heap)에 해당하는 것은?",
+        "originalText": "최소 힙(min heap)에 해당하는 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/22.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "[이진 트리] 루트는 1이다. 1의 왼쪽·오른쪽 자식은 각각 2, 3이다. 2의 왼쪽·오른쪽 자식은 각각 6, 9이고, 3의 왼쪽·오른쪽 자식은 각각 5, 7이다. 6의 왼쪽·오른쪽 자식은 각각 10, 12이다. 9는 왼쪽 자식 13만 있고, 5는 왼쪽 자식 8만 있다. 나머지 노드는 자식이 없다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "[이진 트리] 루트는 2이다. 2의 왼쪽·오른쪽 자식은 각각 6, 10이다. 6의 왼쪽·오른쪽 자식은 각각 8, 12이고, 10의 왼쪽·오른쪽 자식은 각각 14, 16이다. 8의 왼쪽·오른쪽 자식은 각각 9, 11이고, 12의 왼쪽·오른쪽 자식은 각각 13, 15이다. 14는 오른쪽 자식 17만 있다. 나머지 노드는 자식이 없다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "[이진 트리] 루트는 1이다. 1의 왼쪽·오른쪽 자식은 각각 2, 3이다. 2의 왼쪽·오른쪽 자식은 각각 6, 9이고, 3의 왼쪽·오른쪽 자식은 각각 5, 13이다. 6의 왼쪽·오른쪽 자식은 각각 7, 8이고, 9의 왼쪽·오른쪽 자식은 각각 11, 12이다. 5는 왼쪽 자식 4만 있다. 나머지 노드는 자식이 없다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "[이진 트리] 루트는 3이다. 3의 왼쪽·오른쪽 자식은 각각 5, 10이다. 5의 왼쪽·오른쪽 자식은 각각 13, 7이고, 10의 왼쪽·오른쪽 자식은 각각 15, 11이다. 13의 왼쪽·오른쪽 자식은 각각 19, 21이고, 7의 왼쪽·오른쪽 자식은 각각 9, 8이며, 15의 왼쪽·오른쪽 자식은 각각 18, 16이다. 나머지 노드는 자식이 없다.",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. 9의 오른쪽 자리가 비어 있는데 5의 왼쪽에 8이 있어 완전 이진 트리가 아니다.\n2. 14의 왼쪽 자식 없이 오른쪽 자식 17만 있어 완전 이진 트리가 아니다.\n3. 부모 5가 왼쪽 자식 4보다 커서 최소 힙의 대소 관계를 위반한다.\n4. 마지막 레벨이 왼쪽부터 빈자리 없이 채워져 있고 모든 부모 값이 자식 값보다 작다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "9의 오른쪽 자리가 비어 있는데 5의 왼쪽에 8이 있어 완전 이진 트리가 아니다.",
+          "14의 왼쪽 자식 없이 오른쪽 자식 17만 있어 완전 이진 트리가 아니다.",
+          "부모 5가 왼쪽 자식 4보다 커서 최소 힙의 대소 관계를 위반한다.",
+          "마지막 레벨이 왼쪽부터 빈자리 없이 채워져 있고 모든 부모 값이 자식 값보다 작다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-23",
+        "number": 23,
+        "text": "다음과 같이 선언된 배열을 행 우선(row major) 순서로 저장하는 경우 원소 arr[3][3]의 주소로 옳은 것은? (단, char의 크기는 1바이트이고, 배열 arr의 시작 주소는 3,000이라고 가정한다.)\n\nchar arr[20][15];",
+        "originalText": "다음과 같이 선언된 배열을 행 우선(row major) 순서로 저장하는 경우 원소 arr[3][3]의 주소로 옳은 것은? (단, char의 크기는 1바이트이고, 배열 arr의 시작 주소는 3,000이라고 가정한다.)\n\nchar arr[20][15];",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/23.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "3,048",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "3,096",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "3,192",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "3,384",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 시작 주소 3,000에 48을 더하면 3,048이다.\n2. 오프셋 96은 원소 크기를 2바이트로 계산한 값이다.\n3. 오프셋 192는 원소 크기를 4바이트로 계산한 값이다.\n4. 오프셋 384는 원소 크기를 8바이트로 계산한 값이며 전체 배열 크기 300바이트도 초과한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "시작 주소 3,000에 48을 더하면 3,048이다.",
+          "오프셋 96은 원소 크기를 2바이트로 계산한 값이다.",
+          "오프셋 192는 원소 크기를 4바이트로 계산한 값이다.",
+          "오프셋 384는 원소 크기를 8바이트로 계산한 값이며 전체 배열 크기 300바이트도 초과한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-24",
+        "number": 24,
+        "text": "다음 그래프의 정점 A에서부터 시작하여 너비우선탐색을 수행할 때, 방문 순서로 옳은 것은? (단, 방문하지 않은 인접 정점이 2개 이상인 경우 알파벳 오름차순으로 방문한다.)\n[그래프] 무방향 그래프로, 정점은 A, B, C, D, E, F, G, H, I이며, 간선은 A－B, A－E, B－C, B－D, C－D, C－F, D－H, E－H, F－G, H－I이다.",
+        "originalText": "다음 그래프의 정점 A에서부터 시작하여 너비우선탐색을 수행할 때, 방문 순서로 옳은 것은? (단, 방문하지 않은 인접 정점이 2개 이상인 경우 알파벳 오름차순으로 방문한다.)\n[그래프] 무방향 그래프로, 정점은 A, B, C, D, E, F, G, H, I이며, 간선은 A－B, A－E, B－C, B－D, C－D, C－F, D－H, E－H, F－G, H－I이다.",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/24.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "A → B → C → D → E → F → G → H → I",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "A → B → C → D → H → E → I → F → G",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "A → B → E → C → D → F → G → H → I",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "A → B → E → C → D → H → F → I → G",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. 거리 1인 E보다 거리 2인 C와 D를 먼저 방문하여 너비 우선 순서를 위반한다.\n2. E를 뒤로 미루고 B에서 C와 D를 거쳐 H까지 진행하는 순서는 깊이 우선 탐색에 해당한다.\n3. E에서 발견한 H가 C에서 발견한 F보다 먼저 큐에 들어가므로 F와 G를 H보다 먼저 방문할 수 없다.\n4. B와 E를 차례로 처리하여 C·D·H를 발견하고 이후 F·I·G를 순서대로 방문한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "거리 1인 E보다 거리 2인 C와 D를 먼저 방문하여 너비 우선 순서를 위반한다.",
+          "E를 뒤로 미루고 B에서 C와 D를 거쳐 H까지 진행하는 순서는 깊이 우선 탐색에 해당한다.",
+          "E에서 발견한 H가 C에서 발견한 F보다 먼저 큐에 들어가므로 F와 G를 H보다 먼저 방문할 수 없다.",
+          "B와 E를 차례로 처리하여 C·D·H를 발견하고 이후 F·I·G를 순서대로 방문한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-25",
+        "number": 25,
+        "text": "DIKW 계층 구조에서 관찰 또는 측정으로 수집된 사실이나 값을 지칭하는 용어는?",
+        "originalText": "DIKW 계층 구조에서 관찰 또는 측정으로 수집된 사실이나 값을 지칭하는 용어는?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/25.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "데이터(data)",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "지혜(wisdom)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "지식(knowledge)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "정보(information)",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 데이터는 관찰이나 측정으로 수집한 원시 사실과 값이다.\n2. 지혜는 지식을 활용하여 상황에 적합한 판단을 내리는 단계이다.\n3. 지식은 정보에서 관계와 규칙을 파악하여 이해하고 활용하는 단계이다.\n4. 정보는 데이터를 가공하고 맥락을 부여하여 의미를 갖게 한 것이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "데이터는 관찰이나 측정으로 수집한 원시 사실과 값이다.",
+          "지혜는 지식을 활용하여 상황에 적합한 판단을 내리는 단계이다.",
+          "지식은 정보에서 관계와 규칙을 파악하여 이해하고 활용하는 단계이다.",
+          "정보는 데이터를 가공하고 맥락을 부여하여 의미를 갖게 한 것이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-26",
+        "number": 26,
+        "text": "관계 데이터 모델에서 릴레이션의 특징으로 옳지 않은 것은?",
+        "originalText": "관계 데이터 모델에서 릴레이션의 특징으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/26.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "속성 값으로 다중 값을 허용할 수 있다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "하나의 릴레이션에는 동일한 튜플(tuple)이 존재할 수 없다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "하나의 릴레이션에서 속성 사이의 순서는 바뀌어도 상관없다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "하나의 릴레이션에서 튜플 사이의 순서는 바뀌어도 상관없다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 각 속성 값은 원자값이어야 하므로 한 칸에 여러 값을 허용한다는 설명은 틀리다.\n2. 릴레이션은 튜플의 집합이므로 완전히 동일한 튜플이 중복될 수 없다.\n3. 속성은 이름으로 식별하므로 열의 순서가 바뀌어도 논리적 의미가 같다.\n4. 튜플의 집합에는 순서가 없으므로 행의 순서가 바뀌어도 같은 릴레이션이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "각 속성 값은 원자값이어야 하므로 한 칸에 여러 값을 허용한다는 설명은 틀리다.",
+          "릴레이션은 튜플의 집합이므로 완전히 동일한 튜플이 중복될 수 없다.",
+          "속성은 이름으로 식별하므로 열의 순서가 바뀌어도 논리적 의미가 같다.",
+          "튜플의 집합에는 순서가 없으므로 행의 순서가 바뀌어도 같은 릴레이션이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-27",
+        "number": 27,
+        "text": "데이터 관리를 위한 파일 시스템의 문제점으로 옳지 않은 것은?",
+        "originalText": "데이터 관리를 위한 파일 시스템의 문제점으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/27.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "응용 프로그램을 개발하기가 쉽지 않다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "응용 프로그램이 데이터 파일에 종속적이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "같은 내용의 데이터는 단일 파일에만 저장해야 한다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "데이터 파일에 대한 동시 공유, 보안, 회복 기능이 부족하다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. 응용 프로그램마다 파일 처리와 데이터 관리 기능을 직접 구현해야 하므로 개발 부담이 크다.\n2. 파일 구조나 형식의 변경이 응용 프로그램 수정으로 이어지는 데이터 종속성이 있다.\n3. 동일한 데이터를 여러 파일에 중복 저장할 수 있으며 이러한 중복이 오히려 대표적인 문제점이다.\n4. 전통적인 파일 처리 방식은 DBMS에 비해 통합적인 동시성 제어, 보안 및 장애 회복 기능이 부족하다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "응용 프로그램마다 파일 처리와 데이터 관리 기능을 직접 구현해야 하므로 개발 부담이 크다.",
+          "파일 구조나 형식의 변경이 응용 프로그램 수정으로 이어지는 데이터 종속성이 있다.",
+          "동일한 데이터를 여러 파일에 중복 저장할 수 있으며 이러한 중복이 오히려 대표적인 문제점이다.",
+          "전통적인 파일 처리 방식은 DBMS에 비해 통합적인 동시성 제어, 보안 및 장애 회복 기능이 부족하다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-28",
+        "number": 28,
+        "text": "음성 데이터의 주파수를 4 kHz 이내로 제한하여 이를 Nyquist 대역폭에 따라 디지털로 변조하여 전송하고자 한다. 각 샘플(sample)을 4비트로 표현한다면, 최대 전송률로 옳은 것은?",
+        "originalText": "음성 데이터의 주파수를 4 kHz 이내로 제한하여 이를 Nyquist 대역폭에 따라 디지털로 변조하여 전송하고자 한다. 각 샘플(sample)을 4비트로 표현한다면, 최대 전송률로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/28.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "32 kbps",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "64 kbps",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "128 kbps",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "256 kbps",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 8,000표본/초에 표본당 4비트를 곱하면 32,000bps인 32kbps이다.\n2. 64kbps는 해당 표본화율에서 표본당 8비트를 사용할 때의 값이다.\n3. 128kbps는 해당 표본화율에서 표본당 16비트를 사용할 때의 값이다.\n4. 256kbps는 해당 표본화율에서 표본당 32비트를 사용할 때의 값이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "8,000표본/초에 표본당 4비트를 곱하면 32,000bps인 32kbps이다.",
+          "64kbps는 해당 표본화율에서 표본당 8비트를 사용할 때의 값이다.",
+          "128kbps는 해당 표본화율에서 표본당 16비트를 사용할 때의 값이다.",
+          "256kbps는 해당 표본화율에서 표본당 32비트를 사용할 때의 값이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-29",
+        "number": 29,
+        "text": "OSI 참조 모델의 전송 계층(transport layer) 프로토콜로 옳은 것은?",
+        "originalText": "OSI 참조 모델의 전송 계층(transport layer) 프로토콜로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/29.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "ARP",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "UDP",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "HDLC",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "HTTP",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. ARP는 같은 링크에서 IPv4 주소에 대응하는 MAC 주소를 알아내는 주소 해석 프로토콜이다.\n2. UDP는 비연결형 데이터그램을 제공하는 전송 계층 프로토콜이다.\n3. HDLC는 프레임 단위 통신을 제어하는 데이터 링크 계층 프로토콜이다.\n4. HTTP는 웹 자원의 요청과 응답을 처리하는 응용 계층 프로토콜이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "ARP는 같은 링크에서 IPv4 주소에 대응하는 MAC 주소를 알아내는 주소 해석 프로토콜이다.",
+          "UDP는 비연결형 데이터그램을 제공하는 전송 계층 프로토콜이다.",
+          "HDLC는 프레임 단위 통신을 제어하는 데이터 링크 계층 프로토콜이다.",
+          "HTTP는 웹 자원의 요청과 응답을 처리하는 응용 계층 프로토콜이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-30",
+        "number": 30,
+        "text": "다음에서 ㉠～㉢에 해당하는 내용으로 모두 옳은 것은?\n㉠\n• 데이터 링크 계층에서 생성된다.\n• LAN 내의 수신자와 송신자를 특정할 수 있다.\n• 네트워크 인터페이스마다 부여되는 48비트 길이의 주소이다.\n㉡\n• 네트워크 계층에서 생성된다.\n• 인터넷에 연결된 기기를 식별할 수 있는 정보이다.\n• 32비트로 표현되며, 8비트씩 구분하여 0～255 범위 안에 있는 네 개의 10진수로 표기되기도 한다.\n㉢\n• 전송 계층에서 생성된다.\n• 프로세스를 식별하기 위한 정보이다.\n• 0～65,535의 범위를 가지는 16비트로 표현되는 정수이다.\n[선지 표 머리글] ㉠ | ㉡ | ㉢",
+        "originalText": "다음에서 ㉠～㉢에 해당하는 내용으로 모두 옳은 것은?\n㉠\n• 데이터 링크 계층에서 생성된다.\n• LAN 내의 수신자와 송신자를 특정할 수 있다.\n• 네트워크 인터페이스마다 부여되는 48비트 길이의 주소이다.\n㉡\n• 네트워크 계층에서 생성된다.\n• 인터넷에 연결된 기기를 식별할 수 있는 정보이다.\n• 32비트로 표현되며, 8비트씩 구분하여 0～255 범위 안에 있는 네 개의 10진수로 표기되기도 한다.\n㉢\n• 전송 계층에서 생성된다.\n• 프로세스를 식별하기 위한 정보이다.\n• 0～65,535의 범위를 가지는 16비트로 표현되는 정수이다.\n[선지 표 머리글] ㉠ | ㉡ | ㉢",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/30.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "Port 번호 | IPv4 주소 | MAC 주소",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "MAC 주소 | Port 번호 | IPv4 주소",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "MAC 주소 | IPv4 주소 | Port 번호",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "Port 번호 | MAC 주소 | IPv4 주소",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 3,
+        "acceptedAnswers": [
+          3
+        ],
+        "answer_rate": null,
+        "explanation": "1. ㉡만 맞고 ㉠의 48비트 링크 주소와 ㉢의 16비트 포트 번호가 뒤바뀌었다.\n2. ㉠만 맞고 ㉡의 32비트 IPv4 주소와 ㉢의 포트 번호가 뒤바뀌었다.\n3. MAC 주소, IPv4 주소, 포트 번호가 각각 데이터 링크, 네트워크, 전송 계층의 설명과 모두 일치한다.\n4. ㉠·㉡·㉢에 배정한 식별자의 계층과 비트 길이가 모두 일치하지 않는다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "㉡만 맞고 ㉠의 48비트 링크 주소와 ㉢의 16비트 포트 번호가 뒤바뀌었다.",
+          "㉠만 맞고 ㉡의 32비트 IPv4 주소와 ㉢의 포트 번호가 뒤바뀌었다.",
+          "MAC 주소, IPv4 주소, 포트 번호가 각각 데이터 링크, 네트워크, 전송 계층의 설명과 모두 일치한다.",
+          "㉠·㉡·㉢에 배정한 식별자의 계층과 비트 길이가 모두 일치하지 않는다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-31",
+        "number": 31,
+        "text": "주로 2.4 GHz, 5 GHz 등의 대역을 사용하며, 버전에 따라 사용되는 주파수뿐만 아니라 전송 속도, 대역폭, 전송 가능한 거리, 변조 방식 등이 달라지는 대표적인 무선랜 표준으로 옳은 것은?",
+        "originalText": "주로 2.4 GHz, 5 GHz 등의 대역을 사용하며, 버전에 따라 사용되는 주파수뿐만 아니라 전송 속도, 대역폭, 전송 가능한 거리, 변조 방식 등이 달라지는 대표적인 무선랜 표준으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/31.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "IEEE 802.3",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "IEEE 802.4",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "IEEE 802.5",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "IEEE 802.11",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. IEEE 802.3은 이더넷 표준이다.\n2. IEEE 802.4는 토큰 버스 표준이다.\n3. IEEE 802.5는 토큰 링 표준이다.\n4. IEEE 802.11은 무선 LAN 표준으로 버전별로 주파수 대역과 전송 특성이 달라진다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "IEEE 802.3은 이더넷 표준이다.",
+          "IEEE 802.4는 토큰 버스 표준이다.",
+          "IEEE 802.5는 토큰 링 표준이다.",
+          "IEEE 802.11은 무선 LAN 표준으로 버전별로 주파수 대역과 전송 특성이 달라진다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-32",
+        "number": 32,
+        "text": "QAM(Quadrature Amplitude Modulation)에서 변조되는 두 가지 특성으로 옳은 것은?",
+        "originalText": "QAM(Quadrature Amplitude Modulation)에서 변조되는 두 가지 특성으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/32.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "위상－진폭",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "진폭－주파수",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "주파수－위상",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "대역폭－주파수",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 직교하는 두 반송파의 진폭을 조절하여 합성 신호의 위상과 진폭을 변화시킨다.\n2. 진폭은 해당하지만 주파수는 QAM의 정보 표현 특성이 아니다.\n3. 위상은 해당하지만 주파수 대신 진폭이 포함되어야 한다.\n4. 대역폭은 신호가 차지하는 주파수 범위이며 두 항목 모두 QAM의 변조 특성 조합과 다르다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "직교하는 두 반송파의 진폭을 조절하여 합성 신호의 위상과 진폭을 변화시킨다.",
+          "진폭은 해당하지만 주파수는 QAM의 정보 표현 특성이 아니다.",
+          "위상은 해당하지만 주파수 대신 진폭이 포함되어야 한다.",
+          "대역폭은 신호가 차지하는 주파수 범위이며 두 항목 모두 QAM의 변조 특성 조합과 다르다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-33",
+        "number": 33,
+        "text": "파이프라이닝 기법을 활용하여 여러 세그먼트를 전송하고, 도중에 잘못 전송된 세그먼트가 발생하면 해당 세그먼트부터 전부 다시 전송하는 ARQ 방식으로 옳은 것은?",
+        "originalText": "파이프라이닝 기법을 활용하여 여러 세그먼트를 전송하고, 도중에 잘못 전송된 세그먼트가 발생하면 해당 세그먼트부터 전부 다시 전송하는 ARQ 방식으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/33.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "Go back N",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "Stop and Wait",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "Fast Recovery",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "Selective Repeat",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. Go-Back-N은 오류가 발생한 전송 단위부터 이후의 미확인 전송 단위까지 다시 보낸다.\n2. Stop-and-Wait는 한 단위를 보내고 확인 응답을 기다리므로 파이프라이닝 조건에 맞지 않는다.\n3. Fast Recovery는 TCP의 손실 발생 후 혼잡 제어 절차이다.\n4. Selective Repeat는 손실되거나 오류가 발생한 전송 단위만 선택적으로 재전송한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "Go-Back-N은 오류가 발생한 전송 단위부터 이후의 미확인 전송 단위까지 다시 보낸다.",
+          "Stop-and-Wait는 한 단위를 보내고 확인 응답을 기다리므로 파이프라이닝 조건에 맞지 않는다.",
+          "Fast Recovery는 TCP의 손실 발생 후 혼잡 제어 절차이다.",
+          "Selective Repeat는 손실되거나 오류가 발생한 전송 단위만 선택적으로 재전송한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-34",
+        "number": 34,
+        "text": "리눅스에서 로그인 계정 이름, 로그인한 환경, 로그인한 디바이스, 로그인한 셸(shell)의 프로세스 ID 등을 기록하는 로그로 옳은 것은?",
+        "originalText": "리눅스에서 로그인 계정 이름, 로그인한 환경, 로그인한 디바이스, 로그인한 셸(shell)의 프로세스 ID 등을 기록하는 로그로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/34.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "utmp",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "syslog",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "secure",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "history",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. utmp는 현재 로그인한 사용자와 세션에 관한 구조화된 정보를 기록한다.\n2. syslog는 시스템과 응용 프로그램의 다양한 이벤트를 처리하는 범용 로그 체계이다.\n3. secure는 일부 리눅스 배포판에서 인증 및 보안 관련 사건을 기록하는 로그이다.\n4. history는 셸에서 실행한 명령 이력을 확인하는 기능이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "utmp는 현재 로그인한 사용자와 세션에 관한 구조화된 정보를 기록한다.",
+          "syslog는 시스템과 응용 프로그램의 다양한 이벤트를 처리하는 범용 로그 체계이다.",
+          "secure는 일부 리눅스 배포판에서 인증 및 보안 관련 사건을 기록하는 로그이다.",
+          "history는 셸에서 실행한 명령 이력을 확인하는 기능이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-35",
+        "number": 35,
+        "text": "다음에서 설명하는 HTTP Request 메서드(method)로 옳은 것은?\n메시지에 포함된 데이터를 지정한 URI(Uniform Resource Identifier) 장소에 해당 URI를 이름으로 하여 저장한다.",
+        "originalText": "다음에서 설명하는 HTTP Request 메서드(method)로 옳은 것은?\n메시지에 포함된 데이터를 지정한 URI(Uniform Resource Identifier) 장소에 해당 URI를 이름으로 하여 저장한다.",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/35.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "GET",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "PUT",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "DELETE",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "TRACE",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. GET은 대상 자원의 표현을 조회한다.\n2. PUT은 지정한 URI의 자원을 요청 본문에 따라 생성하거나 대체한다.\n3. DELETE는 대상 URI와 현재 자원 사이의 연결 제거를 요청한다.\n4. TRACE는 진단을 위해 수신한 요청 메시지를 되돌려 받는 메서드이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "GET은 대상 자원의 표현을 조회한다.",
+          "PUT은 지정한 URI의 자원을 요청 본문에 따라 생성하거나 대체한다.",
+          "DELETE는 대상 URI와 현재 자원 사이의 연결 제거를 요청한다.",
+          "TRACE는 진단을 위해 수신한 요청 메시지를 되돌려 받는 메서드이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-36",
+        "number": 36,
+        "text": "인터넷을 이용한 공격 유형 중 사용자가 자신의 브라우저에서 정확한 웹페이지 주소를 입력해도 가짜 웹페이지에 접속하게 하여 개인 정보를 훔치는 공격 방법으로 옳은 것은?",
+        "originalText": "인터넷을 이용한 공격 유형 중 사용자가 자신의 브라우저에서 정확한 웹페이지 주소를 입력해도 가짜 웹페이지에 접속하게 하여 개인 정보를 훔치는 공격 방법으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/36.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "파밍(pharming)",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "스미싱(smishing)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "백도어(backdoor)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "스파이웨어(spyware)",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 파밍은 DNS 정보나 호스트의 주소 대응 정보 등을 변조하여 정상 주소의 접속을 위조 사이트로 유도한다.\n2. 스미싱은 문자 메시지를 매개로 사용자를 속이는 피싱이다.\n3. 백도어는 정상적인 인증이나 접근 통제를 우회할 수 있는 비밀 접근 경로이다.\n4. 스파이웨어는 사용자의 활동이나 정보를 몰래 수집하는 소프트웨어이다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "파밍은 DNS 정보나 호스트의 주소 대응 정보 등을 변조하여 정상 주소의 접속을 위조 사이트로 유도한다.",
+          "스미싱은 문자 메시지를 매개로 사용자를 속이는 피싱이다.",
+          "백도어는 정상적인 인증이나 접근 통제를 우회할 수 있는 비밀 접근 경로이다.",
+          "스파이웨어는 사용자의 활동이나 정보를 몰래 수집하는 소프트웨어이다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-37",
+        "number": 37,
+        "text": "암호화 알고리즘인 RSA에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "암호화 알고리즘인 RSA에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/37.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "비대칭 암호화 알고리즘이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "소인수 분해의 어려움에 기반을 둔 공개키 암호이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "리베스트(Rivest), 샤미르(Shamir), 애들먼(Adleman)이 고안하였다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "미국 NIST에서 DES를 대신할 수 있는 새로운 암호 알고리즘을 공모하여 개발되었다.",
+            "is_correct": true,
+            "images": null
+          }
+        ],
+        "correct_answer": 4,
+        "acceptedAnswers": [
+          4
+        ],
+        "answer_rate": null,
+        "explanation": "1. RSA는 공개키와 개인키를 사용하는 비대칭키 암호이므로 옳다.\n2. 큰 합성수의 소인수 분해가 어렵다는 성질을 이용하는 공개키 암호이므로 옳다.\n3. RSA는 Rivest, Shamir, Adleman이 고안했으므로 옳다.\n4. NIST의 DES 후속 암호 공모를 통해 선정된 표준은 AES이므로 RSA에 대한 설명으로 틀리다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "RSA는 공개키와 개인키를 사용하는 비대칭키 암호이므로 옳다.",
+          "큰 합성수의 소인수 분해가 어렵다는 성질을 이용하는 공개키 암호이므로 옳다.",
+          "RSA는 Rivest, Shamir, Adleman이 고안했으므로 옳다.",
+          "NIST의 DES 후속 암호 공모를 통해 선정된 표준은 AES이므로 RSA에 대한 설명으로 틀리다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-38",
+        "number": 38,
+        "text": "보안 시스템에 대한 설명으로 옳지 않은 것은?",
+        "originalText": "보안 시스템에 대한 설명으로 옳지 않은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/38.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "OTP는 외부 네트워크로부터 내부 네트워크를 보호한다.",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "NAC는 접근제어 및 인증을 수행하여 네트워크 접속을 통제한다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "VPN은 공중 네트워크를 이용하여 사설 네트워크를 구성하는 솔루션이다.",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "DLP는 사용자 수준에서 정보가 유출되는 것을 막는 솔루션으로 사용자의 다양한 데이터 전송 인터페이스를 제어한다.",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. OTP는 일회용 비밀번호이며 네트워크 경계에서 트래픽을 통제하는 기능은 방화벽에 해당하므로 틀리다.\n2. NAC는 사용자와 단말을 인증하고 정책에 따라 네트워크 접속을 통제하므로 옳다.\n3. VPN은 공중망을 통해 논리적인 사설 통신망을 구성하므로 옳다.\n4. DLP는 민감정보의 외부 유출을 방지하며 단말의 데이터 전송 경로도 제어할 수 있으므로 옳다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "OTP는 일회용 비밀번호이며 네트워크 경계에서 트래픽을 통제하는 기능은 방화벽에 해당하므로 틀리다.",
+          "NAC는 사용자와 단말을 인증하고 정책에 따라 네트워크 접속을 통제하므로 옳다.",
+          "VPN은 공중망을 통해 논리적인 사설 통신망을 구성하므로 옳다.",
+          "DLP는 민감정보의 외부 유출을 방지하며 단말의 데이터 전송 경로도 제어할 수 있으므로 옳다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-39",
+        "number": 39,
+        "text": "다음과 같은 특징을 갖는 접근제어 모델로 옳은 것은?\n• 데이터 무결성에 초점을 둔 모델이다.\n• 주체는 자신보다 낮은 무결성 수준의 객체를 읽을 수 없다.\n• 주체는 자신보다 높은 무결성 수준의 객체를 수정할 수 없다.",
+        "originalText": "다음과 같은 특징을 갖는 접근제어 모델로 옳은 것은?\n• 데이터 무결성에 초점을 둔 모델이다.\n• 주체는 자신보다 낮은 무결성 수준의 객체를 읽을 수 없다.\n• 주체는 자신보다 높은 무결성 수준의 객체를 수정할 수 없다.",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/39.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "비바(Biba)",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "벨-라파둘라(Bell-LaPadula)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "임의적 접근 통제(Discretionary Access Control)",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "역할 기반 접근 통제(Role Based Access Control)",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 1,
+        "acceptedAnswers": [
+          1
+        ],
+        "answer_rate": null,
+        "explanation": "1. 비바의 엄격한 무결성 정책은 하위 읽기 금지와 상위 쓰기 금지를 적용한다.\n2. 벨-라파둘라는 기밀성을 보호하며 상위 읽기 금지와 하위 쓰기 금지를 적용한다.\n3. 임의적 접근 통제는 객체 소유자 등의 재량에 따라 접근 권한을 부여한다.\n4. 역할 기반 접근 통제는 사용자에게 부여된 역할에 따라 접근 권한을 결정한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "비바의 엄격한 무결성 정책은 하위 읽기 금지와 상위 쓰기 금지를 적용한다.",
+          "벨-라파둘라는 기밀성을 보호하며 상위 읽기 금지와 하위 쓰기 금지를 적용한다.",
+          "임의적 접근 통제는 객체 소유자 등의 재량에 따라 접근 권한을 부여한다.",
+          "역할 기반 접근 통제는 사용자에게 부여된 역할에 따라 접근 권한을 결정한다."
+        ]
+      },
+      {
+        "question_id": "oe016d5eef820260307-40",
+        "number": 40,
+        "text": "가짜 ID와 패스워드를 네트워크에 뿌려 이를 이용하여 접속을 시도하는 공격자를 탐지하는 방법으로 옳은 것은?",
+        "originalText": "가짜 ID와 패스워드를 네트워크에 뿌려 이를 이용하여 접속을 시도하는 공격자를 탐지하는 방법으로 옳은 것은?",
+        "images": [
+          {
+            "url": "/official-cbt-images/oe016d5eef820260307/40.webp",
+            "local_path": null
+          }
+        ],
+        "choices": [
+          {
+            "number": 1,
+            "text": "ARP를 이용한 스니퍼 탐지",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 2,
+            "text": "유인을 이용한 스니퍼 탐지",
+            "is_correct": true,
+            "images": null
+          },
+          {
+            "number": 3,
+            "text": "ping을 이용한 스니퍼 탐지",
+            "is_correct": false,
+            "images": null
+          },
+          {
+            "number": 4,
+            "text": "DNS를 이용한 스니퍼 탐지",
+            "is_correct": false,
+            "images": null
+          }
+        ],
+        "correct_answer": 2,
+        "acceptedAnswers": [
+          2
+        ],
+        "answer_rate": null,
+        "explanation": "1. ARP 기반 탐지는 주소 해석 과정에서 나타나는 비정상 응답 등을 관찰한다.\n2. 유인 기반 탐지는 미끼 계정 정보를 이용한 접속 시도를 감시하므로 조건과 일치한다.\n3. ping 기반 탐지는 ICMP 요청에 대한 비정상적인 응답 특성을 관찰한다.\n4. DNS 기반 탐지는 패킷 분석 과정에서 발생할 수 있는 비정상적인 이름 해석 요청 등을 관찰한다.",
+        "sourceUrl": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=4",
+        "answerSource": "https://gongmuwon.gosi.kr/spcsv/EvmArPrblmCransGdDtl.do?bbsId=SPC3_PRBLM_CRANS&pstId=5",
+        "points": 2.5,
+        "choiceReasons": [
+          "ARP 기반 탐지는 주소 해석 과정에서 나타나는 비정상 응답 등을 관찰한다.",
+          "유인 기반 탐지는 미끼 계정 정보를 이용한 접속 시도를 감시하므로 조건과 일치한다.",
+          "ping 기반 탐지는 ICMP 요청에 대한 비정상적인 응답 특성을 관찰한다.",
+          "DNS 기반 탐지는 패킷 분석 과정에서 발생할 수 있는 비정상적인 이름 해석 요청 등을 관찰한다."
+        ]
+      }
+    ]
+  },
+  "reviewed": [
+    {
+      "id": 1,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "캐시의 역할과 계층별 접근 속도를 비교하여 옳지 않은 설명을 찾는다.",
+        "옳음. 캐시는 CPU와 주기억장치 사이에서 평균 데이터 접근 시간을 줄인다.",
+        "옳음. CPU와 주기억장치의 속도 차이에 따른 병목현상을 완화한다.",
+        "틀림. L1 캐시가 L2 캐시보다 CPU에 가깝고 일반적으로 접근 속도가 빠르다.",
+        "옳음. 캐시 적중 시 주기억장치에 접근하지 않고 데이터를 제공한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "기억장치 계층",
+          "answer": "캐시메모리",
+          "body": "CPU와 주기억장치 사이에서 자주 사용하는 데이터를 보관하여 속도 차이에 따른 병목현상을 완화하는 기억장치는 캐시메모리이다.",
+          "other": "보조기억장치",
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "기억장치 계층",
+          "answer": "L1 캐시",
+          "body": "일반적인 다단계 캐시에서 CPU 코어에 가장 가깝고 접근 지연이 가장 짧은 계층은 L1 캐시이다.",
+          "other": "L2 캐시",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "캐시 평균 접근시간",
+          "answer": "캐시 적중",
+          "body": "CPU가 요청한 데이터가 캐시에 존재하여 해당 계층에서 데이터를 제공할 수 있는 상태를 캐시 적중이라고 한다.",
+          "other": "캐시 미스",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "인공지능의 신경망 구조와 머신러닝 학습 방식의 정의를 구분한다.",
+        "옳음. 인공신경망은 생물학적 뉴런의 정보 처리 방식에서 착안하였다.",
+        "옳음. 지도학습·비지도학습·강화학습은 대표적인 머신러닝 학습 방식이다.",
+        "틀림. 보상을 바탕으로 행동 정책을 개선하는 방식은 강화학습이다.",
+        "옳음. 심층신경망은 입력층과 출력층 사이에 여러 은닉층을 갖는다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "인공신경망과 심층신경망",
+          "answer": "인공신경망",
+          "body": "생물학적 뉴런의 정보 전달과 처리 방식에서 착안하여 인공 뉴런을 가중치로 연결한 계산 모델을 인공신경망이라고 한다.",
+          "other": "",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "머신러닝 지도학습",
+          "answer": "지도학습",
+          "body": "입력 데이터와 정답 레이블을 함께 제공하여 입력과 출력 사이의 관계를 학습하는 방식은 지도학습이다.",
+          "other": "비지도학습",
+          "positions": [
+            2,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "머신러닝 지도학습",
+          "answer": "비지도학습",
+          "body": "정답 레이블이 없는 데이터에서 군집이나 잠재적인 구조를 발견하는 학습 방식은 비지도학습이다.",
+          "other": "지도학습",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "머신러닝 강화학습",
+          "answer": "강화학습",
+          "body": "에이전트가 환경과 상호작용하면서 얻는 보상을 바탕으로 기대 누적 보상을 극대화하도록 행동 정책을 학습하는 방식은 강화학습이다.",
+          "other": "지도학습",
+          "positions": [
+            2,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "인공신경망과 심층신경망",
+          "answer": "심층신경망",
+          "body": "입력층과 출력층 사이에 여러 은닉층을 두어 단계적으로 특징을 학습하는 인공신경망을 심층신경망이라고 한다.",
+          "other": "단일 은닉층 신경망",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "딥러닝의 기반 기술과 모델별 구조를 구분한다.",
+        "옳음. 딥러닝은 여러 층을 갖는 심층신경망을 기반으로 한다.",
+        "옳음. TensorFlow는 딥러닝 모델의 구축과 학습을 지원한다.",
+        "틀림. 랜덤 포레스트는 여러 결정 트리를 결합하는 앙상블 모델이다.",
+        "옳음. CNN은 합성곱 연산을 이용해 이미지의 특징을 추출하는 데 활용된다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "인공신경망과 심층신경망",
+          "answer": "딥러닝",
+          "body": "심층신경망을 이용하여 데이터의 특징을 여러 단계에 걸쳐 학습하는 머신러닝 분야를 딥러닝이라고 한다.",
+          "other": "",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "딥러닝 프레임워크",
+          "answer": "TensorFlow",
+          "body": "구글에서 개발한 공개 머신러닝 프레임워크인 TensorFlow는 신경망 구성과 자동 미분 및 딥러닝 모델 학습을 지원한다.",
+          "other": "",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "데이터 마이닝 기법",
+          "answer": "랜덤 포레스트",
+          "body": "데이터와 특성의 무작위성을 활용하여 여러 결정 트리를 학습시키고 분류 결과의 투표나 회귀 예측값의 평균으로 결과를 산출하는 앙상블 모델은 랜덤 포레스트이다.",
+          "other": "합성곱 신경망",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "합성곱 신경망",
+          "answer": "CNN",
+          "body": "합성곱 필터로 공간적인 특징을 추출하여 이미지 분류와 객체 인식 등에 활용하는 신경망의 약어는 CNN이다.",
+          "other": "RNN",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "원본 표의 입력 순서는 00, 01, 10, 11이다. 최소항은 해당 입력 조합에서만 1이 되는 논리곱이다.",
+        "틀림. ㉠의 AB는 11에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.",
+        "틀림. ㉠의 AB′는 10에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.",
+        "틀림. ㉠의 A′B는 01에 대응하며 나머지 세 항도 모두 입력 조합과 일치하지 않는다.",
+        "옳음. ㉠ A′B′, ㉡ A′B, ㉢ AB′, ㉣ AB가 각 입력에서만 1이 된다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "논리 회로 진리표",
+          "answer": "최소항",
+          "body": "모든 입력 변수를 각각 한 번씩 포함하는 논리곱으로 구성되어 특정 입력 조합에서만 1이 되는 부울식을 최소항이라고 한다.",
+          "other": "최대항",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "논리 회로 진리표",
+          "answer": "보수",
+          "body": "최소항을 구성할 때 입력값이 0인 변수는 보수 형태로, 입력값이 1인 변수는 원래 형태로 표시하여 논리곱을 취한다.",
+          "other": "원래 변수",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "고정된 비트 수에서 부호 있는 정수의 2의 보수 표현 범위와 계산법을 확인한다.",
+        "틀림. 2의 보수에서 0의 표현은 모든 비트가 0인 한 가지뿐이다.",
+        "틀림. n비트의 최댓값은 2^(n−1)−1이므로 제시된 상한보다 1 작다.",
+        "틀림. 2의 보수에서 최상위 비트가 1이면 음수이다.",
+        "옳음. 모든 비트를 반전한 뒤 1을 더하고 고정 비트 폭을 넘는 자리올림을 버린다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "4비트 2의 보수 표현",
+          "answer": "2의 보수",
+          "body": "고정된 비트 폭에서 모든 비트를 반전한 뒤 1을 더하고 범위를 넘는 자리올림을 버려 구하는 보수는 2의 보수이다.",
+          "other": "1의 보수",
+          "positions": [
+            0,
+            4
+          ],
+          "newFact": false
+        },
+        {
+          "title": "4비트 2의 보수 표현",
+          "answer": "한 가지",
+          "body": "부호와 절댓값 표현 및 1의 보수 표현에서는 양의 0과 음의 0을 구분하지만 2의 보수에서 0의 표현은 한 가지이다.",
+          "other": "두 가지",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "4비트 2의 보수 표현",
+          "answer": "2^(n−1)−1",
+          "body": "n비트 2의 보수 정수의 최솟값은 −2^(n−1)이고 최댓값은 2^(n−1)−1이다.",
+          "other": "2^(n−1)",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "4비트 2의 보수 표현",
+          "answer": "음수",
+          "body": "n비트 2의 보수 표현에서 최상위 비트의 가중치는 −2^(n−1)이므로 이 비트가 1인 정수는 항상 음수이다.",
+          "other": "양수",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "여러 데이터 입력 중 하나를 선택하여 단일 출력으로 전달하는 회로를 찾는다.",
+        "틀림. 디코더는 입력 코드를 해독하여 대응하는 출력선을 활성화한다.",
+        "틀림. 전가산기는 두 입력 비트와 입력 자리올림을 더하여 합과 출력 자리올림을 구한다.",
+        "옳음. 멀티플렉서는 선택 신호에 따라 여러 입력 중 하나를 출력한다.",
+        "틀림. 디멀티플렉서는 하나의 데이터 입력을 여러 출력 중 선택한 곳으로 전달한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "논리 회로 진리표",
+          "answer": "멀티플렉서",
+          "body": "선택선 n개로 최대 2^n개의 데이터 입력 중 하나를 선택하여 단일 출력으로 전달하는 조합논리회로는 멀티플렉서이다.",
+          "other": "디멀티플렉서",
+          "positions": [
+            0,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "논리 회로 진리표",
+          "answer": "디멀티플렉서",
+          "body": "하나의 데이터 입력을 선택 신호에 따라 여러 출력선 중 하나로 전달하는 조합논리회로는 디멀티플렉서이다.",
+          "other": "멀티플렉서",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "논리 회로 진리표",
+          "answer": "디코더",
+          "body": "활성화 상태에서 n비트 입력 코드를 해독하여 최대 2^n개의 출력선 중 대응하는 하나를 활성화하는 회로는 디코더이다.",
+          "other": "인코더",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "논리 회로 진리표",
+          "answer": "전가산기",
+          "body": "두 피연산자 비트와 하위 자리에서 올라온 자리올림을 더하여 합과 다음 자리올림을 출력하는 회로는 전가산기이다.",
+          "other": "반가산기",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "정수부는 8로 반복해서 나누고 소수부는 8을 반복해서 곱하여 변환한다.",
+        "옳음. 132=2×8²+4이고 0.8125=6/8+4/64이므로 204.64₍₈₎이다.",
+        "틀림. 0.70₍₈₎은 7/8=0.875이다.",
+        "틀림. 212₍₈₎은 128+8+2=138이다.",
+        "틀림. 정수부는 138이고 소수부는 0.875이므로 두 부분 모두 다르다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "진법 변환",
+          "answer": "나머지",
+          "body": "10진 정수부를 r진수로 변환할 때는 몫이 0이 될 때까지 r로 반복해서 나눈 뒤 각 단계의 나머지를 역순으로 읽는다.",
+          "other": "몫",
+          "positions": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "진법 변환",
+          "answer": "정수부",
+          "body": "10진 소수부를 r진수로 변환할 때는 남은 소수에 r을 반복해서 곱하고 매 단계에서 얻은 정수부를 발생 순서대로 읽는다.",
+          "other": "소수부",
+          "positions": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "진법 변환",
+          "answer": "r^(−k)",
+          "body": "r진수에서 소수점 오른쪽 k번째 자리의 가중치는 r^(−k)이며 각 자릿값에 해당 가중치를 곱해 합하면 10진수 값을 얻는다.",
+          "other": "r^k",
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "31.625₍₁₀₎=11111.101₍₂₎=1.1111101₍₂₎×2⁴이다. 부호는 0이고 저장 지수는 4+127=131이다.",
+        "틀림. 01FB0000의 저장 지수는 3으로 필요한 131과 다르다.",
+        "틀림. 027D0000의 저장 지수는 4로 지수 편향이 반영되지 않았다.",
+        "옳음. 0 | 10000011 | 11111010000000000000000을 16진수로 묶으면 41FD0000이다.",
+        "틀림. 427B0000의 저장 지수는 132이고 실제 값은 62.75이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "IEEE 754 부동소수점 표현",
+          "answer": "23비트",
+          "body": "IEEE 754 단일 정밀도 이진 형식은 총 32비트이며 부호 1비트, 지수 8비트, 소수부 23비트로 구성된다.",
+          "other": "52비트",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "IEEE 754 부동소수점 표현",
+          "answer": "127",
+          "body": "IEEE 754 단일 정밀도 정규수의 저장 지수는 실제 이진 지수에 편향값 127을 더하여 구한다.",
+          "other": "1023",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "IEEE 754 부동소수점 표현",
+          "answer": "숨은 비트",
+          "body": "이진 정규수를 1.f×2^e로 정규화할 때 선행하는 1은 숨은 비트로 처리하고 소수점 아래의 f만 소수부 필드에 저장한다.",
+          "other": "",
+          "positions": [
+            0,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "IEEE 754 부동소수점 표현",
+          "answer": "비정규수",
+          "body": "IEEE 754 이진 형식에서 지수 필드가 모두 0이고 소수부가 0이 아닌 값은 비정규수이며 유효숫자의 선행 비트를 0으로 해석한다.",
+          "other": "정규수",
+          "positions": [
+            0
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "원본 주소 그림은 태그·인덱스·오프셋 순이다. 바이트 주소 기준으로 블록은 32바이트, 집합 수는 131072÷(32×2)=2048개이다.",
+        "틀림. 태그가 14비트라면 인덱스와 오프셋의 합이 18비트여야 한다.",
+        "틀림. 15비트는 2-way 조건을 반영하지 않고 전체 캐시 라인 수를 집합 수로 사용한 결과이다.",
+        "옳음. 오프셋 5비트, 인덱스 11비트이므로 태그는 32−5−11=16비트이다.",
+        "틀림. 태그가 17비트라면 오프셋 5비트를 제외한 인덱스가 10비트여서 집합 수가 1024개로 줄어든다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "집합 연관 캐시 주소 구성",
+          "answer": "집합 수",
+          "body": "k-way 집합 연관 캐시에서 집합 수는 캐시 데이터 용량을 블록 크기와 k의 곱으로 나누어 구하며 한 집합에는 k개의 캐시 라인이 있다.",
+          "other": "전체 캐시 라인 수",
+          "positions": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "집합 연관 캐시 주소 구성",
+          "answer": "오프셋",
+          "body": "바이트 주소 방식에서 블록 내부의 바이트 위치를 지정하는 오프셋의 비트 수는 블록 크기가 B바이트일 때 log₂B이다.",
+          "other": "인덱스",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "집합 연관 캐시 주소 구성",
+          "answer": "인덱스",
+          "body": "집합 수가 2의 거듭제곱인 집합 연관 캐시에서 접근할 집합을 선택하는 인덱스의 비트 수는 log₂(집합 수)이다.",
+          "other": "태그",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "집합 연관 캐시 주소 구성",
+          "answer": "태그",
+          "body": "같은 집합으로 매핑되는 메모리 블록을 구별하는 태그의 비트 수는 전체 주소 비트 수에서 인덱스와 오프셋의 비트 수를 뺀 값이다.",
+          "other": "인덱스",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "CPU와의 거리에 따른 기억장치의 용량·접근 시간·비트당 비용 및 지역성을 비교한다.",
+        "틀림. 일반적으로 CPU에 가까운 기억장치일수록 용량이 작다.",
+        "옳음. CPU에 가까울수록 일반적으로 접근 시간이 짧아진다.",
+        "옳음. CPU에 가까운 고속 기억장치일수록 일반적으로 비트당 비용이 높다.",
+        "옳음. 기억장치 계층은 시간적 지역성과 공간적 지역성을 이용한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "기억장치 계층 구조",
+          "answer": "감소",
+          "body": "일반적인 기억장치 계층에서 보조기억장치에서 주기억장치와 캐시를 거쳐 CPU 레지스터에 가까워질수록 각 계층의 저장 용량은 감소한다.",
+          "other": "증가",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "기억장치 계층",
+          "answer": "레지스터",
+          "body": "일반적인 기억장치를 접근 시간이 짧은 순서로 배열하면 레지스터, 캐시, 주기억장치, 보조기억장치 순이다.",
+          "other": "",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": false
+        },
+        {
+          "title": "기억장치 계층 구조",
+          "answer": "증가",
+          "body": "기억장치 계층에서 CPU에 가까운 고속 기억장치일수록 일반적으로 비트당 저장 비용은 증가한다.",
+          "other": "감소",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "기억장치 계층 구조",
+          "answer": "시간적 지역성",
+          "body": "최근에 접근한 명령어나 데이터를 가까운 미래에 다시 접근할 가능성이 높은 성질을 시간적 지역성이라고 한다.",
+          "other": "공간적 지역성",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "기억장치 계층 구조",
+          "answer": "공간적 지역성",
+          "body": "최근에 접근한 메모리 주소의 인접 영역을 곧 접근할 가능성이 높은 성질을 공간적 지역성이라고 하며 캐시의 블록 단위 전송에 활용한다.",
+          "other": "시간적 지역성",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "함수 호출과 반환에 따라 저장 공간이 증가·감소하는 호출 스택의 특징을 묻는다.",
+        "힙은 동적으로 할당한 메모리를 관리하며 함수 반환 시 자동으로 회수되는 영역이 아니다.",
+        "코드 영역은 실행할 기계어 명령을 저장한다.",
+        "스택은 함수 호출 시 매개변수와 자동 지역 변수 등을 위한 프레임을 생성하고 반환 시 제거한다. 제공 정답과 일치한다.",
+        "데이터 영역은 주로 전역 변수와 정적 변수를 저장한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "프로그램 변수와 기억장치",
+          "answer": "스택",
+          "body": "일반적인 프로세스 메모리 구조에서 스택은 함수 호출마다 매개변수와 자동 지역 변수 등을 위한 프레임을 쌓고 반환할 때 제거한다.",
+          "other": "힙",
+          "positions": [
+            0,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그램 변수와 기억장치",
+          "answer": "힙",
+          "body": "실행 중 동적으로 요청한 저장 공간을 할당하고 해제하는 메모리 영역은 힙이다.",
+          "other": "스택",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그램 변수와 기억장치",
+          "answer": "코드 영역",
+          "body": "프로세스에서 실행할 기계어 명령을 저장하는 부분은 코드 영역이다.",
+          "other": "데이터 영역",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그램 변수와 기억장치",
+          "answer": "데이터 영역",
+          "body": "일반적인 메모리 구조에서 전역 변수와 정적 변수는 데이터 영역에 저장하며 초기화 여부에 따라 BSS를 별도로 구분하기도 한다.",
+          "other": "스택 영역",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "파이프라인 위험의 발생 원인과 해결 기법에 관한 설명 중 틀린 것을 찾는다.",
+        "옳다. 위험이 해소될 때까지 일부 파이프라인 단계가 정지할 수 있다.",
+        "옳다. 분기 결과가 확정되지 않으면 다음에 인출할 명령어를 결정하기 어렵다.",
+        "틀리다. 전방전달을 적용해도 적재 직후의 데이터 의존성 등으로 지연이 남을 수 있다. 제공 정답과 일치한다.",
+        "옳다. 같은 사이클에 여러 명령어가 동시 사용이 불가능한 자원을 요구하면 구조적 위험이 발생한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "CPU 파이프라인",
+          "answer": "스톨",
+          "body": "파이프라인 위험을 해소하기 위해 명령어의 진행을 일시적으로 멈추는 현상을 스톨(stall)이라고 한다.",
+          "other": "",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "CPU 파이프라인",
+          "answer": "제어 위험",
+          "body": "분기 명령의 실행 결과가 확정되지 않아 다음 명령어의 인출 경로를 결정하기 어려운 현상은 제어 위험이다.",
+          "other": "데이터 위험",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "CPU 파이프라인",
+          "answer": "전방전달",
+          "body": "전방전달은 앞선 명령의 연산 결과를 레지스터 기록 전에 후속 명령에 직접 공급하여 데이터 의존성에 따른 지연을 줄이는 기법이다.",
+          "other": "분기 예측",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "CPU 파이프라인",
+          "answer": "적재 후 사용 위험",
+          "body": "전형적인 5단계 파이프라인에서 메모리 적재 결과를 바로 다음 명령이 필요로 하는 적재 후 사용 위험은 전방전달을 적용해도 스톨이 필요할 수 있다.",
+          "other": "",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "CPU 파이프라인",
+          "answer": "구조적 위험",
+          "body": "여러 명령어가 같은 클록 사이클에 하드웨어 자원의 동시 처리 능력을 초과하여 자원을 요구하면 구조적 위험이 발생한다.",
+          "other": "제어 위험",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "프로그래밍 언어의 실행 방식과 개발 목적에 관한 설명 중 틀린 것을 찾는다.",
+        "옳다. Python은 인터프리터를 통한 대화형 실행을 지원한다.",
+        "옳다. Java의 전신인 Oak는 가전제품 등 내장형 기기를 대상으로 개발되었다.",
+        "옳다. C는 유닉스 운영체제 구현과 밀접하게 관련된 시스템 프로그래밍 언어이다.",
+        "틀리다. COBOL은 사무·경영 데이터 처리용 언어이다. 초보자 교육용 BASIC과 인공지능 분야의 Lisp 등에 해당하는 특징이 혼재한다. 제공 정답과 일치한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "인터프리터 번역 방식",
+          "answer": "Python",
+          "body": "Python은 인터프리터에서 명령을 입력하고 결과를 즉시 확인하는 대화형 실행을 지원하며 대표적 구현인 CPython은 바이트코드를 해석하여 실행한다.",
+          "other": "",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그래밍 언어와 번역 순서",
+          "answer": "Oak",
+          "body": "가전제품 등 내장형 기기를 대상으로 개발된 Java의 전신은 Oak이다.",
+          "other": "",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그래밍 언어와 번역 순서",
+          "answer": "C",
+          "body": "유닉스 운영체제의 구현에 사용하기 위해 발전한 대표적인 시스템 프로그래밍 언어는 C이다.",
+          "other": "COBOL",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그래밍 언어와 번역 순서",
+          "answer": "COBOL",
+          "body": "기업의 회계·급여·재고 관리 등 대량의 업무 데이터 처리를 주목적으로 개발한 언어는 COBOL이다.",
+          "other": "Lisp",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그래밍 언어와 번역 순서",
+          "answer": "BASIC",
+          "body": "초보자가 쉽게 프로그래밍을 배울 수 있도록 개발되어 대화형 교육 환경에 널리 사용된 언어는 BASIC이다.",
+          "other": "COBOL",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그래밍 언어와 번역 순서",
+          "answer": "Lisp",
+          "body": "리스트와 기호 처리에 적합하여 전통적으로 인공지능과 자연어 처리 연구에 활용된 대표적인 언어는 Lisp이다.",
+          "other": "COBOL",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "원본 코드에서 전역 a는 100이고 function 내부의 지역 a는 200이다. void main을 허용하는 실행 환경을 전제로 출력 순서를 판단한다.",
+        "첫 출력은 지역 변수의 값인 200이므로 두 번 모두 100이 될 수 없다.",
+        "함수 내부와 main에서 참조하는 변수를 반대로 적용한 결과이다.",
+        "function에서 지역 변수 200을 먼저 출력하고 main에서 전역 변수 100을 출력한다. 제공 정답과 일치한다.",
+        "지역 변수의 초기화는 전역 변수의 값을 변경하지 않으므로 두 번째 출력은 100이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "프로그램 변수와 기억장치",
+          "answer": "지역 변수",
+          "body": "C에서 블록 내부에 전역 변수와 같은 이름의 지역 변수를 선언하면 해당 선언의 유효 범위에서는 내부 선언이 외부 선언을 가린다.",
+          "other": "전역 변수",
+          "positions": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로그램 변수와 기억장치",
+          "answer": "전역 변수",
+          "body": "C에서 함수 내부의 동명 자동 변수를 초기화하거나 변경해도 별개 객체인 전역 변수의 값은 유지된다.",
+          "other": "",
+          "positions": [
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "C 함수 계산",
+          "answer": "int",
+          "body": "표준 C의 호스트 환경에서 이식 가능한 main 함수 정의의 반환형은 int이며 void main의 허용 여부는 구현에 의존한다.",
+          "other": "void",
+          "positions": [
+            0
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "원본 배열은 정수 원소 다섯 개로 초기화되어 있다. 배열 전체 크기를 정수 한 개의 크기로 나눈다. void main을 허용하는 환경을 전제로 한다.",
+        "4는 마지막 원소의 인덱스이며 배열의 원소 개수가 아니다.",
+        "sizeof(aa)는 5×sizeof(int)이므로 나눗셈 결과는 5이다. 제공 정답과 일치한다.",
+        "초기화 목록에는 정수 다섯 개만 있으며 여섯 번째 원소가 추가되지 않는다.",
+        "7은 마지막 원소의 값이며 원소 개수가 아니다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "C 배열 자료형",
+          "answer": "sizeof(aa) / sizeof(aa[0])",
+          "body": "C에서 aa가 실제 배열 객체일 때 원소 개수를 구하는 일반식은 sizeof(aa) / sizeof(aa[0])이며 배열 전체의 바이트 수를 원소 하나의 바이트 수로 나눈다.",
+          "other": "",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "C 배열 자료형",
+          "answer": "초기화 목록",
+          "body": "C에서 길이를 생략한 일차원 배열을 지정자 없이 초기화하면 초기화 목록에 있는 원소 수로 배열 길이가 결정되며 길이가 n이면 마지막 인덱스는 n−1이다.",
+          "other": "",
+          "positions": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "C 배열 자료형",
+          "answer": "포인터",
+          "body": "C에서 배열 형식으로 선언한 함수 매개변수는 포인터 형식으로 조정되므로 함수 안에서 그 매개변수에 sizeof를 적용해도 원래 배열 전체의 크기를 얻을 수 없다.",
+          "other": "배열 객체",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "C 함수 계산",
+          "answer": "int",
+          "body": "표준 C의 호스트 환경에서 이식 가능한 main 함수 정의의 반환형은 int이며 void main의 허용 여부는 구현에 의존한다.",
+          "other": "void",
+          "positions": [
+            0
+          ],
+          "newFact": false
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "디스패치가 CPU 할당 과정에서 발생시키는 프로세스 상태 전이를 묻는다.",
+        "PCB 할당과 메모리 적재는 프로세스 생성·수용 과정에 관련되며 CPU 할당 자체를 뜻하지 않는다.",
+        "준비 상태에서 선택된 프로세스가 CPU를 받아 실행 상태로 전환된다. 제공 정답과 일치한다.",
+        "실행 도중 발생하여 별도의 처리를 요구하는 사건은 인터럽트에 해당한다.",
+        "할당 시간 만료로 실행 상태에서 준비 상태로 돌아가는 것은 선점에 해당한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "프로세스 상태 전이",
+          "answer": "디스패치",
+          "body": "스케줄러가 선택한 준비 상태의 프로세스에 CPU 제어권을 넘겨 실행 상태로 전환하는 동작은 디스패치이다.",
+          "other": "선점",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로세스 상태 전이",
+          "answer": "프로세스 제어 블록",
+          "body": "운영체제는 프로세스를 생성할 때 프로세스 제어 블록(PCB)을 마련하여 식별자, 상태, 프로그램 카운터, 레지스터 등의 관리 정보를 기록한다.",
+          "other": "",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로세스 상태 전이",
+          "answer": "인터럽트",
+          "body": "프로그램 실행 중 장치의 처리 완료나 타이머 신호 등의 사건에 대응하기 위해 CPU가 현재 실행 흐름을 일시 중단하고 처리 루틴으로 제어를 옮기는 기법은 인터럽트이다.",
+          "other": "",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "프로세스 상태 전이",
+          "answer": "선점",
+          "body": "할당 시간 만료 등으로 실행 중인 프로세스에서 CPU를 회수하여 준비 상태로 되돌리는 동작은 선점이다.",
+          "other": "디스패치",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "원본 표의 도착 시간과 실행 시간을 확인했다. 시간량 10을 적용하면 실행 순서는 P₁(0~10), P₂(10~20), P₃(20~26), P₄(26~30), P₅(30~40), P₂(40~50), P₅(50~54)이다.",
+        "17.6은 총 대기 시간 88에 해당하므로 실제 합계 106과 다르다.",
+        "각 대기 시간은 0, 29, 18, 23, 36이고 평균은 106÷5=21.2이다. 제공 정답과 일치한다.",
+        "26.5는 총 대기 시간 106을 4로 나눈 값이다. 대기 시간이 0인 프로세스도 평균에 포함한다.",
+        "35.3은 전체 다섯 프로세스의 대기 시간 합계를 5로 나눈 결과와 다르다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "CPU 라운드 로빈 스케줄링",
+          "answer": "선점형",
+          "body": "라운드 로빈은 정해진 시간 할당량이 끝나면 실행 중인 프로세스에서 CPU를 회수하는 선점형 스케줄링이다.",
+          "other": "비선점형",
+          "positions": [
+            0
+          ],
+          "newFact": false
+        },
+        {
+          "title": "CPU 라운드 로빈 스케줄링",
+          "answer": "준비 큐의 맨 뒤",
+          "body": "라운드 로빈에서 할당 시간을 소진하고도 실행이 끝나지 않은 프로세스는 준비 큐의 맨 뒤로 이동하며 일찍 종료하면 남은 할당 시간을 기다리지 않고 다음 프로세스를 실행한다.",
+          "other": "준비 큐의 맨 앞",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "CPU 라운드 로빈 스케줄링",
+          "answer": "완료 시간−도착 시간−총 CPU 실행 시간",
+          "body": "입출력 대기 없이 CPU 작업만 수행하는 프로세스의 총 대기 시간은 완료 시간−도착 시간−총 CPU 실행 시간으로 계산하며 선점 이후의 대기도 포함한다.",
+          "other": "",
+          "positions": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "CPU 라운드 로빈 스케줄링",
+          "answer": "전체 프로세스 수",
+          "body": "평균 대기 시간은 각 프로세스의 대기 시간 합계를 대기 시간이 0인 프로세스까지 포함한 전체 프로세스 수로 나누어 구한다.",
+          "other": "",
+          "positions": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "원본의 네 가지 조건은 논리적 단위별 가변 크기 분할과 비연속 배치에 따른 외부 단편화를 가리킨다.",
+        "페이징은 고정 크기의 페이지와 프레임을 사용하며 내부 단편화가 발생할 수 있다.",
+        "스와핑은 프로세스 등을 주기억장치와 보조기억장치 사이에서 이동시키는 기법이다.",
+        "요구 페이징은 필요한 시점에 페이지를 적재하는 방식이며 고정 크기 페이지를 사용한다.",
+        "세그멘테이션은 프로세스를 가변 크기의 논리적 단위로 나누어 비연속 배치하며 외부 단편화가 발생할 수 있다. 제공 정답과 일치한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "메모리 동적 분할 할당",
+          "answer": "세그멘테이션",
+          "body": "세그멘테이션은 프로그램을 코드·데이터·스택 등 논리적 의미에 따라 가변 크기 단위로 나누고 각 단위를 물리 메모리의 서로 다른 위치에 배치할 수 있는 방식이다.",
+          "other": "페이징",
+          "positions": [
+            0,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "메모리 동적 분할 할당",
+          "answer": "외부 단편화",
+          "body": "가변 크기 영역을 할당하고 회수하는 과정에서 빈 공간이 흩어져 총 여유 공간이 충분해도 필요한 연속 영역을 확보하지 못하는 현상은 외부 단편화이다.",
+          "other": "내부 단편화",
+          "positions": [
+            0,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "메모리 동적 분할 할당",
+          "answer": "페이징",
+          "body": "페이징은 논리 메모리를 고정 크기 페이지로, 물리 메모리를 같은 크기의 프레임으로 나누므로 외부 단편화를 방지하지만 마지막 페이지 등에서 내부 단편화가 생길 수 있다.",
+          "other": "세그멘테이션",
+          "positions": [
+            1,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "운영체제 자원관리 기능",
+          "answer": "스와핑",
+          "body": "전통적인 스와핑은 주기억장치의 공간을 확보하기 위해 프로세스를 보조기억장치로 내보내고 필요할 때 다시 적재하는 기법이다.",
+          "other": "",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "운영체제 자원관리 기능",
+          "answer": "요구 페이징",
+          "body": "요구 페이징은 참조한 페이지가 주기억장치에 없을 때 페이지 부재를 처리하여 해당 페이지를 적재하는 방식이다.",
+          "other": "선행 페이징",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "입출력 데이터 자체가 CPU 레지스터를 경유하지 않고 장치와 메모리 사이에서 전송되는 방식을 묻는다.",
+        "폴링은 CPU가 장치의 상태를 반복적으로 확인하는 방식으로 데이터 직접 전송을 뜻하지 않는다.",
+        "DMA는 CPU가 전송 조건을 설정한 뒤 DMA 제어기가 장치와 메모리 사이의 데이터 전송을 담당한다. 제공 정답과 일치한다.",
+        "프로그램 입출력에서는 CPU가 명령을 실행하여 데이터를 직접 이동한다.",
+        "인터럽트 기반 입출력은 장치가 처리 필요성을 CPU에 알리는 방식이다. 인터럽트만으로 CPU의 데이터 이동 관여가 없어지는 것은 아니다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "입출력 제어 방식",
+          "answer": "DMA",
+          "body": "DMA는 CPU가 메모리 주소와 전송량 등을 설정하면 제어기가 입출력 장치와 메모리 사이에서 데이터를 직접 전송하며 완료 시 CPU에 인터럽트를 보낼 수 있는 방식이다.",
+          "other": "프로그램 입출력",
+          "positions": [
+            0,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "입출력 제어 방식",
+          "answer": "폴링",
+          "body": "CPU가 입출력 장치의 상태 레지스터를 반복적으로 읽어 처리 가능 여부를 확인하는 방식은 폴링이다.",
+          "other": "인터럽트 방식",
+          "positions": [
+            1,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "입출력 제어 방식",
+          "answer": "프로그램 입출력",
+          "body": "프로그램 입출력에서는 CPU가 입출력 명령이나 메모리 접근 명령을 실행하여 장치와 메모리 사이의 데이터 이동을 직접 담당한다.",
+          "other": "DMA",
+          "positions": [
+            0,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "입출력 제어 방식",
+          "answer": "인터럽트 기반 입출력",
+          "body": "장치가 입출력 준비나 완료를 CPU에 신호로 알리는 인터럽트 기반 입출력은 상태를 계속 확인하는 부담을 줄이며 DMA와 함께 사용할 수도 있다.",
+          "other": "폴링 기반 입출력",
+          "positions": [
+            1,
+            2,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "원본 코드에서 바깥 반복은 1부터 n까지이고 안쪽 반복은 매번 1부터 i까지이다. 기본 연산과 출력 호출을 상수 시간으로 보는 통상적인 분석을 적용한다.",
+        "O(n)은 바깥 반복이나 줄바꿈 횟수만 반영하며 누적된 안쪽 반복을 설명하지 못한다.",
+        "안쪽 출력 횟수는 1+2+⋯+n=n(n+1)/2이므로 시간복잡도는 O(n²)이다. 제공 정답과 일치한다.",
+        "반복 변수가 1씩 증가하며 탐색 범위를 일정 비율로 줄이는 구조가 아니므로 로그 시간이 아니다.",
+        "안쪽 반복의 평균 횟수는 (n+1)/2로 선형 증가하므로 전체 수행량은 nlog₂n보다 빠르게 증가한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "중첩 반복문 시간복잡도",
+          "answer": "n(n+1)/2",
+          "body": "바깥 반복 변수 i가 1부터 n까지 증가하고 안쪽 반복을 매번 i회 수행하면 전체 안쪽 반복 횟수는 등차수열의 합인 n(n+1)/2이다.",
+          "other": "",
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "중첩 반복문 시간복잡도",
+          "answer": "O(n²)",
+          "body": "각 반복의 처리 비용이 일정하고 총 반복 횟수가 n(n+1)/2이면 상수 계수와 낮은 차수의 항을 생략한 가장 밀접한 빅오 표기는 O(n²)이다.",
+          "other": "O(nlog₂n)",
+          "positions": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "중첩 반복문 시간복잡도",
+          "answer": "O(log₂n)",
+          "body": "반복마다 양의 탐색 범위를 절반으로 줄여 일정 크기에 도달하고 각 단계의 비용이 일정하면 시간복잡도는 O(log₂n)이다.",
+          "other": "O(n)",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "중첩 반복문 시간복잡도",
+          "answer": "O(nlog₂n)",
+          "body": "바깥 반복을 n회 수행하고 각 회마다 안쪽 반복이 로그 횟수만큼 실행되며 반복당 비용이 일정하면 전체 시간복잡도는 O(nlog₂n)이다.",
+          "other": "O(n²)",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "그림의 중위 순회 결과는 G→D→B→E→A→H→F→I→C이다.",
+        "C는 오른쪽 자식이 없어 왼쪽 서브트리 방문 후 마지막으로 방문한다.",
+        "E는 A의 왼쪽 서브트리에서 마지막으로 방문하며 A보다 앞선다.",
+        "G는 가장 왼쪽에 있어 처음 방문한다.",
+        "I는 F의 오른쪽 자식으로 C보다 먼저 방문한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "트리 자료구조",
+          "answer": "중위 순회",
+          "body": "이진 트리에서 왼쪽 서브트리, 현재 노드, 오른쪽 서브트리 순으로 재귀적으로 방문하는 방법은 중위 순회이다.",
+          "other": "전위 순회",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "트리 자료구조",
+          "answer": "오른쪽",
+          "body": "비어 있지 않은 이진 트리의 중위 순회에서 마지막 방문 노드는 루트부터 오른쪽 자식만 계속 따라가 더 이상 진행할 수 없을 때의 노드이다.",
+          "other": "왼쪽",
+          "positions": [
+            0,
+            1,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "최소 힙은 완전 이진 트리의 형태와 모든 부모 값이 자식 값 이하라는 조건을 동시에 만족해야 한다.",
+        "9의 오른쪽 자리가 비어 있는데 5의 왼쪽에 8이 있어 완전 이진 트리가 아니다.",
+        "14의 왼쪽 자식 없이 오른쪽 자식 17만 있어 완전 이진 트리가 아니다.",
+        "부모 5가 왼쪽 자식 4보다 커서 최소 힙의 대소 관계를 위반한다.",
+        "마지막 레벨이 왼쪽부터 빈자리 없이 채워져 있고 모든 부모 값이 자식 값보다 작다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "트리 자료구조",
+          "answer": "완전 이진 트리",
+          "body": "이진 힙의 기본 형태인 완전 이진 트리는 마지막 레벨을 제외한 모든 레벨이 가득 차고 마지막 레벨은 왼쪽부터 빈자리 없이 채워진다.",
+          "other": "",
+          "positions": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "트리 자료구조",
+          "answer": "최소 힙",
+          "body": "모든 부모의 키가 각 자식의 키 이하이고 루트에 최솟값이 위치하는 이진 힙은 최소 힙이다.",
+          "other": "최대 힙",
+          "positions": [
+            0,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "트리 자료구조",
+          "answer": "형제 노드",
+          "body": "이진 힙의 대소 관계는 부모와 자식 사이에 적용되며 형제 노드 사이의 키 순서는 제한되지 않는다.",
+          "other": "",
+          "positions": [
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "행 우선 배열의 열 수는 15이고 인덱스는 0부터 시작하므로 원소의 바이트 오프셋은 (3×15+3)×1=48이다.",
+        "시작 주소 3,000에 48을 더하면 3,048이다.",
+        "오프셋 96은 원소 크기를 2바이트로 계산한 값이다.",
+        "오프셋 192는 원소 크기를 4바이트로 계산한 값이다.",
+        "오프셋 384는 원소 크기를 8바이트로 계산한 값이며 전체 배열 크기 300바이트도 초과한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "C 배열 자료형",
+          "answer": "행 우선",
+          "body": "C의 다차원 배열은 마지막 첨자가 가장 빠르게 변하며 같은 행의 원소가 연속해서 저장되는 행 우선 방식을 사용한다.",
+          "other": "열 우선",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "C 배열 자료형",
+          "answer": "열의 개수",
+          "body": "0부터 인덱스를 부여하는 행 우선 배열 A[M][N]에서 N은 열의 개수이며 A[i][j]의 바이트 주소는 시작 주소+(i×N+j)×원소 크기이다.",
+          "other": "행의 개수",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "C 배열 자료형",
+          "answer": "1바이트",
+          "body": "C에서 sizeof(char)의 값은 항상 1이며 char 배열의 연속한 두 원소 사이의 주소 간격은 1바이트이다.",
+          "other": "",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "그림의 간선을 따라 A에서 탐색하면 거리별 정점은 A, B·E, C·D·H, F·I, G 순이다.",
+        "거리 1인 E보다 거리 2인 C와 D를 먼저 방문하여 너비 우선 순서를 위반한다.",
+        "E를 뒤로 미루고 B에서 C와 D를 거쳐 H까지 진행하는 순서는 깊이 우선 탐색에 해당한다.",
+        "E에서 발견한 H가 C에서 발견한 F보다 먼저 큐에 들어가므로 F와 G를 H보다 먼저 방문할 수 없다.",
+        "B와 E를 차례로 처리하여 C·D·H를 발견하고 이후 F·I·G를 순서대로 방문한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "그래프 너비 우선 탐색",
+          "answer": "BFS",
+          "body": "시작 정점에서 간선 수로 측정한 거리가 가까운 정점부터 차례로 탐색하는 방법의 약어는 BFS이다.",
+          "other": "DFS",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "그래프 너비 우선 탐색",
+          "answer": "큐",
+          "body": "너비 우선 탐색은 선입선출 구조인 큐를 사용하며 새 정점을 발견할 때 방문 표시를 하고 삽입하여 중복 등록을 방지한다.",
+          "other": "스택",
+          "positions": [
+            0,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "그래프 너비 우선 탐색",
+          "answer": "인접 정점",
+          "body": "너비 우선 탐색에서 알파벳 오름차순 조건은 현재 처리하는 정점의 미방문 인접 정점에 적용하며 이미 대기 중인 정점의 순서는 유지한다.",
+          "other": "",
+          "positions": [
+            0,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "그래프 깊이 우선 탐색",
+          "answer": "DFS",
+          "body": "한 방향으로 탐색을 깊게 진행하다가 더 이상 진행할 수 없을 때 되돌아가는 그래프 탐색의 약어는 DFS이다.",
+          "other": "BFS",
+          "positions": [
+            2
+          ],
+          "newFact": false
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "DIKW 계층에서 관찰·측정으로 얻은 가공 전 사실이나 값이 어느 단계인지 묻는다.",
+        "데이터는 관찰이나 측정으로 수집한 원시 사실과 값이다.",
+        "지혜는 지식을 활용하여 상황에 적합한 판단을 내리는 단계이다.",
+        "지식은 정보에서 관계와 규칙을 파악하여 이해하고 활용하는 단계이다.",
+        "정보는 데이터를 가공하고 맥락을 부여하여 의미를 갖게 한 것이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "DIKW 계층 구조",
+          "answer": "데이터",
+          "body": "DIKW 계층에서 관찰이나 측정을 통해 수집한 가공 전의 사실이나 값은 데이터이다.",
+          "other": "정보",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "DIKW 계층 구조",
+          "answer": "정보",
+          "body": "DIKW 계층에서 데이터를 정리하고 맥락을 부여하여 의미를 갖도록 가공한 결과는 정보이다.",
+          "other": "데이터",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "DIKW 계층 구조",
+          "answer": "지식",
+          "body": "DIKW 계층에서 여러 정보의 관계나 규칙을 파악하여 문제 해결에 활용할 수 있도록 체계화한 것은 지식이다.",
+          "other": "지혜",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "DIKW 계층 구조",
+          "answer": "지혜",
+          "body": "DIKW 계층에서 축적된 지식과 경험을 바탕으로 상황에 적절한 판단과 의사결정을 내리는 능력은 지혜이다.",
+          "other": "지식",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "전통적 관계 데이터 모델에서 릴레이션의 원자성, 튜플의 유일성 및 순서의 무관성을 기준으로 틀린 설명을 찾는다.",
+        "각 속성 값은 원자값이어야 하므로 한 칸에 여러 값을 허용한다는 설명은 틀리다.",
+        "릴레이션은 튜플의 집합이므로 완전히 동일한 튜플이 중복될 수 없다.",
+        "속성은 이름으로 식별하므로 열의 순서가 바뀌어도 논리적 의미가 같다.",
+        "튜플의 집합에는 순서가 없으므로 행의 순서가 바뀌어도 같은 릴레이션이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "관계 데이터 모델의 릴레이션",
+          "answer": "원자값",
+          "body": "전통적인 관계 데이터 모델에서 제1정규형을 만족하려면 각 튜플의 개별 속성에는 해당 도메인의 원자값 하나만 저장한다.",
+          "other": "다중값",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "관계 데이터 모델의 릴레이션",
+          "answer": "유일성",
+          "body": "릴레이션은 튜플의 집합이므로 모든 속성 값이 동일한 튜플의 중복을 허용하지 않는 유일성을 가진다.",
+          "other": "",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "관계 데이터 모델의 릴레이션",
+          "answer": "무순서성",
+          "body": "릴레이션의 속성은 이름으로 구별하고 튜플은 집합의 원소로 다루므로 행과 열의 배열 순서가 논리적 의미에 영향을 주지 않는 무순서성을 가진다.",
+          "other": "",
+          "positions": [
+            0,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "전통적인 파일 중심 데이터 관리 방식의 일반적인 문제점에 해당하지 않는 설명을 찾는다.",
+        "응용 프로그램마다 파일 처리와 데이터 관리 기능을 직접 구현해야 하므로 개발 부담이 크다.",
+        "파일 구조나 형식의 변경이 응용 프로그램 수정으로 이어지는 데이터 종속성이 있다.",
+        "동일한 데이터를 여러 파일에 중복 저장할 수 있으며 이러한 중복이 오히려 대표적인 문제점이다.",
+        "전통적인 파일 처리 방식은 DBMS에 비해 통합적인 동시성 제어, 보안 및 장애 회복 기능이 부족하다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "데이터베이스 시스템 구성",
+          "answer": "데이터 종속성",
+          "body": "전통적인 파일 처리 방식에서 파일의 구조나 저장 형식이 바뀔 때 관련 응용 프로그램도 수정해야 하는 특성을 데이터 종속성이라고 한다.",
+          "other": "데이터 독립성",
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "데이터베이스 시스템 구성",
+          "answer": "데이터 중복",
+          "body": "응용 프로그램별로 파일을 독립적으로 관리하면 같은 내용이 여러 파일에 저장되는 데이터 중복이 발생하며 일부만 갱신하면 불일치가 생길 수 있다.",
+          "other": "",
+          "positions": [
+            0,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "데이터베이스 시스템 구성",
+          "answer": "DBMS",
+          "body": "여러 응용 프로그램이 공통으로 사용할 수 있도록 데이터 접근, 동시성 제어, 보안 및 장애 회복 기능을 통합적으로 제공하는 소프트웨어는 DBMS이다.",
+          "other": "",
+          "positions": [
+            1,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "출제 의도에 따라 나이퀴스트율 2×4,000=8,000표본/초를 적용한다. 표본화 정리에서 이 값은 최소 표본화율의 기준이며 표본화율 자체의 상한은 아니다.",
+        "8,000표본/초에 표본당 4비트를 곱하면 32,000bps인 32kbps이다.",
+        "64kbps는 해당 표본화율에서 표본당 8비트를 사용할 때의 값이다.",
+        "128kbps는 해당 표본화율에서 표본당 16비트를 사용할 때의 값이다.",
+        "256kbps는 해당 표본화율에서 표본당 32비트를 사용할 때의 값이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "PCM 펄스 부호 변조",
+          "answer": "나이퀴스트율",
+          "body": "최고 주파수가 f인 저역 통과 대역 제한 신호를 복원하기 위한 이론적 최소 표본화율의 기준인 2f를 나이퀴스트율이라고 한다.",
+          "other": "",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "PCM 펄스 부호 변조",
+          "answer": "표본당 비트 수",
+          "body": "비압축 단일 채널 PCM의 전송률은 초당 표본 수에 표본당 비트 수를 곱하여 구하며 단위는 bps이다.",
+          "other": "",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "PCM 펄스 부호 변조",
+          "answer": "2B log₂M",
+          "body": "대역폭이 B Hz이고 구별 가능한 신호 레벨이 M개인 이상적인 무잡음 채널에서 나이퀴스트 최대 전송률은 2B log₂M bps이며 심벌당 n비트이면 M=2ⁿ이다.",
+          "other": "",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "OSI 전송 계층에서 종단 간 프로세스 통신을 지원하는 프로토콜을 찾는다.",
+        "ARP는 같은 링크에서 IPv4 주소에 대응하는 MAC 주소를 알아내는 주소 해석 프로토콜이다.",
+        "UDP는 비연결형 데이터그램을 제공하는 전송 계층 프로토콜이다.",
+        "HDLC는 프레임 단위 통신을 제어하는 데이터 링크 계층 프로토콜이다.",
+        "HTTP는 웹 자원의 요청과 응답을 처리하는 응용 계층 프로토콜이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "TCP와 UDP 전송 특성",
+          "answer": "전송 계층",
+          "body": "TCP와 UDP는 포트 번호를 이용하여 종단 간 응용 프로세스의 통신을 지원하는 OSI 전송 계층에 해당하는 프로토콜이다.",
+          "other": "네트워크 계층",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "TCP와 UDP 전송 특성",
+          "answer": "UDP",
+          "body": "연결 설정 없이 독립적인 데이터그램 단위로 데이터를 보내는 프로토콜은 UDP이다.",
+          "other": "TCP",
+          "positions": [
+            2
+          ],
+          "newFact": false
+        },
+        {
+          "title": "인터넷 주소 해석",
+          "answer": "ARP",
+          "body": "같은 링크에서 통신할 대상의 IPv4 주소에 대응하는 MAC 주소를 알아내는 프로토콜은 ARP이다.",
+          "other": "RARP",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "OSI 계층별 프로토콜",
+          "answer": "데이터 링크 계층",
+          "body": "비트 지향 방식으로 프레임을 구성하고 링크 통신을 제어하는 HDLC는 데이터 링크 계층 프로토콜이다.",
+          "other": "전송 계층",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "OSI 계층별 프로토콜",
+          "answer": "응용 계층",
+          "body": "웹에서 클라이언트와 서버 사이의 자원 요청 및 응답 절차를 정의하는 HTTP는 응용 계층 프로토콜이다.",
+          "other": "전송 계층",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "answers": [
+        3
+      ],
+      "positions": [
+        "표의 계층, 식별 대상 및 비트 길이를 대조하면 ㉠은 MAC 주소, ㉡은 IPv4 주소, ㉢은 포트 번호이다.",
+        "㉡만 맞고 ㉠의 48비트 링크 주소와 ㉢의 16비트 포트 번호가 뒤바뀌었다.",
+        "㉠만 맞고 ㉡의 32비트 IPv4 주소와 ㉢의 포트 번호가 뒤바뀌었다.",
+        "MAC 주소, IPv4 주소, 포트 번호가 각각 데이터 링크, 네트워크, 전송 계층의 설명과 모두 일치한다.",
+        "㉠·㉡·㉢에 배정한 식별자의 계층과 비트 길이가 모두 일치하지 않는다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "이더넷 MAC 제어",
+          "answer": "MAC 주소",
+          "body": "이더넷의 데이터 링크 계층에서 LAN 내 프레임의 송신 및 수신 인터페이스를 식별하는 일반적인 48비트 주소는 MAC 주소이다.",
+          "other": "IPv4 주소",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "인터넷 주소 해석",
+          "answer": "IPv4 주소",
+          "body": "네트워크 계층에서 인터페이스에 부여하는 32비트 논리 주소로, 8비트씩 나누어 0부터 255까지의 십진수 네 개를 점으로 구분해 표기하는 것은 IPv4 주소이다.",
+          "other": "MAC 주소",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "TCP와 UDP 전송 특성",
+          "answer": "포트 번호",
+          "body": "TCP와 UDP의 전송 계층에서 호스트 내 통신 종점을 구별하는 포트 번호는 16비트 부호 없는 정수로 표현되며 범위는 0부터 65,535까지이다.",
+          "other": "",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "무선 LAN의 주파수 대역과 전송 규격을 정의하는 IEEE 표준을 묻는다.",
+        "IEEE 802.3은 이더넷 표준이다.",
+        "IEEE 802.4는 토큰 버스 표준이다.",
+        "IEEE 802.5는 토큰 링 표준이다.",
+        "IEEE 802.11은 무선 LAN 표준으로 버전별로 주파수 대역과 전송 특성이 달라진다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "IEEE 802 LAN 표준",
+          "answer": "IEEE 802.11",
+          "body": "2.4 GHz와 5 GHz 등의 주파수 대역을 사용하며 세부 규격에 따라 전송 속도와 변조 방식 등이 달라지는 무선 LAN 표준은 IEEE 802.11이다.",
+          "other": "IEEE 802.3",
+          "positions": [
+            0,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "이더넷 MAC 제어",
+          "answer": "IEEE 802.3",
+          "body": "유선 이더넷의 물리 계층과 매체 접근 제어 규격을 정의하는 표준은 IEEE 802.3이다.",
+          "other": "IEEE 802.11",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "IEEE 802 LAN 표준",
+          "answer": "IEEE 802.4",
+          "body": "버스형 네트워크에서 논리적인 토큰 전달 순서에 따라 전송 권한을 부여하는 토큰 버스 표준은 IEEE 802.4이다.",
+          "other": "IEEE 802.5",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "IEEE 802 LAN 표준",
+          "answer": "IEEE 802.5",
+          "body": "논리적인 링을 따라 토큰을 전달하여 매체 접근을 제어하는 토큰 링 표준은 IEEE 802.5이다.",
+          "other": "IEEE 802.4",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "QAM에서 정보에 따라 변화시키는 반송파의 두 특성을 묻는다.",
+        "직교하는 두 반송파의 진폭을 조절하여 합성 신호의 위상과 진폭을 변화시킨다.",
+        "진폭은 해당하지만 주파수는 QAM의 정보 표현 특성이 아니다.",
+        "위상은 해당하지만 주파수 대신 진폭이 포함되어야 한다.",
+        "대역폭은 신호가 차지하는 주파수 범위이며 두 항목 모두 QAM의 변조 특성 조합과 다르다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "디지털 반송파 변조 방식",
+          "answer": "진폭과 위상",
+          "body": "직교 진폭 변조(QAM)는 같은 주파수에서 위상차가 90°인 두 반송파의 진폭을 각각 조절하여 합성 신호의 진폭과 위상으로 정보를 표현한다.",
+          "other": "진폭과 주파수",
+          "positions": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "디지털 반송파 변조 방식",
+          "answer": "FSK",
+          "body": "디지털 정보를 반송파의 주파수 변화로 표현하는 주파수 편이 변조는 FSK이다.",
+          "other": "PSK",
+          "positions": [
+            2,
+            3,
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "디지털 반송파 변조 방식",
+          "answer": "PSK",
+          "body": "디지털 정보를 반송파의 위상 변화로 표현하는 위상 편이 변조는 PSK이다.",
+          "other": "ASK",
+          "positions": [
+            1,
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "디지털 반송파 변조 방식",
+          "answer": "ASK",
+          "body": "디지털 정보를 반송파의 진폭 변화로 표현하는 진폭 편이 변조는 ASK이다.",
+          "other": "FSK",
+          "positions": [
+            1,
+            2
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "여러 전송 단위를 연속 송신하고 오류 발생 지점 이후의 미확인 데이터까지 재전송하는 방식이다.",
+        "Go-Back-N은 오류가 발생한 전송 단위부터 이후의 미확인 전송 단위까지 다시 보낸다.",
+        "Stop-and-Wait는 한 단위를 보내고 확인 응답을 기다리므로 파이프라이닝 조건에 맞지 않는다.",
+        "Fast Recovery는 TCP의 손실 발생 후 혼잡 제어 절차이다.",
+        "Selective Repeat는 손실되거나 오류가 발생한 전송 단위만 선택적으로 재전송한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "ARQ 자동 재전송 방식",
+          "answer": "Go-Back-N",
+          "body": "여러 프레임을 연속 송신하고 오류나 손실이 발생한 프레임부터 이후의 미확인 프레임까지 일괄 재전송하는 ARQ 방식은 Go-Back-N이다.",
+          "other": "Selective Repeat",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "ARQ 자동 재전송 방식",
+          "answer": "Stop-and-Wait",
+          "body": "프레임 하나를 송신한 뒤 확인 응답을 받아야 다음 프레임을 송신하는 ARQ 방식은 Stop-and-Wait이다.",
+          "other": "Go-Back-N",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "ARQ 자동 재전송 방식",
+          "answer": "Selective Repeat",
+          "body": "정상 수신한 프레임을 보관하고 손실되거나 손상된 프레임만 다시 전송하는 ARQ 방식은 Selective Repeat이다.",
+          "other": "Go-Back-N",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "TCP와 UDP 전송 특성",
+          "answer": "Fast Recovery",
+          "body": "TCP Reno에서 중복 확인 응답으로 손실을 감지한 뒤 혼잡 윈도를 줄이고 전송을 이어 가는 혼잡 제어 절차는 Fast Recovery이다.",
+          "other": "Slow Start",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "현재 로그인 세션의 계정, 접속 단말, 접속 호스트 및 관련 프로세스 ID를 기록하는 파일을 묻는다.",
+        "utmp는 현재 로그인한 사용자와 세션에 관한 구조화된 정보를 기록한다.",
+        "syslog는 시스템과 응용 프로그램의 다양한 이벤트를 처리하는 범용 로그 체계이다.",
+        "secure는 일부 리눅스 배포판에서 인증 및 보안 관련 사건을 기록하는 로그이다.",
+        "history는 셸에서 실행한 명령 이력을 확인하는 기능이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "리눅스 로그인 및 시스템 로그",
+          "answer": "utmp",
+          "body": "리눅스에서 현재 로그인한 사용자의 계정명, 단말 장치, 접속 호스트, 로그인 관련 프로세스 ID 등을 기록하는 파일은 utmp이다.",
+          "other": "wtmp",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "리눅스 로그인 및 시스템 로그",
+          "answer": "wtmp",
+          "body": "리눅스에서 로그인과 로그아웃 등의 세션 이력을 누적하여 기록하는 파일은 wtmp이다.",
+          "other": "utmp",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "리눅스 로그인 및 시스템 로그",
+          "answer": "syslog",
+          "body": "시스템과 응용 프로그램에서 발생한 다양한 이벤트 메시지를 수집하고 분류하여 전달하거나 저장하는 범용 로그 체계는 syslog이다.",
+          "other": "",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "리눅스 로그인 및 시스템 로그",
+          "answer": "/var/log/secure",
+          "body": "Red Hat 계열 리눅스의 전통적인 로그 설정에서 로그인 인증과 권한 사용 등의 보안 관련 사건을 기록하는 파일은 /var/log/secure이다.",
+          "other": "/var/log/wtmp",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "리눅스 로그인 및 시스템 로그",
+          "answer": "history",
+          "body": "Bash 셸에서 사용자가 입력한 명령 이력을 확인하는 내장 명령은 history이다.",
+          "other": "who",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "클라이언트가 대상 URI를 지정하고 요청 본문의 내용으로 해당 자원의 상태를 생성하거나 대체하는 동작이다.",
+        "GET은 대상 자원의 표현을 조회한다.",
+        "PUT은 지정한 URI의 자원을 요청 본문에 따라 생성하거나 대체한다.",
+        "DELETE는 대상 URI와 현재 자원 사이의 연결 제거를 요청한다.",
+        "TRACE는 진단을 위해 수신한 요청 메시지를 되돌려 받는 메서드이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "HTTP 요청 메서드",
+          "answer": "PUT",
+          "body": "클라이언트가 지정한 URI의 자원을 요청 본문의 내용으로 생성하거나 기존 상태를 대체하도록 요청하는 HTTP 메서드는 PUT이다.",
+          "other": "POST",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "HTTP 요청 메서드",
+          "answer": "GET",
+          "body": "대상 URI가 식별하는 자원의 현재 표현을 조회하도록 요청하는 HTTP 메서드는 GET이다.",
+          "other": "PUT",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "HTTP 요청 메서드",
+          "answer": "DELETE",
+          "body": "대상 URI와 현재 자원 사이의 연결을 제거하도록 요청하는 HTTP 메서드는 DELETE이다.",
+          "other": "PUT",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "HTTP 요청 메서드",
+          "answer": "TRACE",
+          "body": "요청 전달 경로를 진단하기 위해 최종 수신자가 받은 요청 메시지를 응답에 반영하도록 하는 HTTP 메서드는 TRACE이다.",
+          "other": "OPTIONS",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        },
+        {
+          "title": "HTTP 요청 메서드",
+          "answer": "멱등성",
+          "body": "동일한 요청을 여러 번 수행해도 서버에 의도한 효과가 한 번 수행한 경우와 같은 성질을 멱등성이라고 하며 GET, PUT, DELETE가 이에 해당한다.",
+          "other": "",
+          "positions": [
+            1,
+            2,
+            3
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "정확한 주소를 입력했는데도 위조 사이트로 연결되는 현상이 핵심이다.",
+        "파밍은 DNS 정보나 호스트의 주소 대응 정보 등을 변조하여 정상 주소의 접속을 위조 사이트로 유도한다.",
+        "스미싱은 문자 메시지를 매개로 사용자를 속이는 피싱이다.",
+        "백도어는 정상적인 인증이나 접근 통제를 우회할 수 있는 비밀 접근 경로이다.",
+        "스파이웨어는 사용자의 활동이나 정보를 몰래 수집하는 소프트웨어이다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "정보보안 악성 프로그램",
+          "answer": "파밍",
+          "body": "DNS 정보나 호스트의 이름 해석 정보를 변조하여 사용자가 정상 도메인을 입력해도 위조 사이트로 연결되도록 하는 공격은 파밍이다.",
+          "other": "스미싱",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "정보보안 악성 프로그램",
+          "answer": "스미싱",
+          "body": "문자 메시지를 이용해 악성 사이트 접속이나 개인정보 입력을 유도하는 피싱 방식은 스미싱이다.",
+          "other": "파밍",
+          "positions": [
+            2
+          ],
+          "newFact": false
+        },
+        {
+          "title": "정보보안 악성 프로그램",
+          "answer": "백도어",
+          "body": "정상적인 인증이나 접근 통제 절차를 우회하여 시스템에 접근할 수 있도록 마련된 비밀 경로를 백도어라고 한다.",
+          "other": "",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "정보보안 악성 프로그램",
+          "answer": "스파이웨어",
+          "body": "사용자의 동의 없이 활동 내역이나 개인정보 등을 몰래 수집하는 소프트웨어는 스파이웨어이다.",
+          "other": "랜섬웨어",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "answers": [
+        4
+      ],
+      "positions": [
+        "RSA의 암호 방식과 개발 배경에 관한 설명 중 틀린 것을 찾는다.",
+        "RSA는 공개키와 개인키를 사용하는 비대칭키 암호이므로 옳다.",
+        "큰 합성수의 소인수 분해가 어렵다는 성질을 이용하는 공개키 암호이므로 옳다.",
+        "RSA는 Rivest, Shamir, Adleman이 고안했으므로 옳다.",
+        "NIST의 DES 후속 암호 공모를 통해 선정된 표준은 AES이므로 RSA에 대한 설명으로 틀리다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "비대칭키 암호화",
+          "answer": "RSA",
+          "body": "서로 다른 공개키와 개인키를 사용하며 큰 합성수의 소인수 분해가 어렵다는 성질을 이용하는 대표적인 공개키 암호는 RSA이다.",
+          "other": "AES",
+          "positions": [
+            0,
+            1,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "비대칭키 암호화",
+          "answer": "RSA",
+          "body": "Rivest, Shamir, Adleman이 고안하고 세 사람의 성에서 첫 글자를 따서 명명한 암호 알고리즘은 RSA이다.",
+          "other": "",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "대칭키 블록 암호",
+          "answer": "AES",
+          "body": "미국 NIST가 DES를 대체할 암호를 공개 모집하여 Rijndael을 선정한 뒤 표준화한 대칭키 블록 암호는 AES이다.",
+          "other": "DES",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "보안 시스템의 명칭과 실제 기능이 일치하지 않는 설명을 찾는다.",
+        "OTP는 일회용 비밀번호이며 네트워크 경계에서 트래픽을 통제하는 기능은 방화벽에 해당하므로 틀리다.",
+        "NAC는 사용자와 단말을 인증하고 정책에 따라 네트워크 접속을 통제하므로 옳다.",
+        "VPN은 공중망을 통해 논리적인 사설 통신망을 구성하므로 옳다.",
+        "DLP는 민감정보의 외부 유출을 방지하며 단말의 데이터 전송 경로도 제어할 수 있으므로 옳다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "보안 제어 시스템",
+          "answer": "OTP",
+          "body": "한 번의 인증에만 사용하도록 생성하여 이미 사용한 비밀번호의 재사용을 방지하는 인증 수단은 OTP이다.",
+          "other": "고정 비밀번호",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "보안 제어 시스템",
+          "answer": "방화벽",
+          "body": "네트워크 경계에서 보안 정책에 따라 트래픽을 허용하거나 차단하여 내부 네트워크를 보호하는 시스템은 방화벽이다.",
+          "other": "침입 탐지 시스템",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "보안 제어 시스템",
+          "answer": "NAC",
+          "body": "사용자와 단말을 인증하고 보안 정책 준수 여부에 따라 네트워크 접속을 허용하거나 제한하는 시스템은 NAC이다.",
+          "other": "DLP",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "가상 사설 네트워크",
+          "answer": "VPN",
+          "body": "인터넷과 같은 공중 네트워크 위에 터널링 등의 기술로 논리적인 사설 통신망을 구성하는 기술은 VPN이다.",
+          "other": "VLAN",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "보안 제어 시스템",
+          "answer": "DLP",
+          "body": "민감정보를 식별하고 전자우편, 이동식 저장장치, 파일 전송 등의 경로를 감시하거나 통제하여 정보 유출을 방지하는 솔루션은 DLP이다.",
+          "other": "NAC",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "answers": [
+        1
+      ],
+      "positions": [
+        "무결성을 보호하기 위해 낮은 등급 읽기와 높은 등급 쓰기를 금지하는 모델이다.",
+        "비바의 엄격한 무결성 정책은 하위 읽기 금지와 상위 쓰기 금지를 적용한다.",
+        "벨-라파둘라는 기밀성을 보호하며 상위 읽기 금지와 하위 쓰기 금지를 적용한다.",
+        "임의적 접근 통제는 객체 소유자 등의 재량에 따라 접근 권한을 부여한다.",
+        "역할 기반 접근 통제는 사용자에게 부여된 역할에 따라 접근 권한을 결정한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "접근 통제 모델",
+          "answer": "비바",
+          "body": "데이터 무결성 보호를 목표로 하는 비바 모델의 엄격한 정책은 주체가 자신보다 낮은 무결성 등급의 객체를 읽거나 높은 등급의 객체에 쓰는 것을 금지한다.",
+          "other": "벨-라파둘라",
+          "positions": [
+            0,
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "접근 통제 모델",
+          "answer": "벨-라파둘라",
+          "body": "기밀성 보호를 목표로 하는 벨-라파둘라 모델은 주체가 자신보다 높은 보안 등급의 객체를 읽거나 낮은 등급의 객체에 쓰는 것을 금지한다.",
+          "other": "비바",
+          "positions": [
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "접근 통제 모델",
+          "answer": "임의적 접근 통제",
+          "body": "객체 소유자 등 권한을 가진 주체가 다른 사용자에게 접근 권한을 부여하거나 회수할 수 있는 방식은 임의적 접근 통제(DAC)이다.",
+          "other": "강제적 접근 통제",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "접근 통제 모델",
+          "answer": "역할 기반 접근 통제",
+          "body": "조직의 업무 역할에 권한을 할당하고 사용자에게 역할을 부여하여 접근 범위를 결정하는 방식은 역할 기반 접근 통제(RBAC)이다.",
+          "other": "임의적 접근 통제",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "answers": [
+        2
+      ],
+      "positions": [
+        "실제 업무에 사용하지 않는 미끼 인증정보의 사용 여부로 도청 정황을 탐지하는 방식이다.",
+        "ARP 기반 탐지는 주소 해석 과정에서 나타나는 비정상 응답 등을 관찰한다.",
+        "유인 기반 탐지는 미끼 계정 정보를 이용한 접속 시도를 감시하므로 조건과 일치한다.",
+        "ping 기반 탐지는 ICMP 요청에 대한 비정상적인 응답 특성을 관찰한다.",
+        "DNS 기반 탐지는 패킷 분석 과정에서 발생할 수 있는 비정상적인 이름 해석 요청 등을 관찰한다."
+      ],
+      "visualReviewed": true,
+      "concepts": [
+        {
+          "title": "스니퍼 탐지 방법",
+          "answer": "유인",
+          "body": "실제 업무에 사용하지 않는 미끼 인증정보가 접속에 사용되는지를 감시하여 네트워크 도청 정황을 파악하는 방식은 유인을 이용한 스니퍼 탐지이다.",
+          "other": "DNS",
+          "positions": [
+            0,
+            2
+          ],
+          "newFact": true
+        },
+        {
+          "title": "스니퍼 탐지 방법",
+          "answer": "ARP",
+          "body": "주소 해석 프로토콜의 요청에 대한 비정상적인 응답을 단서로 패킷 무차별 수신 상태를 추정하는 방식은 ARP를 이용한 스니퍼 탐지이다.",
+          "other": "DNS",
+          "positions": [
+            1
+          ],
+          "newFact": true
+        },
+        {
+          "title": "스니퍼 탐지 방법",
+          "answer": "ping",
+          "body": "ICMP 에코 요청에 대한 비정상적인 응답 여부를 단서로 패킷 무차별 수신 상태를 추정하는 방식은 ping을 이용한 스니퍼 탐지이다.",
+          "other": "ARP",
+          "positions": [
+            3
+          ],
+          "newFact": true
+        },
+        {
+          "title": "스니퍼 탐지 방법",
+          "answer": "DNS",
+          "body": "패킷 분석기가 관찰한 IP 주소의 호스트 이름을 확인하면서 발생시킬 수 있는 역방향 질의를 감시하는 방식은 DNS를 이용한 스니퍼 탐지이다.",
+          "other": "ARP",
+          "positions": [
+            4
+          ],
+          "newFact": true
+        }
+      ]
+    }
+  ]
+}
