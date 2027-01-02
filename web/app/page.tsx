@@ -1,3 +1,4 @@
+import drivingBank from "@/lib/driving-bank.json";
 import { NotebookBuddy } from "@/components/HomeIcons";
 import ExamArt from "@/components/ExamArt";
 import styles from "./home.module.css";
@@ -67,7 +68,7 @@ export default function HomePage() {
           </section>
         </div>
 
-        <Link href="/운전면허" style={{display:'flex',alignItems:'center',gap:16,padding:'18px 22px',background:'#e6f4fc',border:'1px solid #c6dfed',borderRadius:16,color:'#16496b',margin:'0 0 20px',textDecoration:'none'}}><span style={{fontSize:32}}>🚘</span><div style={{flex:1}}><strong style={{fontSize:19}}>운전면허 필기시험</strong><p style={{margin:0}}>공식 1,136문항 · 실전 모의고사 · 전 기능 무료</p></div><b>→</b></Link>
+        <Link href="/운전면허" style={{display:'flex',alignItems:'center',gap:16,padding:'18px 22px',background:'#e6f4fc',border:'1px solid #c6dfed',borderRadius:16,color:'#16496b',margin:'0 0 20px',textDecoration:'none'}}><span style={{fontSize:32}}>🚘</span><div style={{flex:1}}><strong style={{fontSize:19}}>운전면허 필기시험</strong><p style={{margin:0}}>공식 {drivingBank.questionCount.toLocaleString("ko-KR")}문항 · 실전 모의고사 · 전 기능 무료</p></div><b>→</b></Link>
         <HistorySection content={content}/>
         <CivilSection content={content}/>
         <CertificateSection content={content}/>

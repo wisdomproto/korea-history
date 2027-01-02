@@ -1,3 +1,4 @@
+import drivingBank from "@/lib/driving-bank.json";
 import { getAllExamTypes, getAllSubjects, getCategoryById, type ExamType } from "@/lib/exam-types";
 import { archiveStem } from "@/lib/pool-stem";
 import poolIndex from "@/lib/pool-index.json";
@@ -41,7 +42,7 @@ export function contentOverview() {
   const history = getAllExams();
   const historyQuestions = history.reduce((sum,exam) => sum+exam.questions.length,0);
   return {
-    totalExams:exams.length, totalQuestions:Object.entries(poolMeta).filter(([stem])=>!stem.startsWith("운전면허-학과시험필기-")).reduce((sum,[,pool])=>sum+pool.questions,0)+historyQuestions+1136,
+    totalExams:exams.length, totalQuestions:Object.entries(poolMeta).filter(([stem])=>!stem.startsWith("운전면허-학과시험필기-")).reduce((sum,[,pool])=>sum+pool.questions,0)+historyQuestions+drivingBank.questionCount,
     historyQuestions,historyRounds:history.length,historyNotes:getNotesIndex().length,
     totalCards:Object.values(poolMeta).reduce((sum,pool)=>sum+pool.cards,0),
     historyEntries: history.map(({exam,questions}) => ({ name: '제'+exam.examNumber+'회 한능검 심화', shortLabel: exam.examNumber+'회', href: '/exam/'+exam.examNumber+'/1', group: exam.examDate.slice(0,4)+'년', icon: '📜', questions:questions.length,priority:exam.examNumber })),

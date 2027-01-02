@@ -1,3 +1,4 @@
+import drivingBank from "@/lib/driving-bank.json";
 import Driving from "@/components/driving/Driving";
 import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
@@ -42,7 +43,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { examSlug } = await params;
   const slug = decodeURIComponent(examSlug);
-  if (slug === "운전면허") return {title:"운전면허 필기시험 무료 문제은행 · 모의고사",description:"2026년 11월 30일 시행 자동차 운전면허 공식 문제은행 1,136문항 및 무료 모의고사",alternates:{canonical:"/운전면허"}};
+  if (slug === "운전면허") return {title:"운전면허 필기시험 무료 문제은행 · 모의고사",description:`${drivingBank.effectiveDate} 시행 자동차 운전면허 공식 문제은행 ${drivingBank.questionCount.toLocaleString("ko-KR")}문항 및 무료 모의고사`,alternates:{canonical:"/운전면허"}};
   if (slug === "9급-공무원") return {
     title: "9급 공무원 기출문제 · 직렬별 요약노트",
     description: "국가직·지방직·서울시 9급, 경찰·소방 등 공무원 직렬별 기출문제와 과목별 요약노트, 빈칸 도전을 찾아보세요.",
