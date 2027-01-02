@@ -39,12 +39,14 @@ SCHEDULE_SOURCES={
  '소방공무원': GOSI+'/spcsv/indexMain3.do',
  '소방청 공지': 'https://www.nfa.go.kr/nfa/news/notice/',
  '국가전문자격 가답안·최종정답 일정':QNET+'/anc002.do?gSite=L&id=anc00201',
- 'Q-Net 국가기술자격 정기':QNET+'/crf021.do?gSite=Q&id=crf02101',
- 'Q-Net 기능사 상시':QNET+'/crf021.do?gSite=Q&id=crf02101&tabGb=sang',
+ 'Q-Net 기사·산업기사 일정':QNET+'/crf021.do?IMPL_YY={year}&SERIES_CD=03&id=crf02101s03',
+ 'Q-Net 기능사 일정':QNET+'/crf021.do?IMPL_YY={year}&SERIES_CD=04&id=crf02101s04',
+ 'Q-Net 상시검정 공지':QNET+'/man004.do?notiType=60',
  '대한상공회의소 상시 일정': 'https://license.korcham.net/customer/sangwiGuide.do',
  '대한상공회의소 공지': 'https://license.korcham.net/customer/notice.do',
  '한국세무사회': 'https://license.kacta.or.kr/web/home/Default.aspx',
  '한국생산성본부': 'https://license.kpc.or.kr/nasec/rceptexmncnfirm/selectExprschdul.do?year={year}',
+ '한국생산성본부 연간 일정 PDF': 'https://license.kpc.or.kr/nasec/download.do?filename=schedule%5cKPC_exam_schedule_{year}.pdf',
  '한국생산성본부 기출·샘플': 'https://license.kpc.or.kr/nasec/cmm/board/kpcBoard.do?bbsId=BBSMSTR_000000000107',
  '한국공인회계사회 AT 기출': 'https://at.kicpa.or.kr/home/help/help06001l.jsp?bbs_man_sno=8',
  '한국공인회계사회 AT': 'https://at.kicpa.or.kr/home/info/info02001l_{year}.jsp?1=1&print_yn=Y',
@@ -74,7 +76,12 @@ def monitor_schedules(year):
     for name,template in SCHEDULE_SOURCES.items():
         url=template.format(year=year)
         try:
-            page=soup(session(),url)
+            response=get(session(),url)
+            if response.content.startswith(b'%PDF-'):
+                with pymupdf.open(stream=response.content,filetype='pdf') as pdf: schedule_text='\n'.join(p.get_text() for p in pdf)
+                snapshot[name]={'url':url,'rows':[],'notices':[],'scheduleText':schedule_text[:60000],'digest':hashlib.sha256(response.content).hexdigest(),'checkedAt':dt.datetime.now().isoformat()}
+                log(f'Schedule {name}: official PDF, {len(schedule_text)} characters');continue
+            page=BeautifulSoup(response.content,'html.parser')
             rows=[r.get_text(' ',strip=True) for r in page.select('tr, ul.tbody') if r.get_text(' ',strip=True)]
             notices=[{'title':a.get_text(' ',strip=True),'link':urljoin(url,a.get('href',''))} for a in page.select('a[href]') if re.search(r'시험\s*일정|시행\s*계획|시험\s*공고|최종\s*정답|문제\s*지|기출\s*문제',a.get_text(' ',strip=True)) and len(a.get_text(' ',strip=True))<200]
             previous={n['title'] for n in prior.get(name,{}).get('notices',[])}
