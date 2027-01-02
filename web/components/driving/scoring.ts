@@ -3,6 +3,26 @@ import drivingBank from "@/lib/driving-bank.json";
 export type ScorableQuestion = { id: number; type: string; answers: number[] };
 type MockQuestion = ScorableQuestion & { question?: string; options?: string[]; explanation?: string };
 
+export const TOPIC_LABELS: Record<string, string> = {
+  specialty: '대형·특수 면허',
+  pedestrian: '보행자·어린이·노인 보호',
+  traffic: '통행·교차로·속도·주정차',
+  hazard: '위험 상황·사고 대응',
+  driver: '운전자 의무·음주·난폭운전',
+  penalty: '벌점·처벌·교통법규',
+  vehicle: '차량 점검·등록·친환경',
+  license: '운전면허·차량 정의',
+  cycling: '자전거·개인형 이동장치',
+  emergency: '긴급자동차',
+  '주의표지': '주의표지',
+  '규제표지': '규제표지',
+  '지시표지': '지시표지',
+  '보조표지': '보조표지',
+  '노면표시': '노면표시',
+  '안내표지': '안내표지',
+  '표지 기타': '기타 안전표지',
+};
+
 const specialtyIds = new Set<number>(drivingBank.specialtyQuestionIds);
 const reviewedTopics = new Map<number, string>(
   Object.entries(drivingBank.topicQuestionIds).flatMap(([topic, ids]) =>
