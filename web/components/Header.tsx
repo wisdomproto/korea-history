@@ -29,7 +29,7 @@ function buildNavItems(
   isExamLanding: boolean,
   isContainer: boolean,
 ): Array<{ href: string; label: string; match: string[] }> | null {
-  if (isContainer) return null;
+  if (isContainer || examSlug === "운전면허") return null;
 
   const isHistory = !examSlug || examSlug === "한능검";
   if (isHistory) {

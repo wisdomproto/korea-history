@@ -10,6 +10,7 @@ interface PageProps {
 // Former subject landings now resolve to their existing learning pages.
 export default async function SubjectLanding({ params }: PageProps) {
   const { examSlug, subjectSlug } = await params;
+  if (decodeURIComponent(examSlug) === "운전면허") permanentRedirect("/운전면허?view=" + (subjectSlug === "notes" ? "summary" : "practice"));
   const exam = getExamTypeBySlug(decodeURIComponent(examSlug));
   const subject = getSubjectBySlug(decodeURIComponent(subjectSlug));
   if (!exam || !subject) notFound();

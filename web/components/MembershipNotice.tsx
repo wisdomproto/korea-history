@@ -26,6 +26,7 @@ export default function MembershipNotice() {
     try { setHidden(localStorage.getItem(key) || ""); } catch { setHidden(""); }
   }, [key]);
 
+  if (decodeURIComponent(pathname).startsWith("/운전면허")) return null;
   if (failed) return <div role="alert" className="flex justify-center gap-4 bg-amber-50 p-3 text-sm text-amber-900">
     초대 진행 상황을 저장하지 못했어요. 다시 채점해 주세요.
     <button className="shrink-0 underline" onClick={() => setFailed(false)}>닫기</button>

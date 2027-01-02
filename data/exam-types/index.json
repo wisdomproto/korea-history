@@ -1580,18 +1580,12 @@
         "required": [
           {
             "subjectId": "driver-license-1-2",
-            "status": "live",
-            "stem": "운전면허-학과시험필기-1종-2종2020년판"
-          },
-          {
-            "subjectId": "driver-license-2-small",
-            "status": "live",
-            "stem": "운전면허-학과시험필기-2종-소형-이륜2020년판"
+            "status": "live"
           }
         ],
         "selectable": []
       },
-      "description": "운전면허 학과시험 (필기) — 도로교통공단 주관. 1종·2종 보통, 2종 소형·이륜 학과시험 기출문제 무료 풀이.",
+      "description": "운전면허 학과시험 (필기) — 도로교통공단 주관. 자동차 1종·2종 학과시험 공식 최신 문제은행 및 모의고사 무료 풀이.",
       "seo": {
         "title": "운전면허 학과시험 (필기) 기출 — 기출노트",
         "description": "운전면허 1종·2종 학과시험 기출문제 무료 풀이.",
@@ -1605,11 +1599,11 @@
       },
       "routes": {
         "main": "/운전면허",
-        "exam": "/운전면허/exam",
-        "notes": "/운전면허/notes",
-        "study": "/운전면허/study",
-        "wrongAnswers": "/운전면허/wrong-answers",
-        "record": "/운전면허/my-record"
+        "exam": "/운전면허?view=practice",
+        "notes": "/운전면허?view=summary",
+        "study": "/운전면허?view=practice",
+        "wrongAnswers": "/운전면허?view=wrong",
+        "record": "/운전면허?view=record"
       }
     },
     {

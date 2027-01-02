@@ -1,3 +1,4 @@
+import Driving from "@/components/driving/Driving";
 import {poolFor} from "@/lib/pool-notes";
 import ExamCover from "@/components/ExamCover";
 import { HomeIcon } from "@/components/HomeIcons";
@@ -26,6 +27,7 @@ import { getNoteForSubjectLabel } from "@/lib/civil-notes";
 
 interface PageProps {
   params: Promise<{ examSlug: string }>;
+  searchParams: Promise<{ view?: string }>;
 }
 
 // ISR — 한능검만 prerender (메인 트래픽). 나머지 546 ExamType은 첫 요청 시 SSR + 1일 cache.
@@ -41,6 +43,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { examSlug } = await params;
   const slug = decodeURIComponent(examSlug);
+  if (slug === "운전면허") return {title:"운전면허 필기시험 무료 문제은행 · 모의고사",description:"2026년 11월 30일 시행 자동차 운전면허 공식 문제은행 1,136문항 및 무료 모의고사",alternates:{canonical:"/운전면허"}};
   if (slug === "9급-공무원") return {
     title: "9급 공무원 기출문제 · 직렬별 요약노트",
     description: "국가직·지방직·서울시 9급, 경찰·소방 등 공무원 직렬별 기출문제와 과목별 요약노트, 빈칸 도전을 찾아보세요.",
@@ -77,9 +80,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function ExamSlugPage({ params }: PageProps) {
+export default async function ExamSlugPage({ params, searchParams }: PageProps) {
   const { examSlug } = await params;
   const slug = decodeURIComponent(examSlug);
+  if (slug === "운전면허") return <Driving initial={(await searchParams).view}/>;
   if (slug === "9급-공무원") return <div className="exam-landing"><CivilSection content={contentOverview()} standalone/></div>;
   const exam = getExamTypeWithSubjects(slug);
 

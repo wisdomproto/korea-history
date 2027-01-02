@@ -100,7 +100,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // sitemap에 넣으면 GSC "제출됨 but noindex" 경고 + AdSense에 thin 양산 표면 크롤을 유도(저가치 반려).
   const allExamTypes = getAllExamTypes();
   const isExamTypeIndexable = (e: (typeof allExamTypes)[number]): boolean => {
-    if (e.id === "korean-history" || e.isContainer) return true;
+    if (e.id === "korean-history" || e.id === "driver-license" || e.isContainer) return true;
     const refs = [...e.subjects.required, ...(e.subjects.selectable ?? [])];
     return refs.some((r) => {
       const subj = getSubjectById(r.subjectId);
@@ -120,7 +120,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // 과목별 기출 회차 목록 — 기존 과목 랜딩 URL의 리디렉션 대상만 색인.
   const subjectPages: MetadataRoute.Sitemap = [];
   for (const e of allExamTypes) {
-    if (e.isContainer) continue; // 컨테이너 부모는 자식 직렬에서 처리
+    if (e.isContainer || e.id === "driver-license") continue; // 컨테이너 부모는 자식 직렬에서 처리
     const refs = [...e.subjects.required, ...(e.subjects.selectable ?? [])];
     for (const r of refs) {
       if (r.status !== "live") continue;
