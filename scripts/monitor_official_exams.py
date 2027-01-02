@@ -80,7 +80,10 @@ def monitor_schedules(year):
             previous={n['title'] for n in prior.get(name,{}).get('notices',[])}
             for item in notices:
                 if item['title'] not in previous and name in prior:log(f'New official notice {name}: {item["title"]} {item["link"]}')
-            snapshot[name]={'url':url,'rows':rows[:300],'notices':notices[:100],'scheduleText':page.get_text(' ',strip=True)[:60000],'checkedAt':dt.datetime.now().isoformat()};log(f'Schedule {name}: {len(rows)} rows, {len(notices)} notices')
+            snapshot[name]={'url':url,'rows':rows[:300],'notices':notices[:100],'scheduleText':page.get_text(' ',strip=True)[:60000],'checkedAt':dt.datetime.now().isoformat()}
+            if name=='국가전문자격 가답안·최종정답 일정':
+                snapshot[name]['archivedRows']=list(dict.fromkeys([*prior.get(name,{}).get('archivedRows',[]),*prior.get(name,{}).get('rows',[]),*rows]))[-3000:]
+            log(f'Schedule {name}: {len(rows)} rows, {len(notices)} notices')
         except Exception as e:log(f'Schedule retry {name}: {e}')
     prior.update(snapshot);study.dump(file,prior)
     return snapshot
