@@ -197,14 +197,15 @@ def check_pending():
             statuses=r.json()['statuses']
             if not all(any(key in s['context'].lower() and s['state']=='success' for s in statuses) for key in ('vercel','korean-history')):
                 log(f'Deployment pending {pending["commit"]}');continue
+            response=requests.get(SITE+'/study-review-status.json',params={'release':pending['commit']},timeout=30);response.raise_for_status();status=response.json()
             if 'pool' in pending:
-                for pool_id in [pending['pool'],*([pending['common']] if pending.get('common') else [])]:
-                    response=requests.get(SITE+'/exam-pools/'+pool_id+'.gz',timeout=45);response.raise_for_status()
-                    content=response.content;pool=json.loads(gzip.decompress(content) if content[:2]==b'\x1f\x8b' else content)
-                    p=next(i for i,(id,_) in enumerate(pool['dates']) if id==pending['exam'])
-                    linked={n for _,_,refs in pool['concepts'] for i,n,_ in refs if i==p}
-                    if not set(pending['numbers']).issubset(linked):raise ValueError('Production pool coverage mismatch')
+                record=status['pools'][pending['auditKey']]
+                expected=hashlib.sha256(','.join(map(str,sorted(set(pending['numbers'])))).encode()).hexdigest()
+                if record['count']!=len(pending['numbers']) or record['source']!=expected or (pending.get('common') and record.get('common')!=expected):raise ValueError('Production pool coverage mismatch')
             else:
+                record=status['history'][str(pending['round'])]
+                expected=hashlib.sha256(','.join(map(str,sorted(set(pending['numbers'])))).encode()).hexdigest()
+                if record['count']!=len(pending['numbers']) or record['digest']!=expected:raise ValueError('Production history study coverage mismatch')
                 response=requests.get(f'{SITE}/exam/{pending["round"]}/1',timeout=45);response.raise_for_status()
                 if 'NEXT_HTTP_ERROR_FALLBACK;404' in response.text:raise ValueError('Production exam unavailable')
             path.rename(path.with_suffix('.live'));log(f'LIVE reviewed study {pending["commit"]}')
@@ -270,7 +271,7 @@ def main():
                     return paths
                 reviews,audit=history_review(base,exam,work,history_images)
                 files={HISTORY_REVIEW:(json.dumps(reviews,ensure_ascii=False,indent=2)+'\n').encode(),audit_path:(json.dumps(audit,ensure_ascii=False,indent=2)+'\n').encode()}
-                release=Path(tempfile.mkdtemp(prefix='history-release-',dir=work));commit=publish(base,release,files,f'Review study concepts for history exam {round}');dump(STATE/f'deploy-{commit}.json',{'commit':commit,'round':round});state['history'].append(round);log(f'Pushed history study {round} {commit}')
+                release=Path(tempfile.mkdtemp(prefix='history-release-',dir=work));commit=publish(base,release,files,f'Review study concepts for history exam {round}');dump(STATE/f'deploy-{commit}.json',{'commit':commit,'round':round,'numbers':[q['id'] for q in exam['questions']]});state['history'].append(round);log(f'Pushed history study {round} {commit}')
             except Exception as error:log(f'RETRY history {round}: {error}')
         manifests=source_bridge(work,'list',[s for s in index if index[s].get('cards') and not s.startswith('운전면허')])
         log(f'Exam source manifests {len(manifests)} / {len(index)} pools')
@@ -294,7 +295,7 @@ def main():
                     index[stem]={**updated['meta'],'id':index[stem]['id']}
                     files={name:gzip.compress(json.dumps(updated,ensure_ascii=False,separators=(',',':')).encode(),mtime=0),POOL_INDEX:(json.dumps(index,ensure_ascii=False,indent=1)+'\n').encode(),audit_path:(json.dumps({'stem':stem,'exam':examid,'paper':paper,'reviewed':audit},ensure_ascii=False,indent=2)+'\n').encode()}
                     common=source_bridge(work,'common',{'stem':stem})
-                    release=Path(tempfile.mkdtemp(prefix='release-',dir=work));commit=publish(base,release,files,f'Review study concepts for {stem} {examid}');dump(STATE/f'deploy-{commit}.json',{'commit':commit,'pool':index[stem]['id'],'common':common,'exam':examid,'numbers':[q['number'] for q in paper['questions']]});log(f'Pushed {commit} {stem} {examid}');state['pools'][stem][examid]=current[examid]
+                    release=Path(tempfile.mkdtemp(prefix='release-',dir=work));commit=publish(base,release,files,f'Review study concepts for {stem} {examid}');dump(STATE/f'deploy-{commit}.json',{'commit':commit,'pool':index[stem]['id'],'common':common,'exam':examid,'auditKey':Path(audit_path).stem,'numbers':[q['number'] for q in paper['questions']]});log(f'Pushed {commit} {stem} {examid}');state['pools'][stem][examid]=current[examid]
                 except Exception as error:log(f'RETRY {stem} {examid}: {error}')
         dump(state_path,state)
         log('Scheduled review scan finished')

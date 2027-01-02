@@ -44,6 +44,9 @@ async function checkDeployment(file){
   }
   const html=await get(url);
   if(!html.includes(round+"회") || html.includes("NEXT_HTTP_ERROR_FALLBACK;404")) throw Error("Check production "+url);
+  const marker=JSON.parse(await get("https://gcnote.co.kr/study-review-status.json?release="+id));
+  const expected=require("node:crypto").createHash("sha256").update(Array.from({length:50},(_,i)=>round*1000+i+1).join(",")).digest("hex");
+  if(marker.history[round]?.count!==50||marker.history[round]?.digest!==expected)throw Error("Production history study review incomplete "+round);
   log("Live "+url+" "+id);
   fs.renameSync(file,file+".live");
 }
