@@ -1526,17 +1526,17 @@
   "id": "153c289d4492b141"
  },
  "소방공무원공개경력-소방학개론": {
-  "questions": 75,
-  "choices": 300,
-  "images": 23,
+  "questions": 100,
+  "choices": 400,
+  "images": 48,
   "ocr": 23,
   "unread": 0,
-  "linked": 75,
-  "concepts": 75,
-  "cards": 365,
-  "rounds": 3,
-  "drills": 65,
-  "sourceText": 0,
+  "linked": 100,
+  "concepts": 93,
+  "cards": 461,
+  "rounds": 4,
+  "drills": 128,
+  "sourceText": 25,
   "id": "fbd6d111542df575"
  },
  "소방공무원공개경력-소방학개론구": {
