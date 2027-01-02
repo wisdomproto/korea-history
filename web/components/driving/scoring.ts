@@ -1,3 +1,5 @@
+import drivingBank from "@/lib/driving-bank.json";
+
 export type ScorableQuestion = { id: number; type: string; answers: number[] };
 
 export const MOCK_BLUEPRINT = [
@@ -18,9 +20,27 @@ export function pointValue(question: ScorableQuestion) {
   return rule?.points ?? 0;
 }
 
-export function makeMock<T extends ScorableQuestion>(bank: T[]): T[] {
+export const LICENSE_OPTIONS = [
+  { value: '1', label: '1종 보통' },
+  { value: '2', label: '2종 보통' },
+  { value: 'large', label: '1종 대형' },
+  { value: 'special', label: '1종 특수' },
+] as const;
+
+export function licenseLabel(license: string) {
+  return LICENSE_OPTIONS.find(option => option.value === license)?.label ?? '1종 보통';
+}
+
+export function mockQuestionPool<T extends ScorableQuestion>(bank: T[], license: string, includeSpecialty = false): T[] {
+  if (includeSpecialty || license === 'large' || license === 'special') return bank;
+  const specialty = new Set<number>(drivingBank.specialtyQuestionIds);
+  return bank.filter(question => !specialty.has(question.id));
+}
+
+export function makeMock<T extends ScorableQuestion>(bank: T[], license = '1', includeSpecialty = false): T[] {
+  const pool = mockQuestionPool(bank, license, includeSpecialty);
   return MOCK_BLUEPRINT.flatMap(rule => {
-    const candidates = bank.filter(question => question.type === rule.type && question.answers.length === rule.answers);
+    const candidates = pool.filter(question => question.type === rule.type && question.answers.length === rule.answers);
     if (candidates.length < rule.count) throw new Error(`Insufficient ${rule.type} questions`);
     for (let i = candidates.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));

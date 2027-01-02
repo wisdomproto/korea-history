@@ -291,6 +291,9 @@ def main():
         run(['node','--env-file=web/.env.local',str(REPO/'scripts/upload-driving-videos.cjs'),str(media),version],timeout=600)
         old_bank=remote_json(base,'web/public'+current['questionsUrl'])
         old={q['id']:q for q in old_bank};retained=[]
+        # Carry forward the reviewed specialty classification by question content, not by number.
+        old_specialty={json.dumps([q['question'],q['options']],ensure_ascii=False) for q in old_bank if q['id'] in current.get('specialtyQuestionIds',[])}
+        specialty_ids=[q['id'] for q in questions if json.dumps([q['question'],q['options']],ensure_ascii=False) in old_specialty]
         for q in questions:
             previous=old.get(q['id'])
             if not previous or q.get('video'):continue
@@ -300,7 +303,7 @@ def main():
             retained.append(q['id'])
         manifest={'version':version,'effectiveDate':effective,'questionCount':len(questions),
                   'questionsUrl':f'/driving/{version}/questions.json','videoBase':f'/r2/driving/{version}',
-                  'source':source,'pdfSha256':digest,'videoSources':videos,'previousVersion':current['version'],'retainedQuestionIds':retained}
+                  'source':source,'pdfSha256':digest,'videoSources':videos,'previousVersion':current['version'],'retainedQuestionIds':retained,'specialtyQuestionIds':specialty_ids}
         verify_media(manifest)
         files={f'web/public/driving/{version}/{p.name}':p.read_bytes() for p in assets.iterdir() if p.suffix in ('.json','.webp')}
         files[MANIFEST]=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
