@@ -203,6 +203,15 @@ def check_pending():
                 record=status['pools'][pending['auditKey']]
                 expected=hashlib.sha256(','.join(map(str,sorted(set(pending['numbers'])))).encode()).hexdigest()
                 if record['count']!=len(pending['numbers']) or record['source']!=expected or (pending.get('common') and record.get('common')!=expected):raise ValueError('Production pool coverage mismatch')
+                if pending.get('officialStem'):
+                    for number in (pending['numbers'][0],pending['numbers'][-1]):
+                        question_response=requests.get(SITE+'/api/pool-practice',params={'stem':pending['officialStem'],'paper':pending['exam'],'num':number},timeout=30)
+                        question_response.raise_for_status()
+                        question=question_response.json()['question']
+                        if question['questionNumber']!=number or not question.get('answerSource') or not question.get('sourceUrl') or not question.get('acceptedAnswers'):raise ValueError('Production official paper or answer unavailable')
+                        image_response=requests.get(SITE+question['imageUrl'],timeout=30)
+                        image_response.raise_for_status()
+                        if not image_response.headers.get('Content-Type','').startswith('image/'):raise ValueError('Production official source image unavailable')
             else:
                 record=status['history'][str(pending['round'])]
                 expected=hashlib.sha256(','.join(map(str,sorted(set(pending['numbers'])))).encode()).hexdigest()

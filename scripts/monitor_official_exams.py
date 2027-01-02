@@ -304,7 +304,7 @@ def release_paper(stem,day,source,answer_source,sections,work,probe=False):
         pdf,numbers,answers,choice_count=section;transcribed=transcribe(pdf,work,numbers,choice_count,f'{examid}-{i}')
         for original,answer in zip(numbers,answers):
             q=transcribed[original];n=len(questions)+1;path=f'/official-cbt-images/{examid}/{n}.webp';images[n]=q['image'];files['web/public'+path]=q['image'].read_bytes()
-            questions.append({'question_id':f'{examid}-{n}','number':n,'text':q['text'],'originalText':q['text'],'images':[{'url':path,'local_path':None}],'choices':[{'number':j+1,'text':c,'is_correct':j+1 in answer,'images':None} for j,c in enumerate(q['choices'])],'correct_answer':answer[0],'acceptedAnswers':answer,'answer_rate':None,'explanation':None,'sourceUrl':source,'answerSource':answer_source})
+            questions.append({'question_id':f'{examid}-{n}','number':n,'text':q['text'],'originalText':q['text'],'images':[{'url':path,'local_path':None}],'choices':[{'number':j+1,'text':re.sub(r'^'+('①②③④⑤'[j])+r'\s*','',c),'is_correct':j+1 in answer,'images':None} for j,c in enumerate(q['choices'])],'correct_answer':answer[0],'acceptedAnswers':answer,'answer_rate':None,'explanation':None,'sourceUrl':source,'answerSource':answer_source})
     if not questions:raise ValueError('No verified questions')
     paper={'exam_id':examid,'label':f'{stem.replace("-"," ")} ({day})','date':day,'url':source,'question_count':len(questions),'questions':questions}
     reviewed,audit=study.pool_review(pool,paper,stem,work,lambda q:[images[q['id']]])
@@ -315,7 +315,7 @@ def release_paper(stem,day,source,answer_source,sections,work,probe=False):
     registry=study.from_git(base,REGISTRY);registry.setdefault(stem,{})[examid]=paper;index[stem]={**reviewed['meta'],'id':index[stem]['id']};audit_key=hashlib.sha256((stem+examid+str(len(questions))).encode()).hexdigest()[:20];audit_path=f'data/study-reviews/pool/{audit_key}.json'
     files.update({REGISTRY:(json.dumps(registry,ensure_ascii=False,separators=(',',':'))+'\n').encode(),study.POOL_INDEX:(json.dumps(index,ensure_ascii=False,indent=1)+'\n').encode(),f'web/public/exam-pools/{index[stem]["id"]}.gz':gzip.compress(json.dumps(reviewed,ensure_ascii=False,separators=(',',':')).encode(),mtime=0),audit_path:(json.dumps({'stem':stem,'exam':examid,'paper':paper,'reviewed':audit},ensure_ascii=False,indent=2)+'\n').encode()})
     common=study.source_bridge(work,'common',{'stem':stem});release=Path(tempfile.mkdtemp(prefix='release-',dir=work));commit=study.publish(base,release,files,f'Add official {stem} {day} and reviewed study concepts')
-    study.STATE.mkdir(parents=True,exist_ok=True);study.dump(study.STATE/f'deploy-{commit}.json',{'commit':commit,'pool':index[stem]['id'],'common':common,'exam':examid,'auditKey':audit_key,'numbers':list(range(1,len(questions)+1))});log(f'Pushed verified paper and study {stem} {day} {commit}')
+    study.STATE.mkdir(parents=True,exist_ok=True);study.dump(study.STATE/f'deploy-{commit}.json',{'commit':commit,'pool':index[stem]['id'],'common':common,'exam':examid,'officialStem':stem,'auditKey':audit_key,'numbers':list(range(1,len(questions)+1))});log(f'Pushed verified paper and study {stem} {day} {commit}')
 
 
 def main():
