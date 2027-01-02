@@ -951,9 +951,10 @@ function subjectOf(stem: string) {
 
 export function groupPoolConcepts(pool: Pick<PoolData,"stem"|"concepts">, subjectOverride?: string): PoolUnit[] {
   const subject = subjectOverride ?? subjectOf(pool.stem);
-  const curriculum = curricula.find(([pattern]) => pattern.test(subject));
-  if (!curriculum) return [];
-  const [, rules] = curriculum;
+  const rules = subject === "형사법"
+    ? ["형법", "형사소송법"].flatMap(name => curricula.find(([pattern]) => pattern.test(name))?.[1] ?? [])
+    : curricula.find(([pattern]) => pattern.test(subject))?.[1];
+  if (!rules?.length) return [];
   const units: PoolUnit[] = [...rules.map(([title], i) => ({id: `u${i+1}`, title, concepts: [], questions: 0, drills: 0})), {id:"other",title:/^psat-/.test(subject)?"지문·자료 적용 연습":"기타 출제 개념",concepts:[],questions:0,drills:0}];
   const patterns = rules.map(([, terms]) => new RegExp(terms,"gi"));
   const unmatched:PoolData["concepts"] = [];

@@ -378,19 +378,23 @@ def run(m, candidates, work):
         return
     state=m.STATE/'special-processed.json'
     processed=m.study.load(state) if state.exists() else {}
-    with m.GosiDownload() as browser:
-        for candidate in candidates:
-            publication=candidate['papers']['site']+':'+candidate['papers']['id']+':'+candidate['key']['id']
-            if publication in processed:
-                continue
-            try:
-                papers,_=download_notice(m,browser,candidate['papers'],work,'papers')
-                keys,key_text=download_notice(m,browser,candidate['key'],work,'key')
-                day,sections=plan(m,candidate,papers,keys,key_text,work)
-                for stem,section in sections.items():
-                    points=2.5 if candidate['site']=='SPC1' else 100/len(section[1])
-                    m.release_paper(stem,day,candidate['papers']['url'],candidate['key']['url'],[section],work,points=points)
-                processed[publication]=list(sections)
-                m.study.dump(state,processed)
-            except Exception as error:
-                m.log(f'RETRY {candidate["site"]} {candidate["year"]} {candidate["round"]}: {error}')
+    for candidate in candidates:
+        publication=candidate['papers']['site']+':'+candidate['papers']['id']+':'+candidate['key']['id']
+        if publication in processed:
+            continue
+        try:
+            if candidate['papers']['site']=='police-archive':
+                papers,_=download_notice(m,None,candidate['papers'],work,'papers')
+                keys,key_text=download_notice(m,None,candidate['key'],work,'key')
+            else:
+                with m.GosiDownload() as browser:
+                    papers,_=download_notice(m,browser,candidate['papers'],work,'papers')
+                    keys,key_text=download_notice(m,browser,candidate['key'],work,'key')
+            day,sections=plan(m,candidate,papers,keys,key_text,work)
+            for stem,section in sections.items():
+                points=2.5 if candidate['site']=='SPC1' else 100/len(section[1])
+                m.release_paper(stem,day,candidate['papers']['url'],candidate['key']['url'],[section],work,points=points)
+            processed[publication]=list(sections)
+            m.study.dump(state,processed)
+        except Exception as error:
+            m.log(f'RETRY {candidate["site"]} {candidate["year"]} {candidate["round"]}: {error}')
