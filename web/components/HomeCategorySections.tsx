@@ -8,11 +8,26 @@ import { fmt, type HomeContent } from "@/lib/home-content";
 import { HISTORY_EVENTS } from "@/lib/history-events";
 import sites from "@/lib/atlas-site-register.json";
 import styles from "@/app/home.module.css";
+import drivingBank from "@/lib/driving-bank.json";
+import { NOTE_CHAPTERS } from "@/components/driving/summary-data";
 
 type SectionProps = {content: HomeContent;standalone?:boolean};
 
 function Feature({href,icon,title,description}: {href:string;icon:Parameters<typeof HomeIcon>[0]["name"];title:string;description:string}) {
   return <Link href={href} className={styles.feature} prefetch={false}><span><HomeIcon name={icon}/></span><div><b>{title}</b><small>{description}</small></div><span aria-hidden>›</span></Link>;
+}
+
+export function DrivingSection() {
+  return <section id="driving" className={`${styles.detailSection} ${styles.drivingCard}`}>
+    <div className={styles.sectionHeading}><div><h2><span className={styles.sectionIcon}>🚘</span>운전면허</h2><p>1·2종 보통, 대형·특수 필기시험을 무료로 준비하세요.</p></div><Link href="/운전면허" className={styles.sectionLink}>운전면허 홈 →</Link></div>
+    <div className={styles.sectionMetrics}><span><b>{fmt(drivingBank.questionCount)}문항</b> 공식 문제은행</span><span><b>40문항</b> 실전 모의고사</span><span><b>{NOTE_CHAPTERS.length}개</b> 요약 단원</span></div>
+    <div className={styles.featureGrid}>
+      <Feature href="/운전면허?view=mock" icon="quiz" title="실전 모의고사" description="유형별 균형 출제"/>
+      <Feature href="/운전면허?view=practice" icon="grid" title="공식 문제은행" description="주제별 기출 풀이"/>
+      <Feature href="/운전면허?view=summary" icon="note" title="요약노트" description="시험 전날 핵심 정리"/>
+      <Feature href="/운전면허?view=wrong" icon="pencil" title="오답노트" description="취약 유형 집중 복습"/>
+    </div>
+  </section>;
 }
 
 export function HistorySection({content,standalone=false}: SectionProps) {

@@ -70,7 +70,7 @@ export default function SummaryNotes({ bank, topics, chapterId, onChapter, onPra
           {chapter.id === 'quick' ? <button className={s.primary} onClick={onMock}>실전 모의고사 시작 →</button> : <button className={s.primary} onClick={() => onPractice(chapter.id)} disabled={!count}>{bank.length ? `관련 문제 ${count}문항 풀기 →` : '관련 문제 불러오는 중…'}</button>}
         </div>
       </div>
-      {!exactEdition && <p className={s.noteVersion}>요약노트 기준 문제은행은 2026년 11월 30일판입니다. 최신 문제의 개별 번호와 변경된 규정은 문제은행에서 확인하세요.</p>}
+      {!exactEdition && <p className={s.noteVersion}>요약노트 기준 문제은행은 {NOTE_BANK_VERSION.slice(0,4)}년 {Number(NOTE_BANK_VERSION.slice(4,6))}월 {Number(NOTE_BANK_VERSION.slice(6,8))}일판입니다. 최신 문제의 개별 번호와 변경된 규정은 문제은행에서 확인하세요.</p>}
       {chapter.sections.map(section => <section className={s.noteSection} key={section.title}>
         <h3>{section.title}</h3>
         <dl>{section.rows.map(item => <div className={s.noteRow} key={item.title}>

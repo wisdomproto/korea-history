@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 import requests
 from bs4 import BeautifulSoup
 from PIL import Image
+from driving_summary_review import NOTE_FILES, review
 
 REPO = Path(__file__).resolve().parents[1]
 STATE = Path(os.environ['LOCALAPPDATA']) / 'GCNoteDrivingMonitor'
@@ -192,7 +193,7 @@ def validate_bank(questions, directory):
 
 def create_release_commit(base, job, version, files):
     prefix=f'web/public/driving/{version}/'
-    if MANIFEST not in files or set(files)-{MANIFEST} != {name for name in files if name.startswith(prefix)}:
+    if not {MANIFEST, *NOTE_FILES}.issubset(files) or set(files)-{MANIFEST, *NOTE_FILES} != {name for name in files if name.startswith(prefix)}:
         raise ValueError('Unexpected release file')
     env={'GIT_INDEX_FILE':str(job/'release.index')}
     git('read-tree',base,env=env)
@@ -242,10 +243,10 @@ def check_pending():
         if len(response.json())!=m['questionCount']:
             raise ValueError('Production question count mismatch')
         page=requests.get(SITE+'/운전면허',timeout=30);page.raise_for_status()
-        if not BeautifulSoup(page.content,'html.parser').select_one(f'[data-bank-version="{m["version"]}"]'):
+        if not BeautifulSoup(page.content,'html.parser').select_one(f'[data-bank-version="{m["version"]}"][data-note-version="{m["version"]}"]'):
             raise ValueError('Production edition not yet visible')
         verify_media(m)
-        log(f'LIVE {m["version"]}: {m["questionCount"]} questions, 35 videos, both deployments successful')
+        log(f'LIVE {m["version"]}: {m["questionCount"]} questions, matching reviewed summary, 35 videos, both deployments successful')
         file.rename(file.with_suffix('.live'))
 
 
@@ -288,8 +289,12 @@ def main():
         media=job/'media';media.mkdir()
         with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
             list(executor.map(lambda item:convert_video(item,media),videos.items()))
-        run(['node','--env-file=web/.env.local',str(REPO/'scripts/upload-driving-videos.cjs'),str(media),version],timeout=600)
         old_bank=remote_json(base,'web/public'+current['questionsUrl'])
+        notes, audits = review(REPO, job/'summary-review', version, current['version'], old_bank, questions, assets, media,
+                               {name:git('show',f'{base}:{name}') for name in NOTE_FILES},
+                               lambda q:git('show',f'{base}:web/public{q["image"]}'),log)
+        (STATE/f'summary-audit-{version}.json').write_text(json.dumps(audits,ensure_ascii=False,indent=2),encoding='utf-8')
+        run(['node','--env-file=web/.env.local',str(REPO/'scripts/upload-driving-videos.cjs'),str(media),version],timeout=600)
         old={q['id']:q for q in old_bank};retained=[]
         # Carry forward the reviewed specialty classification by question content, not by number.
         old_specialty={json.dumps([q['question'],q['options']],ensure_ascii=False) for q in old_bank if q['id'] in current.get('specialtyQuestionIds',[])}
@@ -314,6 +319,7 @@ def main():
         verify_media(manifest)
         files={f'web/public/driving/{version}/{p.name}':p.read_bytes() for p in assets.iterdir() if p.suffix in ('.json','.webp')}
         files[MANIFEST]=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()
+        files.update(notes)
         commit=publish(base,job,version,files)
         (STATE/f'deploy-{version}.json').write_text(json.dumps({'commit':commit,'manifest':manifest}),encoding='utf-8')
         log(f'Pushed verified official bank {version} {commit}; monitoring deployment')

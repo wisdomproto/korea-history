@@ -4,7 +4,7 @@ type NoteRow = { title: string; detail: string; ids: number[]; media?: NoteMedia
 type NoteSection = { title: string; rows: NoteRow[] };
 export type NoteChapter = { id: string; title: string; sections: NoteSection[] };
 
-// Consolidated concept notes from the 2026-11-30 official question bank.
+// Consolidated concept notes from the official question bank edition below.
 // Source IDs link the facts and representative cases to their original items.
 export const NOTE_BANK_VERSION = '20261130';
 export const NOTE_CHAPTERS: NoteChapter[] = [

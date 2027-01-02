@@ -133,8 +133,8 @@ export default function ExamSelector({ simple, current, currentSubjectSlug, exam
             >
               ← 홈으로
             </Link>
-            <div className="grid grid-cols-3 gap-1 mt-1">
-              {[["한능검","/한능검"],["9급 공무원","/9급-공무원"],["자격증","/certificates"]].map(([label,href]) =>
+            <div className="grid grid-cols-2 gap-1 mt-1">
+              {[["한능검","/한능검"],["9급 공무원","/9급-공무원"],["자격증","/certificates"],["운전면허","/운전면허"]].map(([label,href]) =>
                 <Link key={href} href={href} onClick={()=>setOpen(false)} className="rounded-lg border border-[var(--gc-hairline)] px-1 py-2.5 text-center text-xs font-bold hover:bg-[var(--gc-bg)]">{label}</Link>)}
             </div>
           </div>

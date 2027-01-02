@@ -7,10 +7,10 @@ import Link from "next/link";
 import LaunchNotice from "@/components/LaunchNotice";
 import { getAllExamTypes } from "@/lib/exam-types";
 import { contentOverview, fmt } from "@/lib/home-content";
-import { HistorySection, CivilSection, CertificateSection } from "@/components/HomeCategorySections";
+import { HistorySection, CivilSection, CertificateSection, DrivingSection } from "@/components/HomeCategorySections";
 
 const title = "기출노트 — 한능검 기출문제 무료 풀이와 요약노트 | 9급 공무원·자격증";
-const description = "한능검, 9급 공무원, 자격증 기출문제와 요약노트. 기출 훈련, 선지별 해설, 빈칸 도전, 역사 지도와 사료를 한곳에서 만나세요.";
+const description = "한능검, 9급 공무원, 자격증 기출문제와 요약노트, 무료 운전면허 필기 모의고사. 기출 훈련, 선지별 해설, 빈칸 도전, 역사 지도와 사료를 한곳에서 만나세요.";
 export const metadata: Metadata = {
   title: { absolute: title },
   description,
@@ -66,15 +66,23 @@ export default function HomePage() {
             <span className={styles.cardHint}>{fmt(content.cert.questions)}개 기출문항</span>
             <Link href="/certificates" className={styles.categoryButton}>자격증 시험 선택 <span>→</span></Link>
           </section>
+          <section className={styles.drivingCard}>
+            <div className={`${styles.categoryArt} ${styles.drivingArt}`} aria-hidden="true">🚘</div>
+            <h2>운전면허</h2>
+            <p>필기시험 실전 연습</p>
+            <strong>{fmt(drivingBank.questionCount)}<small> 문항</small></strong>
+            <span className={styles.cardHint}>공식 문제은행 · 전 기능 무료</span>
+            <Link href="/운전면허" className={styles.categoryButton}>운전면허 공부하기 <span>→</span></Link>
+          </section>
         </div>
 
-        <Link href="/운전면허" style={{display:'flex',alignItems:'center',gap:16,padding:'18px 22px',background:'#e6f4fc',border:'1px solid #c6dfed',borderRadius:16,color:'#16496b',margin:'0 0 20px',textDecoration:'none'}}><span style={{fontSize:32}}>🚘</span><div style={{flex:1}}><strong style={{fontSize:19}}>운전면허 필기시험</strong><p style={{margin:0}}>공식 {drivingBank.questionCount.toLocaleString("ko-KR")}문항 · 실전 모의고사 · 전 기능 무료</p></div><b>→</b></Link>
+        <DrivingSection/>
         <HistorySection content={content}/>
         <CivilSection content={content}/>
         <CertificateSection content={content}/>
         <div id="other-exams" className={styles.extraExams}>
-          <details><summary>운전면허 · 기타 시험 둘러보기</summary>
-          <div>{getAllExamTypes().filter(exam=>exam.status==="live" && exam.category!=="civil" && exam.category!=="cert" && !exam.parentExamId).map(exam=><Link key={exam.id} prefetch={false} href={exam.routes.main}>{exam.shortLabel} →</Link>)}</div></details>
+          <details><summary>기타 시험 둘러보기</summary>
+          <div>{getAllExamTypes().filter(exam=>exam.status==="live" && exam.category!=="civil" && exam.category!=="cert" && !exam.parentExamId && !decodeURIComponent(exam.routes.main).startsWith('/운전면허')).map(exam=><Link key={exam.id} prefetch={false} href={exam.routes.main}>{exam.shortLabel} →</Link>)}</div></details>
         </div>
       </div>
     </>
