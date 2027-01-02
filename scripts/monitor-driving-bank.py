@@ -294,6 +294,13 @@ def main():
         # Carry forward the reviewed specialty classification by question content, not by number.
         old_specialty={json.dumps([q['question'],q['options']],ensure_ascii=False) for q in old_bank if q['id'] in current.get('specialtyQuestionIds',[])}
         specialty_ids=[q['id'] for q in questions if json.dumps([q['question'],q['options']],ensure_ascii=False) in old_specialty]
+        old_topics={qid:topic for topic,ids in current.get('topicQuestionIds',{}).items() for qid in ids}
+        content_topics={json.dumps([q['question'],q['options']],ensure_ascii=False):old_topics[q['id']] for q in old_bank if q['id'] in old_topics}
+        topic_ids={}
+        for q in questions:
+            topic=content_topics.get(json.dumps([q['question'],q['options']],ensure_ascii=False))
+            if topic:
+                topic_ids.setdefault(topic,[]).append(q['id'])
         for q in questions:
             previous=old.get(q['id'])
             if not previous or q.get('video'):continue
@@ -303,7 +310,7 @@ def main():
             retained.append(q['id'])
         manifest={'version':version,'effectiveDate':effective,'questionCount':len(questions),
                   'questionsUrl':f'/driving/{version}/questions.json','videoBase':f'/r2/driving/{version}',
-                  'source':source,'pdfSha256':digest,'videoSources':videos,'previousVersion':current['version'],'retainedQuestionIds':retained,'specialtyQuestionIds':specialty_ids}
+                  'source':source,'pdfSha256':digest,'videoSources':videos,'previousVersion':current['version'],'retainedQuestionIds':retained,'specialtyQuestionIds':specialty_ids,'topicQuestionIds':topic_ids}
         verify_media(manifest)
         files={f'web/public/driving/{version}/{p.name}':p.read_bytes() for p in assets.iterdir() if p.suffix in ('.json','.webp')}
         files[MANIFEST]=(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n').encode()

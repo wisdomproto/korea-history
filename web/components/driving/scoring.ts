@@ -1,6 +1,43 @@
 import drivingBank from "@/lib/driving-bank.json";
 
 export type ScorableQuestion = { id: number; type: string; answers: number[] };
+type MockQuestion = ScorableQuestion & { question?: string; options?: string[]; explanation?: string };
+
+const specialtyIds = new Set<number>(drivingBank.specialtyQuestionIds);
+const reviewedTopics = new Map<number, string>(
+  Object.entries(drivingBank.topicQuestionIds).flatMap(([topic, ids]) =>
+    ids.map(id => [id, topic] as const)),
+);
+
+// New editions and visual questions can be classified from their question,
+// explanation and correct choices, without relying on question numbering.
+const topicPatterns: [string, RegExp][] = [
+  ['emergency', /긴급자동차|구급차|소방차|응급차|사이렌|긴급차량/],
+  ['pedestrian', /보행자|횡단보도|무단횡단|어린이|노인보호|고령자|교통약자|장애인보호/],
+  ['cycling', /자전거|개인형\s*이동장치|원동기장치자전거|전동킥보드/],
+  ['driver', /음주|약물운전|졸음|과로|난폭운전|보복운전|운전태도|마음가짐|배려운전/],
+  ['hazard', /화재|침수|폭우|안개|빗길|눈길|결빙|살얼음|수막|고장|펑크|응급처치|사각지대|돌발|낙석|2차\s*사고|위험상황/],
+  ['penalty', /벌점|범칙금|과태료|처벌|형사입건|공소|손해배상|행정처분|면허\s*취소/],
+  ['license', /면허증|운전면허|적성검사|정기교육|자동차의\s*정의/],
+  ['vehicle', /일상점검|정기검사|타이어|연료|충전|배터리|자동차관리법|등록번호|수소차|전기차|경제운전|친환경|제동장치/],
+  ['traffic', /교차로|차로|신호|속도|앞지르기|주차|정차|좌회전|우회전|유턴|안전거리|통행/],
+];
+
+export function mockTopic(question: MockQuestion): string {
+  if (specialtyIds.has(question.id)) return 'specialty';
+  const explanation = question.explanation ?? '';
+  const stem = question.question ?? '';
+  if (question.type === 'sign') {
+    const sign = /주의\s*표지|규제\s*표지|지시\s*표지|보조\s*표지|노면\s*표시|안내\s*표지/.exec(stem + ' ' + explanation);
+    return sign ? sign[0].replace(/\s/g, '') : '표지 기타';
+  }
+  const reviewed = reviewedTopics.get(question.id);
+  if (reviewed && question.type === 'text') return reviewed;
+  const correctChoices = question.answers.map(answer => question.options?.[answer - 1] ?? '').join(' ');
+  return topicPatterns.find(([, pattern]) => pattern.test(stem))?.[0]
+    ?? topicPatterns.find(([, pattern]) => pattern.test(explanation + ' ' + correctChoices))?.[0]
+    ?? 'traffic';
+}
 
 export const MOCK_BLUEPRINT = [
   { type: 'text', answers: 1, count: 17, points: 2 },
@@ -33,20 +70,47 @@ export function licenseLabel(license: string) {
 
 export function mockQuestionPool<T extends ScorableQuestion>(bank: T[], license: string, includeSpecialty = true): T[] {
   if (includeSpecialty || license === 'large' || license === 'special') return bank;
-  const specialty = new Set<number>(drivingBank.specialtyQuestionIds);
-  return bank.filter(question => !specialty.has(question.id));
+  return bank.filter(question => !specialtyIds.has(question.id));
 }
 
-export function makeMock<T extends ScorableQuestion>(bank: T[], license = '1', includeSpecialty = true): T[] {
+function shuffle<T>(items: T[]): T[] {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function balancedDraw<T extends MockQuestion>(candidates: T[], count: number): T[] {
+  const groups = new Map<string, T[]>();
+  for (const question of candidates) {
+    const topic = mockTopic(question);
+    const group = groups.get(topic) ?? [];
+    group.push(question);
+    groups.set(topic, group);
+  }
+  // Systematic randomized rounding: each topic gets floor or ceil of its
+  // proportional quota, and all quotas together add up to the required count.
+  const buckets = shuffle([...groups.values()]);
+  const offset = Math.random();
+  const selected: T[] = [];
+  let cumulative = 0;
+  let drawn = 0;
+  for (const bucket of buckets) {
+    cumulative += bucket.length;
+    const target = Math.min(count, Math.ceil(cumulative * count / candidates.length - offset));
+    selected.push(...shuffle(bucket).slice(0, target - drawn));
+    drawn = target;
+  }
+  return shuffle(selected);
+}
+
+export function makeMock<T extends MockQuestion>(bank: T[], license = '1', includeSpecialty = true): T[] {
   const pool = mockQuestionPool(bank, license, includeSpecialty);
   return MOCK_BLUEPRINT.flatMap(rule => {
     const candidates = pool.filter(question => question.type === rule.type && question.answers.length === rule.answers);
     if (candidates.length < rule.count) throw new Error(`Insufficient ${rule.type} questions`);
-    for (let i = candidates.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [candidates[i], candidates[j]] = [candidates[j], candidates[i]];
-    }
-    return candidates.slice(0, rule.count);
+    return balancedDraw(candidates, rule.count);
   });
 }
 
