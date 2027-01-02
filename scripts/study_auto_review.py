@@ -20,6 +20,7 @@ POOL_INDEX = 'web/lib/pool-index.json'
 STATE = Path(os.environ['LOCALAPPDATA']) / 'GCNoteStudyMonitor'
 REMOTE = 'https://github.com/wisdomproto/korea-history.git'
 SITE = 'https://gcnote.co.kr'
+R2 = os.environ.get('R2_PUBLIC_URL','https://pub-777d764118c647a2a715fb0b17072419.r2.dev').rstrip('/')
 
 
 def dump(path, value):
@@ -248,7 +249,12 @@ def main():
     state_path=STATE/'source-baseline.json';state=load(state_path) if state_path.exists() else {'pools':{},'history':[]}
     with tempfile.TemporaryDirectory(prefix='study-',dir=STATE) as directory:
         work=Path(directory)
-        rounds=sorted(int(m[1]) for name in git('ls-tree','--name-only',base,'data/questions/').decode().splitlines() if (m:=re.fullmatch(r'data/questions/exam-(\d+)\.json',name)))
+        local_rounds={int(m[1]) for name in git('ls-tree','--name-only',base,'data/questions/').decode().splitlines() if (m:=re.fullmatch(r'data/questions/exam-(\d+)\.json',name))}
+        remote_rounds=set()
+        try:
+            response=requests.get(R2+'/manifest.json',timeout=30);response.raise_for_status();remote_rounds={e['examNumber'] for e in response.json()['exams']}
+        except Exception as error:log(f'History R2 manifest retry: {error}')
+        rounds=sorted(local_rounds|remote_rounds)
         if not state['history']:state['history']=rounds
         for round in sorted(set(rounds)-set(state['history'])):
             try:
@@ -256,14 +262,20 @@ def main():
                 audit_path=f'data/study-reviews/history/{round}.json'
                 if git('ls-tree',base,'--',audit_path):state['history'].append(round);continue
                 if args.probe:log(f'Pending history review {round}');continue
-                exam=from_git(base,f'data/questions/exam-{round}.json');question_map={q['id']:q for q in exam['questions']}
+                if round in remote_rounds:
+                    response=requests.get(f'{R2}/questions/exam-{round}.json',timeout=45);response.raise_for_status();exam=response.json()
+                else:exam=from_git(base,f'data/questions/exam-{round}.json')
+                question_map={q['id']:q for q in exam['questions']}
+                if exam['exam']['examNumber']!=round or set(question_map)!={round*1000+n for n in range(1,51)} or len(exam['questions'])!=50 or sum(q['points'] for q in exam['questions'])!=100:raise ValueError('Incomplete history source paper')
                 def history_images(id):
                     q=question_map[id];sources=[q.get('imageUrl'),*(q.get('choiceImages') or [])];paths=[]
                     for i,url in enumerate(sources):
                         if not url:continue
                         if not isinstance(url,str):raise ValueError('Unsupported history image metadata')
                         target=work/f'history-{id}-{i}.webp'
-                        if url.startswith('/'):target.write_bytes(git('show',f'{base}:web/public{url}'))
+                        if url.startswith('/r2/'):
+                            response=requests.get(R2+url[3:],timeout=45);response.raise_for_status();target.write_bytes(response.content)
+                        elif url.startswith('/'):target.write_bytes(git('show',f'{base}:web/public{url}'))
                         else:
                             response=requests.get(url,timeout=45);response.raise_for_status();target.write_bytes(response.content)
                         paths.append(target)
