@@ -1,5 +1,5 @@
 import drivingBank from '@/lib/driving-bank.json';
-import { NOTE_BANK_VERSION, NOTE_CHAPTERS, type NoteCrop } from './summary-data';
+import { NOTE_BANK_VERSION, NOTE_CHAPTERS, type NoteCrop, type NoteMedia } from './summary-data';
 import { SIGN_GROUPS } from './summary-signs';
 import s from './driving.module.css';
 
@@ -20,6 +20,27 @@ function CroppedFigure({ src, alt, crop, height = 240 }: { src: string; alt: str
   return <div className={s.noteCrop} style={{ aspectRatio: `${width}/${imageHeight}`, width: `min(100%, ${height * width / imageHeight}px)` }}>
     <img src={src} alt={alt} loading="lazy" style={{ width: `${originalWidth / width * 100}%`, height: `${originalHeight / imageHeight * 100}%`, left: `${-x / width * 100}%`, top: `${-y / imageHeight * 100}%` }}/>
   </div>;
+}
+
+function NoteExamples({ media, questions }: { media: NoteMedia[]; questions: Map<number, NoteQuestion> }) {
+  const figures = media.filter(item => questions.get(item.id)?.image && item.crop);
+  const videos = media.filter(item => questions.get(item.id)?.video);
+  const renderExample = (item: NoteMedia) => {
+    const question = questions.get(item.id);
+    if (!question) return null;
+    return <figure className={s.noteExample} key={item.id}>
+      {question.image && item.crop && <CroppedFigure src={question.image} alt={item.caption} crop={item.crop}/>}
+      {question.video && <video className={s.noteVideo} controls playsInline preload="none" src={`${drivingBank.videoBase}/${item.id}.mp4`} aria-label={item.caption}/>}
+      <figcaption>{item.caption}</figcaption>
+    </figure>;
+  };
+  return <>
+    <div className={s.noteExamples}>{[...figures, ...videos.slice(0, 1)].map(renderExample)}</div>
+    {videos.length > 1 && <details className={s.noteReferenceGroup}>
+      <summary>추가 영상 상황 {videos.length - 1}개</summary>
+      <div className={s.noteExamples}>{videos.slice(1).map(renderExample)}</div>
+    </details>}
+  </>;
 }
 
 export default function SummaryNotes({ bank, topics, chapterId, onChapter, onPractice, onQuestion, onMock }: Props) {
@@ -55,15 +76,7 @@ export default function SummaryNotes({ bank, topics, chapterId, onChapter, onPra
         <dl>{section.rows.map(item => <div className={s.noteRow} key={item.title}>
           <dt>{item.title}</dt><dd>
             <div className={s.noteFacts}>{item.detail.split(/(?<=\.)\s+/).map((sentence, i) => <p key={i}>{sentence}</p>)}</div>
-            {exactEdition && item.media && <div className={s.noteExamples}>{item.media.map(media => {
-              const question = questionsById.get(media.id);
-              if (!question) return null;
-              return <figure className={s.noteExample} key={media.id}>
-                {question.image && media.crop && <CroppedFigure src={question.image} alt={media.caption} crop={media.crop}/>}
-                {question.video && <video className={s.noteVideo} controls playsInline preload="none" src={`${drivingBank.videoBase}/${media.id}.mp4`} aria-label={media.caption}/>}
-                <figcaption>{media.caption}</figcaption>
-              </figure>;
-            })}</div>}
+            {exactEdition && item.media && <NoteExamples media={item.media} questions={questionsById}/>}
             {exactEdition && item.ids.length > 0 && <details className={s.noteReferenceGroup}><summary>관련 기출 {item.ids.length}문항</summary><div className={s.noteRefs} aria-label={`${item.title} 관련 공식 문제`}>{item.ids.filter(id => questionsById.has(id)).map(id => <button key={id} onClick={() => onQuestion(id)} aria-label={`공식 ${id}번 문제 풀기`}>{id}번 ↗</button>)}</div></details>}
           </dd>
         </div>)}</dl>
