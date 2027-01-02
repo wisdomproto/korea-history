@@ -1414,17 +1414,17 @@
   "id": "631a7f961d7225b0"
  },
  "소방공무원공개-행정법총론": {
-  "questions": 75,
-  "choices": 300,
-  "images": 5,
+  "questions": 100,
+  "choices": 400,
+  "images": 30,
   "ocr": 5,
   "unread": 0,
-  "linked": 75,
-  "concepts": 95,
-  "cards": 404,
-  "rounds": 3,
-  "drills": 106,
-  "sourceText": 0,
+  "linked": 100,
+  "concepts": 96,
+  "cards": 498,
+  "rounds": 4,
+  "drills": 143,
+  "sourceText": 25,
   "id": "f4f43d63a9fbe3c0"
  },
  "소방공무원경력-생활영어구": {
