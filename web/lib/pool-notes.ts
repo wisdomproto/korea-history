@@ -24,6 +24,7 @@ export type PoolData = {
   concepts: [string, PoolNote[], PoolRef[]][];
   unlinked: [number, number][];
   invalidQuestions?: [number, number][];
+  reviewedPapers?: string[];
   sources?: {stem:string; label:string; base:string; storageId:string}[];
   paperSources?: number[];
   legacyProgress?: Record<string, [string,string][]>;

@@ -8,6 +8,7 @@ import { createHash } from "node:crypto";
 import { more } from "./pool-extra.mjs";
 import { mechanics } from "./pool-mechanics.mjs";
 import { skills as basics } from "./pool-cues.mjs";
+import { includeReviewedPapers, preserveReviewedStudy } from "./preserve-auto-study.mjs";
 const national = JSON.parse(fs.readFileSync("lib/national-index.json", "utf8"));
 const root = ".exam-sources/pools/",
   out = "public/exam-pools/";
@@ -495,9 +496,10 @@ for (const stem of read(root + "index.json")) {
     continue;
   const file = root + stem + ".json";
   if (!fs.existsSync(file)) continue;
-  const papers=read(file);
-  const {pool:data}=reviewPoolStudy(build(stem,papers),papers);
   const dest = hash(stem);
+  const papers=includeReviewedPapers(stem,read(file));
+  const {pool:generated}=reviewPoolStudy(build(stem,papers),papers);
+  const data=preserveReviewedStudy(generated,out+dest+".gz");
   const bytes = gzipSync(JSON.stringify(data), { level: 6 });
   fs.writeFileSync(out + dest + ".gz.part", bytes);
   fs.renameSync(out + dest + ".gz.part", out + dest + ".gz");

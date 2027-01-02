@@ -1,5 +1,6 @@
 import { reigns } from "./king-study";
 import { eventById } from "./atlas-navigation";
+import { historyAutoConcepts } from "./history-auto-study";
 
 export const connectionLabels = { direct: "직접 출제", trap: "함정 선지", compare: "비교 문제" };
 export type Connection = keyof typeof connectionLabels;
@@ -69,7 +70,7 @@ const evidence: Record<string, Evidence> = {
 
 // One question may test several events. When viewing a broader subject, prefer
 // its direct evidence over any distractor. Counts use distinct question IDs.
-export function kingLinks(events = Object.keys(evidence), only?: Connection): KingLink[] {
+export function kingLinks(events = [...new Set([...Object.keys(evidence), ...historyAutoConcepts("s1-04").flatMap(row=>row.event?[row.event]:[])])], only?: Connection): KingLink[] {
   const seen = new Map<number, KingLink>();
   for (const kind of ["direct", "trap", "compare"] as const) {
     if (only && kind !== only) continue;
@@ -78,6 +79,14 @@ export function kingLinks(events = Object.keys(evidence), only?: Connection): Ki
         const [id, choice] = typeof item === "number" ? [item] : item;
         if (!seen.has(id)) seen.set(id, { id, kind, event, choice });
       }
+    }
+  }
+  for(const row of historyAutoConcepts("s1-04")) {
+    if(!row.event||!events.includes(row.event))continue;
+    for(const [id,mask,answer] of row.refs) {
+      const choice=Array.from({length:5},(_,i)=>i+1).find(n=>mask&(1<<n));
+      const kind:Connection=(mask&1)||(answer!==undefined&&(mask&(1<<answer)))?"direct":choice?"trap":"compare";
+      if((!only||only===kind)&&!seen.has(id))seen.set(id,{id,kind,event:row.event,choice:kind==="trap"?choice:undefined});
     }
   }
   return [...seen.values()];

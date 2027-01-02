@@ -2,6 +2,7 @@ import fs from "fs";
 import path from "path";
 import { visualQuestions } from "./note-questions";
 import { evidenceIds } from "./lesson-evidence";
+import { historyAutoIds, historyAutoHtml } from "./history-auto-study";
 
 const NOTES_DIR = path.join(process.cwd(), "..", "data", "notes");
 
@@ -35,7 +36,7 @@ export function getNotesIndex(): NoteIndex[] {
   if (!fs.existsSync(indexPath)) return [];
   const raw = fs.readFileSync(indexPath, "utf-8");
   const index: NoteIndex[] = JSON.parse(raw);
-  return index.sort((a, b) => a.order - b.order);
+  return index.map(note => ({...note, questionCount:note.questionCount + historyAutoIds(note.id).length})).sort((a, b) => a.order - b.order);
 }
 
 /** Get a single note by ID. */
@@ -43,8 +44,9 @@ export function getNoteById(id: string): Note | null {
   const filePath = path.join(NOTES_DIR, `${id}.json`);
   if (!fs.existsSync(filePath)) return null;
   const note = JSON.parse(fs.readFileSync(filePath, "utf-8")) as Note;
+  note.content += historyAutoHtml(id);
   note.indexedQuestionIds = [...new Set([...(visualQuestions[id] ?? []), ...note.relatedQuestionIds])];
-  note.relatedQuestionIds = [...new Set([...note.indexedQuestionIds, ...evidenceIds(id)])];
+  note.relatedQuestionIds = [...new Set([...note.indexedQuestionIds, ...evidenceIds(id), ...historyAutoIds(id)])];
   return note;
 }
 

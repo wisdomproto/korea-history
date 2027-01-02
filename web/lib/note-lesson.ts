@@ -10,15 +10,20 @@ import { IMJIN_NOTE } from "./imjin-links";
 import { imjinSources } from "./imjin-sources";
 import type { Note } from "./notes";
 import type { Question } from "./types";
+import { historyAutoConcepts } from "./history-auto-study";
 
 export function getTopics(id:string) {
-  return Object.entries(lessonTopics[id] ?? {}).map(([title,rows])=>({
+  const topics = Object.entries(lessonTopics[id] ?? {}).map(([title,rows])=>({
     title,
     cards: rows.map(row=>{
       const [answer,clue,event] = row.split("|");
       return {answer,clue,event};
     }),
   }));
+  const existing = new Set(topics.flatMap(topic => topic.cards.map(card => card.answer)));
+  const extra = historyAutoConcepts(id).filter(row => row.newFact && !existing.has(row.answer));
+  if(extra.length) topics.push({title:"기출 보강 개념",cards:extra.map(row=>({answer:row.answer,clue:row.body,event:row.event??""}))});
+  return topics;
 }
 
 // A board can cover only part of a note. Preserve the other indexed incidents
@@ -107,6 +112,13 @@ export function getLesson(note:Note):Lesson {
     const id=q.id;
     if(!related.has(id)) continue;
     const before=links.length;
+    for (const row of historyAutoConcepts(note.id)) {
+      const ref=row.refs.find(([qid])=>qid===id);
+      if(!ref)continue;
+      const mask=ref[1];
+      if(mask&1)links.push({id,card:row.answer,event:row.event,kind:"direct",evidence:"passage",hint:row.body});
+      q.choices.forEach((_,index)=>{if(mask&(1<<(index+1)))links.push({id,card:row.answer,event:row.event,choice:index+1,kind:index+1===q.correctAnswer?"direct":"trap",evidence:q.fullQuestionImage?"image":"text",hint:row.body});});
+    }
     const choices=q.choices.map(comparable);
     const direct=[q.content,q.passage??"",q.choices[q.correctAnswer-1]].map(comparable);
     const firstLine=(q.explanation??"").split(/[①②③④⑤]|\n\s*[1-5][.)번]/)[0];

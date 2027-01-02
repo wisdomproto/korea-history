@@ -95,6 +95,13 @@ export function certificateSectionPool(pool: PoolData, section: string): PoolDat
   const concepts: PoolData["concepts"] = pool.concepts.flatMap(([name, notes, refs]) => {
     const selectedRefs = refs.filter(([paper, number]) => matches(paper, number));
     const selectedNotes = notes.filter(note => matches(note[3], note[4]));
+    // A concept may have been reviewed already in a different subject section.
+    // Reuse its existing study material with the new section's verified citation.
+    const reviewedRef=selectedRefs.find(([p])=>pool.reviewedPapers?.includes(pool.dates[p][0]));
+    if(reviewedRef&&!selectedNotes.length&&notes.length){
+      const [p,n]=reviewedRef;
+      selectedNotes.push(...notes.map(note=>{const copy=[...note] as typeof note;copy[3]=p;copy[4]=n;return copy;}));
+    }
     return selectedRefs.length ? [[name, selectedNotes, selectedRefs]] : [];
   });
   const unlinked = pool.unlinked.filter(([paper, number]) => matches(paper, number));

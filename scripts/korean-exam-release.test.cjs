@@ -1,0 +1,25 @@
+const {validate,publish}=require('./korean-exam-release.cjs');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
+const data=require('../data/questions/exam-81.json');
+const exam={round:81,date:data.exam.examDate};
+const link='https://www.historyexam.go.kr/pst/view.do?bbs=noti&pst_sno=1';
+const audit={verified:true,round:81,paper:"https://www.historyexam.go.kr/pst/list.do?bbs=dat",finalKey:link,answers:data.questions.map(q=>q.correctAnswer),points:data.questions.map(q=>q.points)};
+const image=n=>fs.readFileSync(path.join(__dirname,'../web/public/exam-questions/81/'+n+'.webp'));
+require('node:test')('81 fixture, incorrect key, duplicate images and isolated git push',async t=>{
+  const files=await validate(exam,data,audit,image);
+  await assert.rejects(validate(exam,data,{...audit,answers:[0,...audit.answers.slice(1)]},image),/Answer mismatch/);
+  await assert.rejects(validate(exam,data,audit,()=>image(1)));
+  const dir=fs.mkdtempSync(path.join(require('node:os').tmpdir(),'exam-test-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  const git=(...args)=>execFileSync('git',args,{cwd:dir,encoding:'utf8'}).trim();
+  git('init','-q','-b','main');
+  git('-c','user.name=test','-c','user.email=test@example.org','commit','--allow-empty','-qm','base');
+  git('init','-q','--bare','remote.git');
+  fs.writeFileSync(path.join(dir,'private.txt'),'not an exam');
+  git('add','private.txt');
+  const id=publish(dir,dir,git('rev-parse','HEAD'),81,files,'remote.git');
+  assert.equal(git('--git-dir=remote.git','rev-parse','main'),id);
+  assert.equal(git('ls-tree','-r','--name-only',id).split('\n').length,51);
+  assert.equal(git('diff','--cached','--name-only'),'private.txt');
+});
