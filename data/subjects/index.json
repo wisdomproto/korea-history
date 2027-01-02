@@ -8050,6 +8050,24 @@
         "stem": "환경기능사",
         "status": "live"
       }
+    },
+    {
+      "id": "police-criminal-law",
+      "slug": "형사법",
+      "label": "형사법",
+      "shortLabel": "형사법",
+      "status": "live",
+      "description": "형사법 — 순경 공개경쟁채용 필기시험 과목.",
+      "phase": 2
+    },
+    {
+      "id": "police-science-current",
+      "slug": "경찰학",
+      "label": "경찰학",
+      "shortLabel": "경찰학",
+      "status": "live",
+      "description": "경찰학 — 순경 공개경쟁채용 필기시험 과목.",
+      "phase": 2
     }
   ]
 }

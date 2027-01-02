@@ -205,7 +205,7 @@ export default function QuestionCard({
       <p className={game.questionText}>
         {question.content}
       </p>
-      {question.sourceUrl && <div className="mb-3 text-xs text-slate-600"><a href={question.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-800 underline">{question.sourceUrl.includes("q-net.or.kr")?"한국산업인력공단 Q-Net 공식 문제지 · 공공누리 제1유형":question.sourceUrl.includes("gosi.kr")?"인사혁신처 국가공무원 채용시스템 공식 문제지":"공식 문제지 출처"} ↗</a><p className="mt-1">원본 이미지에서 지문과 선지를 확인하세요.</p></div>}
+      {question.sourceUrl && <div className="mb-3 text-xs text-slate-600"><a href={question.sourceUrl} target="_blank" rel="noopener noreferrer" className="font-bold text-teal-800 underline">{question.sourceUrl.includes("q-net.or.kr")?"한국산업인력공단 Q-Net 공식 문제지 · 공공누리 제1유형":question.sourceUrl.includes("SPC3_PRBLM_CRANS")?"소방청 공식 문제지":question.sourceUrl.includes("SPC1_PRBLM_CRANS")||question.sourceUrl.includes("public.jinhakapply.com/PoliceV2")?"경찰청 공식 문제지":question.sourceUrl.includes("license.kacta.or.kr")?"한국세무사회 공식 문제지":question.sourceUrl.includes("gosi.kr")?"인사혁신처 국가공무원 채용시스템 공식 문제지":"공식 문제지 출처"} ↗</a><p className="mt-1">원본 이미지에서 지문과 선지를 확인하세요.</p></div>}
 
       {question.missingSharedPassage && <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-slate-800">
         <p>저장된 문제에 공통 지문이 빠져 있습니다. 원래 {question.missingSharedPassage.originalNumber}번 문제를 함께 확인해 주세요.</p>

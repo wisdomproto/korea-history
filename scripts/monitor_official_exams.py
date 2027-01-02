@@ -9,6 +9,7 @@ import json
 import os
 from pathlib import Path
 import re
+import sys
 import tempfile
 import unicodedata
 import zipfile
@@ -296,7 +297,7 @@ def existing_pool(base,index,stem):return json.loads(gzip.decompress(study.git('
 def already_present(pool,day):return any(date==day for _,date in pool['dates'])
 
 
-def release_paper(stem,day,source,answer_source,sections,work,probe=False):
+def release_paper(stem,day,source,answer_source,sections,work,probe=False,points=None):
     study.git('fetch','-q','origin','main');base=study.git('rev-parse','origin/main').decode().strip();index=study.from_git(base,study.POOL_INDEX);pool=existing_pool(base,index,stem)
     if already_present(pool,day):log(f'Skip existing paper {stem} {day}');return
     examid='o'+hashlib.sha256(stem.encode()).hexdigest()[:10]+day.replace('-','');questions=[];images={};files={}
@@ -306,6 +307,8 @@ def release_paper(stem,day,source,answer_source,sections,work,probe=False):
             q=transcribed[original];n=len(questions)+1;path=f'/official-cbt-images/{examid}/{n}.webp';images[n]=q['image'];files['web/public'+path]=q['image'].read_bytes()
             questions.append({'question_id':f'{examid}-{n}','number':n,'text':q['text'],'originalText':q['text'],'images':[{'url':path,'local_path':None}],'choices':[{'number':j+1,'text':re.sub(r'^'+('①②③④⑤'[j])+r'\s*','',c),'is_correct':j+1 in answer,'images':None} for j,c in enumerate(q['choices'])],'correct_answer':answer[0],'acceptedAnswers':answer,'answer_rate':None,'explanation':None,'sourceUrl':source,'answerSource':answer_source})
     if not questions:raise ValueError('No verified questions')
+    if points is not None:
+        for question in questions:question['points']=points
     paper={'exam_id':examid,'label':f'{stem.replace("-"," ")} ({day})','date':day,'url':source,'question_count':len(questions),'questions':questions}
     reviewed,audit=study.pool_review(pool,paper,stem,work,lambda q:[images[q['id']]])
     audits={r['id']:r for r in audit}
@@ -319,13 +322,33 @@ def release_paper(stem,day,source,answer_source,sections,work,probe=False):
 
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--probe',action='store_true');args=parser.parse_args();STATE.mkdir(parents=True,exist_ok=True)
+    import official_special_exams as special
+    import official_tax_exams as tax
+    parser=argparse.ArgumentParser();parser.add_argument('--probe',action='store_true');parser.add_argument('--tax-login',action='store_true');args=parser.parse_args();STATE.mkdir(parents=True,exist_ok=True)
+    if args.tax_login:
+        tax.login(sys.modules[__name__]);return
     year=max(FIRST_YEAR,dt.date.today().year-1);year=max(year,FIRST_YEAR);schedules=monitor_schedules(dt.date.today().year)
     study.git('fetch','-q','origin','main');base=study.git('rev-parse','origin/main').decode().strip();index=study.from_git(base,study.POOL_INDEX)
-    civil=discover_civil(index,year);professional=qnet_candidates(index,year);log(f'Official final-key candidates: civil {len(civil)}, professional {len(professional)}')
+    civil=discover_civil(index,year)
+    try:professional=qnet_candidates(index,year)
+    except Exception as error:log(f'Q-Net discovery retry: {error}');professional=[]
+    special_candidates=[]
+    # Backfill the available modern police and 2026 fire papers, then continue with future rounds.
+    for site,start in [('SPC1',2025),('SPC3',2026)]:
+        try:special_candidates.extend(special.discover(sys.modules[__name__],site,max(start,year-2)))
+        except Exception as error:log(f'{site} discovery retry: {error}')
+    try:special_candidates.extend(special.discover_police_archive(sys.modules[__name__],max(2025,year-2)))
+    except Exception as error:log(f'Police archive discovery retry: {error}')
+    try:tax_candidates=tax.discover(sys.modules[__name__])
+    except Exception as error:log(f'Tax discovery retry: {error}');tax_candidates=[]
+    log(f'Official final-key candidates: civil {len(civil)}, professional {len(professional)}, police/fire {len(special_candidates)}, tax {len(tax_candidates)}')
     if args.probe:return
     with tempfile.TemporaryDirectory(prefix='official-',dir=STATE) as directory:
         work=Path(directory)
+        try:special.run(sys.modules[__name__],special_candidates,work)
+        except Exception as error:log(f'Police/fire collection retry: {error}')
+        try:tax.run(sys.modules[__name__],tax_candidates,work)
+        except Exception as error:log(f'Tax collection retry: {error}')
         if civil:
             with GosiDownload() as download:
                 for c in civil:

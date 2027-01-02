@@ -8828,5 +8828,47 @@
   "rounds": 2,
   "drills": 138,
   "id": "ec5db87b55c8e424"
+ },
+ "경찰공무원순경-헌법": {
+  "questions": 0,
+  "choices": 0,
+  "images": 0,
+  "ocr": 0,
+  "unread": 0,
+  "linked": 0,
+  "concepts": 0,
+  "cards": 0,
+  "rounds": 0,
+  "drills": 0,
+  "sourceText": 0,
+  "id": "1c41ffeef6be5a0c"
+ },
+ "경찰공무원순경-형사법": {
+  "questions": 0,
+  "choices": 0,
+  "images": 0,
+  "ocr": 0,
+  "unread": 0,
+  "linked": 0,
+  "concepts": 0,
+  "cards": 0,
+  "rounds": 0,
+  "drills": 0,
+  "sourceText": 0,
+  "id": "d1f992cdc9fc6a84"
+ },
+ "경찰공무원순경-경찰학": {
+  "questions": 0,
+  "choices": 0,
+  "images": 0,
+  "ocr": 0,
+  "unread": 0,
+  "linked": 0,
+  "concepts": 0,
+  "cards": 0,
+  "rounds": 0,
+  "drills": 0,
+  "sourceText": 0,
+  "id": "85e2b519262aa846"
  }
 }

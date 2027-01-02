@@ -66,6 +66,7 @@ export interface CbtQuestion {
   images: CbtImage[] | null;
   choices: CbtChoice[];
   correct_answer: number;
+  points?: number;
   acceptedAnswers?: number[];
   answer_rate: number | null;
   explanation: string | null;

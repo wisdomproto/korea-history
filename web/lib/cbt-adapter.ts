@@ -102,7 +102,7 @@ export function adaptCbtQuestion(q: CbtQuestion, examInternalId: number): Questi
     reviewNotice: q.reviewNotice,
     missingSharedPassage,
     choiceCount: q.choices.length,
-    points: q.sourceUrl?.includes("q-net.or.kr") ? 2.5 : q.originalText ? 5 : 2,
+    points: q.points ?? (q.sourceUrl?.includes("q-net.or.kr") ? 2.5 : q.originalText ? 5 : 2),
     era: "근대" as Era, // CBT에는 없음 (UI에 표시되어도 의미 없으므로 dummy)
     category: "정치" as Category, // dummy
     difficulty: 2,

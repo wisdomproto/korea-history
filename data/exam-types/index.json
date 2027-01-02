@@ -717,6 +717,30 @@
       "subjects": {
         "required": [
           {
+            "subjectId": "constitution",
+            "status": "live",
+            "stem": "경찰공무원순경-헌법"
+          },
+          {
+            "subjectId": "police-criminal-law",
+            "status": "live",
+            "stem": "경찰공무원순경-형사법"
+          },
+          {
+            "subjectId": "police-science-current",
+            "status": "live",
+            "stem": "경찰공무원순경-경찰학"
+          },
+          {
+            "subjectId": "korean-history",
+            "status": "live",
+            "certAccepted": [
+              "한능검 2급↑ (시행 중)"
+            ]
+          }
+        ],
+        "selectable": [
+          {
             "subjectId": "korean-language",
             "status": "live",
             "stem": "경찰공무원순경-국어"
@@ -727,13 +751,6 @@
             "stem": "경찰공무원순경-영어"
           },
           {
-            "subjectId": "korean-history",
-            "status": "live",
-            "certAccepted": [
-              "한능검 2급↑ (시행 중)"
-            ]
-          },
-          {
             "subjectId": "criminal-law",
             "status": "live",
             "stem": "경찰공무원순경-형법"
@@ -742,9 +759,7 @@
             "subjectId": "criminal-procedure",
             "status": "live",
             "stem": "경찰공무원순경-형사소송법"
-          }
-        ],
-        "selectable": [
+          },
           {
             "subjectId": "subj-경찰학개론",
             "status": "live",
@@ -782,10 +797,10 @@
           }
         ]
       },
-      "description": "경찰공무원 순경 채용시험 — 경찰청 주관, 연 2회(상·하반기) 시행. 헌법·형법·형사소송법·경찰학개론 등 직렬 과목 + 한국사/영어 인증 대체. 연 응시자 35,000명+.",
+      "description": "경찰공무원 순경 채용시험. 필기 과목 헌법·형사법·경찰학, 한국사·영어 검정제. 기존 과목은 과거 기출 학습용으로 제공.",
       "seo": {
         "title": "경찰공무원 — 기출노트",
-        "description": "경찰공무원 순경 채용시험 기출 학습 도구. 형법·형사소송법·경찰학개론.",
+        "description": "경찰공무원 순경 채용시험 기출 학습 도구. 헌법·형사법·경찰학 및 과거 기출.",
         "keywords": [
           "경찰공무원",
           "순경",
