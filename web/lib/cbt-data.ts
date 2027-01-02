@@ -9,6 +9,7 @@
 
 import { mergeNational, nationalExam } from "./national-exams";
 import { mergeEstateExams, estateExam } from "./estate-exams";
+import { mergeOfficialCbt, officialCbtExam } from "./official-cbt-exams";
 import { informationCraftManifest } from "./information-craft-exams";
 import { securityAssociateManifest } from "./security-associate-exams";
 import civilQuestionCorrections from "./civil-question-corrections.json";
@@ -95,7 +96,7 @@ function buildUrl(stem: string, suffix: string): string {
  * CBT 시험 카테고리의 매니페스트 (회차 목록).
  */
 export async function getCbtManifest(stem: string): Promise<CbtCategoryManifest | null> {
-  return informationCraftManifest(stem) ?? securityAssociateManifest(stem) ?? mergeEstateExams(stem, mergeNational(stem, await remoteManifest(stem)));
+  return mergeOfficialCbt(stem, informationCraftManifest(stem) ?? securityAssociateManifest(stem) ?? mergeEstateExams(stem, mergeNational(stem, await remoteManifest(stem))));
 }
 
 async function remoteManifest(stem: string): Promise<CbtCategoryManifest | null> {
@@ -163,7 +164,7 @@ function rewriteImageUrls(data: CbtExamData): CbtExamData {
  * 이미지 URL은 R2 미러로 자동 교체 (cbtbank.kr 403 차단 우회).
  */
 export async function getCbtExam(stem: string, examId: string, { archiveDiatSource = false, archiveSource = archiveDiatSource }: { archiveDiatSource?: boolean; archiveSource?: boolean } = {}): Promise<CbtExamData | null> {
-  const local = estateExam(stem, examId) ?? nationalExam(stem, examId);
+  const local = officialCbtExam(stem, examId) ?? estateExam(stem, examId) ?? nationalExam(stem, examId);
   if (local) return local;
   const url = buildUrl(stem, `exams/${examId}.json`);
   try {
