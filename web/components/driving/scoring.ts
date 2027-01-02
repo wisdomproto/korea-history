@@ -31,13 +31,13 @@ export function licenseLabel(license: string) {
   return LICENSE_OPTIONS.find(option => option.value === license)?.label ?? '1종 보통';
 }
 
-export function mockQuestionPool<T extends ScorableQuestion>(bank: T[], license: string, includeSpecialty = false): T[] {
+export function mockQuestionPool<T extends ScorableQuestion>(bank: T[], license: string, includeSpecialty = true): T[] {
   if (includeSpecialty || license === 'large' || license === 'special') return bank;
   const specialty = new Set<number>(drivingBank.specialtyQuestionIds);
   return bank.filter(question => !specialty.has(question.id));
 }
 
-export function makeMock<T extends ScorableQuestion>(bank: T[], license = '1', includeSpecialty = false): T[] {
+export function makeMock<T extends ScorableQuestion>(bank: T[], license = '1', includeSpecialty = true): T[] {
   const pool = mockQuestionPool(bank, license, includeSpecialty);
   return MOCK_BLUEPRINT.flatMap(rule => {
     const candidates = pool.filter(question => question.type === rule.type && question.answers.length === rule.answers);
