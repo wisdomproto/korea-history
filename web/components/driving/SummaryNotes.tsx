@@ -38,7 +38,7 @@ export default function SummaryNotes({ bank, topics, chapterId, onChapter, onPra
     <aside className={s.noteContents}>
       <h2>시험 전날 요약노트</h2>
       <p>공식 문제은행 기반 · {NOTE_CHAPTERS.length}개 단원</p>
-      <nav aria-label="요약노트 목차">{NOTE_CHAPTERS.map((item, i) => <button key={item.id} aria-current={item.id === chapter.id ? 'page' : undefined} className={item.id === chapter.id ? s.noteSelected : ''} onClick={() => onChapter(item.id)}><span>{String(i + 1).padStart(2, '0')}</span><strong>{item.title}</strong>{i > 0 && <small>{chapterCounts.get(item.id) ?? 0}</small>}</button>)}</nav>
+      <nav aria-label="요약노트 목차">{NOTE_CHAPTERS.map((item, i) => <button key={item.id} aria-current={item.id === chapter.id ? 'page' : undefined} className={item.id === chapter.id ? s.noteSelected : ''} onClick={() => onChapter(item.id)}><span>{String(i + 1).padStart(2, '0')}</span><strong>{item.title}</strong>{i > 0 && <small>{bank.length ? chapterCounts.get(item.id) ?? 0 : '–'}</small>}</button>)}</nav>
     </aside>
     <article className={s.noteBody}>
       <div className={s.noteHeader}>
@@ -46,7 +46,7 @@ export default function SummaryNotes({ bank, topics, chapterId, onChapter, onPra
         <h2>{chapter.title}</h2>
         <div className={s.noteHeaderActions}>
           <label className={s.noteMobileSelect}>단원 이동<select aria-label="요약노트 단원" value={chapter.id} onChange={event => onChapter(event.target.value)}>{NOTE_CHAPTERS.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
-          {chapter.id === 'quick' ? <button className={s.primary} onClick={onMock}>실전 모의고사 시작 →</button> : <button className={s.primary} onClick={() => onPractice(chapter.id)} disabled={!count}>관련 문제 {count}문항 풀기 →</button>}
+          {chapter.id === 'quick' ? <button className={s.primary} onClick={onMock}>실전 모의고사 시작 →</button> : <button className={s.primary} onClick={() => onPractice(chapter.id)} disabled={!count}>{bank.length ? `관련 문제 ${count}문항 풀기 →` : '관련 문제 불러오는 중…'}</button>}
         </div>
       </div>
       {!exactEdition && <p className={s.noteVersion}>요약노트 기준 문제은행은 2026년 11월 30일판입니다. 최신 문제의 개별 번호와 변경된 규정은 문제은행에서 확인하세요.</p>}
