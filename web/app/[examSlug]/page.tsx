@@ -27,7 +27,6 @@ import { getNoteForSubjectLabel } from "@/lib/civil-notes";
 
 interface PageProps {
   params: Promise<{ examSlug: string }>;
-  searchParams: Promise<{ view?: string }>;
 }
 
 // ISR — 한능검만 prerender (메인 트래픽). 나머지 546 ExamType은 첫 요청 시 SSR + 1일 cache.
@@ -80,10 +79,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   };
 }
 
-export default async function ExamSlugPage({ params, searchParams }: PageProps) {
+export default async function ExamSlugPage({ params }: PageProps) {
   const { examSlug } = await params;
   const slug = decodeURIComponent(examSlug);
-  if (slug === "운전면허") return <Driving initial={(await searchParams).view}/>;
+  if (slug === "운전면허") return <Driving/>;
   if (slug === "9급-공무원") return <div className="exam-landing"><CivilSection content={contentOverview()} standalone/></div>;
   const exam = getExamTypeWithSubjects(slug);
 

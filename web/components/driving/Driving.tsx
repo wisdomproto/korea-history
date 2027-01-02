@@ -10,13 +10,13 @@ const categories:Record<string,string>={all:'전체',text:'문장형',photo:'사
 const tabs:Record<string,string>={home:'홈',practice:'문제은행',mock:'모의고사',signs:'안전표지',summary:'핵심 요약',wrong:'오답노트',record:'내 기록'};
 const empty:Progress={answers:{},mocks:[]};
 const source='https://www.safedriving.or.kr/subExamBoard/selectSubExamBoardKor.do?bbscttSn=1955&menuCd=MN-PO-1151';
-export default function Driving({initial}:{initial?:string}) {
- const [view,setView]=useState(initial&&tabs[initial]?initial:'home');
+export default function Driving() {
+ const [view,setView]=useState('home');
  const [bank,setBank]=useState<Question[]>([]),[error,setError]=useState(false),[progress,setProgress]=useState<Progress>(empty),[ready,setReady]=useState(false);
  const [wrongIds,setWrongIds]=useState<number[]>([]);
  const [category,setCategory]=useState('all'),[search,setSearch]=useState(''),[index,setIndex]=useState(0),[selection,setSelection]=useState<number[]>([]),[graded,setGraded]=useState(false);
  const [mock,setMock]=useState<Question[]>([]),[responses,setResponses]=useState<Record<number,number[]>>({}),[deadline,setDeadline]=useState(0),[now,setNow]=useState(Date.now()),[finished,setFinished]=useState(false),[license,setLicense]=useState('1');
- useEffect(()=>{fetch('/driving/questions-20261130.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(setBank).catch(()=>setError(true));try{const saved=localStorage.getItem('gcnote-driving-v1');if(saved){const data:Progress=JSON.parse(saved);setProgress(data);setWrongIds(Object.keys(data.answers).map(Number).filter(id=>!data.answers[id]));}}catch{}setReady(true);},[]);
+ useEffect(()=>{const initial=new URLSearchParams(window.location.search).get('view');if(initial&&Object.hasOwn(tabs,initial))setView(initial);fetch('/driving/questions-20261130.json').then(r=>{if(!r.ok)throw Error();return r.json()}).then(setBank).catch(()=>setError(true));try{const saved=localStorage.getItem('gcnote-driving-v1');if(saved){const data:Progress=JSON.parse(saved);setProgress(data);setWrongIds(Object.keys(data.answers).map(Number).filter(id=>!data.answers[id]));}}catch{}setReady(true);},[]);
  useEffect(()=>{if(ready)localStorage.setItem('gcnote-driving-v1',JSON.stringify(progress));},[ready,progress]);
  useEffect(()=>{if(deadline&&!finished){const id=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(id);}},[deadline,finished]);
  function finish(){if(finished||!mock.length)return;const correct=mock.filter(q=>isCorrect(q,responses[q.id]||[])).length;setFinished(true);setProgress(p=>({answers:{...p.answers,...Object.fromEntries(mock.map(q=>[q.id,isCorrect(q,responses[q.id]||[])]))},mocks:[{date:new Date().toISOString(),correct,total:mock.length,score:calculateScore(mock,responses),license},...p.mocks]}));}
