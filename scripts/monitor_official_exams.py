@@ -36,7 +36,8 @@ SCHEDULE_SOURCES={
  '국가공무원 문제·정답 공지':GOSI+'/oprut/EvmArPrblmCransGdLst.do',
  '경찰공무원': 'https://public.jinhakapply.com/PoliceV2/Main.aspx',
  '경찰 문제·최종정답 공지': 'https://public.jinhakapply.com/PoliceV2/Notice/List.aspx?CategoryID=9&CurrentPage=1',
- '소방공무원': 'https://www.nfa.go.kr/nfa/news/notice/',
+ '소방공무원': GOSI+'/spcsv/indexMain3.do',
+ '소방청 공지': 'https://www.nfa.go.kr/nfa/news/notice/',
  '국가전문자격 가답안·최종정답 일정':QNET+'/anc002.do?gSite=L&id=anc00201',
  'Q-Net 국가기술자격 정기':QNET+'/crf021.do?gSite=Q&id=crf02101',
  'Q-Net 기능사 상시':QNET+'/crf021.do?gSite=Q&id=crf02101&tabGb=sang',
@@ -65,6 +66,7 @@ def soup(s,url):return BeautifulSoup(get(s,url).content,'html.parser')
 
 
 def monitor_schedules(year):
+    file=STATE/'official-schedules.json';prior=study.load(file) if file.exists() else {}
     snapshot={}
     for name,template in SCHEDULE_SOURCES.items():
         url=template.format(year=year)
@@ -72,9 +74,12 @@ def monitor_schedules(year):
             page=soup(session(),url)
             rows=[r.get_text(' ',strip=True) for r in page.select('tr, ul.tbody') if r.get_text(' ',strip=True)]
             notices=[{'title':a.get_text(' ',strip=True),'link':urljoin(url,a.get('href',''))} for a in page.select('a[href]') if re.search(r'시험\s*일정|시행\s*계획|시험\s*공고|최종\s*정답|문제\s*지|기출\s*문제',a.get_text(' ',strip=True)) and len(a.get_text(' ',strip=True))<200]
+            previous={n['title'] for n in prior.get(name,{}).get('notices',[])}
+            for item in notices:
+                if item['title'] not in previous and name in prior:log(f'New official notice {name}: {item["title"]} {item["link"]}')
             snapshot[name]={'url':url,'rows':rows[:300],'notices':notices[:100],'scheduleText':page.get_text(' ',strip=True)[:60000],'checkedAt':dt.datetime.now().isoformat()};log(f'Schedule {name}: {len(rows)} rows, {len(notices)} notices')
         except Exception as e:log(f'Schedule retry {name}: {e}')
-    file=STATE/'official-schedules.json';prior=study.load(file) if file.exists() else {};prior.update(snapshot);study.dump(file,prior)
+    prior.update(snapshot);study.dump(file,prior)
     return snapshot
 
 
@@ -316,13 +321,17 @@ def main():
                         if already_present(existing_pool(base,index,c['stem']),day):continue
                         paper=download.pdf(c['paperFile'],work/f'paper-{c["paperFile"]}.pdf');release_paper(c['stem'],day,c['source'],c['answerSource'],[(paper,list(range(1,len(answers)+1)),answers,5 if c['stem'].startswith('psat-') else 4)],work)
                     except Exception as error:log(f'RETRY {c["stem"]}: {error}')
+        processed_path=STATE/'professional-processed.json';processed=study.load(processed_path) if processed_path.exists() else {}
         for candidate in professional:
+            publication=candidate['key']['id']+':'+','.join(sorted(p['id'] for p in candidate['papers']))
+            if publication in processed:continue
             try:
                 papers=[f for r in candidate['papers'] for f in qnet_files(r,work)];keys=qnet_files(candidate['key'],work);plans=key_plan(candidate,papers,keys,work,schedules)
                 if not plans:raise ValueError('No unambiguous registered subject mapping')
                 for plan in plans:
                     sections=[(papers[s['file']]['path'],s['numbers'],s['answers'],s['choiceCount']) for s in plan['sections']]
                     release_paper(plan['stem'],plan['date'],qnet_detail(candidate['papers'][0]),qnet_detail(candidate['key']),sections,work)
+                processed[publication]=[p['stem'] for p in plans];study.dump(processed_path,processed)
             except Exception as error:log(f'RETRY {candidate["family"]}: {error}')
     log('Official publication scan finished')
 

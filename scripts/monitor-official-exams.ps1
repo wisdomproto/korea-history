@@ -1,4 +1,4 @@
-param([switch]$ProbeOnly)
+﻿param([switch]$ProbeOnly)
 $ErrorActionPreference = 'Stop'
 $runtime = Get-AppxPackage 'OpenAI.CodexPrimaryRuntime*' | Sort-Object Version -Descending |
   ForEach-Object { Join-Path $_.InstallLocation 'dependencies\node\bin' } |
@@ -12,4 +12,3 @@ $arguments = @((Join-Path $PSScriptRoot 'monitor_official_exams.py'))
 if ($ProbeOnly) { $arguments += '--probe' }
 & $python @arguments
 exit $LASTEXITCODE
-
