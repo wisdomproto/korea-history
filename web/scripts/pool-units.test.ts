@@ -17,6 +17,11 @@ test("all civil pools group every concept and its original learning material exa
   assert.ok(civilStems.length>=178);
   for(const stem of civilStems){
     const pool=load(stem),units=groupPoolConcepts(pool);
+    if (!pool.concepts.length) {
+      assert.equal(pool.meta.questions,0,stem);
+      assert.equal(units.length,0,stem);
+      continue;
+    }
     assert.ok(units.length>=2,stem);
     assert.ok(units.length<=15,stem);
     const concepts=units.flatMap(unit=>unit.concepts);

@@ -391,10 +391,16 @@ def run(m, candidates, work):
                     papers,_=download_notice(m,browser,candidate['papers'],work,'papers')
                     keys,key_text=download_notice(m,browser,candidate['key'],work,'key')
             day,sections=plan(m,candidate,papers,keys,key_text,work)
+            failed=[]
             for stem,section in sections.items():
-                points=2.5 if candidate['site']=='SPC1' else 100/len(section[1])
-                m.release_paper(stem,day,candidate['papers']['url'],candidate['key']['url'],[section],work,points=points)
-            processed[publication]=list(sections)
-            m.study.dump(state,processed)
+                try:
+                    points=2.5 if candidate['site']=='SPC1' else 100/len(section[1])
+                    m.release_paper(stem,day,candidate['papers']['url'],candidate['key']['url'],[section],work,points=points)
+                except Exception as error:
+                    failed.append(stem)
+                    m.log(f'RETRY {stem}: {error}')
+            if not failed:
+                processed[publication]=list(sections)
+                m.study.dump(state,processed)
         except Exception as error:
             m.log(f'RETRY {candidate["site"]} {candidate["year"]} {candidate["round"]}: {error}')

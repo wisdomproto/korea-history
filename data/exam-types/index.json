@@ -718,17 +718,17 @@
         "required": [
           {
             "subjectId": "constitution",
-            "status": "live",
+            "status": "coming-soon",
             "stem": "경찰공무원순경-헌법"
           },
           {
             "subjectId": "police-criminal-law",
-            "status": "live",
+            "status": "coming-soon",
             "stem": "경찰공무원순경-형사법"
           },
           {
             "subjectId": "police-science-current",
-            "status": "live",
+            "status": "coming-soon",
             "stem": "경찰공무원순경-경찰학"
           },
           {

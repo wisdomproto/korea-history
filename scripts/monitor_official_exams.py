@@ -317,6 +317,13 @@ def release_paper(stem,day,source,answer_source,sections,work,probe=False,points
     if probe:log(f'Dry run passed {stem} {len(questions)}');return
     registry=study.from_git(base,REGISTRY);registry.setdefault(stem,{})[examid]=paper;index[stem]={**reviewed['meta'],'id':index[stem]['id']};audit_key=hashlib.sha256((stem+examid+str(len(questions))).encode()).hexdigest()[:20];audit_path=f'data/study-reviews/pool/{audit_key}.json'
     files.update({REGISTRY:(json.dumps(registry,ensure_ascii=False,separators=(',',':'))+'\n').encode(),study.POOL_INDEX:(json.dumps(index,ensure_ascii=False,indent=1)+'\n').encode(),f'web/public/exam-pools/{index[stem]["id"]}.gz':gzip.compress(json.dumps(reviewed,ensure_ascii=False,separators=(',',':')).encode(),mtime=0),audit_path:(json.dumps({'stem':stem,'exam':examid,'paper':paper,'reviewed':audit},ensure_ascii=False,indent=2)+'\n').encode()})
+    if stem in ('경찰공무원순경-헌법','경찰공무원순경-형사법','경찰공무원순경-경찰학'):
+        exam_path='data/exam-types/index.json'
+        exam_types=study.from_git(base,exam_path)
+        police=next(exam for exam in exam_types['examTypes'] if exam['slug']=='경찰공무원')
+        subject=next(ref for ref in police['subjects']['required'] if ref.get('stem')==stem)
+        subject['status']='live'
+        files[exam_path]=(json.dumps(exam_types,ensure_ascii=False,indent=2)+'\n').encode()
     common=study.source_bridge(work,'common',{'stem':stem});release=Path(tempfile.mkdtemp(prefix='release-',dir=work));commit=study.publish(base,release,files,f'Add official {stem} {day} and reviewed study concepts')
     study.STATE.mkdir(parents=True,exist_ok=True);study.dump(study.STATE/f'deploy-{commit}.json',{'commit':commit,'pool':index[stem]['id'],'common':common,'exam':examid,'officialStem':stem,'auditKey':audit_key,'numbers':list(range(1,len(questions)+1))});log(f'Pushed verified paper and study {stem} {day} {commit}')
 
@@ -345,10 +352,10 @@ def main():
     if args.probe:return
     with tempfile.TemporaryDirectory(prefix='official-',dir=STATE) as directory:
         work=Path(directory)
-        try:special.run(sys.modules[__name__],special_candidates,work)
-        except Exception as error:log(f'Police/fire collection retry: {error}')
         try:tax.run(sys.modules[__name__],tax_candidates,work)
         except Exception as error:log(f'Tax collection retry: {error}')
+        try:special.run(sys.modules[__name__],special_candidates,work)
+        except Exception as error:log(f'Police/fire collection retry: {error}')
         if civil:
             with GosiDownload() as download:
                 for c in civil:
